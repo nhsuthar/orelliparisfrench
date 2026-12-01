@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Bio-Actives Codex | ORELLI PARIS Ingredients</title>
+  
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Phosphor Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+  <style>
+    :root {
+      --color-navy: #000731;
+      --color-navy-dark: #00041d;
+      --bg-alabaster: #FAF8F5;
+      --bg-surface: #FFFFFF;
+      --bg-stone: #F3EFEA;
+      --bg-accent-soft: #EAE3D9;
+      
+      --text-noir: #1A1815;
+      --text-subtle: #57534E;
+      --text-muted: #8E8A83;
+      --text-light: #FFFFFF;
+      
+      --accent-gold: #B8976C;
+      --accent-gold-hover: #9E7D53;
+      --flag-blue: #000091;
+      --flag-white: #FFFFFF;
+      --flag-red: #E1000F;
+      
+      --border-light: rgba(26, 24, 21, 0.08);
+      --border-refined: rgba(26, 24, 21, 0.14);
+      
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --ease-luxury: cubic-bezier(0.16, 1, 0.3, 1);
+      --max: 1240px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-alabaster);
+      color: var(--text-noir);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: all 0.3s var(--ease-luxury);
+    }
+
+    /* Announcement */
+    .announcement {
+      background-color: var(--color-navy-dark);
+      color: var(--accent-gold);
+      text-align: center;
+      padding: 8px 16px;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-weight: 500;
+      border-bottom: 1px solid rgba(184, 151, 108, 0.2);
+    }
+
+    /* Header */
+    .site-header {
+      background-color: var(--color-navy);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .header-inner {
+      max-width: 1360px;
+      margin: auto;
+      padding: 0 2rem;
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+    }
+    .nav {
+      display: flex;
+      gap: 1.4rem;
+      align-items: center;
+    }
+    .nav a {
+      color: #CBD5E1;
+      font-size: 0.76rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+    .nav a:hover,
+    .nav a.active {
+      color: #FFFFFF;
+    }
+    .brand-logo-link {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .site-logo {
+      height: 48px;
+      width: auto;
+      max-width: 175px;
+      object-fit: contain;
+      display: block;
+      filter: none;
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .action-icon-btn {
+      background: none;
+      border: 0;
+      color: #CBD5E1;
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      position: relative;
+      transition: color 0.2s;
+    }
+    .action-icon-btn:hover {
+      color: #FFFFFF;
+    }
+
+    /* Hero */
+    .codex-hero {
+      background: linear-gradient(180deg, #00041d 0%, #000731 100%);
+      color: #FFFFFF;
+      padding: 5.5rem 2rem 4.5rem;
+      text-align: center;
+      border-bottom: 1px solid rgba(184, 151, 108, 0.25);
+    }
+    .hero-inner {
+      max-width: 840px;
+      margin: auto;
+    }
+    .eyebrow {
+      font-size: 0.74rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+      display: inline-block;
+    }
+    .codex-hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.4rem, 4.8vw, 3.8rem);
+      font-weight: 300;
+      line-height: 1.15;
+      margin-bottom: 1.2rem;
+    }
+    .codex-hero h1 em {
+      font-style: italic;
+      color: var(--accent-gold);
+    }
+    .hero-sub {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: #CBD5E1;
+      max-width: 680px;
+      margin: 0 auto;
+      font-weight: 300;
+    }
+
+    /* Main Container */
+    .codex-container {
+      max-width: var(--max);
+      margin: 4rem auto 6rem;
+      padding: 0 1.5rem;
+    }
+
+    /* Filter Bar */
+    .filter-tabs {
+      display: flex;
+      gap: 0.8rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 3.5rem;
+    }
+    .filter-tab {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-refined);
+      padding: 9px 20px;
+      border-radius: 30px;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--text-subtle);
+      cursor: pointer;
+      transition: all 0.25s var(--ease-luxury);
+    }
+    .filter-tab:hover {
+      border-color: var(--accent-gold);
+      color: var(--color-navy);
+    }
+    .filter-tab.active {
+      background: var(--color-navy);
+      color: #FFFFFF;
+      border-color: var(--color-navy);
+    }
+
+    /* Ingredients Grid */
+    .ingredients-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2.5rem;
+    }
+
+    .ingredient-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: 4px;
+      padding: 2.5rem 2.2rem;
+      box-shadow: 0 4px 20px rgba(0, 7, 49, 0.03);
+      display: flex;
+      flex-direction: column;
+      transition: all 0.35s var(--ease-luxury);
+      position: relative;
+    }
+    .ingredient-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent-gold);
+      box-shadow: 0 16px 40px rgba(0, 7, 49, 0.07);
+    }
+    .ing-category-badge {
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+    }
+    .ing-name {
+      font-family: var(--font-serif);
+      font-size: 1.85rem;
+      font-weight: 500;
+      color: var(--color-navy);
+      margin-bottom: 0.2rem;
+      line-height: 1.25;
+    }
+    .ing-chemical-inci {
+      font-size: 0.78rem;
+      font-style: italic;
+      color: var(--text-muted);
+      margin-bottom: 1.2rem;
+    }
+    .ing-desc {
+      font-size: 0.92rem;
+      line-height: 1.8;
+      color: var(--text-subtle);
+      margin-bottom: 1.6rem;
+      flex-grow: 1;
+      font-weight: 300;
+    }
+    .mechanism-box {
+      background: var(--bg-stone);
+      border-left: 3px solid var(--accent-gold);
+      padding: 12px 16px;
+      border-radius: 0 3px 3px 0;
+      margin-bottom: 1.6rem;
+    }
+    .mechanism-box h5 {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-navy);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .mechanism-box p {
+      font-size: 0.82rem;
+      line-height: 1.6;
+      color: var(--text-subtle);
+      margin: 0;
+      font-weight: 400;
+    }
+    .ing-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--border-light);
+    }
+    .found-in-tag {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .found-in-tag strong {
+      color: var(--color-navy);
+      font-weight: 600;
+    }
+    .view-formula-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--color-navy);
+      border-bottom: 1px solid var(--border-refined);
+      padding-bottom: 2px;
+      transition: all 0.2s;
+    }
+    .view-formula-btn:hover {
+      color: var(--accent-gold);
+      border-color: var(--accent-gold);
+    }
+
+    /* Formulation Standards Strip */
+    .standards-strip {
+      background: var(--color-navy);
+      color: #FFFFFF;
+      padding: 4rem 2rem;
+      margin-top: 5rem;
+      border-radius: 4px;
+      text-align: center;
+    }
+    .standards-strip h3 {
+      font-family: var(--font-serif);
+      font-size: 1.85rem;
+      font-weight: 400;
+      margin-bottom: 0.8rem;
+      color: var(--accent-gold);
+    }
+    .standards-strip p {
+      font-size: 0.92rem;
+      color: #CBD5E1;
+      max-width: 680px;
+      margin: 0 auto 2.2rem;
+      line-height: 1.7;
+      font-weight: 300;
+    }
+    .badges-row {
+      display: flex;
+      justify-content: center;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+    }
+    .badge-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #FAF8F5;
+    }
+    .badge-item i {
+      color: var(--accent-gold);
+      font-size: 1.2rem;
+    }
+
+    /* Unified Footer */
+    footer {
+      background-color: var(--color-navy);
+      color: #FFFFFF;
+      padding: 5rem 2rem 2.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: var(--font-sans);
+    }
+    .footer-main {
+      max-width: 1360px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 4rem;
+    }
+    .footer-brand {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+    }
+    .footer-brand .brand-logo-link,
+    .footer-brand-logo,
+    a.footer-brand-logo {
+      position: static !important;
+      transform: none !important;
+      left: auto !important;
+      top: auto !important;
+      right: auto !important;
+      bottom: auto !important;
+      display: inline-block !important;
+      margin: 0 0 1.4rem 0 !important;
+      padding: 0 !important;
+      text-align: left !important;
+      align-self: flex-start !important;
+    }
+    .footer-logo {
+      height: 48px;
+      width: auto;
+      max-width: 175px;
+      object-fit: contain;
+      display: block !important;
+      margin: 0 0 1.4rem 0 !important;
+      margin-left: 0 !important;
+      margin-right: auto !important;
+      padding: 0 !important;
+      filter: none !important;
+      transform: none !important;
+      align-self: flex-start !important;
+    }
+    .footer-brand p {
+      max-width: 330px;
+      color: #94A3B8;
+      font-size: 0.86rem;
+      line-height: 1.75;
+      margin-bottom: 0.5rem;
+      font-weight: 300;
+    }
+    .footer-address {
+      margin-top: 1.2rem;
+      font-size: 0.84rem;
+      line-height: 1.65;
+      color: #94A3B8;
+    }
+    .footer-address p {
+      margin: 0 0 0.4rem;
+      color: #94A3B8;
+      font-size: 0.84rem;
+      line-height: 1.65;
+      font-weight: 300;
+    }
+    .footer-email {
+      display: inline-block;
+      color: var(--accent-gold);
+      text-decoration: none;
+      font-size: 0.84rem;
+      letter-spacing: 0.03em;
+      transition: color 0.2s ease;
+    }
+    .footer-email:hover {
+      color: #FFFFFF;
+      text-decoration: underline;
+    }
+    .footer-col h4 {
+      font-size: 0.76rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin: 4px 0 1.4rem;
+      color: var(--accent-gold);
+    }
+    .footer-col a {
+      display: block;
+      color: #CBD5E1;
+      font-size: 0.85rem;
+      margin: 12px 0;
+      transition: all 0.3s var(--ease-luxury);
+    }
+    .footer-col a:hover {
+      color: #FFFFFF;
+      padding-left: 4px;
+    }
+    .social-instagram-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: #FFFFFF;
+      font-size: 0.84rem;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      padding: 8px 16px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 4px;
+      margin-top: 4px;
+      transition: all 0.3s var(--ease-luxury);
+    }
+    .social-instagram-link i {
+      font-size: 1.25rem;
+      color: var(--accent-gold);
+    }
+    .social-instagram-link:hover {
+      background: rgba(184, 151, 108, 0.15);
+      border-color: var(--accent-gold);
+      color: #FFFFFF;
+      transform: translateY(-2px);
+    }
+    .footer-bottom {
+      max-width: 1360px;
+      margin: auto;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      justify-content: space-between;
+      color: #64748B;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 860px) {
+      .ingredients-grid {
+        grid-template-columns: 1fr;
+      }
+      .footer-main {
+        grid-template-columns: 1fr;
+      }
+      .badges-row {
+        gap: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Announcement Bar -->
+  <div class="announcement">
+    The Bio-Actives Codex &middot; European Cosmetic Regulation (EC) No 1223/2009 Compliant
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <nav class="nav">
+        <a href="shop.html">Shop</a>
+        <a href="shop.html?concern=all">Concerns</a>
+        <a href="ingredients.html" class="active">Ingredients</a>
+        <a href="rituals.html">Rituals</a>
+        <a href="blogs.html">Blogs</a>
+        <a href="about.html">About us</a>
+      </nav>
+      <a class="brand-logo-link" href="index.html" aria-label="ORELLI PARIS home">
+        <img class="site-logo" src="assets/orelli-paris-logo.png" alt="ORELLI PARIS">
+      </a>
+      <div class="nav-actions">
+        <a href="shop.html" class="action-icon-btn" aria-label="Search Formulations">
+          <i class="ph ph-magnifying-glass"></i>
+        </a>
+        <a href="shop.html" class="action-icon-btn" aria-label="Shopping Bag">
+          <i class="ph ph-handbag"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Codex Hero -->
+    <section class="codex-hero">
+      <div class="hero-inner">
+        <div class="eyebrow">Pharmacopoeia &amp; Cellular Actives</div>
+        <h1>The Bio-Actives <em>Codex</em></h1>
+        <p class="hero-sub">
+          A transparent index of the active molecules, medical-grade peptides, and botanical concentrates formulated inside our Parisian atelier.
+        </p>
+      </div>
+    </section>
+
+    <!-- Content Container -->
+    <div class="codex-container">
+      <!-- Filter Tabs -->
+      <div class="filter-tabs">
+        <button class="filter-tab active" data-category="all">All Bio-Actives</button>
+        <button class="filter-tab" data-category="radiance">Precious Metals &amp; Radiance</button>
+        <button class="filter-tab" data-category="peptides">DNA &amp; Peptides</button>
+        <button class="filter-tab" data-category="brightening">Melanin Regulators</button>
+        <button class="filter-tab" data-category="hydration">Cellular Hydrators</button>
+      </div>
+
+      <!-- Ingredients Grid -->
+      <div class="ingredients-grid">
+        <!-- 1. 24K Gold -->
+        <article class="ingredient-card" data-category="radiance">
+          <div class="ing-category-badge">Precious Element &middot; Sub-Zero Colloidal Suspension</div>
+          <h2 class="ing-name">24K Bioactive Colloidal Gold</h2>
+          <div class="ing-chemical-inci">Aurum Metallicum &middot; Purity: 99.9% Elemental Gold</div>
+          <p class="ing-desc">
+            Ultra-micronized pure 24-karat gold nanospheres suspended in a biomimetic elixir. Gold ions accelerate cutaneous micro-circulation, optimize intercellular oxygen delivery, and impart an instantaneous, lit-from-within Parisian radiance.
+          </p>
+          <div class="mechanism-box">
+            <h5>Cellular Mechanism</h5>
+            <p>Shields mitochondrial membranes from radical oxidative breakdown and amplifies bio-peptide delivery across the lipid barrier.</p>
+          </div>
+          <div class="ing-footer">
+            <span class="found-in-tag">Primary Formulation: <strong>24K Gold Radiance Elixir</strong></span>
+            <a href="product-gold-elixir.html" class="view-formula-btn">View Formula &rarr;</a>
+          </div>
+        </article>
+
+        <!-- 2. SymWhite 377 -->
+        <article class="ingredient-card" data-category="brightening">
+          <div class="ing-category-badge">Targeted Depigmenting Bio-Active</div>
+          <h2 class="ing-name">SymWhite&reg; 377</h2>
+          <div class="ing-chemical-inci">Phenylethyl Resorcinol &middot; Clinical Standard 0.5%</div>
+          <p class="ing-desc">
+            An advanced, gentle skin-brightening active inspired by polyphenols naturally occurring in Scotch Pine bark. Exhibiting 22-fold greater tyrosinase-inhibiting efficacy than Kojic Acid, it safely reverses stubborn solar hyperpigmentation, melasma, and post-acne erythema.
+          </p>
+          <div class="mechanism-box">
+            <h5>Cellular Mechanism</h5>
+            <p>Selectively binds to the tyrosinase enzyme active site, stopping excess melanin synthesis without cytotoxicity to healthy melanocytes.</p>
+          </div>
+          <div class="ing-footer">
+            <span class="found-in-tag">Primary Formulation: <strong>377 Spot Corrector</strong></span>
+            <a href="product-spot-corrector.html" class="view-formula-btn">View Formula &rarr;</a>
+          </div>
+        </article>
+
+        <!-- 3. Salmon PDRN -->
+        <article class="ingredient-card" data-category="peptides">
+          <div class="ing-category-badge">Biomimetic DNA &middot; Tissue Regenerator</div>
+          <h2 class="ing-name">Wild Salmon PDRN</h2>
+          <div class="ing-chemical-inci">Polydeoxyribonucleotide &middot; 95% DNA Sequence Homology</div>
+          <p class="ing-desc">
+            High-purity therapeutic DNA fragments extracted from wild salmon semen, displaying 95% physiological homology to human cellular DNA. Originally employed in European plastic surgery and medical wound healing, PDRN rapidly repairs stressed skin barriers.
+          </p>
+          <div class="mechanism-box">
+            <h5>Cellular Mechanism</h5>
+            <p>Activates A2A adenosine receptors on dermal fibroblasts, accelerating endogenous collagen synthesis and reducing inflammatory cytokines.</p>
+          </div>
+          <div class="ing-footer">
+            <span class="found-in-tag">Primary Formulation: <strong>Salmon PDRN Collagen Mask</strong></span>
+            <a href="product-collagen-mask.html" class="view-formula-btn">View Formula &rarr;</a>
+          </div>
+        </article>
+
+        <!-- 4. Micro-Encapsulated Retinal -->
+        <article class="ingredient-card" data-category="peptides">
+          <div class="ing-category-badge">Next-Gen Vitamin A &middot; Liposomal Vector</div>
+          <h2 class="ing-name">Encapsulated Retinaldehyde &amp; Collagen</h2>
+          <div class="ing-chemical-inci">Retinal &middot; Soluble Marine Collagen &middot; Palmitoyl Tripeptide-5</div>
+          <p class="ing-desc">
+            A potent yet exceptionally well-tolerated retinoid that converts to retinoic acid 11 times faster than traditional retinol. Micro-encapsulated within botanical phospholipid spheres, it delivers targeted epidermal resurfacing without erythema, peeling, or photosensitization.
+          </p>
+          <div class="mechanism-box">
+            <h5>Cellular Mechanism</h5>
+            <p>Accelerates stratum corneum exfoliation while stimulating type I and type III collagen synthesis deep within the extracellular matrix.</p>
+          </div>
+          <div class="ing-footer">
+            <span class="found-in-tag">Primary Formulation: <strong>Advanced Retinol Serum</strong></span>
+            <a href="product-retinol-collagen.html" class="view-formula-btn">View Formula &rarr;</a>
+          </div>
+        </article>
+
+        <!-- 5. 5D Hyaluronic & Ceramides -->
+        <article class="ingredient-card" data-category="hydration">
+          <div class="ing-category-badge">Multi-Depth Hydration &middot; Barrier Repair</div>
+          <h2 class="ing-name">5D Hyaluronic &amp; Ceramide NP Complex</h2>
+          <div class="ing-chemical-inci">Sodium Hyaluronate (3kDa - 2,000kDa) &middot; Phytosphingosine</div>
+          <p class="ing-desc">
+            Five molecular dimensions of hyaluronic acid work symbiotically: high molecular chains seal surface moisture, while ultra-low 3kDa oligomers penetrate deep into the dermis to plump fine dehydration lines. Blended with skin-identical Ceramide NP to prevent moisture evaporation.
+          </p>
+          <div class="mechanism-box">
+            <h5>Cellular Mechanism</h5>
+            <p>Rebuilds intercellular lipid lamellae, locks 1000x its weight in water, and provides long-lasting 48-hour dermal hydration.</p>
+          </div>
+          <div class="ing-footer">
+            <span class="found-in-tag">Primary Formulation: <strong>Collagen Bouncy Jelly Cream</strong></span>
+            <a href="product-jelly-cream.html" class="view-formula-btn">View Formula &rarr;</a>
+          </div>
+        </article>
+
+        <!-- 6. Ethyl Ascorbic Acid & Niacinamide -->
+        <article class="ingredient-card" data-category="brightening">
+          <div class="ing-category-badge">Photostable Vitamin C &middot; Cellular Energizer</div>
+          <h2 class="ing-name">3-O-Ethyl Ascorbic Acid &amp; Niacinamide</h2>
+          <div class="ing-chemical-inci">3-O-Ethyl Ascorbic Acid (15%) &middot; Niacinamide (99.8% Pure)</div>
+          <p class="ing-desc">
+            The most photostable derivative of Vitamin C known to dermatological chemistry, resisting oxidation and discoloration even when exposed to sunlight. Paired with pharmaceutical-grade Niacinamide to banish dullness and protect against city pollution.
+          </p>
+          <div class="mechanism-box">
+            <h5>Cellular Mechanism</h5>
+            <p>Neutralizes urban free radicals, prevents oxidative degradation of collagen fibers, and normalizes excess sebum production.</p>
+          </div>
+          <div class="ing-footer">
+            <span class="found-in-tag">Primary Formulation: <strong>Vitamin C Glow Cream</strong></span>
+            <a href="product-vitc-cream.html" class="view-formula-btn">View Formula &rarr;</a>
+          </div>
+        </article>
+      </div>
+
+      <!-- Standards Strip -->
+      <div class="standards-strip">
+        <h3>The ORELLI PARIS Formulary Charter</h3>
+        <p>
+          Our laboratory guarantees 100% full ingredient disclosure. Every formula is verified under European safety standards, manufactured in accordance with ISO 22716 Good Manufacturing Practice (GMP).
+        </p>
+        <div class="badges-row">
+          <div class="badge-item"><i class="ph ph-prohibit"></i> 0% Parabens &amp; Sulfates</div>
+          <div class="badge-item"><i class="ph ph-drop-half-bottom"></i> Non-Comedogenic</div>
+          <div class="badge-item"><i class="ph ph-heart"></i> 100% Cruelty-Free</div>
+          <div class="badge-item"><i class="ph ph-sparkle"></i> Hypoallergenic Tested</div>
+          <div class="badge-item"><i class="ph ph-recycle"></i> Recyclable Mineral Glass</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Unified Homepage-Identical Footer -->
+  <footer>
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a class="footer-brand-logo" href="index.html" aria-label="ORELLI PARIS home">
+          <img class="footer-logo" src="assets/orelli-paris-logo.png" alt="ORELLI PARIS">
+        </a>
+        <p>Thoughtfully crafted beauty essentials for the rituals that make a day your own.</p>
+        <div class="footer-address">
+          <p>Rue de la Paix<br>75002 Paris, France</p>
+          <a href="mailto:concierge@orelli-paris.com" class="footer-email">concierge@orelli-paris.com</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Discover</h4>
+        <a href="shop.html">Shop</a>
+        <a href="shop.html?concern=all">Concerns</a>
+        <a href="ingredients.html">Ingredients</a>
+        <a href="rituals.html">Rituals</a>
+        <a href="blogs.html">Blogs</a>
+        <a href="about.html">About us</a>
+      </div>
+      <div class="footer-col">
+        <h4>Assistance</h4>
+        <a href="contact.html">Contact us</a>
+        <a href="shipping-returns.html">Shipping &amp; returns</a>
+        <a href="faqs.html">FAQs</a>
+        <a href="faqs.html#care-guide">Care guide</a>
+      </div>
+      <div class="footer-col">
+        <h4>Follow us</h4>
+        <div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start;">
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-instagram-link" aria-label="Follow ORELLI PARIS on Instagram">
+            <i class="ph ph-instagram-logo"></i>
+            <span>Instagram</span>
+          </a>
+          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-instagram-link" aria-label="Follow ORELLI PARIS on Facebook">
+            <i class="ph ph-facebook-logo"></i>
+            <span>Facebook</span>
+          </a>
+          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-instagram-link" aria-label="Follow ORELLI PARIS on LinkedIn">
+            <i class="ph ph-linkedin-logo"></i>
+            <span>LinkedIn</span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 ORELLI PARIS. ALL RIGHTS RESERVED.</span>
+      <span>
+        <a href="privacy-policy.html" style="color: inherit;">PRIVACY</a> &middot; 
+        <a href="terms.html" style="color: inherit;">TERMS</a> &middot; 
+        INDIA / INR &#8377;
+      </span>
+    </div>
+  </footer>
+
+  <script>
+    // Reactive category filtering
+    const tabs = document.querySelectorAll('.filter-tab');
+    const cards = document.querySelectorAll('.ingredient-card');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const cat = tab.dataset.category;
+
+        cards.forEach(card => {
+          if (cat === 'all' || card.dataset.category === cat) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

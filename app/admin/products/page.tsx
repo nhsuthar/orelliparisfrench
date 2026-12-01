@@ -1,0 +1,950 @@
+'use client';
+
+import { useState, useEffect, useMemo } from 'react';
+import Image from 'next/image';
+import {
+  Package,
+  Plus,
+  Edit,
+  Trash2,
+  Check,
+  Search,
+  Sparkles,
+  AlertTriangle,
+  X,
+  CheckCircle,
+  Eye,
+  SlidersHorizontal,
+  DollarSign,
+  TrendingDown,
+  Layers,
+  Archive,
+} from 'lucide-react';
+import { StoreProduct, StoreCategory } from '@/lib/ecommerce-store';
+import MediaUploader from '@/components/admin/MediaUploader';
+import { Film, Video } from 'lucide-react';
+
+const IMAGE_PRESETS = [
+  { label: '24K Gold Radiance Elixir', url: '/assets/prod-gold-elixir.png' },
+  { label: '377 Dark Spot Corrector', url: '/assets/prod-spot-corrector.png' },
+  { label: 'Retinol Collagen Cream', url: '/assets/prod-retinol-collagen.png' },
+  { label: 'Hydrating Jelly Cream', url: '/assets/prod-jelly-cream.png' },
+  { label: 'Bio-Cellulose Collagen Mask', url: '/assets/prod-collagen-mask.png' },
+  { label: 'Vitamin C Radiant Cream', url: '/assets/prod-vitc-cream.png' },
+];
+
+export default function AdminProductsPage() {
+  const [products, setProducts] = useState<StoreProduct[]>([]);
+  const [categories, setCategories] = useState<StoreCategory[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [filter, setFilter] = useState<'ALL' | 'ACTIVE' | 'DRAFT' | 'LOW_STOCK'>('ALL');
+  const [selectedCategory, setSelectedCategory] = useState<string>('ALL');
+  const [search, setSearch] = useState('');
+  const [editingProduct, setEditingProduct] = useState<Partial<StoreProduct> | null>(null);
+  const [isNew, setIsNew] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [feedback, setFeedback] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
+
+  useEffect(() => {
+    document.title = 'Formulations & Inventory Management | ORELLI PARIS Maison Admin';
+    loadData();
+  }, []);
+
+  const loadData = async () => {
+    try {
+      setLoading(true);
+      const [resProd, resCat] = await Promise.all([
+        fetch('/api/admin/products'),
+        fetch('/api/admin/categories'),
+      ]);
+
+      const dataProd = await resProd.json();
+      const dataCat = await resCat.json();
+
+      if (dataProd.success) setProducts(dataProd.products);
+      if (dataCat.success) setCategories(dataCat.categories);
+    } catch (err) {
+      console.error('Error loading product data:', err);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // KPIs
+  const totalProducts = products.length;
+  const activeProducts = products.filter((p) => p.status === 'ACTIVE').length;
+  const totalStockUnits = products.reduce((acc, p) => acc + (p.stockQuantity || 0), 0);
+  const lowStockCount = products.filter((p) => (p.stockQuantity || 0) <= (p.lowStockThreshold || 15)).length;
+
+  const filteredProducts = useMemo(() => {
+    return products.filter((p) => {
+      const matchFilter =
+        filter === 'ALL' ||
+        (filter === 'ACTIVE' && p.status === 'ACTIVE') ||
+        (filter === 'DRAFT' && p.status === 'DRAFT') ||
+        (filter === 'LOW_STOCK' && (p.stockQuantity || 0) <= (p.lowStockThreshold || 15));
+
+      const matchCategory =
+        selectedCategory === 'ALL' ||
+        p.categorySlug === selectedCategory ||
+        p.concern.toLowerCase() === selectedCategory.toLowerCase();
+
+      const matchSearch =
+        p.name.toLowerCase().includes(search.toLowerCase()) ||
+        p.sku.toLowerCase().includes(search.toLowerCase()) ||
+        p.formulaNumber.toLowerCase().includes(search.toLowerCase()) ||
+        p.categoryName.toLowerCase().includes(search.toLowerCase());
+
+      return matchFilter && matchCategory && matchSearch;
+    });
+  }, [products, filter, selectedCategory, search]);
+
+  const handleOpenAdd = () => {
+    setIsNew(true);
+    setEditingProduct({
+      name: '',
+      slug: '',
+      formulaNumber: `Formula N° 0${products.length + 1} • Advanced Treatment`,
+      subtitle: '',
+      basePrice: 1699,
+      comparePrice: 2199,
+      sku: `OR-PROD-0${products.length + 1}`,
+      stockQuantity: 40,
+      lowStockThreshold: 10,
+      status: 'ACTIVE',
+      categorySlug: categories[0]?.slug || 'serum',
+      categoryName: categories[0]?.name || 'Cellular Serums',
+      concern: 'Anti-Ageing & Firming',
+      volume: '50 ml',
+      imageUrl: '/assets/prod-gold-elixir.png',
+      gallery: [
+        '/assets/story-science-pipette.jpg',
+        '/assets/story-grasse-harvest.jpg',
+        '/assets/story-dermatology.jpg',
+      ],
+      videoUrl: '/assets/hero-video.mp4',
+      description: '',
+      howToUse: '',
+      fullIngredients: '',
+    });
+  };
+
+  const handleOpenEdit = (prod: StoreProduct) => {
+    setIsNew(false);
+    const existingGallery = prod.gallery && prod.gallery.length ? [...prod.gallery] : [];
+    while (existingGallery.length < 3) {
+      existingGallery.push('');
+    }
+    setEditingProduct({
+      ...prod,
+      gallery: existingGallery,
+      videoUrl: prod.videoUrl || '',
+    });
+  };
+
+  const handleSave = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!editingProduct?.name || editingProduct.basePrice === undefined) return;
+
+    setSaving(true);
+    setFeedback(null);
+
+    try {
+      const method = isNew ? 'POST' : 'PUT';
+      const res = await fetch('/api/admin/products', {
+        method,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(editingProduct),
+      });
+
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        throw new Error(data.error || 'Failed to save product.');
+      }
+
+      setFeedback({
+        type: 'success',
+        message: `Formulation "${data.product.name}" ${isNew ? 'created' : 'updated'} successfully.`,
+      });
+      setEditingProduct(null);
+      loadData();
+    } catch (err: any) {
+      setFeedback({ type: 'error', message: err.message || 'Error saving product.' });
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleDelete = async (id: string, name: string) => {
+    if (!confirm(`Are you sure you want to remove "${name}" from the formulation catalog?`)) return;
+
+    try {
+      const res = await fetch(`/api/admin/products?id=${encodeURIComponent(id)}`, {
+        method: 'DELETE',
+      });
+      const data = await res.json();
+      if (data.success) {
+        setFeedback({ type: 'success', message: `Formulation "${name}" removed.` });
+        loadData();
+      } else {
+        alert(data.error || 'Could not delete product.');
+      }
+    } catch (err) {
+      alert('Error deleting product.');
+    }
+  };
+
+  const handleToggleStatus = async (prod: StoreProduct) => {
+    const nextStatus = prod.status === 'ACTIVE' ? 'DRAFT' : 'ACTIVE';
+    try {
+      const res = await fetch('/api/admin/products', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: prod.id, status: nextStatus }),
+      });
+      if (res.ok) {
+        loadData();
+      }
+    } catch (err) {
+      console.error('Error updating status:', err);
+    }
+  };
+
+  const handleQuickStockUpdate = async (prod: StoreProduct, delta: number) => {
+    const newStock = Math.max(0, (prod.stockQuantity || 0) + delta);
+    try {
+      const res = await fetch('/api/admin/products', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: prod.id, stockQuantity: newStock }),
+      });
+      if (res.ok) {
+        setProducts((prev) =>
+          prev.map((p) => (p.id === prod.id ? { ...p, stockQuantity: newStock } : p))
+        );
+      }
+    } catch (err) {
+      console.error('Error updating stock quantity:', err);
+    }
+  };
+
+  return (
+    <div className="space-y-6">
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-4 bg-white p-6 rounded-sm border border-[#000731]/10 shadow-sm">
+        <div>
+          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#B8976C] mb-1">
+            <Package className="w-4 h-4" />
+            <span>Maison Formulation Atelier</span>
+          </div>
+          <h1 className="font-serif text-2xl font-bold text-[#000731]">
+            Product Catalog &amp; Inventory Hub
+          </h1>
+          <p className="text-xs text-[#5A5D6B] mt-1">
+            Manage formulations, pricing, offer pricing, batch stock quantities, and storefront visibility.
+          </p>
+        </div>
+
+        <button
+          onClick={handleOpenAdd}
+          className="bg-[#000731] hover:bg-[#B8976C] text-white px-5 py-2.5 text-xs uppercase font-bold tracking-wider rounded-sm transition-all flex items-center gap-2 shadow-md w-fit"
+        >
+          <Plus className="w-4 h-4" />
+          <span>Add New Formulation</span>
+        </button>
+      </div>
+
+      {feedback && (
+        <div
+          className={`p-3.5 rounded text-xs flex items-center justify-between gap-2 shadow-sm ${
+            feedback.type === 'success'
+              ? 'bg-emerald-50 border border-emerald-200 text-emerald-800'
+              : 'bg-rose-50 border border-rose-200 text-rose-800'
+          }`}
+        >
+          <div className="flex items-center gap-2">
+            <CheckCircle className="w-4 h-4 text-emerald-600 flex-shrink-0" />
+            <span>{feedback.message}</span>
+          </div>
+          <button onClick={() => setFeedback(null)} className="text-gray-400 hover:text-gray-700">
+            <X className="w-3.5 h-3.5" />
+          </button>
+        </div>
+      )}
+
+      {/* KPI Cards */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <div className="bg-white p-4 sm:p-5 rounded-sm border border-[#000731]/10 shadow-sm">
+          <span className="text-[0.68rem] uppercase tracking-wider text-[#8E909A] font-semibold block mb-1">
+            Total Formulations
+          </span>
+          <div className="text-2xl font-serif font-bold text-[#000731]">{totalProducts}</div>
+          <span className="text-[0.7rem] text-[#5A5D6B] mt-1 block">Haute catalog database</span>
+        </div>
+
+        <div className="bg-white p-4 sm:p-5 rounded-sm border border-[#000731]/10 shadow-sm">
+          <span className="text-[0.68rem] uppercase tracking-wider text-[#8E909A] font-semibold block mb-1">
+            Active in Boutique
+          </span>
+          <div className="text-2xl font-serif font-bold text-emerald-700">{activeProducts}</div>
+          <span className="text-[0.7rem] text-emerald-600 mt-1 block">Live for purchase</span>
+        </div>
+
+        <div className="bg-white p-4 sm:p-5 rounded-sm border border-[#000731]/10 shadow-sm">
+          <span className="text-[0.68rem] uppercase tracking-wider text-[#8E909A] font-semibold block mb-1">
+            Total Inventory Units
+          </span>
+          <div className="text-2xl font-serif font-bold text-[#000731]">{totalStockUnits}</div>
+          <span className="text-[0.7rem] text-[#5A5D6B] mt-1 block">Units across hubs</span>
+        </div>
+
+        <div className="bg-white p-4 sm:p-5 rounded-sm border border-[#000731]/10 shadow-sm">
+          <span className="text-[0.68rem] uppercase tracking-wider text-[#8E909A] font-semibold block mb-1">
+            Low Stock Alerts (&le; 15)
+          </span>
+          <div className={`text-2xl font-serif font-bold ${lowStockCount > 0 ? 'text-amber-600' : 'text-[#000731]'}`}>
+            {lowStockCount}
+          </div>
+          <span className="text-[0.7rem] text-[#5A5D6B] mt-1 block">Re-stocking replenishment</span>
+        </div>
+      </div>
+
+      {/* Filter & Search Bar */}
+      <div className="bg-white p-4 rounded-sm border border-[#000731]/10 flex flex-col md:flex-row justify-between md:items-center gap-3 shadow-sm">
+        <div className="flex flex-wrap items-center gap-2">
+          {(['ALL', 'ACTIVE', 'DRAFT', 'LOW_STOCK'] as const).map((f) => (
+            <button
+              key={f}
+              onClick={() => setFilter(f)}
+              className={`px-3 py-1.5 text-xs font-semibold rounded-sm uppercase tracking-wider transition-colors ${
+                filter === f
+                  ? 'bg-[#000731] text-white'
+                  : 'bg-gray-100 text-[#5A5D6B] hover:bg-gray-200'
+              }`}
+            >
+              {f === 'ALL'
+                ? 'All Products'
+                : f === 'ACTIVE'
+                ? 'Active'
+                : f === 'DRAFT'
+                ? 'Deactivated / Draft'
+                : 'Low Stock'}
+            </button>
+          ))}
+
+          {categories.length > 0 && (
+            <select
+              value={selectedCategory}
+              onChange={(e) => setSelectedCategory(e.target.value)}
+              className="px-3 py-1.5 text-xs font-semibold rounded-sm border border-[#000731]/15 bg-white text-[#000731] focus:outline-none focus:border-[#B8976C]"
+            >
+              <option value="ALL">All Categories</option>
+              {categories.map((c) => (
+                <option key={c.id} value={c.slug}>
+                  {c.name}
+                </option>
+              ))}
+            </select>
+          )}
+        </div>
+
+        <div className="relative w-full md:w-72">
+          <Search className="w-4 h-4 text-[#8E909A] absolute left-3 top-1/2 -translate-y-1/2" />
+          <input
+            type="text"
+            placeholder="Search by name, SKU, or formula..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className="w-full pl-9 pr-3 py-1.5 text-xs border border-[#000731]/15 rounded-sm focus:outline-none focus:border-[#B8976C]"
+          />
+        </div>
+      </div>
+
+      {/* Products Table */}
+      <div className="bg-white border border-[#000731]/10 rounded-sm shadow-sm overflow-hidden">
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-xs">
+            <thead className="bg-[#FAF8F5] border-b border-[#000731]/10 text-[#8E909A] uppercase tracking-wider">
+              <tr>
+                <th className="py-3.5 px-4 font-semibold">Formulation Details</th>
+                <th className="py-3.5 px-4 font-semibold">Category / Concern</th>
+                <th className="py-3.5 px-4 font-semibold">Selling Price</th>
+                <th className="py-3.5 px-4 font-semibold">Offer / Strikethrough</th>
+                <th className="py-3.5 px-4 font-semibold">Inventory Stock</th>
+                <th className="py-3.5 px-4 font-semibold">Status</th>
+                <th className="py-3.5 px-4 font-semibold text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[#000731]/5">
+              {loading ? (
+                <tr>
+                  <td colSpan={7} className="py-10 text-center text-[#8E909A]">
+                    Loading catalog formulations...
+                  </td>
+                </tr>
+              ) : filteredProducts.length === 0 ? (
+                <tr>
+                  <td colSpan={7} className="py-10 text-center text-[#8E909A]">
+                    No formulations found matching criteria.
+                  </td>
+                </tr>
+              ) : (
+                filteredProducts.map((p) => {
+                  const isLow = (p.stockQuantity || 0) <= (p.lowStockThreshold || 15);
+                  const isOut = (p.stockQuantity || 0) === 0;
+
+                  return (
+                    <tr key={p.id} className="hover:bg-gray-50/80 transition-colors">
+                      <td className="py-3.5 px-4">
+                        <div className="flex items-center gap-3">
+                          <img
+                            src={p.imageUrl || '/assets/prod-gold-elixir.png'}
+                            alt={p.name}
+                            className="w-10 h-10 object-contain rounded bg-[#FAF8F5] border border-[#000731]/10 p-0.5 flex-shrink-0"
+                          />
+                          <div>
+                            <div className="font-bold text-[#000731]">{p.name}</div>
+                            <div className="text-[0.68rem] text-[#B8976C] font-serif italic">
+                              {p.formulaNumber}
+                            </div>
+                            <div className="flex items-center gap-1.5 mt-1 flex-wrap">
+                              <span className="font-mono text-[0.65rem] text-[#8E909A]">SKU: {p.sku}</span>
+                              <span className="text-[0.62rem] bg-slate-100 text-[#000731] px-1.5 py-0.5 rounded font-medium">
+                                📸 1 Hero + {p.gallery?.filter(Boolean).length || 0} Gallery
+                              </span>
+                              {p.videoUrl && (
+                                <span className="text-[0.62rem] bg-amber-50 text-amber-800 border border-amber-200/70 px-1.5 py-0.5 rounded font-medium flex items-center gap-1">
+                                  🎬 Video
+                                </span>
+                              )}
+                            </div>
+                          </div>
+                        </div>
+                      </td>
+                      <td className="py-3.5 px-4">
+                        <span className="font-semibold text-[#000731] block">{p.categoryName}</span>
+                        <span className="text-[0.68rem] text-[#5A5D6B]">{p.concern}</span>
+                      </td>
+                      <td className="py-3.5 px-4 font-bold text-[#000731]">
+                        ₹{p.basePrice?.toLocaleString('en-IN')}.00
+                      </td>
+                      <td className="py-3.5 px-4">
+                        {p.comparePrice ? (
+                          <div>
+                            <span className="line-through text-[#8E909A]">
+                              ₹{p.comparePrice?.toLocaleString('en-IN')}.00
+                            </span>
+                            <span className="text-[0.65rem] font-bold text-emerald-700 block">
+                              Save ₹{(p.comparePrice - p.basePrice).toLocaleString('en-IN')}
+                            </span>
+                          </div>
+                        ) : (
+                          <span className="text-gray-400">—</span>
+                        )}
+                      </td>
+                      <td className="py-3.5 px-4">
+                        <div className="flex items-center gap-2">
+                          <div className="flex items-center border border-[#000731]/15 rounded bg-white overflow-hidden shadow-xs">
+                            <button
+                              onClick={() => handleQuickStockUpdate(p, -1)}
+                              className="px-2 py-0.5 text-xs text-[#000731] hover:bg-gray-100 font-bold"
+                              title="Decrease stock by 1"
+                            >
+                              -
+                            </button>
+                            <span
+                              className={`px-2 py-0.5 font-bold min-w-[2.5rem] text-center ${
+                                isOut
+                                  ? 'text-rose-600 bg-rose-50'
+                                  : isLow
+                                  ? 'text-amber-700 bg-amber-50'
+                                  : 'text-[#000731]'
+                              }`}
+                            >
+                              {p.stockQuantity}
+                            </span>
+                            <button
+                              onClick={() => handleQuickStockUpdate(p, 1)}
+                              className="px-2 py-0.5 text-xs text-[#000731] hover:bg-gray-100 font-bold"
+                              title="Increase stock by 1"
+                            >
+                              +
+                            </button>
+                          </div>
+                          {isLow && (
+                            <span
+                              className="text-[0.65rem] font-bold text-amber-700 bg-amber-100 px-1.5 py-0.5 rounded"
+                              title="Low stock threshold reached"
+                            >
+                              Low
+                            </span>
+                          )}
+                        </div>
+                      </td>
+                      <td className="py-3.5 px-4">
+                        <button
+                          onClick={() => handleToggleStatus(p)}
+                          className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded text-[0.65rem] font-bold uppercase tracking-wider cursor-pointer transition-colors ${
+                            p.status === 'ACTIVE'
+                              ? 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200'
+                              : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                          }`}
+                        >
+                          <span
+                            className={`w-1.5 h-1.5 rounded-full ${
+                              p.status === 'ACTIVE' ? 'bg-emerald-600' : 'bg-gray-400'
+                            }`}
+                          />
+                          <span>{p.status === 'ACTIVE' ? 'Active' : 'Deactivated'}</span>
+                        </button>
+                      </td>
+                      <td className="py-3.5 px-4 text-right">
+                        <div className="flex items-center justify-end gap-1.5">
+                          <a
+                            href={`/products/${p.slug}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            title="Preview on live boutique"
+                            className="p-1.5 text-[#000731] hover:text-[#B8976C] hover:bg-gray-100 rounded"
+                          >
+                            <Eye className="w-3.5 h-3.5" />
+                          </a>
+                          <button
+                            onClick={() => handleOpenEdit(p)}
+                            title="Edit full formulation details"
+                            className="p-1.5 text-[#000731] hover:text-[#B8976C] hover:bg-gray-100 rounded"
+                          >
+                            <Edit className="w-3.5 h-3.5" />
+                          </button>
+                          <button
+                            onClick={() => handleDelete(p.id, p.name)}
+                            title="Delete formulation"
+                            className="p-1.5 text-rose-600 hover:text-rose-800 hover:bg-rose-50 rounded"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })
+              )}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      {/* Add / Edit Formulation Modal */}
+      {editingProduct && (
+        <div className="fixed inset-0 bg-[#000731]/75 backdrop-blur-md z-[9999] flex items-center justify-center p-4">
+          <div className="bg-white w-full max-w-2xl rounded-sm shadow-2xl p-6 sm:p-8 space-y-6 max-h-[90vh] overflow-y-auto animate-fadeIn">
+            <div className="flex items-center justify-between border-b border-[#000731]/10 pb-4">
+              <div>
+                <span className="text-[0.68rem] uppercase tracking-wider text-[#8E909A] block font-semibold">
+                  Atelier Formulation Editor
+                </span>
+                <h3 className="font-serif text-xl font-bold text-[#000731]">
+                  {isNew ? 'Create New Formulation' : `Edit: ${editingProduct.name}`}
+                </h3>
+              </div>
+              <button
+                onClick={() => setEditingProduct(null)}
+                className="text-[#8E909A] hover:text-[#000731]"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <form onSubmit={handleSave} className="space-y-4">
+              {/* Product Name & Slug */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731] mb-1">
+                    Formulation Name *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={editingProduct.name || ''}
+                    onChange={(e) => {
+                      const name = e.target.value;
+                      const slug = isNew
+                        ? name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
+                        : editingProduct.slug;
+                      setEditingProduct({ ...editingProduct, name, slug });
+                    }}
+                    placeholder="e.g. 24K Gold Radiance Elixir"
+                    className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded-sm focus:outline-none focus:border-[#B8976C]"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731] mb-1">
+                    URL Slug *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={editingProduct.slug || ''}
+                    onChange={(e) => setEditingProduct({ ...editingProduct, slug: e.target.value })}
+                    placeholder="e.g. gold-elixir"
+                    className="w-full px-3 py-2 text-xs font-mono border border-[#000731]/15 rounded-sm focus:outline-none focus:border-[#B8976C]"
+                  />
+                </div>
+              </div>
+
+              {/* Formula Number & SKU */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731] mb-1">
+                    Formula Designation / Title
+                  </label>
+                  <input
+                    type="text"
+                    value={editingProduct.formulaNumber || ''}
+                    onChange={(e) => setEditingProduct({ ...editingProduct, formulaNumber: e.target.value })}
+                    placeholder="e.g. Formula N° 01 • Advanced Treatment"
+                    className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded-sm focus:outline-none focus:border-[#B8976C]"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731] mb-1">
+                    SKU Code
+                  </label>
+                  <input
+                    type="text"
+                    value={editingProduct.sku || ''}
+                    onChange={(e) => setEditingProduct({ ...editingProduct, sku: e.target.value })}
+                    placeholder="e.g. OR-PROD-01"
+                    className="w-full px-3 py-2 text-xs font-mono border border-[#000731]/15 rounded-sm focus:outline-none focus:border-[#B8976C]"
+                  />
+                </div>
+              </div>
+
+              {/* Category & Concern */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731] mb-1">
+                    Category *
+                  </label>
+                  <select
+                    value={editingProduct.categorySlug || 'serum'}
+                    onChange={(e) => {
+                      const sel = categories.find((c) => c.slug === e.target.value);
+                      setEditingProduct({
+                        ...editingProduct,
+                        categorySlug: e.target.value,
+                        categoryName: sel?.name || 'Cellular Serums',
+                      });
+                    }}
+                    className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded-sm focus:outline-none focus:border-[#B8976C] bg-white"
+                  >
+                    {categories.map((c) => (
+                      <option key={c.id} value={c.slug}>
+                        {c.name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731] mb-1">
+                    Primary Skin Concern
+                  </label>
+                  <input
+                    type="text"
+                    value={editingProduct.concern || ''}
+                    onChange={(e) => setEditingProduct({ ...editingProduct, concern: e.target.value })}
+                    placeholder="e.g. Anti-Ageing &amp; Firming"
+                    className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded-sm focus:outline-none focus:border-[#B8976C]"
+                  />
+                </div>
+              </div>
+
+              {/* Pricing & Stock Management */}
+              <div className="bg-[#FAF8F5] p-4 rounded border border-[#000731]/10 space-y-3">
+                <span className="text-[0.68rem] uppercase font-bold text-[#B8976C] tracking-wider block">
+                  Pricing &amp; Inventory Controls
+                </span>
+
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                  <div>
+                    <label className="block text-[0.68rem] font-semibold uppercase text-[#000731] mb-1">
+                      Selling Price (INR) *
+                    </label>
+                    <input
+                      type="number"
+                      required
+                      value={editingProduct.basePrice ?? ''}
+                      onChange={(e) =>
+                        setEditingProduct({ ...editingProduct, basePrice: parseFloat(e.target.value) || 0 })
+                      }
+                      className="w-full px-2.5 py-1.5 text-xs font-bold border border-[#000731]/15 rounded bg-white"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-[0.68rem] font-semibold uppercase text-[#000731] mb-1">
+                      Offer / Compare Price
+                    </label>
+                    <input
+                      type="number"
+                      value={editingProduct.comparePrice ?? ''}
+                      onChange={(e) =>
+                        setEditingProduct({
+                          ...editingProduct,
+                          comparePrice: parseFloat(e.target.value) || undefined,
+                        })
+                      }
+                      placeholder="e.g. 2199"
+                      className="w-full px-2.5 py-1.5 text-xs border border-[#000731]/15 rounded bg-white"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-[0.68rem] font-semibold uppercase text-[#000731] mb-1">
+                      Stock Count (Units) *
+                    </label>
+                    <input
+                      type="number"
+                      required
+                      value={editingProduct.stockQuantity ?? ''}
+                      onChange={(e) =>
+                        setEditingProduct({
+                          ...editingProduct,
+                          stockQuantity: parseInt(e.target.value) || 0,
+                        })
+                      }
+                      className="w-full px-2.5 py-1.5 text-xs font-bold border border-[#000731]/15 rounded bg-white"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-[0.68rem] font-semibold uppercase text-[#000731] mb-1">
+                      Volume / Weight
+                    </label>
+                    <input
+                      type="text"
+                      value={editingProduct.volume || '50 ml'}
+                      onChange={(e) => setEditingProduct({ ...editingProduct, volume: e.target.value })}
+                      placeholder="e.g. 50 ml"
+                      className="w-full px-2.5 py-1.5 text-xs border border-[#000731]/15 rounded bg-white"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Product Media Suite: 1 Main Image, 3 Gallery Images & 1 Video */}
+              <div className="bg-[#FAF8F5]/80 p-4 rounded-sm border border-[#000731]/10 space-y-4">
+                <div className="border-b border-[#000731]/10 pb-2">
+                  <div className="flex items-center justify-between">
+                    <h4 className="font-serif text-sm font-bold text-[#000731] flex items-center gap-1.5">
+                      <Sparkles className="w-4 h-4 text-[#B8976C]" />
+                      <span>Formulation Media Suite (Main, 3 Gallery Images &amp; Video)</span>
+                    </h4>
+                    <span className="text-[0.62rem] uppercase tracking-wider font-semibold text-[#B8976C] bg-white px-2 py-0.5 rounded border border-[#000731]/10">
+                      Upload from Admin Supported
+                    </span>
+                  </div>
+                  <p className="text-[0.68rem] text-[#5A5D6B] mt-0.5">
+                    Upload formulation photos and ritual videos directly from your computer, or input file paths.
+                  </p>
+                </div>
+
+                {/* 1. Main Hero Formulation Image */}
+                <div className="bg-white p-3.5 rounded border border-[#000731]/10 shadow-xs">
+                  <MediaUploader
+                    label="1. Main Product Hero Image *"
+                    value={editingProduct.imageUrl || ''}
+                    onChange={(url) => setEditingProduct({ ...editingProduct, imageUrl: url })}
+                    mediaType="image"
+                    helpText="Primary hero image displayed across catalog listings, search, and PDP main viewport."
+                    placeholder="/assets/prod-gold-elixir.png or /uploads/my-hero.png"
+                  />
+                  <div className="flex items-center gap-2 flex-wrap mt-2 pt-2 border-t border-[#000731]/5">
+                    <span className="text-[0.65rem] text-[#8E909A] font-semibold uppercase">Presets:</span>
+                    {IMAGE_PRESETS.map((img) => (
+                      <button
+                        key={img.url}
+                        type="button"
+                        onClick={() => setEditingProduct({ ...editingProduct, imageUrl: img.url })}
+                        className="text-[0.65rem] bg-gray-100 hover:bg-[#B8976C]/20 hover:text-[#000731] px-2 py-0.5 rounded text-[#5A5D6B] transition-colors"
+                      >
+                        {img.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* 2. Three Gallery Perspective Images */}
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between">
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731]">
+                      2. Additional Gallery Perspectives (3 Images)
+                    </label>
+                    <span className="text-[0.65rem] text-[#8E909A]">
+                      Rendered in interactive thumbnail carousel on Product Details
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                    {/* Gallery Image 1 */}
+                    <div className="bg-white p-3 rounded border border-[#000731]/10 shadow-xs">
+                      <MediaUploader
+                        label="Gallery Image 1"
+                        value={editingProduct.gallery?.[0] || ''}
+                        onChange={(url) => {
+                          const gal = editingProduct.gallery ? [...editingProduct.gallery] : ['', '', ''];
+                          while (gal.length < 3) gal.push('');
+                          gal[0] = url;
+                          setEditingProduct({ ...editingProduct, gallery: gal });
+                        }}
+                        mediaType="image"
+                        helpText="Texture / Dropper Action"
+                        placeholder="/assets/story-science-pipette.jpg"
+                      />
+                    </div>
+
+                    {/* Gallery Image 2 */}
+                    <div className="bg-white p-3 rounded border border-[#000731]/10 shadow-xs">
+                      <MediaUploader
+                        label="Gallery Image 2"
+                        value={editingProduct.gallery?.[1] || ''}
+                        onChange={(url) => {
+                          const gal = editingProduct.gallery ? [...editingProduct.gallery] : ['', '', ''];
+                          while (gal.length < 3) gal.push('');
+                          gal[1] = url;
+                          setEditingProduct({ ...editingProduct, gallery: gal });
+                        }}
+                        mediaType="image"
+                        helpText="Active Botanical / Grasse Harvest"
+                        placeholder="/assets/story-grasse-harvest.jpg"
+                      />
+                    </div>
+
+                    {/* Gallery Image 3 */}
+                    <div className="bg-white p-3 rounded border border-[#000731]/10 shadow-xs">
+                      <MediaUploader
+                        label="Gallery Image 3"
+                        value={editingProduct.gallery?.[2] || ''}
+                        onChange={(url) => {
+                          const gal = editingProduct.gallery ? [...editingProduct.gallery] : ['', '', ''];
+                          while (gal.length < 3) gal.push('');
+                          gal[2] = url;
+                          setEditingProduct({ ...editingProduct, gallery: gal });
+                        }}
+                        mediaType="image"
+                        helpText="Cellular Science / Clinical Results"
+                        placeholder="/assets/story-dermatology.jpg"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                {/* 3. Product Demonstration Video */}
+                <div className="bg-white p-3.5 rounded border border-[#000731]/10 shadow-xs">
+                  <MediaUploader
+                    label="3. Product Demonstration Video (MP4 / WebM)"
+                    value={editingProduct.videoUrl || ''}
+                    onChange={(url) => setEditingProduct({ ...editingProduct, videoUrl: url })}
+                    mediaType="video"
+                    helpText="Product ritual film or texture demonstration video. Upload an MP4/WebM file or provide a video URL."
+                    placeholder="/assets/hero-video.mp4 or /uploads/video.mp4"
+                  />
+                  <div className="flex items-center gap-2 flex-wrap mt-2 pt-2 border-t border-[#000731]/5">
+                    <span className="text-[0.65rem] text-[#8E909A] font-semibold uppercase">Video Preset:</span>
+                    <button
+                      type="button"
+                      onClick={() => setEditingProduct({ ...editingProduct, videoUrl: '/assets/hero-video.mp4' })}
+                      className="text-[0.65rem] bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200/80 px-2 py-0.5 rounded transition-colors"
+                    >
+                      ▶ ORELLI Paris Atelier Film (/assets/hero-video.mp4)
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              {/* Subtitle & Description */}
+              <div>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731] mb-1">
+                  Atelier Subtitle
+                </label>
+                <input
+                  type="text"
+                  value={editingProduct.subtitle || ''}
+                  onChange={(e) => setEditingProduct({ ...editingProduct, subtitle: e.target.value })}
+                  placeholder="e.g. 24K Radiance Elixir • 15-in-1 French Bio-Complex"
+                  className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded-sm focus:outline-none focus:border-[#B8976C]"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731] mb-1">
+                  Clinical Description
+                </label>
+                <textarea
+                  rows={2}
+                  value={editingProduct.description || ''}
+                  onChange={(e) => setEditingProduct({ ...editingProduct, description: e.target.value })}
+                  placeholder="Dermal rejuvenation and bio-active benefits..."
+                  className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded-sm focus:outline-none focus:border-[#B8976C]"
+                />
+              </div>
+
+              {/* Full Ingredients & Status */}
+              <div>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731] mb-1">
+                  Full Ingredients (INCI List)
+                </label>
+                <textarea
+                  rows={2}
+                  value={editingProduct.fullIngredients || ''}
+                  onChange={(e) => setEditingProduct({ ...editingProduct, fullIngredients: e.target.value })}
+                  placeholder="Aqua (Water), 24K Colloidal Gold, Niacinamide, Sodium Hyaluronate..."
+                  className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded-sm focus:outline-none focus:border-[#B8976C]"
+                />
+              </div>
+
+              <div className="flex items-center justify-between pt-2">
+                <label className="flex items-center gap-2 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={editingProduct.status === 'ACTIVE'}
+                    onChange={(e) =>
+                      setEditingProduct({
+                        ...editingProduct,
+                        status: e.target.checked ? 'ACTIVE' : 'DRAFT',
+                      })
+                    }
+                    className="rounded border-[#000731]/20 text-[#000731] focus:ring-[#B8976C]"
+                  />
+                  <span className="text-xs font-semibold text-[#000731]">
+                    Visible &amp; Active in Live Boutique Catalog
+                  </span>
+                </label>
+              </div>
+
+              <div className="border-t border-[#000731]/10 pt-4 flex justify-end gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => setEditingProduct(null)}
+                  className="px-4 py-2 text-xs uppercase font-semibold text-[#5A5D6B] hover:text-[#000731]"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={saving}
+                  className="bg-[#000731] hover:bg-[#B8976C] text-white px-6 py-2.5 text-xs uppercase font-bold tracking-wider rounded-sm transition-colors disabled:opacity-50"
+                >
+                  {saving ? 'Saving...' : isNew ? 'Create Formulation' : 'Save Changes'}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

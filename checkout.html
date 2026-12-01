@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Secure Luxury Checkout | ORELLI PARIS</title>
+  
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Phosphor Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+  <style>
+    :root {
+      --color-navy: #000731;
+      --color-navy-dark: #00041d;
+      --bg-alabaster: #FAF8F5;
+      --bg-surface: #FFFFFF;
+      --bg-stone: #F3EFEA;
+      --bg-accent-soft: #EAE3D9;
+      
+      --text-noir: #1A1815;
+      --text-subtle: #57534E;
+      --text-muted: #8E8A83;
+      --text-light: #FFFFFF;
+      
+      --accent-gold: #B8976C;
+      --accent-gold-hover: #9E7D53;
+      --flag-blue: #000091;
+      --flag-white: #FFFFFF;
+      --flag-red: #E1000F;
+      
+      --border-light: rgba(26, 24, 21, 0.08);
+      --border-refined: rgba(26, 24, 21, 0.14);
+      
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --ease-luxury: cubic-bezier(0.16, 1, 0.3, 1);
+      --max: 1240px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-alabaster);
+      color: var(--text-noir);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: all 0.3s var(--ease-luxury);
+    }
+
+    /* Checkout Header */
+    .checkout-header {
+      background-color: var(--color-navy);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 1.2rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .checkout-header-inner {
+      max-width: var(--max);
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+    }
+    .back-to-store {
+      color: #CBD5E1;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .back-to-store:hover {
+      color: #FFFFFF;
+    }
+    .checkout-logo-wrap {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .checkout-logo {
+      height: 48px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+    .ssl-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--accent-gold);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    /* Main Container */
+    .checkout-wrapper {
+      max-width: var(--max);
+      margin: 3.5rem auto 5rem;
+      padding: 0 1.5rem;
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    /* Left Form */
+    .checkout-form-col {
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+    .checkout-section {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: 4px;
+      padding: 2rem 2.2rem;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+    }
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 500;
+      color: var(--color-navy);
+      margin-bottom: 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .section-step {
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      font-weight: 600;
+    }
+
+    /* Express Checkout */
+    .express-badge {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 0.8rem;
+    }
+    .express-btn {
+      border: 1px solid var(--border-refined);
+      border-radius: 4px;
+      padding: 12px 14px;
+      background: #FAF8F5;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+    .express-btn:hover {
+      border-color: var(--color-navy);
+      background: #FFFFFF;
+    }
+
+    .divider-text {
+      text-align: center;
+      position: relative;
+      margin: 1.2rem 0;
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .divider-text::before, .divider-text::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 42%;
+      height: 1px;
+      background: var(--border-light);
+    }
+    .divider-text::before { left: 0; }
+    .divider-text::after { right: 0; }
+
+    /* Form Fields */
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .form-group {
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+    }
+    .form-group label {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 600;
+      color: var(--text-subtle);
+      margin-bottom: 6px;
+    }
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      border: 1px solid var(--border-refined);
+      border-radius: 3px;
+      background: #FAF8F5;
+      color: var(--text-noir);
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .form-control:focus {
+      border-color: var(--color-navy);
+      background: #FFFFFF;
+    }
+
+    /* Shipping Option */
+    .shipping-method-box {
+      border: 1px solid var(--accent-gold);
+      background: rgba(184, 151, 108, 0.05);
+      border-radius: 4px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .shipping-details strong {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--color-navy);
+      margin-bottom: 2px;
+    }
+    .shipping-details span {
+      font-size: 0.78rem;
+      color: var(--text-subtle);
+    }
+    .shipping-price {
+      font-weight: 700;
+      color: #15803D;
+      font-size: 0.88rem;
+      letter-spacing: 0.05em;
+    }
+
+    /* Payment Radio Options */
+    .payment-options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .payment-option-card {
+      border: 1px solid var(--border-refined);
+      border-radius: 4px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .payment-option-card:hover, .payment-option-card.selected {
+      border-color: var(--color-navy);
+      background: #FAF8F5;
+    }
+    .payment-option-label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-noir);
+    }
+    .payment-option-card input[type="radio"] {
+      accent-color: var(--color-navy);
+    }
+    .payment-icons {
+      display: flex;
+      gap: 8px;
+      color: var(--text-subtle);
+      font-size: 1.25rem;
+    }
+
+    /* Submit Button */
+    .btn-submit-order {
+      width: 100%;
+      background: var(--color-navy);
+      color: #FFFFFF;
+      border: none;
+      padding: 18px;
+      border-radius: 3px;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 1rem;
+      transition: all 0.3s var(--ease-luxury);
+    }
+    .btn-submit-order:hover {
+      background: var(--accent-gold);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(0, 7, 49, 0.25);
+    }
+
+    /* Right Order Summary */
+    .summary-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: 4px;
+      padding: 2.2rem;
+      position: sticky;
+      top: 110px;
+      box-shadow: 0 12px 35px rgba(0, 7, 49, 0.05);
+    }
+    .summary-title {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      color: var(--color-navy);
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 1.2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Product Line Items */
+    .order-items-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 1.8rem;
+      max-height: 320px;
+      overflow-y: auto;
+      padding-right: 6px;
+    }
+    .order-item-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .order-item-thumb {
+      width: 60px;
+      height: 60px;
+      border: 1px solid var(--border-light);
+      border-radius: 3px;
+      padding: 4px;
+      background: #FFFFFF;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .order-item-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .item-qty-badge {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      background: var(--color-navy);
+      color: #FFFFFF;
+      font-size: 0.65rem;
+      font-weight: 700;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .order-item-info {
+      flex-grow: 1;
+    }
+    .order-item-info h4 {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--color-navy);
+      margin-bottom: 2px;
+    }
+    .order-item-info span {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+    .order-item-price {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--text-noir);
+    }
+
+    /* Coupon Form */
+    .coupon-wrap {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 1.8rem;
+    }
+    .coupon-input {
+      flex-grow: 1;
+      padding: 10px 14px;
+      border: 1px solid var(--border-refined);
+      border-radius: 3px;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      outline: none;
+      background: #FAF8F5;
+    }
+    .btn-apply-coupon {
+      padding: 10px 18px;
+      background: var(--bg-stone);
+      border: 1px solid var(--border-refined);
+      color: var(--color-navy);
+      font-size: 0.74rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-apply-coupon:hover {
+      background: var(--color-navy);
+      color: #FFFFFF;
+    }
+
+    /* Cost Breakdown */
+    .cost-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      color: var(--text-subtle);
+      margin-bottom: 10px;
+    }
+    .cost-row.discount-row {
+      color: #15803D;
+      font-weight: 500;
+    }
+    .total-row {
+      border-top: 1px solid var(--border-light);
+      padding-top: 1.2rem;
+      margin-top: 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .total-label {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 500;
+      color: var(--color-navy);
+    }
+    .total-price {
+      font-family: var(--font-sans);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--color-navy);
+    }
+    .tax-note {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+      text-align: right;
+    }
+
+    /* Guarantees Box */
+    .guarantees-grid {
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-light);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .guarantee-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.74rem;
+      color: var(--text-subtle);
+    }
+    .guarantee-item i {
+      color: var(--accent-gold);
+      font-size: 1rem;
+    }
+
+    @media (max-width: 900px) {
+      .checkout-wrapper {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+        margin: 2rem auto;
+      }
+      .summary-card {
+        order: -1;
+        position: static;
+      }
+      .form-grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+    /* Unified Homepage-Identical Footer */
+    footer {
+      background-color: var(--color-navy);
+      color: #FFFFFF;
+      padding: 5rem 2rem 2.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: var(--font-sans);
+    }
+    .footer-main {
+      max-width: 1360px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 4rem;
+    }
+    .footer-brand {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+    }
+    .footer-brand .brand-logo-link,
+    .footer-brand-logo,
+    a.footer-brand-logo {
+      position: static !important;
+      transform: none !important;
+      left: auto !important;
+      top: auto !important;
+      right: auto !important;
+      bottom: auto !important;
+      display: inline-block !important;
+      margin: 0 0 1.4rem 0 !important;
+      padding: 0 !important;
+      text-align: left !important;
+      align-self: flex-start !important;
+    }
+    .footer-logo {
+      height: 48px;
+      width: auto;
+      max-width: 175px;
+      object-fit: contain;
+      display: block !important;
+      margin: 0 0 1.4rem 0 !important;
+      margin-left: 0 !important;
+      margin-right: auto !important;
+      padding: 0 !important;
+      filter: none !important;
+      transform: none !important;
+      align-self: flex-start !important;
+    }
+    .footer-brand p {
+      max-width: 330px;
+      color: #94A3B8;
+      font-size: 0.86rem;
+      line-height: 1.75;
+      margin-top: 0;
+      margin-bottom: 0.5rem;
+      font-weight: 300;
+      text-align: left;
+    }
+    .footer-address {
+      margin-top: 1.2rem;
+      font-size: 0.84rem;
+      line-height: 1.65;
+      color: #94A3B8;
+      text-align: left;
+    }
+    .footer-address p {
+      margin: 0 0 0.4rem;
+      color: #94A3B8;
+      font-size: 0.84rem;
+      line-height: 1.65;
+      font-weight: 300;
+    }
+    .footer-email {
+      display: inline-block;
+      color: var(--accent-gold);
+      text-decoration: none;
+      font-size: 0.84rem;
+      letter-spacing: 0.03em;
+      transition: color 0.2s ease;
+    }
+    .footer-email:hover {
+      color: #FFFFFF;
+      text-decoration: underline;
+    }
+    .footer-col h4 {
+      font-size: 0.76rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin: 4px 0 1.4rem;
+      color: var(--accent-gold);
+    }
+    .footer-col a {
+      display: block;
+      color: #CBD5E1;
+      font-size: 0.85rem;
+      margin: 12px 0;
+      transition: all 0.3s var(--ease-luxury);
+    }
+    .footer-col a:hover {
+      color: #FFFFFF;
+      padding-left: 4px;
+    }
+    .social-instagram-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: #FFFFFF;
+      font-size: 0.84rem;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      padding: 8px 16px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 4px;
+      margin-top: 4px;
+      transition: all 0.3s var(--ease-luxury);
+    }
+    .social-instagram-link i {
+      font-size: 1.25rem;
+      color: var(--accent-gold);
+    }
+    .social-instagram-link:hover {
+      background: rgba(184, 151, 108, 0.15);
+      border-color: var(--accent-gold);
+      color: #FFFFFF;
+      transform: translateY(-2px);
+    }
+    .footer-bottom {
+      max-width: 1360px;
+      margin: auto;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      justify-content: space-between;
+      color: #64748B;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    @media (max-width: 900px) {
+      .footer-main {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Checkout Minimal Header -->
+  <header class="checkout-header">
+    <div class="checkout-header-inner">
+      <a href="shop.html" class="back-to-store">
+        <i class="ph ph-arrow-left"></i> Return to Boutique
+      </a>
+      <a href="index.html" class="checkout-logo-wrap" aria-label="ORELLI PARIS home">
+        <img src="assets/orelli-paris-logo.png" alt="ORELLI PARIS" class="checkout-logo">
+      </a>
+      <div class="ssl-badge">
+        <i class="ph ph-shield-check"></i>
+        <span>256-Bit SSL Encrypted</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="checkout-wrapper">
+    <!-- LEFT: Checkout Information & Forms -->
+    <div class="checkout-form-col">
+      
+      <!-- Section 1: Customer Contact -->
+      <section class="checkout-section">
+        <div class="section-title">
+          <span>Client Details</span>
+          <span class="section-step">Step 1 of 3</span>
+        </div>
+        
+        <div class="express-badge">
+          <button type="button" class="express-btn" onclick="quickSelectPay('UPI')"><i class="ph ph-lightning"></i> UPI Instant</button>
+          <button type="button" class="express-btn" onclick="quickSelectPay('Card')"><i class="ph ph-credit-card"></i> Card</button>
+          <button type="button" class="express-btn" onclick="quickSelectPay('COD')"><i class="ph ph-hand-coins"></i> Cash on Delivery</button>
+        </div>
+        <div class="divider-text">OR ENTER DELIVERY DETAILS</div>
+
+        <div class="form-group">
+          <label for="clientEmail">Email Address for Confirmation &amp; Tracking</label>
+          <input type="email" id="clientEmail" class="form-control" placeholder="e.g. camille.valmont@paris.com" required value="client@orelli-paris.com">
+        </div>
+        <div class="form-group">
+          <label for="clientPhone">Contact Number (For courier dispatch updates)</label>
+          <input type="tel" id="clientPhone" class="form-control" placeholder="+91 98765 43210" required value="+91 98765 43210">
+        </div>
+      </section>
+
+      <!-- Section 2: Delivery Address -->
+      <section class="checkout-section">
+        <div class="section-title">
+          <span>Delivery Address</span>
+          <span class="section-step">Step 2 of 3</span>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="firstName">First Name</label>
+            <input type="text" id="firstName" class="form-control" placeholder="Camille" required value="Camille">
+          </div>
+          <div class="form-group">
+            <label for="lastName">Last Name</label>
+            <input type="text" id="lastName" class="form-control" placeholder="Valmont" required value="Valmont">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="address1">Street Address / Apartment / Suite</label>
+          <input type="text" id="address1" class="form-control" placeholder="Apartment 4B, Heritage Avenue" required value="Penthouse 4B, Royal Palm Enclave">
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="city">City</label>
+            <input type="text" id="city" class="form-control" placeholder="Mumbai" required value="Mumbai">
+          </div>
+          <div class="form-group">
+            <label for="state">State / Region</label>
+            <input type="text" id="state" class="form-control" placeholder="Maharashtra" required value="Maharashtra">
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="pincode">Postal PIN Code</label>
+            <input type="text" id="pincode" class="form-control" placeholder="400050" required value="400050">
+          </div>
+          <div class="form-group">
+            <label for="country">Country</label>
+            <input type="text" id="country" class="form-control" value="India" readonly>
+          </div>
+        </div>
+
+        <div style="margin-top: 10px;">
+          <label style="font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; color: var(--text-subtle); display: block; margin-bottom: 8px;">Shipping Method</label>
+          <div class="shipping-method-box">
+            <div class="shipping-details">
+              <strong>Complimentary French White-Glove Courier</strong>
+              <span>Insulated climate-controlled transit • 2–3 Business Days</span>
+            </div>
+            <span class="shipping-price">FREE</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Payment Method -->
+      <section class="checkout-section">
+        <div class="section-title">
+          <span>Payment Selection</span>
+          <span class="section-step">Step 3 of 3</span>
+        </div>
+
+        <div class="payment-options-list">
+          <label class="payment-option-card selected" id="cardUPI">
+            <div class="payment-option-label">
+              <input type="radio" name="paymentMethod" value="UPI" checked onchange="updatePayOption(this)">
+              <span>UPI / QR Code (Google Pay, PhonePe, Paytm, BHIM)</span>
+            </div>
+            <div class="payment-icons"><i class="ph ph-qr-code"></i></div>
+          </label>
+
+          <label class="payment-option-card" id="cardCard">
+            <div class="payment-option-label">
+              <input type="radio" name="paymentMethod" value="Card" onchange="updatePayOption(this)">
+              <span>Credit or Debit Card (Visa, MasterCard, Amex, RuPay)</span>
+            </div>
+            <div class="payment-icons"><i class="ph ph-credit-card"></i></div>
+          </label>
+
+          <label class="payment-option-card" id="cardCOD">
+            <div class="payment-option-label">
+              <input type="radio" name="paymentMethod" value="COD" onchange="updatePayOption(this)">
+              <span>Cash on Delivery (Pay upon arrival)</span>
+            </div>
+            <div class="payment-icons"><i class="ph ph-hand-coins"></i></div>
+          </label>
+        </div>
+
+        <button type="button" class="btn-submit-order" id="submitOrderBtn" onclick="processOrder()">
+          <i class="ph ph-lock-key"></i> Authorize &amp; Place Luxury Order
+        </button>
+      </section>
+
+    </div>
+
+    <!-- RIGHT: Sticky Order Summary -->
+    <aside class="summary-card">
+      <h3 class="summary-title">Boutique Order Summary</h3>
+      
+      <!-- Cart Items Container -->
+      <div class="order-items-list" id="orderItemsContainer">
+        <!-- Dynamically injected from localStorage -->
+      </div>
+
+      <!-- Promo Code Input -->
+      <div class="coupon-wrap">
+        <input type="text" id="couponCode" class="coupon-input" placeholder="Promo / Privilege Code (Try: PARIS10)">
+        <button type="button" class="btn-apply-coupon" onclick="applyCoupon()">Apply</button>
+      </div>
+      <div id="couponMessage" style="font-size: 0.76rem; margin-top: -14px; margin-bottom: 14px; display: none;"></div>
+
+      <!-- Cost Breakdown -->
+      <div class="cost-row">
+        <span>Formulations Subtotal</span>
+        <span id="subtotalPrice">₹1,699.00</span>
+      </div>
+      <div class="cost-row discount-row" id="discountRow" style="display: none;">
+        <span>Privilege Discount (PARIS10 • 10%)</span>
+        <span id="discountPrice">-₹169.90</span>
+      </div>
+      <div class="cost-row">
+        <span>Insulated Courier Transit</span>
+        <span style="color: #15803D; font-weight: 600;">Complimentary (FREE)</span>
+      </div>
+      <div class="cost-row">
+        <span>European Formulation GST / Import Duty</span>
+        <span>Included</span>
+      </div>
+
+      <div class="total-row">
+        <span class="total-label">Total Amount</span>
+        <span class="total-price" id="totalPrice">₹1,699.00</span>
+      </div>
+      <div class="tax-note">All duties and local GST included. No hidden fees.</div>
+
+      <!-- Guarantees Grid -->
+      <div class="guarantees-grid">
+        <div class="guarantee-item">
+          <i class="ph ph-shield-check"></i>
+          <span>100% Genuine French Formula</span>
+        </div>
+        <div class="guarantee-item">
+          <i class="ph ph-thermometer-cold"></i>
+          <span>Insulated Transit Box</span>
+        </div>
+        <div class="guarantee-item">
+          <i class="ph ph-clock-countdown"></i>
+          <span>24-Hour Dispatch</span>
+        </div>
+        <div class="guarantee-item">
+          <i class="ph ph-arrow-counter-clockwise"></i>
+          <span>14-Day Replacement Policy</span>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Unified Homepage-Identical Footer -->
+  <footer>
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a class="footer-brand-logo" href="index.html" aria-label="ORELLI PARIS home">
+          <img class="footer-logo" src="assets/orelli-paris-logo.png" alt="ORELLI PARIS">
+        </a>
+        <p>Thoughtfully crafted beauty essentials for the rituals that make a day your own.</p>
+        <div class="footer-address">
+          <p>Rue de la Paix<br>75002 Paris, France</p>
+          <a href="mailto:concierge@orelli-paris.com" class="footer-email">concierge@orelli-paris.com</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Discover</h4>
+        <a href="shop.html">Shop</a>
+        <a href="shop.html?concern=all">Concerns</a>
+        <a href="ingredients.html">Ingredients</a>
+        <a href="rituals.html">Rituals</a>
+        <a href="blogs.html">Blogs</a>
+        <a href="about.html">About us</a>
+      </div>
+      <div class="footer-col">
+        <h4>Assistance</h4>
+        <a href="contact.html">Contact us</a>
+        <a href="shipping-returns.html">Shipping &amp; returns</a>
+        <a href="faqs.html">FAQs</a>
+        <a href="faqs.html#care-guide">Care guide</a>
+      </div>
+      <div class="footer-col">
+        <h4>Follow us</h4>
+        <div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start;">
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-instagram-link" aria-label="Follow ORELLI PARIS on Instagram">
+            <i class="ph ph-instagram-logo"></i>
+            <span>Instagram</span>
+          </a>
+          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-instagram-link" aria-label="Follow ORELLI PARIS on Facebook">
+            <i class="ph ph-facebook-logo"></i>
+            <span>Facebook</span>
+          </a>
+          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-instagram-link" aria-label="Follow ORELLI PARIS on LinkedIn">
+            <i class="ph ph-linkedin-logo"></i>
+            <span>LinkedIn</span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 ORELLI PARIS. ALL RIGHTS RESERVED.</span>
+      <span>
+        <a href="privacy-policy.html" style="color: inherit;">PRIVACY</a> &middot; 
+        <a href="terms.html" style="color: inherit;">TERMS</a> &middot; 
+        INDIA / INR &#8377;
+      </span>
+    </div>
+  </footer>
+
+  <script>
+    // Load bag items from localStorage or fallback
+    let currentBag = [];
+    try {
+      const stored = localStorage.getItem('orelli_bag') || localStorage.getItem('orelli_paris_bag');
+      if (stored) {
+        currentBag = JSON.parse(stored);
+      }
+    } catch(e) {
+      console.error(e);
+    }
+
+    if (!currentBag || currentBag.length === 0) {
+      // Default luxury item for preview/testing
+      currentBag = [
+        {
+          name: "24K Gold Radiance Elixir 15-IN-1",
+          price: 1699,
+          img: "assets/prod-gold-elixir.png",
+          subtitle: "Formula N° 01 • Advanced Treatment (50 ml)",
+          qty: 1
+        }
+      ];
+    }
+
+    let discountMultiplier = 1.0;
+
+    function renderSummary() {
+      const container = document.getElementById('orderItemsContainer');
+      container.innerHTML = '';
+      
+      let rawSubtotal = 0;
+
+      currentBag.forEach(item => {
+        const itemTotal = item.price * (item.qty || 1);
+        rawSubtotal += itemTotal;
+
+        const row = document.createElement('div');
+        row.className = 'order-item-row';
+        row.innerHTML = `
+          <div class="order-item-thumb">
+            <img src="${item.img || 'assets/prod-gold-elixir.png'}" alt="${item.name}">
+            <span class="item-qty-badge">${item.qty || 1}</span>
+          </div>
+          <div class="order-item-info">
+            <h4>${item.name}</h4>
+            <span>${item.subtitle || 'French Bio-Cellular Formulation'}</span>
+          </div>
+          <div class="order-item-price">₹${itemTotal.toLocaleString('en-IN')}.00</div>
+        `;
+        container.appendChild(row);
+      });
+
+      const subtotalEl = document.getElementById('subtotalPrice');
+      const discountRow = document.getElementById('discountRow');
+      const discountPriceEl = document.getElementById('discountPrice');
+      const totalEl = document.getElementById('totalPrice');
+
+      subtotalEl.textContent = `₹${rawSubtotal.toLocaleString('en-IN')}.00`;
+
+      if (discountMultiplier < 1.0) {
+        const discountVal = rawSubtotal * (1 - discountMultiplier);
+        const finalVal = rawSubtotal * discountMultiplier;
+        discountRow.style.display = 'flex';
+        discountPriceEl.textContent = `-₹${discountVal.toLocaleString('en-IN', { maximumFractionDigits: 2 })}`;
+        totalEl.textContent = `₹${Math.round(finalVal).toLocaleString('en-IN')}.00`;
+      } else {
+        discountRow.style.display = 'none';
+        totalEl.textContent = `₹${rawSubtotal.toLocaleString('en-IN')}.00`;
+      }
+    }
+
+    function applyCoupon() {
+      const code = document.getElementById('couponCode').value.trim().toUpperCase();
+      const msg = document.getElementById('couponMessage');
+      msg.style.display = 'block';
+
+      if (code === 'PARIS10') {
+        discountMultiplier = 0.9;
+        msg.style.color = '#15803D';
+        msg.textContent = 'Privilege Code Applied: 10% off your Parisian order!';
+      } else if (code === '') {
+        discountMultiplier = 1.0;
+        msg.style.display = 'none';
+      } else {
+        discountMultiplier = 1.0;
+        msg.style.color = '#B91C1C';
+        msg.textContent = 'Invalid privilege code. Try PARIS10 for 10% off.';
+      }
+      renderSummary();
+    }
+
+    function updatePayOption(radio) {
+      document.querySelectorAll('.payment-option-card').forEach(c => c.classList.remove('selected'));
+      radio.closest('.payment-option-card').classList.add('selected');
+    }
+
+    function quickSelectPay(method) {
+      const radio = document.querySelector(`input[name="paymentMethod"][value="${method}"]`);
+      if (radio) {
+        radio.checked = true;
+        updatePayOption(radio);
+      }
+    }
+
+    function processOrder() {
+      const email = document.getElementById('clientEmail').value.trim();
+      const firstName = document.getElementById('firstName').value.trim();
+      const lastName = document.getElementById('lastName').value.trim();
+      const address = document.getElementById('address1').value.trim();
+      const city = document.getElementById('city').value.trim();
+      const pincode = document.getElementById('pincode').value.trim();
+      const method = document.querySelector('input[name="paymentMethod"]:checked')?.value || 'UPI';
+
+      if (!email || !firstName || !lastName || !address || !city || !pincode) {
+        alert('Please complete all delivery address fields before placing your order.');
+        return;
+      }
+
+      const orderRef = 'OP-' + Math.floor(10000 + Math.random() * 90000);
+      const orderData = {
+        ref: orderRef,
+        date: new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }),
+        client: { firstName, lastName, email, address, city, pincode },
+        method,
+        items: currentBag,
+        total: document.getElementById('totalPrice').textContent
+      };
+
+      try {
+        localStorage.setItem('orelli_last_order', JSON.stringify(orderData));
+        localStorage.removeItem('orelli_bag');
+      } catch(e) {
+        console.error(e);
+      }
+
+      const btn = document.getElementById('submitOrderBtn');
+      btn.innerHTML = `<i class="ph ph-circle-notch" style="animation: spin 1s infinite linear;"></i> Securing Order &amp; Courier Dispatch...`;
+      btn.style.pointerEvents = 'none';
+
+      setTimeout(() => {
+        window.location.href = `order-confirmation.html?order=${orderRef}`;
+      }, 1200);
+    }
+
+    renderSummary();
+  </script>
+</body>
+</html>

@@ -1,0 +1,2835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Paris Collection | ORELLI PARIS Skincare</title>
+    
+    <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        /* ==========================================================================
+           1. DESIGN TOKENS & COLOR DISCIPLINE
+           Strict rule: #000731 for Header, Footer, Buttons, and Icons only.
+           Canvas: Warm French Alabaster & Limestone palette (#FAF8F5, #F3EFEA, #FFFFFF).
+           ========================================================================== */
+        :root {
+            --color-navy: #000731;
+            --bg-alabaster: #FAF8F5;
+            --bg-surface: #FFFFFF;
+            --bg-stone: #F3EFEA;
+            --bg-accent-soft: #EAE3D9;
+            
+            --text-noir: #1A1815;
+            --text-subtle: #57534E;
+            --text-muted: #8E8A83;
+            --text-light: #FFFFFF;
+            
+            --flag-blue: #000091;
+            --flag-white: #FFFFFF;
+            --flag-red: #E1000F;
+            --accent-gold: #C5A880;
+            
+            --border-light: #E7E2DA;
+            --border-mid: #D3CCC0;
+            
+            --font-serif: 'Cormorant Garamond', Georgia, serif;
+            --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            
+            --shadow-subtle: 0 4px 20px rgba(0, 7, 49, 0.05);
+            --shadow-elevated: 0 16px 36px rgba(0, 7, 49, 0.08);
+            --ease-luxury: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-alabaster);
+            color: var(--text-noir);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+            transition: all 0.3s var(--ease-luxury);
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+            background: none;
+            outline: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1360px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .french-flag-badge {
+            display: inline-flex;
+            width: 32px;
+            height: 5px;
+            border-radius: 1px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+            vertical-align: middle;
+            margin-right: 6px;
+        }
+        .french-flag-badge .stripe-b { flex: 1; background-color: var(--flag-blue); }
+        .french-flag-badge .stripe-w { flex: 1; background-color: var(--flag-white); }
+        .french-flag-badge .stripe-r { flex: 1; background-color: var(--flag-red); }
+
+        .body-icon {
+            color: var(--color-navy);
+            display: inline-flex;
+            align-items: center;
+        }
+
+        /* Buttons: STRICT #000731 */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.65rem;
+            padding: 0.95rem 2.2rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            border-radius: 2px;
+            transition: all 0.35s var(--ease-luxury);
+        }
+
+        .btn-primary {
+            background-color: var(--color-navy);
+            color: #FFFFFF;
+            border: 1px solid var(--color-navy);
+        }
+
+        .btn-primary:hover {
+            background-color: #0c1a59;
+            border-color: #0c1a59;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 7, 49, 0.22);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--color-navy);
+            border: 1px solid var(--color-navy);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--color-navy);
+            color: #FFFFFF;
+        }
+
+        /* Announcement Bar */
+        .announcement-bar {
+            background-color: var(--color-navy);
+            color: #FFFFFF;
+            padding: 0.65rem 1rem;
+            font-size: 0.72rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.9rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .announcement-bar span em {
+            color: var(--accent-gold);
+            font-style: normal;
+            font-weight: 600;
+        }
+
+        /* Navbar: STRICT #000731 */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: var(--color-navy);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 4px 25px rgba(0, 7, 49, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 90px;
+            position: relative;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.4rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.76rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            font-weight: 500;
+            color: #E2E8F0;
+            position: relative;
+            padding-bottom: 6px;
+            white-space: nowrap;
+        }
+
+        .nav-links a.active, .nav-links a:hover {
+            color: #FFFFFF;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1.5px;
+            background-color: var(--accent-gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a.active::after, .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .brand-logo-wrap {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .brand-logo-img {
+            height: 58px;
+            width: auto;
+            object-fit: contain;
+            
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .action-icon-btn {
+            font-size: 1.35rem;
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            position: relative;
+            transition: color 0.2s;
+        }
+
+        .action-icon-btn:hover {
+            color: var(--accent-gold);
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -7px;
+            right: -8px;
+            background-color: var(--flag-red);
+            color: #FFFFFF;
+            font-size: 0.62rem;
+            font-weight: 700;
+            width: 17px;
+            height: 17px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--color-navy);
+        }
+
+        /* Hamburger button */
+        .hamburger-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: #FFFFFF;
+            font-size: 1.75rem;
+            cursor: pointer;
+            padding: 0.3rem;
+            align-items: center;
+            justify-content: center;
+            transition: color 0.2s ease;
+        }
+
+        .hamburger-btn:hover {
+            color: var(--accent-gold);
+        }
+
+        /* ==========================================================================
+           2. SHOP HERO & BREADCRUMBS
+           ========================================================================== */
+        .shop-header {
+            background-color: var(--bg-surface);
+            border-bottom: 1px solid var(--border-light);
+            padding: 3.5rem 0 3rem;
+            text-align: center;
+        }
+
+        .breadcrumbs {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: var(--text-muted);
+            margin-bottom: 1.2rem;
+        }
+
+        .breadcrumbs a {
+            color: var(--text-subtle);
+        }
+
+        .breadcrumbs a:hover {
+            color: var(--color-navy);
+        }
+
+        .shop-title {
+            font-family: var(--font-serif);
+            font-size: clamp(2.4rem, 4vw, 3.4rem);
+            color: var(--color-navy);
+            font-weight: 400;
+            line-height: 1.15;
+            margin-bottom: 0.8rem;
+        }
+
+        .shop-title em {
+            font-style: italic;
+            color: var(--accent-gold);
+        }
+
+        .shop-subtitle {
+            font-size: 0.95rem;
+            color: var(--text-subtle);
+            max-width: 640px;
+            margin: 0 auto;
+            line-height: 1.65;
+        }
+
+        /* ==========================================================================
+           3. SHOP LAYOUT & FILTER SIDEBAR
+           ========================================================================== */
+        .shop-main-section {
+            padding: 3.5rem 0 6rem;
+        }
+
+        .shop-layout {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 3.2rem;
+            align-items: start;
+        }
+
+        /* Sidebar Styling */
+        .filter-sidebar {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-radius: 2px;
+            padding: 2rem 1.8rem;
+            position: sticky;
+            top: 110px;
+        }
+
+        .filter-sidebar-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 1.2rem;
+            border-bottom: 1px solid var(--border-light);
+            margin-bottom: 1.8rem;
+        }
+
+        .filter-sidebar-title {
+            font-family: var(--font-serif);
+            font-size: 1.35rem;
+            color: var(--color-navy);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .clear-filters-btn {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        .clear-filters-btn:hover {
+            color: var(--flag-red);
+        }
+
+        .filter-group {
+            margin-bottom: 2rem;
+            padding-bottom: 1.8rem;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .filter-group:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .filter-group-title {
+            font-family: var(--font-serif);
+            font-size: 1.15rem;
+            color: var(--color-navy);
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 500;
+        }
+
+        .filter-options-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+        }
+
+        .filter-option-label {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.84rem;
+            color: var(--text-subtle);
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .filter-option-label:hover {
+            color: var(--color-navy);
+        }
+
+        .filter-checkbox-wrap {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+        }
+
+        .custom-checkbox {
+            width: 16px;
+            height: 16px;
+            border: 1px solid var(--border-mid);
+            border-radius: 2px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #FFFFFF;
+            transition: all 0.2s;
+        }
+
+        input[type="checkbox"], input[type="radio"] {
+            display: none;
+        }
+
+        input[type="checkbox"]:checked + .custom-checkbox,
+        input[type="radio"]:checked + .custom-checkbox {
+            background-color: var(--color-navy);
+            border-color: var(--color-navy);
+        }
+
+        input[type="checkbox"]:checked + .custom-checkbox::after,
+        input[type="radio"]:checked + .custom-checkbox::after {
+            content: '✓';
+            color: #FFFFFF;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .filter-count {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            background: var(--bg-stone);
+            padding: 0.15rem 0.5rem;
+            border-radius: 10px;
+        }
+
+        /* Top Bar Controls */
+        .shop-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.2rem 1.6rem;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-radius: 2px;
+            margin-bottom: 2rem;
+            gap: 1rem;
+        }
+
+        .toolbar-info {
+            font-size: 0.85rem;
+            color: var(--text-subtle);
+        }
+
+        .toolbar-info strong {
+            color: var(--color-navy);
+            font-weight: 600;
+        }
+
+        .toolbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+        }
+
+        .sort-select-wrap {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 0.82rem;
+            color: var(--text-subtle);
+        }
+
+        .sort-select {
+            padding: 0.5rem 1rem;
+            font-family: inherit;
+            font-size: 0.82rem;
+            color: var(--color-navy);
+            background: var(--bg-alabaster);
+            border: 1px solid var(--border-light);
+            border-radius: 2px;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .mobile-filter-trigger {
+            display: none;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.55rem 1.1rem;
+            background: var(--color-navy);
+            color: #FFFFFF;
+            font-size: 0.76rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 600;
+            border-radius: 2px;
+        }
+
+        /* Active filter tags */
+        .active-tags-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-bottom: 1.8rem;
+            align-items: center;
+        }
+
+        .filter-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-mid);
+            padding: 0.35rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.76rem;
+            color: var(--color-navy);
+        }
+
+        .filter-tag button {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        .filter-tag button:hover {
+            color: var(--flag-red);
+        }
+
+        /* ==========================================================================
+           4. PRODUCT GRID & CARDS
+           ========================================================================== */
+        .shop-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.2rem;
+        }
+
+        .product-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-radius: 2px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            transition: all 0.4s var(--ease-luxury);
+            overflow: hidden;
+        }
+
+        .product-card:hover {
+            border-color: var(--color-navy);
+            box-shadow: var(--shadow-elevated);
+            transform: translateY(-5px);
+        }
+
+        .product-badge-flag {
+            position: absolute;
+            top: 1.1rem;
+            left: 1.1rem;
+            background: var(--bg-surface);
+            padding: 0.35rem 0.7rem;
+            border-radius: 2px;
+            font-size: 0.66rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--color-navy);
+            box-shadow: 0 2px 8px rgba(0, 7, 49, 0.08);
+            z-index: 2;
+            display: flex;
+            align-items: center;
+        }
+
+        .product-discount-tag {
+            display: none !important;
+            position: absolute;
+            top: 1.1rem;
+            right: 1.1rem;
+            background: var(--color-navy);
+            color: #FFFFFF;
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            padding: 0.3rem 0.6rem;
+            border-radius: 2px;
+            z-index: 2;
+        }
+
+        .card-img-wrap {
+            height: 330px;
+            padding: 2.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at center, #FFFFFF 0%, #F5F2EC 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-img-wrap img {
+            max-height: 100%;
+            width: auto;
+            object-fit: contain;
+            transition: transform 0.65s var(--ease-luxury);
+            filter: drop-shadow(0 12px 20px rgba(0, 7, 49, 0.12));
+        }
+
+        .product-card:hover .card-img-wrap img {
+            transform: scale(1.06);
+        }
+
+        /* Card Overlay Actions */
+        .card-overlay-actions {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1px;
+            background: rgba(0, 7, 49, 0.08);
+            transform: translateY(100%);
+            transition: transform 0.35s var(--ease-luxury);
+            z-index: 4;
+        }
+
+        .product-card:hover .card-overlay-actions {
+            transform: translateY(0);
+        }
+
+        .card-action-btn {
+            background-color: var(--color-navy);
+            color: #FFFFFF;
+            padding: 0.85rem 0.5rem;
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            transition: background 0.2s;
+        }
+
+        .card-action-btn:hover {
+            background-color: #0d1a58;
+            color: var(--accent-gold);
+        }
+
+        .card-content {
+            padding: 1.8rem 1.6rem 1.6rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .formula-num {
+            font-size: 0.68rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--accent-gold);
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+        }
+
+        .card-title {
+            font-family: var(--font-serif);
+            font-size: 1.35rem;
+            font-weight: 500;
+            line-height: 1.25;
+            color: var(--color-navy);
+            margin-bottom: 0.4rem;
+            transition: color 0.2s;
+        }
+
+        .card-title:hover {
+            color: var(--accent-gold);
+        }
+
+        .product-subtitle {
+            font-size: 0.78rem;
+            color: var(--text-subtle);
+            font-style: italic;
+            margin-bottom: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .key-actives-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .active-pill {
+            font-size: 0.65rem;
+            background: var(--bg-stone);
+            color: var(--color-navy);
+            padding: 0.2rem 0.5rem;
+            border-radius: 2px;
+            font-weight: 500;
+        }
+
+        .card-bottom {
+            margin-top: auto;
+            padding-top: 1.2rem;
+            border-top: 1px solid var(--border-light);
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+        }
+
+        .card-price-group {
+            display: flex;
+            align-items: baseline;
+            gap: 0.65rem;
+        }
+
+        .card-price {
+            font-family: var(--font-serif);
+            font-size: 1.45rem;
+            font-weight: 600;
+            color: var(--color-navy);
+        }
+
+        .card-original-price {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-decoration: line-through;
+        }
+
+        .rating-stars {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            font-size: 0.72rem;
+            color: var(--accent-gold);
+        }
+
+        .rating-count {
+            color: var(--text-muted);
+            font-size: 0.72rem;
+            margin-left: 0.25rem;
+        }
+
+        /* Empty State */
+        .empty-results {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 5rem 2rem;
+            background: var(--bg-surface);
+            border: 1px dashed var(--border-mid);
+            border-radius: 2px;
+        }
+
+        .empty-results i {
+            font-size: 3.5rem;
+            color: var(--color-navy);
+            margin-bottom: 1.2rem;
+            opacity: 0.7;
+        }
+
+        .empty-results h3 {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            color: var(--color-navy);
+            margin-bottom: 0.5rem;
+        }
+
+        /* ==========================================================================
+           5. QUICK VIEW MODAL
+           ========================================================================== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 7, 49, 0.7);
+            backdrop-filter: blur(8px);
+            z-index: 1200;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.35s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .quickview-modal {
+            background: var(--bg-surface);
+            max-width: 860px;
+            width: 100%;
+            border-radius: 2px;
+            box-shadow: 0 25px 60px rgba(0, 7, 49, 0.35);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            overflow: hidden;
+            position: relative;
+            transform: translateY(20px);
+            transition: transform 0.4s var(--ease-luxury);
+        }
+
+        .modal-overlay.active .quickview-modal {
+            transform: translateY(0);
+        }
+
+        .modal-close-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1.2rem;
+            font-size: 1.5rem;
+            color: var(--color-navy);
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .modal-img-col {
+            background: radial-gradient(circle at center, #FFFFFF 0%, #F5F2EC 100%);
+            padding: 3rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-img-col img {
+            max-height: 380px;
+            object-fit: contain;
+            filter: drop-shadow(0 15px 25px rgba(0, 7, 49, 0.15));
+        }
+
+        .modal-info-col {
+            padding: 2.8rem 2.4rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .modal-formula {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            color: var(--accent-gold);
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+        }
+
+        .modal-title {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            color: var(--color-navy);
+            line-height: 1.2;
+            margin-bottom: 0.8rem;
+        }
+
+        .modal-price-row {
+            display: flex;
+            align-items: baseline;
+            gap: 0.8rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .modal-price {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--color-navy);
+        }
+
+        .modal-orig-price {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            text-decoration: line-through;
+        }
+
+        .modal-desc {
+            font-size: 0.86rem;
+            color: var(--text-subtle);
+            line-height: 1.65;
+            margin-bottom: 1.6rem;
+        }
+
+        .modal-actions-row {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        /* ==========================================================================
+           6. SHOPPING BAG & MOBILE DRAWER (MATCHING INDEX.HTML)
+           ========================================================================== */
+        .cart-overlay, .mobile-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 7, 49, 0.7);
+            backdrop-filter: blur(8px);
+            z-index: 1098;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        .cart-overlay.active, .mobile-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .cart-drawer {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 440px;
+            max-width: 90vw;
+            height: 100vh;
+            background-color: var(--bg-surface);
+            z-index: 1099;
+            display: flex;
+            flex-direction: column;
+            transform: translateX(100%);
+            transition: transform 0.45s var(--ease-luxury);
+            box-shadow: -12px 0 50px rgba(0, 7, 49, 0.2);
+        }
+
+        .cart-drawer.active {
+            transform: translateX(0);
+        }
+
+        .drawer-header {
+            padding: 1.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border-light);
+            background-color: var(--color-navy);
+            color: #FFFFFF;
+        }
+
+        .drawer-header h3 {
+            font-family: var(--font-serif);
+            font-size: 1.4rem;
+            font-weight: 500;
+        }
+
+        .drawer-close-btn {
+            font-size: 1.4rem;
+            color: #FFFFFF;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .drawer-close-btn:hover {
+            color: var(--accent-gold);
+        }
+
+        .shipping-progress-box {
+            background-color: var(--bg-stone);
+            padding: 0.9rem 1.8rem;
+            font-size: 0.75rem;
+            border-bottom: 1px solid var(--border-light);
+            color: var(--color-navy);
+        }
+
+        .progress-bar-rail {
+            width: 100%;
+            height: 4px;
+            background-color: var(--border-light);
+            border-radius: 2px;
+            margin-top: 0.5rem;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            width: 100%;
+            height: 100%;
+            background-color: var(--color-navy);
+        }
+
+        .drawer-items-list {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 1.8rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.4rem;
+        }
+
+        .drawer-item {
+            display: flex;
+            gap: 1.2rem;
+            align-items: center;
+            padding-bottom: 1.4rem;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .drawer-item-img {
+            width: 72px;
+            height: 72px;
+            object-fit: contain;
+            background: var(--bg-stone);
+            padding: 0.4rem;
+            border-radius: 2px;
+        }
+
+        .drawer-item-details {
+            flex-grow: 1;
+        }
+
+        .drawer-item-title {
+            font-family: var(--font-serif);
+            font-size: 1.05rem;
+            color: var(--color-navy);
+            margin-bottom: 0.2rem;
+            font-weight: 500;
+        }
+
+        .drawer-item-formula {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            margin-bottom: 0.4rem;
+        }
+
+        .drawer-item-price {
+            font-weight: 600;
+            font-size: 0.88rem;
+            color: var(--color-navy);
+        }
+
+        .drawer-footer {
+            padding: 1.8rem;
+            border-top: 1px solid var(--border-light);
+            background-color: var(--bg-surface);
+        }
+
+        .subtotal-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.4rem;
+        }
+
+        .subtotal-label {
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-subtle);
+        }
+
+        .subtotal-amount {
+            font-family: var(--font-serif);
+            font-size: 1.55rem;
+            font-weight: 600;
+            color: var(--color-navy);
+        }
+
+        /* Mobile Drawer */
+        .mobile-drawer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 350px;
+            max-width: 86vw;
+            height: 100vh;
+            background-color: var(--color-navy);
+            color: #FFFFFF;
+            z-index: 1099;
+            display: flex;
+            flex-direction: column;
+            transform: translateX(-100%);
+            transition: transform 0.45s var(--ease-luxury);
+            box-shadow: 12px 0 50px rgba(0, 7, 49, 0.4);
+            border-right: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .mobile-drawer.active {
+            transform: translateX(0);
+        }
+
+        .mobile-drawer-header {
+            padding: 1.6rem 1.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .mobile-close-btn {
+            font-size: 1.5rem;
+            color: #FFFFFF;
+            cursor: pointer;
+            padding: 0.4rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: color 0.2s;
+        }
+
+        .mobile-drawer-body {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 2rem 1.8rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .mobile-nav-menu {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .mobile-nav-menu li {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .mobile-nav-menu a {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.15rem 0;
+            font-family: var(--font-serif);
+            font-size: 1.45rem;
+            letter-spacing: 0.03em;
+            color: #F8FAFC;
+            transition: color 0.25s, padding-left 0.25s;
+        }
+
+        .mobile-nav-menu a:hover {
+            color: var(--accent-gold);
+            padding-left: 6px;
+        }
+
+        .mobile-drawer-footer {
+            margin-top: 2.5rem;
+            padding-top: 1.8rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .mobile-origin-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.72rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #CBD5E1;
+            margin-bottom: 1.2rem;
+        }
+
+        /* Toast */
+        .toast-box {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background-color: var(--color-navy);
+            color: #FFFFFF;
+            padding: 1rem 1.8rem;
+            border-radius: 2px;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 0.82rem;
+            box-shadow: 0 10px 30px rgba(0, 7, 49, 0.35);
+            z-index: 1200;
+            opacity: 0;
+            transition: all 0.35s var(--ease-luxury);
+            border-left: 3px solid var(--accent-gold);
+            pointer-events: none;
+        }
+
+        .toast-box.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* Footer: STRICT #000731 */
+        .footer {
+            background-color: var(--color-navy);
+            color: #FFFFFF;
+            padding: 5.5rem 0 3rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 4rem;
+        }
+
+        .footer-brand-title {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            letter-spacing: 0.08em;
+            margin-bottom: 1.1rem;
+        }
+
+        .footer-brand-p {
+            font-size: 0.85rem;
+            color: #94A3B8;
+            max-width: 320px;
+            line-height: 1.7;
+            margin-bottom: 1.8rem;
+        }
+
+        .footer-col-title {
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            color: var(--accent-gold);
+            letter-spacing: 0.06em;
+            margin-bottom: 1.4rem;
+            font-weight: 500;
+        }
+
+        .footer-links-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .footer-links-list a {
+            color: #94A3B8;
+            font-size: 0.82rem;
+            transition: color 0.25s;
+        }
+
+        .footer-links-list a:hover {
+            color: #FFFFFF;
+        }
+
+        .footer-bottom-row {
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.75rem;
+            color: #64748B;
+        }
+
+        /* ==========================================================================
+           7. RESPONSIVE MEDIA QUERIES
+           ========================================================================== */
+        @media (max-width: 1024px) {
+            .shop-layout {
+                grid-template-columns: 240px 1fr;
+                gap: 2rem;
+            }
+            .shop-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 992px) {
+            .nav-inner {
+                height: 76px;
+            }
+            .hamburger-btn {
+                display: flex;
+            }
+            .nav-links {
+                display: none;
+            }
+            .brand-logo-img {
+                height: 48px;
+            }
+            .shop-layout {
+                grid-template-columns: 1fr;
+            }
+            .filter-sidebar {
+                display: none; /* Managed by mobile filter drawer */
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 340px;
+                max-width: 86vw;
+                height: 100vh;
+                z-index: 1100;
+                overflow-y: auto;
+                box-shadow: 12px 0 50px rgba(0, 7, 49, 0.35);
+            }
+            .filter-sidebar.active {
+                display: block;
+            }
+            .mobile-filter-trigger {
+                display: inline-flex;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 2.5rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                padding: 0 1.25rem;
+            }
+            .nav-inner {
+                height: 68px;
+            }
+            .brand-logo-img {
+                height: 40px;
+            }
+            .shop-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+            .product-card .card-img-wrap {
+                height: 185px;
+                padding: 1rem 0.75rem;
+            }
+            .product-card .card-img-wrap img {
+                max-height: 140px;
+                object-fit: contain;
+            }
+            .product-card .card-content {
+                padding: 0.9rem 0.75rem;
+            }
+            .product-card .card-title {
+                font-size: 0.95rem;
+                min-height: 2.5em;
+                line-height: 1.25;
+            }
+            .product-card .product-subtitle {
+                font-size: 0.68rem;
+                margin-bottom: 0.5rem;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+            .product-card .card-price {
+                font-size: 1.05rem;
+            }
+            .product-card .card-original-price {
+                font-size: 0.74rem;
+            }
+            .product-card .quickview-trigger-btn,
+            .product-card .quick-bag-btn {
+                font-size: 0.64rem;
+                padding: 0.55rem 0.35rem;
+            }
+            .quickview-modal {
+                grid-template-columns: 1fr;
+                max-height: 90vh;
+                overflow-y: auto;
+            }
+            .modal-img-col {
+                padding: 2rem 1.5rem;
+            }
+            .modal-info-col {
+                padding: 1.8rem 1.5rem;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .footer-bottom-row {
+                flex-direction: column;
+                gap: 0.8rem;
+                text-align: center;
+            }
+        }
+
+        /* ==========================================================================
+           PHASE 3: LE REGISTRE DES TERROIRS DE GRASSE (TRACEABILITY LEDGER DRAWER)
+           ========================================================================== */
+        .toast-box {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background-color: var(--color-navy);
+            color: #FFFFFF;
+            padding: 1rem 1.8rem;
+            border-radius: 2px;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 0.82rem;
+            box-shadow: 0 10px 30px rgba(0, 7, 49, 0.35);
+            z-index: 1200;
+            opacity: 0;
+            transition: all 0.35s var(--ease-luxury);
+            border-left: 3px solid var(--accent-gold);
+            pointer-events: none;
+        }
+
+        .toast-box.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* Footer: STRICT #000731 */
+        .footer {
+            background-color: var(--color-navy);
+            color: #FFFFFF;
+            padding: 5.5rem 0 3rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 4rem;
+        }
+
+        .footer-brand-title {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            letter-spacing: 0.08em;
+            margin-bottom: 1.1rem;
+        }
+
+        .footer-brand-p {
+            font-size: 0.85rem;
+            color: #94A3B8;
+            max-width: 320px;
+            line-height: 1.7;
+            margin-bottom: 1.8rem;
+        }
+
+        .footer-col-title {
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            color: var(--accent-gold);
+            letter-spacing: 0.06em;
+            margin-bottom: 1.4rem;
+            font-weight: 500;
+        }
+
+        .footer-links-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .footer-links-list a {
+            color: #94A3B8;
+            font-size: 0.82rem;
+            transition: color 0.25s;
+        }
+
+        .footer-links-list a:hover {
+            color: #FFFFFF;
+        }
+
+        .footer-bottom-row {
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.75rem;
+            color: #64748B;
+        }
+
+        /* ==========================================================================
+           7. RESPONSIVE MEDIA QUERIES
+           ========================================================================== */
+        @media (max-width: 1024px) {
+            .shop-layout {
+                grid-template-columns: 240px 1fr;
+                gap: 2rem;
+            }
+            .shop-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 992px) {
+            .nav-inner {
+                height: 76px;
+            }
+            .hamburger-btn {
+                display: flex;
+            }
+            .nav-links {
+                display: none;
+            }
+            .brand-logo-img {
+                height: 48px;
+            }
+            .shop-layout {
+                grid-template-columns: 1fr;
+            }
+            .filter-sidebar {
+                display: none; /* Managed by mobile filter drawer */
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 340px;
+                max-width: 86vw;
+                height: 100vh;
+                z-index: 1100;
+                overflow-y: auto;
+                box-shadow: 12px 0 50px rgba(0, 7, 49, 0.35);
+            }
+            .filter-sidebar.active {
+                display: block;
+            }
+            .mobile-filter-trigger {
+                display: inline-flex;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 2.5rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                padding: 0 1.25rem;
+            }
+            .nav-inner {
+                height: 68px;
+            }
+            .brand-logo-img {
+                height: 40px;
+            }
+            .shop-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+            .product-card .card-img-wrap {
+                height: 185px;
+                padding: 1rem 0.75rem;
+            }
+            .product-card .card-img-wrap img {
+                max-height: 140px;
+                object-fit: contain;
+            }
+            .product-card .card-content {
+                padding: 0.9rem 0.75rem;
+            }
+            .product-card .card-title {
+                font-size: 0.95rem;
+                min-height: 2.5em;
+                line-height: 1.25;
+            }
+            .product-card .product-subtitle {
+                font-size: 0.68rem;
+                margin-bottom: 0.5rem;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+            .product-card .card-price {
+                font-size: 1.05rem;
+            }
+            .product-card .card-original-price {
+                font-size: 0.74rem;
+            }
+            .product-card .quickview-trigger-btn,
+            .product-card .quick-bag-btn {
+                font-size: 0.64rem;
+                padding: 0.55rem 0.35rem;
+            }
+            .quickview-modal {
+                grid-template-columns: 1fr;
+                max-height: 90vh;
+                overflow-y: auto;
+            }
+            .modal-img-col {
+                padding: 2rem 1.5rem;
+            }
+            .modal-info-col {
+                padding: 1.8rem 1.5rem;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .footer-bottom-row {
+                flex-direction: column;
+                gap: 0.8rem;
+                text-align: center;
+            }
+        }
+
+        /* ==========================================================================
+           PHASE 3: LE REGISTRE DES TERROIRS DE GRASSE (TRACEABILITY LEDGER DRAWER)
+           ========================================================================== */
+        
+    /* ==========================================================================
+       HOMEPAGE-IDENTICAL FOOTER STYLING (#000731 MAISON NAVY)
+       ========================================================================== */
+    footer, .footer {
+      background-color: var(--color-navy);
+      color: #E2E8F0;
+      padding: 6.5rem 7% 3.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: var(--font-sans);
+    }
+    .footer-main {
+      max-width: var(--max, 1360px);
+      margin: auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 4rem;
+    }
+    .footer-brand {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+    }
+    .footer-brand .brand-logo-link,
+    .footer-brand-logo,
+    a.footer-brand-logo {
+      position: static !important;
+      transform: none !important;
+      left: auto !important;
+      top: auto !important;
+      right: auto !important;
+      bottom: auto !important;
+      display: inline-block !important;
+      margin: 0 0 1.4rem 0 !important;
+      padding: 0 !important;
+      text-align: left !important;
+      align-self: flex-start !important;
+    }
+    .footer-logo {
+      height: 48px;
+      width: auto;
+      max-width: 175px;
+      object-fit: contain;
+      display: block !important;
+      margin: 0 0 1.4rem 0 !important;
+      margin-left: 0 !important;
+      margin-right: auto !important;
+      padding: 0 !important;
+      filter: none !important;
+      transform: none !important;
+      align-self: flex-start !important;
+    }
+    .footer-brand p {
+      max-width: 330px;
+      color: #94A3B8;
+      font-size: 0.86rem;
+      line-height: 1.75;
+      margin-top: 0;
+      margin-bottom: 0.5rem;
+      font-weight: 300;
+    }
+    .footer-address {
+      margin-top: 1.2rem;
+      font-size: 0.84rem;
+      line-height: 1.65;
+      color: #94A3B8;
+    }
+    .footer-address p {
+      margin: 0 0 0.4rem;
+      color: #94A3B8;
+      font-size: 0.84rem;
+      line-height: 1.65;
+      font-weight: 300;
+    }
+    .footer-email {
+      display: inline-block;
+      color: var(--accent-gold);
+      text-decoration: none;
+      font-size: 0.84rem;
+      letter-spacing: 0.03em;
+      transition: color 0.2s ease;
+    }
+    .footer-email:hover {
+      color: #FFFFFF;
+      text-decoration: underline;
+    }
+    .footer-col h4 {
+      font-size: 0.76rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin: 4px 0 1.4rem;
+      color: var(--accent-gold);
+      font-family: var(--font-sans);
+    }
+    .footer-col a {
+      display: block;
+      color: #CBD5E1;
+      font-size: 0.85rem;
+      margin: 12px 0;
+      transition: all 0.3s var(--ease-luxury, cubic-bezier(0.25, 1, 0.5, 1));
+      text-decoration: none;
+    }
+    .footer-col a:hover {
+      color: #FFFFFF;
+      padding-left: 4px;
+    }
+    .social-instagram-link {
+      display: inline-flex !important;
+      align-items: center;
+      gap: 10px;
+      color: #CBD5E1 !important;
+      font-size: 0.86rem !important;
+      text-decoration: none !important;
+      transition: all 0.3s var(--ease-luxury, cubic-bezier(0.25, 1, 0.5, 1)) !important;
+      padding: 8px 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 4px;
+      margin-top: 4px;
+    }
+    .social-instagram-link i {
+      font-size: 1.25rem;
+      color: var(--accent-gold);
+      transition: transform 0.3s ease;
+    }
+    .social-instagram-link:hover {
+      color: #FFFFFF !important;
+      border-color: var(--accent-gold) !important;
+      background: rgba(184, 151, 108, 0.12) !important;
+      transform: translateY(-2px);
+      padding-left: 14px !important;
+    }
+    .social-instagram-link:hover i {
+      transform: scale(1.15);
+      color: #FFFFFF;
+    }
+    .footer-bottom {
+      max-width: var(--max, 1360px);
+      margin: auto;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 2.2rem;
+      display: flex;
+      justify-content: space-between;
+      color: #64748B;
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+    }
+    @media (max-width: 900px) {
+      .footer-main { grid-template-columns: 1.5fr 1fr 1fr; }
+      .footer-brand { grid-column: 1/-1; }
+    }
+    @media (max-width: 650px) {
+      .footer-main { grid-template-columns: 1fr 1fr; gap: 25px; }
+      .footer-brand { grid-column: 1/-1; }
+      .footer-bottom { flex-direction: column; gap: 12px; }
+    }
+
+</style>
+</head>
+<body>
+
+    <!-- MAIN NAVBAR (STRICT #000731) -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-inner">
+            <!-- Mobile Hamburger Trigger Button -->
+            <button class="hamburger-btn" id="openMobileMenuBtn" aria-label="Open Navigation Menu">
+                <i class="ph ph-list"></i>
+            </button>
+
+            <!-- Left Navigation Menu -->
+            <ul class="nav-links">
+                <li><a href="shop.html" class="active">Shop</a></li>
+                <li><a href="shop.html?concern=all">Concerns</a></li>
+                <li><a href="ingredients.html">Ingredients</a></li>
+                <li><a href="rituals.html">Rituals</a></li>
+                <li><a href="blogs.html">Blogs</a>
+        <a href="about.html">About us</a></li>
+            </ul>
+
+            <!-- Center Official Logo -->
+            <a href="index.html" class="brand-logo-wrap" aria-label="ORELLI PARIS Homepage">
+                <img src="assets/orelli-paris-logo.png" alt="ORELLI PARIS Logo" class="brand-logo-img">
+            </a>
+
+            <!-- Right Utilities -->
+            <div class="nav-actions">
+                <a href="shop.html" class="action-icon-btn" aria-label="Search Formulations">
+                    <i class="ph ph-magnifying-glass"></i>
+                </a>
+
+                <button class="action-icon-btn" id="openBagBtn" aria-label="View Shopping Bag">
+                    <i class="ph ph-handbag"></i>
+                    <span class="cart-badge" id="bagBadgeCount">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- SHOP HEADER & BREADCRUMBS -->
+    <header class="shop-header">
+        <div class="container">
+            <nav class="breadcrumbs" aria-label="Breadcrumbs">
+                <a href="index.html">Home</a>
+                <span>/</span>
+                <span style="color: var(--color-navy); font-weight: 600;">Shop Collection</span>
+            </nav>
+            <h1 class="shop-title">The Parisian <em>Apothecary</em></h1>
+            <p class="shop-subtitle">Masterfully engineered French bio-cellular treatments. Enriched with 24K pure gold, salmon PDRN, SymWhite 377, and pure marine collagen peptides.</p>
+        </div>
+    </header>
+
+    <!-- MAIN SHOPPING SECTION -->
+    <main class="shop-main-section">
+        <div class="container">
+            <div class="shop-layout">
+                
+                <!-- SIDEBAR FILTERS (DESKTOP & MOBILE DRAWER) -->
+                <aside class="filter-sidebar" id="filterSidebar">
+                    <div class="filter-sidebar-header">
+                        <h2 class="filter-sidebar-title"><i class="ph ph-sliders body-icon"></i> Refine By</h2>
+                        <button class="clear-filters-btn" id="clearAllFiltersBtn">Reset All</button>
+                    </div>
+
+                    <!-- Skin Concern Filter -->
+                    <div class="filter-group">
+                        <h3 class="filter-group-title">Skin Concern</h3>
+                        <ul class="filter-options-list">
+                            <li>
+                                <label class="filter-option-label">
+                                    <div class="filter-checkbox-wrap">
+                                        <input type="checkbox" name="concern" value="radiance">
+                                        <span class="custom-checkbox"></span>
+                                        <span>Radiance & Dullness</span>
+                                    </div>
+                                    <span class="filter-count">2</span>
+                                </label>
+                            </li>
+                            <li>
+                                <label class="filter-option-label">
+                                    <div class="filter-checkbox-wrap">
+                                        <input type="checkbox" name="concern" value="dark-spots">
+                                        <span class="custom-checkbox"></span>
+                                        <span>Dark Spots & Tone</span>
+                                    </div>
+                                    <span class="filter-count">1</span>
+                                </label>
+                            </li>
+                            <li>
+                                <label class="filter-option-label">
+                                    <div class="filter-checkbox-wrap">
+                                        <input type="checkbox" name="concern" value="firming">
+                                        <span class="custom-checkbox"></span>
+                                        <span>Collagen & Elasticity</span>
+                                    </div>
+                                    <span class="filter-count">2</span>
+                                </label>
+                            </li>
+                            <li>
+                                <label class="filter-option-label">
+                                    <div class="filter-checkbox-wrap">
+                                        <input type="checkbox" name="concern" value="hydration">
+                                        <span class="custom-checkbox"></span>
+                                        <span>Plumping Hydration</span>
+                                    </div>
+                                    <span class="filter-count">1</span>
+                                </label>
+                            </li>
+                            <li>
+                                <label class="filter-option-label">
+                                    <div class="filter-checkbox-wrap">
+                                        <input type="checkbox" name="concern" value="aging">
+                                        <span class="custom-checkbox"></span>
+                                        <span>Fine Lines & Renewal</span>
+                                    </div>
+                                    <span class="filter-count">1</span>
+                                </label>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Key Bio-Active Filter -->
+                    <div class="filter-group">
+                        <h3 class="filter-group-title">Key Bio-Actives</h3>
+                        <ul class="filter-options-list">
+                            <li>
+                                <label class="filter-option-label">
+                                    <div class="filter-checkbox-wrap">
+                                        <input type="checkbox" name="ingredient" value="gold">
+                                        <span class="custom-checkbox"></span>
+                                        <span>24K Pure Gold Flakes</span>
+                                    </div>
+                                    <span class="filter-count">1</span>
+                                </label>
+                            </li>
+                            <li>
+                                <label class="filter-option-label">
+                                    <div class="filter-checkbox-wrap">
+                                        <input type="checkbox" name="ingredient" value="symwhite">
+                                        <span class="custom-checkbox"></span>
+                                        <span>SymWhite 377</span>
+                                    </div>
+                                    <span class="filter-count">1</span>
+                                </label>
+                            </li>
+                            <li>
+                                <label class="filter-option-label">
+                                    <div class="filter-checkbox-wrap">
+                                        <input type="checkbox" name="ingredient" value="pdrn">
+                                        <span class="custom-checkbox"></span>
+                                        <span>Salmon PDRN</span>
+                                    </div>
+                                    <span class="filter-count">2</span>
+                                </label>
+                            </li>
+                            <li>
+                                <label class="filter-option-label">
+                                    <div class="filter-checkbox-wrap">
+                                        <input type="checkbox" name="ingredient" value="retinol">
+                                        <span class="custom-checkbox"></span>
+                                        <span>Encapsulated Retinol</span>
+                                    </div>
+                                    <span class="filter-count">1</span>
+                                </label>
+                            </li>
+                            <li>
+                                <label class="filter-option-label">
+                                    <div class="filter-checkbox-wrap">
+                                        <input type="checkbox" name="ingredient" value="vitc">
+                                        <span class="custom-checkbox"></span>
+                                        <span>Vitamin C + Niacinamide</span>
+                                    </div>
+                                    <span class="filter-count">1</span>
+                                </label>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Close Mobile Filter Drawer button -->
+                    <button class="btn btn-primary" id="applyMobileFilterBtn" style="width: 100%; display: none; margin-top: 1.5rem;">
+                        Apply Filters
+                    </button>
+                </aside>
+
+                <!-- PRODUCTS CONTENT AREA -->
+                <section class="shop-content-area">
+                    
+                    <!-- TOOLBAR (RESULTS COUNT, FILTER TRIGGER, SORTING) -->
+                    <div class="shop-toolbar">
+                        <div class="toolbar-info">
+                            Showing <strong id="displayedCount">6</strong> of <strong>6</strong> prestige formulations
+                        </div>
+
+                        <div class="toolbar-actions">
+                            <!-- Mobile Filter Button: #000731 -->
+                            <button class="mobile-filter-trigger" id="openMobileFilterBtn" aria-label="Open Filter Options">
+                                <i class="ph ph-sliders"></i> Filters
+                            </button>
+
+                            <!-- Sort Dropdown -->
+                            <div class="sort-select-wrap">
+                                <label for="sortDropdown">Sort:</label>
+                                <select id="sortDropdown" class="sort-select">
+                                    <option value="featured">Featured Formulations</option>
+                                    <option value="price-asc">Price: Low to High</option>
+                                    <option value="price-desc">Price: High to Low</option>
+                                    <option value="rating">Top Rated</option>
+                                    <option value="name-asc">Name: A to Z</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ACTIVE FILTER TAGS ROW -->
+                    <div class="active-tags-row" id="activeTagsContainer"></div>
+
+                    <!-- PRODUCTS GRID -->
+                    <div class="shop-grid" id="productsGridContainer">
+                        <!-- Populated via JavaScript dynamically -->
+                    </div>
+
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- QUICK VIEW MODAL DIALOG -->
+    <div class="modal-overlay" id="quickViewOverlay" onclick="closeQuickView(event)">
+        <div class="quickview-modal" id="quickViewModal" onclick="event.stopPropagation()">
+            <button class="modal-close-btn" onclick="closeQuickView()" aria-label="Close Preview">
+                <i class="ph ph-x"></i>
+            </button>
+            <div class="modal-img-col">
+                <img id="modalImg" src="assets/prod-gold-elixir.png" alt="Product Image">
+            </div>
+            <div class="modal-info-col">
+                <span class="modal-formula" id="modalFormula">Formula N° 01 • Advanced Treatment</span>
+                <h3 class="modal-title" id="modalTitle">24K Gold Radiance Elixir 15-IN-1</h3>
+                <div class="modal-price-row">
+                    <span class="modal-price" id="modalPrice">₹1,699.00</span>
+                    <span class="modal-orig-price" id="modalOrigPrice">₹4,250.00</span>
+                </div>
+                <p class="modal-desc" id="modalDesc">
+                    Infused with pure 24K gold leaves and a multi-molecular peptide matrix. Restores firmness, boosts micro-circulation, and infuses lasting luminosity.
+                </p>
+                <div class="modal-actions-row">
+                    <button class="btn btn-primary" id="modalAddBtn" style="flex: 1;">
+                        <i class="ph ph-handbag"></i> Add to Bag
+                    </button>
+                    <a href="product.html?id=gold-elixir" class="btn btn-outline" id="modalDetailLink" style="padding: 0.95rem 1.4rem;">
+                        View Full Details
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MOBILE NAVIGATION DRAWER (REFINED PARISIAN SLIDE-OUT) -->
+    <div class="mobile-overlay" id="mobileOverlay" onclick="closeMobileMenu()"></div>
+    <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation Menu">
+        <div class="mobile-drawer-header">
+            <a href="index.html" class="mobile-brand-logo" onclick="closeMobileMenu()" aria-label="ORELLI PARIS Homepage">
+                <img src="assets/orelli-paris-logo.png" alt="ORELLI PARIS" style="height: 38px; width: auto; object-fit: contain;">
+            </a>
+            <button class="mobile-close-btn" onclick="closeMobileMenu()" aria-label="Close Navigation Menu">
+                <i class="ph ph-x"></i>
+            </button>
+        </div>
+
+        <div class="mobile-drawer-body">
+            <ul class="mobile-nav-menu">
+                <li><a href="shop.html" onclick="closeMobileMenu()"><span>Shop</span> <i class="ph ph-arrow-up-right"></i></a></li>
+                <li><a href="shop.html?concern=all" onclick="closeMobileMenu()"><span>Concerns</span> <i class="ph ph-arrow-up-right"></i></a></li>
+                <li><a href="ingredients.html" onclick="closeMobileMenu()"><span>Ingredients</span> <i class="ph ph-arrow-up-right"></i></a></li>
+                <li><a href="rituals.html" onclick="closeMobileMenu()"><span>Rituals</span> <i class="ph ph-arrow-up-right"></i></a></li>
+                <li><a href="about.html" onclick="closeMobileMenu()"><span>About us</span> <i class="ph ph-arrow-up-right"></i></a></li>
+            </ul>
+
+            <div class="mobile-drawer-footer">
+                <div class="mobile-origin-badge">
+                    <span class="french-flag-badge">
+                        <span class="stripe-b"></span>
+                        <span class="stripe-w"></span>
+                        <span class="stripe-r"></span>
+                    </span>
+                    <span>Luxury Skincare • Paris</span>
+                </div>
+                <div class="mobile-boutique-info">
+                    <p style="font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-gold); font-weight: 600; margin-bottom: 0.25rem;">Paris Flagship</p>
+                    <p style="font-size: 0.78rem; color: #94A3B8; line-height: 1.5;">14 Rue de la Paix, 75002 Paris</p>
+                    <p style="font-size: 0.78rem; color: #94A3B8; line-height: 1.5;">concierge@orelli-paris.com</p>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- SLIDE-OUT SHOPPING BAG -->
+    <div class="cart-overlay" id="bagOverlay" onclick="closeBag()"></div>
+    <aside class="cart-drawer" id="bagDrawer">
+        <!-- DRAWER HEADER: #000731 -->
+        <div class="drawer-header">
+            <h3>Shopping Bag (<span id="bagCounterTitle">0</span>)</h3>
+            <button class="drawer-close-btn" onclick="closeBag()" aria-label="Close Shopping Bag">
+                <i class="ph ph-x"></i>
+            </button>
+        </div>
+
+        <div class="shipping-progress-box">
+            <span id="shippingStatusText">You have unlocked <strong>Free Express Shipping & 3 Samples</strong>!</span>
+            <div class="progress-bar-rail">
+                <div class="progress-bar-fill" id="shippingFillBar"></div>
+            </div>
+        </div>
+
+        <div class="drawer-items-list" id="bagItemsContainer">
+            <!-- Items populated via JS -->
+        </div>
+
+        <div class="drawer-footer">
+            <div class="subtotal-row">
+                <span class="subtotal-label">Estimated Subtotal</span>
+                <span class="subtotal-amount" id="subtotalVal">₹0.00</span>
+            </div>
+            <!-- CHECKOUT BUTTON: #000731 -->
+            <button class="btn btn-primary" style="width: 100%;" onclick="proceedCheckout()">
+                <i class="ph ph-lock-simple"></i> Proceed to Checkout
+            </button>
+            <p style="font-size: 0.72rem; color: var(--text-muted); text-align: center; margin-top: 0.85rem;">
+                Complimentary French Furoshiki gift wrapping & personalized note included.
+            </p>
+        </div>
+    </aside>
+
+    <!-- TOAST NOTIFICATION -->
+    <div class="toast-box" id="toastBox">
+        <i class="ph ph-check-circle" style="color: var(--accent-gold); font-size: 1.3rem;"></i>
+        <span id="toastText">Item added to your shopping bag</span>
+    </div>
+
+    <!-- FOOTER (STRICT #000731) -->
+        <footer>
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a class="footer-brand-logo" href="index.html" aria-label="ORELLI PARIS home">
+          <img class="footer-logo" src="assets/orelli-paris-logo.png" alt="ORELLI PARIS">
+        </a>
+        <p>Thoughtfully crafted beauty essentials for the rituals that make a day your own.</p>
+        <div class="footer-address">
+          <p>Rue de la Paix<br>75002 Paris, France</p>
+          <a href="mailto:concierge@orelli-paris.com" class="footer-email">concierge@orelli-paris.com</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Discover</h4>
+        <a href="shop.html">Shop</a>
+        <a href="shop.html?concern=all">Concerns</a>
+        <a href="ingredients.html">Ingredients</a>
+        <a href="rituals.html">Rituals</a>
+        <a href="blogs.html">Blogs</a>
+        <a href="about.html">About us</a>
+      </div>
+      <div class="footer-col">
+        <h4>Assistance</h4>
+        <a href="contact.html">Contact us</a>
+        <a href="shipping-returns.html">Shipping &amp; returns</a>
+        <a href="faqs.html">FAQs</a>
+        <a href="faqs.html#care-guide">Care guide</a>
+      </div>
+      <div class="footer-col">
+        <h4>Follow us</h4>
+        <div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start;">
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-instagram-link" aria-label="Follow ORELLI PARIS on Instagram">
+            <i class="ph ph-instagram-logo"></i>
+            <span>Instagram</span>
+          </a>
+          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-instagram-link" aria-label="Follow ORELLI PARIS on Facebook">
+            <i class="ph ph-facebook-logo"></i>
+            <span>Facebook</span>
+          </a>
+          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-instagram-link" aria-label="Follow ORELLI PARIS on LinkedIn">
+            <i class="ph ph-linkedin-logo"></i>
+            <span>LinkedIn</span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 ORELLI PARIS. ALL RIGHTS RESERVED.</span>
+      <span>
+        <a href="privacy-policy.html" style="color: inherit;">PRIVACY</a> &middot; 
+        <a href="terms.html" style="color: inherit;">TERMS</a> &middot; 
+        INDIA / INR &#8377;
+      </span>
+    </div>
+  </footer>
+
+    <!-- JAVASCRIPT: CATALOG DATABASE, FILTERING, SORTING, AND CART -->
+    <script>
+        // Official Products Database
+        const PRODUCTS = [
+            {
+                id: "gold-elixir",
+                name: "24K Gold Radiance Elixir 15-IN-1 Advanced Serum",
+                shortName: "24K Gold Radiance Elixir 15-IN-1",
+                formula: "Formula N° 01 • Advanced Treatment",
+                subtitle: "24K Radiance Elixir • 15-in-1 French Bio-Complex",
+                category: "serum",
+                concern: "radiance",
+                ingredient: "gold",
+                activePills: ["24K Pure Gold", "Multi-Peptides", "Hyaluronic Acid"],
+                origPrice: 4250,
+                salePrice: 1699,
+                discount: "",
+                badge: "Bestseller",
+                img: "assets/prod-gold-elixir.png",
+                rating: 4.9,
+                reviews: 42,
+                desc: "An opulent multi-corrective elixir infused with pure 24-karat gold flakes and 15 bio-cellular actives to restore youthful radiance, firm skin architecture, and illuminate dull complexions."
+            },
+            {
+                id: "spot-corrector",
+                name: "377 Tone And Dark Spot Corrector",
+                shortName: "377 Tone & Dark Spot Corrector",
+                formula: "Formula N° 02 • Spot Corrector",
+                subtitle: "377 Tone & Spot Corrector • Advanced Radiance",
+                category: "serum",
+                concern: "dark-spots",
+                ingredient: "symwhite",
+                activePills: ["SymWhite 377", "Alpha-Arbutin", "Niacinamide PC"],
+                origPrice: 3650,
+                salePrice: 1445,
+                discount: "",
+                badge: "Brightening",
+                img: "assets/prod-spot-corrector.png",
+                rating: 4.8,
+                reviews: 38,
+                desc: "Engineered with pharmaceutical-grade Phenylethyl Resorcinol (SymWhite 377) and Alpha-Arbutin to visibly intercept hyperpigmentation, stubborn sun spots, and post-blemish discoloration."
+            },
+            {
+                id: "collagen-mask",
+                name: "PDRN BIO Collagen X Pink Vita Repair Mask",
+                shortName: "PDRN BIO Collagen X Pink Vita Mask",
+                formula: "Formula N° 03 • Bio-Cellulose Mask",
+                subtitle: "PDRN Bio-Collagen X • Pink Vita Repair Mask",
+                category: "mask",
+                concern: "firming",
+                ingredient: "pdrn",
+                activePills: ["Salmon PDRN", "Marine Collagen", "Pink Vita B12"],
+                origPrice: 3650,
+                salePrice: 1445,
+                discount: "",
+                badge: "Bio-Cellulose",
+                img: "assets/prod-collagen-mask.png",
+                rating: 4.9,
+                reviews: 29,
+                desc: "A medical-grade hydrogel sheet mask infused with low-molecular salmon PDRN and Pink Vitamin B12. Transforms from milky-opaque to clear as active peptides and collagen melt into skin layers."
+            },
+            {
+                id: "jelly-cream",
+                name: "PDRN Collagen Jelly Cream",
+                shortName: "PDRN Collagen Jelly Cream",
+                formula: "Formula N° 04 • Moisture Lock",
+                subtitle: "PDRN Collagen Jelly Cream • Intensive Hydration",
+                category: "creme",
+                concern: "hydration",
+                ingredient: "pdrn",
+                activePills: ["PDRN Salmon Extract", "Snow Mushroom", "Ceramides"],
+                origPrice: 3950,
+                salePrice: 1575,
+                discount: "",
+                badge: "Prestige Cream",
+                img: "assets/prod-jelly-cream.png",
+                rating: 4.9,
+                reviews: 51,
+                desc: "A bouncy memory-shape jelly cream enriched with bio-active salmon PDRN and triple hyaluronic matrix. Delivers an immediate glass-skin gloss while plumping fine expression lines."
+            },
+            {
+                id: "retinol-collagen",
+                name: "Retinol Collagen",
+                shortName: "Retinol Collagen Firming Cream",
+                formula: "Formula N° 05 • Night Renewal",
+                subtitle: "Pure Retinol & Collagen • Cellular Regeneration",
+                category: "creme",
+                concern: "aging",
+                ingredient: "retinol",
+                activePills: ["0.3% Encapsulated Retinol", "Soluble Collagen", "Bakuchiol"],
+                origPrice: 3650,
+                salePrice: 1445,
+                discount: "",
+                badge: "Anti-Aging",
+                img: "assets/prod-retinol-collagen.png",
+                rating: 4.8,
+                reviews: 34,
+                desc: "Micro-encapsulated pure retinol combined with pure marine collagen peptides. Accelerates cellular renewal without redness or flaking, dramatically refining texture and wrinkle depth."
+            },
+            {
+                id: "vitc-cream",
+                name: "Vitamin C Niacinamide Cream",
+                shortName: "Vitamin C Niacinamide Cream",
+                formula: "Formula N° 06 • Antioxidant Shield",
+                subtitle: "Vitamin C & Niacinamide • Radiance & Protection",
+                category: "creme",
+                concern: "radiance",
+                ingredient: "vitc",
+                activePills: ["10% 3-O-Ethyl Ascorbic", "5% Niacinamide", "Ferulic Acid"],
+                origPrice: 3200,
+                salePrice: 1275,
+                discount: "",
+                badge: "Luminosity",
+                img: "assets/prod-vitc-cream.png",
+                rating: 4.7,
+                reviews: 26,
+                desc: "A stabilized 3-O-Ethyl Ascorbic Acid whipped souffle cream coupled with 5% Niacinamide. Neutralizes environmental oxidants, fades uneven skin tone, and fortifies the lipid barrier."
+            }
+        ];
+
+        // State Management
+        let activeFilters = {
+            concerns: [],
+            ingredients: []
+        };
+        let currentSort = 'featured';
+
+        // Elements
+        const productsGridContainer = document.getElementById('productsGridContainer');
+        const displayedCount = document.getElementById('displayedCount');
+        const activeTagsContainer = document.getElementById('activeTagsContainer');
+        const sortDropdown = document.getElementById('sortDropdown');
+        const clearAllFiltersBtn = document.getElementById('clearAllFiltersBtn');
+
+        // Label mappings for refined tags
+        const CONCERN_LABELS = {
+            'radiance': 'Radiance & Dullness',
+            'dark-spots': 'Dark Spots & Tone',
+            'firming': 'Collagen & Elasticity',
+            'hydration': 'Plumping Hydration',
+            'aging': 'Fine Lines & Renewal'
+        };
+
+        const INGREDIENT_LABELS = {
+            'gold': '24K Pure Gold Flakes',
+            'symwhite': 'SymWhite 377',
+            'pdrn': 'Salmon PDRN',
+            'retinol': 'Encapsulated Retinol',
+            'vitc': 'Vitamin C + Niacinamide'
+        };
+
+        // Render Products
+        function renderProducts() {
+            let filtered = PRODUCTS.filter(prod => {
+                // Concern filter
+                if (activeFilters.concerns.length > 0) {
+                    if (!activeFilters.concerns.includes(prod.concern)) return false;
+                }
+                // Ingredient filter
+                if (activeFilters.ingredients.length > 0) {
+                    if (!activeFilters.ingredients.includes(prod.ingredient)) return false;
+                }
+                return true;
+            });
+
+            // Sorting
+            if (currentSort === 'price-asc') {
+                filtered.sort((a, b) => a.salePrice - b.salePrice);
+            } else if (currentSort === 'price-desc') {
+                filtered.sort((a, b) => b.salePrice - a.salePrice);
+            } else if (currentSort === 'rating') {
+                filtered.sort((a, b) => b.rating - a.rating);
+            } else if (currentSort === 'name-asc') {
+                filtered.sort((a, b) => a.name.localeCompare(b.name));
+            }
+
+            displayedCount.textContent = filtered.length;
+
+            if (filtered.length === 0) {
+                productsGridContainer.innerHTML = `
+                    <div class="empty-results">
+                        <i class="ph ph-magnifying-glass body-icon"></i>
+                        <h3>No Formulations Found</h3>
+                        <p style="color: var(--text-subtle); margin-bottom: 1.5rem;">There are no treatments matching your exact filter selections.</p>
+                        <button class="btn btn-primary" onclick="resetAllFilters()">Reset All Filters</button>
+                    </div>
+                `;
+            } else {
+                productsGridContainer.innerHTML = filtered.map(prod => `
+                    <article class="product-card" data-id="${prod.id}">
+                        <span class="product-badge-flag">
+                            <span class="french-flag-badge">
+                                <span class="stripe-b"></span>
+                                <span class="stripe-w"></span>
+                                <span class="stripe-r"></span>
+                            </span>
+                            ${prod.badge}
+                        </span>
+
+                        <div class="card-img-wrap">
+                            <a href="product.html?id=${prod.id}" aria-label="View ${prod.name}">
+                                <img src="${prod.img}" alt="${prod.name}">
+                            </a>
+                            <div class="card-overlay-actions">
+                                <button class="card-action-btn" onclick="openQuickView('${prod.id}')">
+                                    <i class="ph ph-eye"></i> Quick View
+                                </button>
+                                <button class="card-action-btn" onclick="addToBag('${prod.name.replace(/'/g, "\\'")}', ${prod.salePrice}, '${prod.img}', '${prod.formula.replace(/'/g, "\\'")}')">
+                                    <i class="ph ph-handbag"></i> Add to Bag
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="card-content">
+                            <span class="formula-num">${prod.formula}</span>
+                            <h3 class="card-title">
+                                <a href="product.html?id=${prod.id}">${prod.shortName}</a>
+                            </h3>
+                            <p class="product-subtitle">${prod.subtitle}</p>
+
+                            <div class="key-actives-row">
+                                ${prod.activePills.map(pill => `<span class="active-pill">${pill}</span>`).join('')}
+                            </div>
+
+                            <div class="card-bottom">
+                                <div class="card-price-group">
+                                    <span class="card-price">₹${prod.salePrice.toLocaleString('en-IN')}.00</span>
+                                    <span class="card-original-price">₹${prod.origPrice.toLocaleString('en-IN')}.00</span>
+                                </div>
+                                <div class="rating-stars">
+                                    <i class="ph-fill ph-star"></i>
+                                    <span>${prod.rating}</span>
+                                    <span class="rating-count">(${prod.reviews})</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                `).join('');
+            }
+
+            renderActiveFilterTags();
+        }
+
+        // Render Active Filter Tags
+        function renderActiveFilterTags() {
+            let tags = [];
+
+            activeFilters.concerns.forEach(con => {
+                const label = CONCERN_LABELS[con] || con;
+                tags.push({ type: 'concern', value: con, label: label });
+            });
+
+            activeFilters.ingredients.forEach(ing => {
+                const label = INGREDIENT_LABELS[ing] || ing;
+                tags.push({ type: 'ingredient', value: ing, label: label });
+            });
+
+            if (tags.length === 0) {
+                activeTagsContainer.innerHTML = '';
+            } else {
+                activeTagsContainer.innerHTML = tags.map(tag => `
+                    <span class="filter-tag">
+                        ${tag.label}
+                        <button onclick="removeFilterTag('${tag.type}', '${tag.value}')" aria-label="Remove filter">&times;</button>
+                    </span>
+                `).join('') + `
+                    <button onclick="resetAllFilters()" style="font-size: 0.72rem; color: var(--flag-red); font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; cursor: pointer;">Clear All</button>
+                `;
+            }
+        }
+
+        function removeFilterTag(type, value) {
+            if (type === 'concern') {
+                activeFilters.concerns = activeFilters.concerns.filter(c => c !== value);
+                const checkbox = document.querySelector(`input[name="concern"][value="${value}"]`);
+                if (checkbox) checkbox.checked = false;
+            } else if (type === 'ingredient') {
+                activeFilters.ingredients = activeFilters.ingredients.filter(i => i !== value);
+                const checkbox = document.querySelector(`input[name="ingredient"][value="${value}"]`);
+                if (checkbox) checkbox.checked = false;
+            }
+            renderProducts();
+        }
+
+        function resetAllFilters() {
+            activeFilters = {
+                concerns: [],
+                ingredients: []
+            };
+
+            document.querySelectorAll('input[name="concern"]').forEach(cb => cb.checked = false);
+            document.querySelectorAll('input[name="ingredient"]').forEach(cb => cb.checked = false);
+
+            renderProducts();
+        }
+
+        clearAllFiltersBtn.addEventListener('click', resetAllFilters);
+
+        // Filter Checkbox Listeners
+        document.querySelectorAll('input[name="concern"]').forEach(input => {
+            input.addEventListener('change', () => {
+                activeFilters.concerns = Array.from(document.querySelectorAll('input[name="concern"]:checked')).map(cb => cb.value);
+                renderProducts();
+            });
+        });
+
+        document.querySelectorAll('input[name="ingredient"]').forEach(input => {
+            input.addEventListener('change', () => {
+                activeFilters.ingredients = Array.from(document.querySelectorAll('input[name="ingredient"]:checked')).map(cb => cb.value);
+                renderProducts();
+            });
+        });
+
+        sortDropdown.addEventListener('change', (e) => {
+            currentSort = e.target.value;
+            renderProducts();
+        });
+
+        // ==========================================================================
+        // QUICK VIEW MODAL LOGIC
+        // ==========================================================================
+        const quickViewOverlay = document.getElementById('quickViewOverlay');
+        const modalImg = document.getElementById('modalImg');
+        const modalFormula = document.getElementById('modalFormula');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalPrice = document.getElementById('modalPrice');
+        const modalOrigPrice = document.getElementById('modalOrigPrice');
+        const modalDiscount = document.getElementById('modalDiscount');
+        const modalDesc = document.getElementById('modalDesc');
+        const modalAddBtn = document.getElementById('modalAddBtn');
+        const modalDetailLink = document.getElementById('modalDetailLink');
+
+        let currentQuickViewProduct = null;
+
+        function openQuickView(prodId) {
+            const product = PRODUCTS.find(p => p.id === prodId);
+            if (!product) return;
+
+            currentQuickViewProduct = product;
+            modalImg.src = product.img;
+            modalFormula.textContent = product.formula;
+            modalTitle.textContent = product.name;
+            modalPrice.textContent = `₹${product.salePrice.toLocaleString('en-IN')}.00`;
+            modalOrigPrice.textContent = `₹${product.origPrice.toLocaleString('en-IN')}.00`;
+            if (modalDiscount) modalDiscount.style.display = 'none';
+            modalDesc.textContent = product.desc;
+            modalDetailLink.href = `product.html?id=${product.id}`;
+
+            modalAddBtn.onclick = () => {
+                addToBag(product.name, product.salePrice, product.img, product.formula);
+                closeQuickView();
+            };
+
+            quickViewOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeQuickView() {
+            quickViewOverlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // ==========================================================================
+        // MOBILE FILTER DRAWER
+        // ==========================================================================
+        const openMobileFilterBtn = document.getElementById('openMobileFilterBtn');
+        const filterSidebar = document.getElementById('filterSidebar');
+        const applyMobileFilterBtn = document.getElementById('applyMobileFilterBtn');
+
+        if (openMobileFilterBtn) {
+            openMobileFilterBtn.addEventListener('click', () => {
+                filterSidebar.classList.add('active');
+                applyMobileFilterBtn.style.display = 'block';
+                mobileOverlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+        }
+
+        if (applyMobileFilterBtn) {
+            applyMobileFilterBtn.addEventListener('click', () => {
+                filterSidebar.classList.remove('active');
+                mobileOverlay.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            });
+        }
+
+        // Mobile Nav Drawer Controls
+        const openMobileMenuBtn = document.getElementById('openMobileMenuBtn');
+        const mobileDrawer = document.getElementById('mobileDrawer');
+        const mobileOverlay = document.getElementById('mobileOverlay');
+
+        function openMobileMenu() {
+            if (mobileDrawer && mobileOverlay) {
+                mobileDrawer.classList.add('active');
+                mobileOverlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeMobileMenu() {
+            if (mobileDrawer) mobileDrawer.classList.remove('active');
+            if (filterSidebar) filterSidebar.classList.remove('active');
+            if (mobileOverlay) mobileOverlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        if (openMobileMenuBtn) {
+            openMobileMenuBtn.addEventListener('click', openMobileMenu);
+        }
+
+        // Close on ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeMobileMenu();
+                closeBag();
+                closeQuickView();
+            }
+        });
+
+        // ==========================================================================
+        // CART LOGIC & LOCALSTORAGE SYNC
+        // ==========================================================================
+        function getCart() {
+            try {
+                const stored = localStorage.getItem('orelli_bag') || localStorage.getItem('orelli_paris_bag');
+                if (stored) return JSON.parse(stored);
+            } catch (err) {}
+            return [
+                { name: "24K Gold Radiance Elixir 15-IN-1", formula: "Formula N° 01 • Advanced Treatment (50 ml)", price: 1699, img: "assets/prod-gold-elixir.png" }
+            ];
+        }
+
+        function saveCart(cart) {
+            try {
+                localStorage.setItem('orelli_bag', JSON.stringify(cart));
+                localStorage.setItem('orelli_paris_bag', JSON.stringify(cart));
+            } catch (err) {}
+        }
+
+        let bag = getCart();
+
+        const openBagBtn = document.getElementById('openBagBtn');
+        const bagDrawer = document.getElementById('bagDrawer');
+        const bagOverlay = document.getElementById('bagOverlay');
+        const bagItemsContainer = document.getElementById('bagItemsContainer');
+        const bagBadgeCount = document.getElementById('bagBadgeCount');
+        const bagCounterTitle = document.getElementById('bagCounterTitle');
+        const subtotalVal = document.getElementById('subtotalVal');
+        const toastBox = document.getElementById('toastBox');
+        const toastText = document.getElementById('toastText');
+
+        function openBag() {
+            bagDrawer.classList.add('active');
+            bagOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeBag() {
+            bagDrawer.classList.remove('active');
+            bagOverlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        if (openBagBtn) openBagBtn.addEventListener('click', openBag);
+
+        function addToBag(name, price, img, formula = "Prestige French Formulation") {
+            bag.push({ name, formula, price, img });
+            saveCart(bag);
+            renderBag();
+            openBag();
+            triggerToast(`${name} added to your bag.`);
+        }
+
+        function removeFromBag(index) {
+            bag.splice(index, 1);
+            saveCart(bag);
+            renderBag();
+        }
+
+        function renderBag() {
+            bagBadgeCount.textContent = bag.length;
+            bagCounterTitle.textContent = bag.length;
+            bagItemsContainer.innerHTML = '';
+            
+            let total = 0;
+
+            if (bag.length === 0) {
+                bagItemsContainer.innerHTML = `
+                    <div style="text-align: center; padding: 3rem 1rem; color: #8E8A83;">
+                        <i class="ph ph-handbag body-icon" style="font-size: 3rem; margin-bottom: 1rem; display: block; opacity: 0.6;"></i>
+                        <p style="font-family: var(--font-serif); font-size: 1.3rem; margin-bottom: 0.5rem; color: var(--color-navy);">Your Shopping Bag is Empty</p>
+                        <p style="font-size: 0.85rem;">Discover our curated Parisian treatments.</p>
+                    </div>
+                `;
+            } else {
+                bag.forEach((item, index) => {
+                    total += item.price;
+                    const itemElement = document.createElement('div');
+                    itemElement.className = 'drawer-item';
+                    itemElement.innerHTML = `
+                        <img src="${item.img}" alt="${item.name}" class="drawer-item-img">
+                        <div class="drawer-item-details">
+                            <h4 class="drawer-item-title">${item.name}</h4>
+                            <p class="drawer-item-formula">${item.formula}</p>
+                            <span class="drawer-item-price">₹${item.price.toLocaleString('en-IN')}.00</span>
+                        </div>
+                        <button onclick="removeFromBag(${index})" style="color: var(--color-navy); font-size: 1.2rem; cursor: pointer; padding: 0.2rem;" aria-label="Remove item">
+                            <i class="ph ph-trash"></i>
+                        </button>
+                    `;
+                    bagItemsContainer.appendChild(itemElement);
+                });
+            }
+
+            subtotalVal.textContent = `₹${total.toLocaleString('en-IN')}.00`;
+        }
+
+        function proceedCheckout() {
+            if (bag.length === 0) {
+                triggerToast("Your shopping bag is currently empty.");
+                return;
+            }
+            triggerToast("Redirecting to secure luxury checkout...");
+            try {
+                localStorage.setItem('orelli_bag', JSON.stringify(bag));
+                localStorage.setItem('orelli_paris_bag', JSON.stringify(bag));
+            } catch (err) {}
+            setTimeout(() => {
+                window.location.href = 'checkout.html';
+            }, 600);
+        }
+
+        function triggerToast(message) {
+            toastText.textContent = message;
+            toastBox.classList.add('show');
+            setTimeout(() => {
+                toastBox.classList.remove('show');
+            }, 3200);
+        }
+
+        // ==========================================================================
+        // PHASE 3: LE REGISTRE DES TERROIRS DE GRASSE (TRACEABILITY LEDGER)
+        // ==========================================================================
+        const TERROIR_LEDGER = {
+            "gold": {
+                num: "01",
+                name: "24K Colloidal Gold Flakes",
+                inci: "Aurum • French Metallurgical Craft",
+                origin: "Saint-Eloy-les-Mines & Parisian Laboratory Assay",
+                coords: "46.1601° N, 2.8336° E • Auvergne Region",
+                harvestGesture: "Ultra-pure 24-karat bio-assimilable gold leaves processed via sub-micron electro-suspension.",
+                extraction: "Non-thermal acoustic micro-milling producing 50-nanometer conductive ions that integrate into skin bio-currents.",
+                synergy: "Stimulates micro-circulation and enhances trans-epidermal absorption of companion peptides by 3.8x.",
+                packaging: "Shielded in French midnight-navy lacquered mineral glass with 100% UV-opacity to prevent photo-oxidation."
+            },
+            "symwhite": {
+                num: "02",
+                name: "SymWhite 377",
+                inci: "Phenylethyl Resorcinol • Pinus Sylvestris Origin",
+                origin: "Vosges Mountain Pine Forests & Grasse Biosearch",
+                coords: "48.0433° N, 6.9482° E • Vosges Mountain Region (Altitude 950m)",
+                harvestGesture: "Extracted from the bark of wild Scots Pine, hand-curated during the peak autumnal resin flow.",
+                extraction: "Supercritical fluidic green extraction at 35°C with zero chemical solvents, isolating pure nature-identical phenylethyl resorcinol.",
+                synergy: "Proven 22x more potent than Kojic Acid in tyrosinase interception, visibly reducing hyperpigmentation without barrier stripping.",
+                packaging: "Stored in airtight airless apothecary pump bottles preventing air contact and maintaining 100% active stability."
+            },
+            "pdrn": {
+                num: "03",
+                name: "Salmon PDRN (Cellular DNA)",
+                inci: "Polydeoxyribonucleotide • Atlantic Bio-Marine",
+                origin: "Saint-Jean-de-Luz & Brittany Bio-Marine Reserves",
+                coords: "43.3883° N, 1.6627° W • Golfe de Gascogne",
+                harvestGesture: "Responsibly harvested wild Atlantic salmon reproductive bio-cells gathered under strict oceanic protection charters.",
+                extraction: "High-vacuum enzymatic purification yielding 98.7% biocompatible DNA polymer chains that mirror human dermal sequencing.",
+                synergy: "Accelerates structural tissue regeneration, repairs compromised lipid barriers, and triggers long-term collagen synthesis.",
+                packaging: "Preserved in multi-layered vacuum barrier ampoules ensuring maximum enzymatic vitality."
+            },
+            "collagen": {
+                num: "04",
+                name: "Hydrolyzed Bio-Collagen Marine Peptides",
+                inci: "Low-Molecular Marine Collagen (300 Da)",
+                origin: "Finistere Dermal Science Institute, Brittany",
+                coords: "48.2020° N, 4.0744° W • Brittany Coastal Region",
+                harvestGesture: "Derived from wild-caught cold-water North Atlantic deep sea flora and sustainable coastal fish.",
+                extraction: "Dual bio-enzymatic cleavage reducing molecular weight to 300 Daltons for trans-epidermal penetration without injection.",
+                synergy: "Replenishes depleted extracellular matrix, restores dermal tensile elasticity, and maintains 72-hour moisture bounce.",
+                packaging: "Encased in 100% recyclable mineral glass designed for infinite refills and zero plastic waste."
+            },
+            "retinol": {
+                num: "05",
+                name: "Encapsulated Pure Retinol",
+                inci: "Retinolum Purum in Lipid Bilayer",
+                origin: "Bordeaux Phytochemistry Labs & Aquitaine",
+                coords: "44.8378° N, 0.5792° W • Gironde Bio-Valley",
+                harvestGesture: "Synthesized under inert argon atmosphere to ensure zero degradation before molecular encapsulation.",
+                extraction: "Encapsulated within multi-lamellar lipid vesicles derived from French sunflower ceramides and Bakuchiol.",
+                synergy: "Slow-release nocturnal penetration gently turns over epidermal cells with zero flaking, redness, or barrier compromise.",
+                packaging: "Filled under nitrogen blanket in opaque midnight glass with dual silicon hermetic seal."
+            },
+            "vitc": {
+                num: "06",
+                name: "Vitamin C + Niacinamide (5%)",
+                inci: "3-O-Ethyl Ascorbic & Citrus Aurantium Hydrosol",
+                origin: "Vallauris Orange Orchards, Alpes-Maritimes",
+                coords: "43.5804° N, 7.0533° E • French Riviera Region",
+                harvestGesture: "Hand-harvested bitter orange blossoms and Mediterranean citrus rinds gathered at sunrise.",
+                extraction: "Traditional copper-alembic steam distillation yielding pure floral water combined with stabilized non-oxidizing 3-O-Ethyl Ascorbic Acid.",
+                synergy: "Blocks environmental oxidants, stimulates pro-collagen, and strengthens skin micro-capillary resistance.",
+                packaging: "Dispensed in UV-shielding heavy glass droppers preserving full vitamin potency throughout the 24-month lifespan."
+            }
+        };
+
+        let currentTerroirActive = 'gold';
+
+        // Initialize page
+        renderProducts();
+        renderBag();
+    </script>
+</body>
+</html>

@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Maison ORELLI PARIS | French Cellular Science &amp; Heritage</title>
+  
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Phosphor Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+  <style>
+    :root {
+      --color-navy: #000731;
+      --color-navy-dark: #00041d;
+      --bg-alabaster: #FAF8F5;
+      --bg-surface: #FFFFFF;
+      --bg-stone: #F3EFEA;
+      --bg-accent-soft: #EAE3D9;
+      
+      --text-noir: #1A1815;
+      --text-subtle: #57534E;
+      --text-muted: #8E8A83;
+      --text-light: #FFFFFF;
+      
+      --accent-gold: #B8976C;
+      --accent-gold-hover: #9E7D53;
+      --flag-blue: #000091;
+      --flag-white: #FFFFFF;
+      --flag-red: #E1000F;
+      
+      --border-light: rgba(26, 24, 21, 0.08);
+      --border-refined: rgba(26, 24, 21, 0.14);
+      
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --ease-luxury: cubic-bezier(0.16, 1, 0.3, 1);
+      --max: 1240px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-alabaster);
+      color: var(--text-noir);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: all 0.3s var(--ease-luxury);
+    }
+
+    /* Announcement */
+    .announcement {
+      background-color: var(--color-navy-dark);
+      color: var(--accent-gold);
+      text-align: center;
+      padding: 8px 16px;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-weight: 500;
+      border-bottom: 1px solid rgba(184, 151, 108, 0.2);
+    }
+
+    /* Header */
+    .site-header {
+      background-color: var(--color-navy);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .header-inner {
+      max-width: 1360px;
+      margin: auto;
+      padding: 0 2rem;
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+    }
+    .nav {
+      display: flex;
+      gap: 1.4rem;
+      align-items: center;
+    }
+    .nav a {
+      color: #CBD5E1;
+      font-size: 0.76rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+    .nav a:hover,
+    .nav a.active {
+      color: #FFFFFF;
+    }
+    .brand-logo-link {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .site-logo {
+      height: 48px;
+      width: auto;
+      max-width: 175px;
+      object-fit: contain;
+      display: block;
+      filter: none;
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .action-icon-btn {
+      background: none;
+      border: 0;
+      color: #CBD5E1;
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      position: relative;
+      transition: color 0.2s;
+    }
+    .action-icon-btn:hover {
+      color: #FFFFFF;
+    }
+
+    /* Hero Section */
+    .about-hero {
+      position: relative;
+      background: linear-gradient(180deg, #00041d 0%, #000731 100%);
+      color: #FFFFFF;
+      padding: 6.5rem 2rem 5.5rem;
+      text-align: center;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(184, 151, 108, 0.25);
+    }
+    .about-hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 30%, rgba(184, 151, 108, 0.18) 0%, rgba(0, 7, 49, 0) 70%);
+      pointer-events: none;
+    }
+    .hero-content {
+      max-width: 860px;
+      margin: auto;
+      position: relative;
+      z-index: 2;
+    }
+    .eyebrow {
+      font-size: 0.74rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+      display: inline-block;
+    }
+    .about-hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.5rem, 5vw, 4.2rem);
+      font-weight: 300;
+      line-height: 1.15;
+      letter-spacing: 0.02em;
+      margin-bottom: 1.6rem;
+    }
+    .about-hero h1 em {
+      font-style: italic;
+      color: var(--accent-gold);
+    }
+    .hero-lead {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: #CBD5E1;
+      max-width: 720px;
+      margin: 0 auto;
+      font-weight: 300;
+    }
+
+    /* Section Wrapper */
+    .section-wrap {
+      max-width: var(--max);
+      margin: auto;
+      padding: 5.5rem 1.5rem;
+    }
+
+    /* Story Split 1: Grasse Harvest */
+    .story-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4.5rem;
+      align-items: center;
+      margin-bottom: 6rem;
+    }
+    .story-split.reverse {
+      grid-template-columns: 1fr 1fr;
+    }
+    .story-split.reverse .story-img-col {
+      order: 2;
+    }
+    .story-split.reverse .story-text-col {
+      order: 1;
+    }
+    .story-img-box {
+      position: relative;
+      border-radius: 3px;
+      overflow: hidden;
+      box-shadow: 0 16px 45px rgba(0, 7, 49, 0.08);
+      border: 1px solid var(--border-light);
+    }
+    .story-img-box img {
+      width: 100%;
+      height: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s var(--ease-luxury);
+    }
+    .story-img-box:hover img {
+      transform: scale(1.04);
+    }
+    .story-img-badge {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      background: rgba(0, 7, 49, 0.85);
+      backdrop-filter: blur(8px);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #FAF8F5;
+      border: 1px solid rgba(184, 151, 108, 0.4);
+    }
+    .story-text-col h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      font-weight: 400;
+      line-height: 1.2;
+      color: var(--color-navy);
+      margin-bottom: 1.4rem;
+    }
+    .story-text-col h2 em {
+      font-style: italic;
+      color: var(--accent-gold);
+    }
+    .story-text-col p {
+      font-size: 0.96rem;
+      line-height: 1.85;
+      color: var(--text-subtle);
+      margin-bottom: 1.4rem;
+      font-weight: 300;
+    }
+
+    /* Pillars of Maison ORELLI */
+    .pillars-section {
+      background: var(--bg-stone);
+      padding: 6rem 1.5rem;
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+    }
+    .pillars-container {
+      max-width: var(--max);
+      margin: auto;
+    }
+    .section-header-center {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 4rem;
+    }
+    .section-header-center h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.2rem, 3.8vw, 3rem);
+      font-weight: 400;
+      color: var(--color-navy);
+      margin-bottom: 1rem;
+    }
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+    }
+    .pillar-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: 3px;
+      padding: 2.2rem 1.8rem;
+      transition: all 0.35s var(--ease-luxury);
+    }
+    .pillar-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent-gold);
+      box-shadow: 0 16px 35px rgba(0, 7, 49, 0.06);
+    }
+    .pillar-num {
+      font-family: var(--font-serif);
+      font-size: 2.4rem;
+      font-weight: 300;
+      color: var(--accent-gold);
+      line-height: 1;
+      margin-bottom: 1.2rem;
+    }
+    .pillar-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 500;
+      color: var(--color-navy);
+      margin-bottom: 0.8rem;
+    }
+    .pillar-card p {
+      font-size: 0.86rem;
+      line-height: 1.7;
+      color: var(--text-subtle);
+      font-weight: 300;
+    }
+
+    /* Manifesto Quote */
+    .manifesto-box {
+      max-width: 900px;
+      margin: 6rem auto;
+      text-align: center;
+      padding: 4rem 2rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-refined);
+      border-radius: 4px;
+      box-shadow: 0 10px 40px rgba(0, 7, 49, 0.04);
+      position: relative;
+    }
+    .quote-icon {
+      font-size: 2.8rem;
+      color: var(--accent-gold);
+      margin-bottom: 1.5rem;
+      opacity: 0.6;
+    }
+    .manifesto-quote {
+      font-family: var(--font-serif);
+      font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+      font-weight: 400;
+      font-style: italic;
+      line-height: 1.5;
+      color: var(--color-navy);
+      margin-bottom: 2rem;
+    }
+    .manifesto-signature {
+      font-size: 0.8rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      font-weight: 600;
+    }
+    .manifesto-title {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    /* Bottom CTA */
+    .about-cta {
+      background: linear-gradient(135deg, #00041d 0%, #000731 100%);
+      color: #FFFFFF;
+      padding: 5rem 2rem;
+      text-align: center;
+      border-top: 1px solid rgba(184, 151, 108, 0.2);
+    }
+    .about-cta h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      font-weight: 400;
+      margin-bottom: 1rem;
+    }
+    .about-cta p {
+      font-size: 0.95rem;
+      color: #CBD5E1;
+      max-width: 540px;
+      margin: 0 auto 2.2rem;
+      font-weight: 300;
+    }
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background-color: var(--accent-gold);
+      color: #000731;
+      padding: 15px 36px;
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-weight: 700;
+      border-radius: 2px;
+      transition: all 0.3s var(--ease-luxury);
+    }
+    .btn-gold:hover {
+      background-color: #FFFFFF;
+      color: #000731;
+      transform: translateY(-2px);
+    }
+
+    /* Unified Footer */
+    footer {
+      background-color: var(--color-navy);
+      color: #FFFFFF;
+      padding: 5rem 2rem 2.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: var(--font-sans);
+    }
+    .footer-main {
+      max-width: 1360px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 4rem;
+    }
+    .footer-brand {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+    }
+    .footer-brand .brand-logo-link,
+    .footer-brand-logo,
+    a.footer-brand-logo {
+      position: static !important;
+      transform: none !important;
+      left: auto !important;
+      top: auto !important;
+      right: auto !important;
+      bottom: auto !important;
+      display: inline-block !important;
+      margin: 0 0 1.4rem 0 !important;
+      padding: 0 !important;
+      text-align: left !important;
+      align-self: flex-start !important;
+    }
+    .footer-logo {
+      height: 48px;
+      width: auto;
+      max-width: 175px;
+      object-fit: contain;
+      display: block !important;
+      margin: 0 0 1.4rem 0 !important;
+      margin-left: 0 !important;
+      margin-right: auto !important;
+      padding: 0 !important;
+      filter: none !important;
+      transform: none !important;
+      align-self: flex-start !important;
+    }
+    .footer-brand p {
+      max-width: 330px;
+      color: #94A3B8;
+      font-size: 0.86rem;
+      line-height: 1.75;
+      margin-bottom: 0.5rem;
+      font-weight: 300;
+    }
+    .footer-address {
+      margin-top: 1.2rem;
+      font-size: 0.84rem;
+      line-height: 1.65;
+      color: #94A3B8;
+    }
+    .footer-address p {
+      margin: 0 0 0.4rem;
+      color: #94A3B8;
+      font-size: 0.84rem;
+      line-height: 1.65;
+      font-weight: 300;
+    }
+    .footer-email {
+      display: inline-block;
+      color: var(--accent-gold);
+      text-decoration: none;
+      font-size: 0.84rem;
+      letter-spacing: 0.03em;
+      transition: color 0.2s ease;
+    }
+    .footer-email:hover {
+      color: #FFFFFF;
+      text-decoration: underline;
+    }
+    .footer-col h4 {
+      font-size: 0.76rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin: 4px 0 1.4rem;
+      color: var(--accent-gold);
+    }
+    .footer-col a {
+      display: block;
+      color: #CBD5E1;
+      font-size: 0.85rem;
+      margin: 12px 0;
+      transition: all 0.3s var(--ease-luxury);
+    }
+    .footer-col a:hover {
+      color: #FFFFFF;
+      padding-left: 4px;
+    }
+    .social-instagram-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: #FFFFFF;
+      font-size: 0.84rem;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      padding: 8px 16px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 4px;
+      margin-top: 4px;
+      transition: all 0.3s var(--ease-luxury);
+    }
+    .social-instagram-link i {
+      font-size: 1.25rem;
+      color: var(--accent-gold);
+    }
+    .social-instagram-link:hover {
+      background: rgba(184, 151, 108, 0.15);
+      border-color: var(--accent-gold);
+      color: #FFFFFF;
+      transform: translateY(-2px);
+    }
+    .footer-bottom {
+      max-width: 1360px;
+      margin: auto;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      justify-content: space-between;
+      color: #64748B;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 990px) {
+      .story-split,
+      .story-split.reverse {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+      .story-split.reverse .story-img-col {
+        order: 1;
+      }
+      .story-split.reverse .story-text-col {
+        order: 2;
+      }
+      .pillars-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .footer-main {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .pillars-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Announcement Bar -->
+  <div class="announcement">
+    Maison ORELLI PARIS &middot; Haute Parfumerie &amp; Cellular Skincare &middot; Rue de la Paix
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <nav class="nav">
+        <a href="shop.html">Shop</a>
+        <a href="shop.html?concern=all">Concerns</a>
+        <a href="ingredients.html">Ingredients</a>
+        <a href="rituals.html">Rituals</a>
+        <a href="about.html" class="active">About us</a>
+      </nav>
+      <a class="brand-logo-link" href="index.html" aria-label="ORELLI PARIS home">
+        <img class="site-logo" src="assets/orelli-paris-logo.png" alt="ORELLI PARIS">
+      </a>
+      <div class="nav-actions">
+        <a href="shop.html" class="action-icon-btn" aria-label="Explore Shop">
+          <i class="ph ph-magnifying-glass"></i>
+        </a>
+        <a href="shop.html" class="action-icon-btn" aria-label="Shopping Bag">
+          <i class="ph ph-handbag"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="about-hero">
+      <div class="hero-content">
+        <div class="eyebrow">La Maison ORELLI PARIS &middot; Fondée Rue de la Paix</div>
+        <h1>The Art of <em>Cellular Science</em> &amp; French Heritage</h1>
+        <p class="hero-lead">
+          Conceived at the crossroads of botanical savoir-faire in Grasse and cutting-edge dermatological molecular synthesis in Paris, ORELLI PARIS formulates restorative longevity for human skin.
+        </p>
+      </div>
+    </section>
+
+    <!-- Narrative Section -->
+    <div class="section-wrap">
+      <!-- Split 1: Grasse Harvest -->
+      <div class="story-split">
+        <div class="story-img-col">
+          <div class="story-img-box">
+            <img src="assets/story-grasse-harvest.jpg" alt="Botanical Harvest in Grasse, France">
+            <div class="story-img-badge"><i class="ph ph-flower-lotus"></i> Grasse Terroir &middot; 06130 France</div>
+          </div>
+        </div>
+        <div class="story-text-col">
+          <div class="eyebrow">Botanical Provenance</div>
+          <h2>Harvested at the exact <em>hour of dawn</em>.</h2>
+          <p>
+            In the fertile microclimate of Grasse, our botanical extracts—including Centifolia roses, Mediterranean botanicals, and maritime flora—are hand-harvested exclusively at sunrise, before evaporating solar heat diminishes their volatile enzymatic potential.
+          </p>
+          <p>
+            Unlike mass-commercial skincare that relies on synthetic filler bases and aggressive drying alcohols, each ORELLI formulation is rooted in living botanical bio-chemistry, calibrated to restore epidermal equilibrium.
+          </p>
+        </div>
+      </div>
+
+      <!-- Split 2: Cellular Science Pipette -->
+      <div class="story-split reverse">
+        <div class="story-img-col">
+          <div class="story-img-box">
+            <img src="assets/story-science-pipette.jpg" alt="Pharmaceutical Laboratory Pipette Formulation">
+            <div class="story-img-badge"><i class="ph ph-flask"></i> Laboratory 75002 &middot; Paris</div>
+          </div>
+        </div>
+        <div class="story-text-col">
+          <div class="eyebrow">Cellular Rigor</div>
+          <h2>Biomimetic molecular <em>precision</em>.</h2>
+          <p>
+            Within our Paris research laboratory on Rue de la Paix, raw botanicals undergo sub-zero enzymatic stabilization. Here, active molecules—from bioactive 24K colloidal gold suspensions to SymWhite 377 and pharmaceutical-grade Salmon PDRN—are encased in biomimetic phospholipid envelopes.
+          </p>
+          <p>
+            These micro-carriers mimic human stratum corneum lipids, allowing active ingredients to penetrate the dermis smoothly rather than sitting superficially on the skin's surface.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- The 4 Pillars -->
+    <section class="pillars-section">
+      <div class="pillars-container">
+        <div class="section-header-center">
+          <div class="eyebrow">Formulation Standards</div>
+          <h2>The Four Pillars of ORELLI PARIS</h2>
+          <p style="color: var(--text-subtle); font-size: 0.95rem; font-weight: 300;">
+            Every batch crafted by our master formulators adheres strictly to European Union (EC) No 1223/2009 cosmetic regulations.
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <div class="pillar-card">
+            <div class="pillar-num">01</div>
+            <h3>Sub-Zero Extraction</h3>
+            <p>
+              Enzymes, peptides, and vitamins are extracted without heat processing to prevent thermal degradation and preserve 100% biological potency.
+            </p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-num">02</div>
+            <h3>Midnight Mineral Glass</h3>
+            <p>
+              Every elixir is housed in recyclable midnight navy mineral glass, shielding active bio-molecules from UV photo-oxidation.
+            </p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-num">03</div>
+            <h3>Non-Comedogenic Purity</h3>
+            <p>
+              Free of parabens, mineral oils, synthetic phthalates, sulfates, and heavy comedogenic waxes. Suitable for the most sensitive dermis.
+            </p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-num">04</div>
+            <h3>Dermatologically Verified</h3>
+            <p>
+              Rigorously evaluated under strict multi-ethnic clinical dermatologist supervision to guarantee zero erythema and profound cellular repair.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Atelier Manifesto Quote -->
+    <div class="manifesto-box">
+      <i class="ph ph-quotes quote-icon"></i>
+      <div class="manifesto-quote">
+        &ldquo;True skincare is neither decorative cosmetic masking nor harsh chemical stripping. It is the patient, respectful restoration of cellular vitality through the finest bio-actives nature and science can yield.&rdquo;
+      </div>
+      <div class="manifesto-signature">Dr. H&eacute;l&egrave;ne Laurent &middot; Directrice Scientifique</div>
+      <div class="manifesto-title">Maison ORELLI PARIS &middot; Rue de la Paix, 75002 Paris</div>
+    </div>
+
+    <!-- CTA -->
+    <section class="about-cta">
+      <h2>Experience the Parisian Formulations</h2>
+      <p>
+        Explore our curated collection of 6 high-potency cellular elixirs, crafted for radiant longevity.
+      </p>
+      <a href="shop.html" class="btn-gold">
+        Explore Boutique &nbsp;&rarr;
+      </a>
+    </section>
+  </main>
+
+  <!-- Unified Homepage-Identical Footer -->
+  <footer>
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a class="footer-brand-logo" href="index.html" aria-label="ORELLI PARIS home">
+          <img class="footer-logo" src="assets/orelli-paris-logo.png" alt="ORELLI PARIS">
+        </a>
+        <p>Thoughtfully crafted beauty essentials for the rituals that make a day your own.</p>
+        <div class="footer-address">
+          <p>Rue de la Paix<br>75002 Paris, France</p>
+          <a href="mailto:concierge@orelli-paris.com" class="footer-email">concierge@orelli-paris.com</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Discover</h4>
+        <a href="shop.html">Shop</a>
+        <a href="shop.html?concern=all">Concerns</a>
+        <a href="ingredients.html">Ingredients</a>
+        <a href="rituals.html">Rituals</a>
+        <a href="blogs.html">Blogs</a>
+        <a href="about.html">About us</a>
+      </div>
+      <div class="footer-col">
+        <h4>Assistance</h4>
+        <a href="contact.html">Contact us</a>
+        <a href="shipping-returns.html">Shipping &amp; returns</a>
+        <a href="faqs.html">FAQs</a>
+        <a href="faqs.html#care-guide">Care guide</a>
+      </div>
+      <div class="footer-col">
+        <h4>Follow us</h4>
+        <div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start;">
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-instagram-link" aria-label="Follow ORELLI PARIS on Instagram">
+            <i class="ph ph-instagram-logo"></i>
+            <span>Instagram</span>
+          </a>
+          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-instagram-link" aria-label="Follow ORELLI PARIS on Facebook">
+            <i class="ph ph-facebook-logo"></i>
+            <span>Facebook</span>
+          </a>
+          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-instagram-link" aria-label="Follow ORELLI PARIS on LinkedIn">
+            <i class="ph ph-linkedin-logo"></i>
+            <span>LinkedIn</span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 ORELLI PARIS. ALL RIGHTS RESERVED.</span>
+      <span>
+        <a href="privacy-policy.html" style="color: inherit;">PRIVACY</a> &middot; 
+        <a href="terms.html" style="color: inherit;">TERMS</a> &middot; 
+        INDIA / INR &#8377;
+      </span>
+    </div>
+  </footer>
+
+</body>
+</html>

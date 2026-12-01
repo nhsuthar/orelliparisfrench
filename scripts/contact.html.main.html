@@ -1,0 +1,121 @@
+
+
+  <main>
+    <!-- Contact Hero -->
+    <section class="contact-hero">
+      <div class="hero-inner">
+        <div class="eyebrow">Service &agrave; la Client&egrave;le &middot; Paris</div>
+        <h1>Contact the <em>Maison Concierge</em></h1>
+        <p class="hero-sub">
+          Whether you seek a bespoke skincare diagnosis, assistance with your formulation shipment, or boutique inquiries, our Paris team is at your dedicated service.
+        </p>
+      </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="contact-wrap">
+      <!-- Left Column: Form -->
+      <div class="contact-form-card">
+        <h2 class="form-heading">Transmettre Votre Demande</h2>
+        <p class="form-sub">Please complete the dossier below. A dedicated concierge will reply within 12 business hours.</p>
+
+        <form id="conciergeForm" onsubmit="handleInquirySubmit(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">Honorific</label>
+              <select class="form-select" id="honorific">
+                <option value="Madame">Madame</option>
+                <option value="Monsieur">Monsieur</option>
+                <option value="Mx.">Mx.</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Full Name *</label>
+              <input type="text" class="form-input" id="clientName" placeholder="e.g. Camille Laurent" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email Address *</label>
+              <input type="email" class="form-input" id="clientEmail" placeholder="e.g. camille@domain.com" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Order Reference (Optional)</label>
+              <input type="text" class="form-input" id="orderRef" placeholder="e.g. OP-89241">
+            </div>
+            <div class="form-group full">
+              <label class="form-label">Nature of Inquiry</label>
+              <select class="form-select" id="inquiryType">
+                <option value="Skincare Consultation">Personalized Skincare Diagnostic &amp; Ritual Guidance</option>
+                <option value="Order Tracking">Order Dispatch &amp; Courier Tracking</option>
+                <option value="Packaging & Replacement">Packaging, Returns &amp; Replacements</option>
+                <option value="Wholesale & Press">Press, Partnerships &amp; Haute Spas</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label class="form-label">Your Message *</label>
+              <textarea class="form-textarea" id="clientMessage" placeholder="Describe your skin concern or assistance requested..." required></textarea>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-submit-inquiry" id="submitBtn">
+            <i class="ph ph-paper-plane-tilt"></i> Send Inquiry to Paris Concierge
+          </button>
+        </form>
+      </div>
+
+      <!-- Right Column: Channels & Details -->
+      <div class="concierge-channels">
+        <!-- Atelier Location -->
+        <div class="channel-box">
+          <div class="channel-header">
+            <div class="channel-icon"><i class="ph ph-map-pin"></i></div>
+            <h3 class="channel-title">Parisian Flagship &amp; Atelier</h3>
+          </div>
+          <div class="channel-details">
+            <p>
+              <strong>Maison ORELLI PARIS</strong><br>
+              Rue de la Paix<br>
+              75002 Paris, France
+            </p>
+            <p style="margin-top: 0.8rem;">
+              <strong>Atelier Hours:</strong><br>
+              Monday &ndash; Saturday: 09:00 &ndash; 19:00 CET<br>
+              Sunday: Private Appointments Only
+            </p>
+          </div>
+        </div>
+
+        <!-- Electronic Inquiries -->
+        <div class="channel-box">
+          <div class="channel-header">
+            <div class="channel-icon"><i class="ph ph-envelope-simple"></i></div>
+            <h3 class="channel-title">Electronic Correspondence</h3>
+          </div>
+          <div class="channel-details">
+            <p>Direct your inquiries to our client relations division:</p>
+            <a href="mailto:concierge@orelli-paris.com" class="channel-link">
+              concierge@orelli-paris.com &nbsp;&rarr;
+            </a>
+          </div>
+        </div>
+
+        <!-- Private WhatsApp Concierge -->
+        <div class="vip-card">
+          <h4>Instant Concierge via WhatsApp</h4>
+          <p>
+            Need quick consultation on product compatibility, pregnancy suitability, or order changes? Message our senior ritual advisor.
+          </p>
+          <a href="https://wa.me/33142680000" target="_blank" rel="noopener noreferrer" class="whatsapp-btn">
+            <i class="ph ph-whatsapp-logo" style="font-size: 1.25rem;"></i> Direct WhatsApp Chat
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast-msg" id="toastMsg">
+    <i class="ph ph-check-circle" style="color: var(--accent-gold); font-size: 1.4rem;"></i>
+    <span>Merci. Your inquiry has been dispatched to our Paris Concierge. Expect a reply within 12 hours.</span>
+  </div>
+
+  <!-- Unified Homepage-Identical Footer -->
+  

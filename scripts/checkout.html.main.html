@@ -1,0 +1,207 @@
+<body>
+
+  <!-- Checkout Minimal Header -->
+  <header class="checkout-header">
+    <div class="checkout-header-inner">
+      <a href="shop.html" class="back-to-store">
+        <i class="ph ph-arrow-left"></i> Return to Boutique
+      </a>
+      <a href="index.html" class="checkout-logo-wrap" aria-label="ORELLI PARIS home">
+        <img src="assets/orelli-paris-logo.png" alt="ORELLI PARIS" class="checkout-logo">
+      </a>
+      <div class="ssl-badge">
+        <i class="ph ph-shield-check"></i>
+        <span>256-Bit SSL Encrypted</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="checkout-wrapper">
+    <!-- LEFT: Checkout Information & Forms -->
+    <div class="checkout-form-col">
+      
+      <!-- Section 1: Customer Contact -->
+      <section class="checkout-section">
+        <div class="section-title">
+          <span>Client Details</span>
+          <span class="section-step">Step 1 of 3</span>
+        </div>
+        
+        <div class="express-badge">
+          <button type="button" class="express-btn" onclick="quickSelectPay('UPI')"><i class="ph ph-lightning"></i> UPI Instant</button>
+          <button type="button" class="express-btn" onclick="quickSelectPay('Card')"><i class="ph ph-credit-card"></i> Card</button>
+          <button type="button" class="express-btn" onclick="quickSelectPay('COD')"><i class="ph ph-hand-coins"></i> Cash on Delivery</button>
+        </div>
+        <div class="divider-text">OR ENTER DELIVERY DETAILS</div>
+
+        <div class="form-group">
+          <label for="clientEmail">Email Address for Confirmation &amp; Tracking</label>
+          <input type="email" id="clientEmail" class="form-control" placeholder="e.g. camille.valmont@paris.com" required value="client@orelli-paris.com">
+        </div>
+        <div class="form-group">
+          <label for="clientPhone">Contact Number (For courier dispatch updates)</label>
+          <input type="tel" id="clientPhone" class="form-control" placeholder="+91 98765 43210" required value="+91 98765 43210">
+        </div>
+      </section>
+
+      <!-- Section 2: Delivery Address -->
+      <section class="checkout-section">
+        <div class="section-title">
+          <span>Delivery Address</span>
+          <span class="section-step">Step 2 of 3</span>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="firstName">First Name</label>
+            <input type="text" id="firstName" class="form-control" placeholder="Camille" required value="Camille">
+          </div>
+          <div class="form-group">
+            <label for="lastName">Last Name</label>
+            <input type="text" id="lastName" class="form-control" placeholder="Valmont" required value="Valmont">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="address1">Street Address / Apartment / Suite</label>
+          <input type="text" id="address1" class="form-control" placeholder="Apartment 4B, Heritage Avenue" required value="Penthouse 4B, Royal Palm Enclave">
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="city">City</label>
+            <input type="text" id="city" class="form-control" placeholder="Mumbai" required value="Mumbai">
+          </div>
+          <div class="form-group">
+            <label for="state">State / Region</label>
+            <input type="text" id="state" class="form-control" placeholder="Maharashtra" required value="Maharashtra">
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="pincode">Postal PIN Code</label>
+            <input type="text" id="pincode" class="form-control" placeholder="400050" required value="400050">
+          </div>
+          <div class="form-group">
+            <label for="country">Country</label>
+            <input type="text" id="country" class="form-control" value="India" readonly>
+          </div>
+        </div>
+
+        <div style="margin-top: 10px;">
+          <label style="font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; color: var(--text-subtle); display: block; margin-bottom: 8px;">Shipping Method</label>
+          <div class="shipping-method-box">
+            <div class="shipping-details">
+              <strong>Complimentary French White-Glove Courier</strong>
+              <span>Insulated climate-controlled transit • 2–3 Business Days</span>
+            </div>
+            <span class="shipping-price">FREE</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Payment Method -->
+      <section class="checkout-section">
+        <div class="section-title">
+          <span>Payment Selection</span>
+          <span class="section-step">Step 3 of 3</span>
+        </div>
+
+        <div class="payment-options-list">
+          <label class="payment-option-card selected" id="cardUPI">
+            <div class="payment-option-label">
+              <input type="radio" name="paymentMethod" value="UPI" checked onchange="updatePayOption(this)">
+              <span>UPI / QR Code (Google Pay, PhonePe, Paytm, BHIM)</span>
+            </div>
+            <div class="payment-icons"><i class="ph ph-qr-code"></i></div>
+          </label>
+
+          <label class="payment-option-card" id="cardCard">
+            <div class="payment-option-label">
+              <input type="radio" name="paymentMethod" value="Card" onchange="updatePayOption(this)">
+              <span>Credit or Debit Card (Visa, MasterCard, Amex, RuPay)</span>
+            </div>
+            <div class="payment-icons"><i class="ph ph-credit-card"></i></div>
+          </label>
+
+          <label class="payment-option-card" id="cardCOD">
+            <div class="payment-option-label">
+              <input type="radio" name="paymentMethod" value="COD" onchange="updatePayOption(this)">
+              <span>Cash on Delivery (Pay upon arrival)</span>
+            </div>
+            <div class="payment-icons"><i class="ph ph-hand-coins"></i></div>
+          </label>
+        </div>
+
+        <button type="button" class="btn-submit-order" id="submitOrderBtn" onclick="processOrder()">
+          <i class="ph ph-lock-key"></i> Authorize &amp; Place Luxury Order
+        </button>
+      </section>
+
+    </div>
+
+    <!-- RIGHT: Sticky Order Summary -->
+    <aside class="summary-card">
+      <h3 class="summary-title">Boutique Order Summary</h3>
+      
+      <!-- Cart Items Container -->
+      <div class="order-items-list" id="orderItemsContainer">
+        <!-- Dynamically injected from localStorage -->
+      </div>
+
+      <!-- Promo Code Input -->
+      <div class="coupon-wrap">
+        <input type="text" id="couponCode" class="coupon-input" placeholder="Promo / Privilege Code (Try: PARIS10)">
+        <button type="button" class="btn-apply-coupon" onclick="applyCoupon()">Apply</button>
+      </div>
+      <div id="couponMessage" style="font-size: 0.76rem; margin-top: -14px; margin-bottom: 14px; display: none;"></div>
+
+      <!-- Cost Breakdown -->
+      <div class="cost-row">
+        <span>Formulations Subtotal</span>
+        <span id="subtotalPrice">₹1,699.00</span>
+      </div>
+      <div class="cost-row discount-row" id="discountRow" style="display: none;">
+        <span>Privilege Discount (PARIS10 • 10%)</span>
+        <span id="discountPrice">-₹169.90</span>
+      </div>
+      <div class="cost-row">
+        <span>Insulated Courier Transit</span>
+        <span style="color: #15803D; font-weight: 600;">Complimentary (FREE)</span>
+      </div>
+      <div class="cost-row">
+        <span>European Formulation GST / Import Duty</span>
+        <span>Included</span>
+      </div>
+
+      <div class="total-row">
+        <span class="total-label">Total Amount</span>
+        <span class="total-price" id="totalPrice">₹1,699.00</span>
+      </div>
+      <div class="tax-note">All duties and local GST included. No hidden fees.</div>
+
+      <!-- Guarantees Grid -->
+      <div class="guarantees-grid">
+        <div class="guarantee-item">
+          <i class="ph ph-shield-check"></i>
+          <span>100% Genuine French Formula</span>
+        </div>
+        <div class="guarantee-item">
+          <i class="ph ph-thermometer-cold"></i>
+          <span>Insulated Transit Box</span>
+        </div>
+        <div class="guarantee-item">
+          <i class="ph ph-clock-countdown"></i>
+          <span>24-Hour Dispatch</span>
+        </div>
+        <div class="guarantee-item">
+          <i class="ph ph-arrow-counter-clockwise"></i>
+          <span>14-Day Replacement Policy</span>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Unified Homepage-Identical Footer -->
+  

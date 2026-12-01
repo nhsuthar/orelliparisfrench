@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Maison Concierge | ORELLI PARIS</title>
+  
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Phosphor Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+  <style>
+    :root {
+      --color-navy: #000731;
+      --color-navy-dark: #00041d;
+      --bg-alabaster: #FAF8F5;
+      --bg-surface: #FFFFFF;
+      --bg-stone: #F3EFEA;
+      --bg-accent-soft: #EAE3D9;
+      
+      --text-noir: #1A1815;
+      --text-subtle: #57534E;
+      --text-muted: #8E8A83;
+      --text-light: #FFFFFF;
+      
+      --accent-gold: #B8976C;
+      --accent-gold-hover: #9E7D53;
+      --flag-blue: #000091;
+      --flag-white: #FFFFFF;
+      --flag-red: #E1000F;
+      
+      --border-light: rgba(26, 24, 21, 0.08);
+      --border-refined: rgba(26, 24, 21, 0.14);
+      
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --ease-luxury: cubic-bezier(0.16, 1, 0.3, 1);
+      --max: 1240px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-alabaster);
+      color: var(--text-noir);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: all 0.3s var(--ease-luxury);
+    }
+
+    /* Announcement */
+    .announcement {
+      background-color: var(--color-navy-dark);
+      color: var(--accent-gold);
+      text-align: center;
+      padding: 8px 16px;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-weight: 500;
+      border-bottom: 1px solid rgba(184, 151, 108, 0.2);
+    }
+
+    /* Header */
+    .site-header {
+      background-color: var(--color-navy);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .header-inner {
+      max-width: 1360px;
+      margin: auto;
+      padding: 0 2rem;
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+    }
+    .nav {
+      display: flex;
+      gap: 1.4rem;
+      align-items: center;
+    }
+    .nav a {
+      color: #CBD5E1;
+      font-size: 0.76rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+    .nav a:hover {
+      color: #FFFFFF;
+    }
+    .brand-logo-link {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .site-logo {
+      height: 48px;
+      width: auto;
+      max-width: 175px;
+      object-fit: contain;
+      display: block;
+      filter: none;
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .action-icon-btn {
+      background: none;
+      border: 0;
+      color: #CBD5E1;
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      position: relative;
+      transition: color 0.2s;
+    }
+    .action-icon-btn:hover {
+      color: #FFFFFF;
+    }
+
+    /* Hero */
+    .contact-hero {
+      background: linear-gradient(180deg, #00041d 0%, #000731 100%);
+      color: #FFFFFF;
+      padding: 5.5rem 2rem 4.5rem;
+      text-align: center;
+      border-bottom: 1px solid rgba(184, 151, 108, 0.25);
+    }
+    .hero-inner {
+      max-width: 820px;
+      margin: auto;
+    }
+    .eyebrow {
+      font-size: 0.74rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+      display: inline-block;
+    }
+    .contact-hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.4rem, 4.8vw, 3.8rem);
+      font-weight: 300;
+      line-height: 1.15;
+      margin-bottom: 1.2rem;
+    }
+    .contact-hero h1 em {
+      font-style: italic;
+      color: var(--accent-gold);
+    }
+    .hero-sub {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: #CBD5E1;
+      max-width: 650px;
+      margin: 0 auto;
+      font-weight: 300;
+    }
+
+    /* Main Container */
+    .contact-wrap {
+      max-width: var(--max);
+      margin: 4.5rem auto 6rem;
+      padding: 0 1.5rem;
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    /* Left: Contact Form Card */
+    .contact-form-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: 4px;
+      padding: 3rem 2.8rem;
+      box-shadow: 0 4px 25px rgba(0, 7, 49, 0.04);
+    }
+    .form-heading {
+      font-family: var(--font-serif);
+      font-size: 1.85rem;
+      font-weight: 500;
+      color: var(--color-navy);
+      margin-bottom: 0.4rem;
+    }
+    .form-sub {
+      font-size: 0.88rem;
+      color: var(--text-subtle);
+      margin-bottom: 2rem;
+      font-weight: 300;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+    .form-label {
+      font-size: 0.74rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--color-navy);
+    }
+    .form-input,
+    .form-select,
+    .form-textarea {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-refined);
+      border-radius: 2px;
+      padding: 12px 14px;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      color: var(--text-noir);
+      transition: all 0.25s;
+    }
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      outline: none;
+      border-color: var(--accent-gold);
+      box-shadow: 0 0 0 3px rgba(184, 151, 108, 0.15);
+    }
+    .form-textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+    .btn-submit-inquiry {
+      width: 100%;
+      background-color: var(--color-navy);
+      color: #FFFFFF;
+      border: 1px solid var(--color-navy);
+      padding: 15px;
+      font-size: 0.8rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-weight: 600;
+      border-radius: 2px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.3s var(--ease-luxury);
+      margin-top: 1rem;
+    }
+    .btn-submit-inquiry:hover {
+      background-color: var(--accent-gold);
+      border-color: var(--accent-gold);
+      color: #FFFFFF;
+    }
+
+    /* Right: Atelier Address & Concierge Channels */
+    .concierge-channels {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+    .channel-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: 4px;
+      padding: 2.2rem 2rem;
+      box-shadow: 0 4px 20px rgba(0, 7, 49, 0.03);
+    }
+    .channel-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 1.2rem;
+    }
+    .channel-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(184, 151, 108, 0.12);
+      border: 1px solid var(--accent-gold);
+      color: var(--accent-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+    .channel-title {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 500;
+      color: var(--color-navy);
+      margin: 0;
+    }
+    .channel-details {
+      font-size: 0.9rem;
+      color: var(--text-subtle);
+      line-height: 1.8;
+      font-weight: 300;
+    }
+    .channel-details strong {
+      color: var(--text-noir);
+      font-weight: 600;
+    }
+    .channel-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--accent-gold);
+      font-weight: 600;
+      font-size: 0.85rem;
+      margin-top: 0.6rem;
+      border-bottom: 1px solid var(--accent-gold);
+      padding-bottom: 2px;
+    }
+    .channel-link:hover {
+      color: var(--color-navy);
+      border-color: var(--color-navy);
+    }
+
+    /* VIP Concierge Card */
+    .vip-card {
+      background: linear-gradient(135deg, #000731 0%, #00041d 100%);
+      color: #FFFFFF;
+      border: 1px solid rgba(184, 151, 108, 0.35);
+      border-radius: 4px;
+      padding: 2.2rem 2rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    }
+    .vip-card h4 {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      color: var(--accent-gold);
+      margin-bottom: 0.6rem;
+      font-weight: 400;
+    }
+    .vip-card p {
+      font-size: 0.85rem;
+      color: #CBD5E1;
+      line-height: 1.7;
+      margin-bottom: 1.4rem;
+      font-weight: 300;
+    }
+    .whatsapp-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #25D366;
+      color: #FFFFFF;
+      padding: 12px 22px;
+      border-radius: 3px;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 600;
+      transition: all 0.25s;
+    }
+    .whatsapp-btn:hover {
+      background: #1EBE5B;
+      transform: translateY(-2px);
+    }
+
+    /* Toast */
+    .toast-msg {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: var(--color-navy);
+      color: #FFFFFF;
+      padding: 16px 24px;
+      border-radius: 4px;
+      border: 1px solid var(--accent-gold);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      font-size: 0.88rem;
+      display: none;
+      z-index: 1000;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Unified Footer */
+    footer {
+      background-color: var(--color-navy);
+      color: #FFFFFF;
+      padding: 5rem 2rem 2.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: var(--font-sans);
+    }
+    .footer-main {
+      max-width: 1360px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 4rem;
+    }
+    .footer-brand {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+    }
+    .footer-brand .brand-logo-link,
+    .footer-brand-logo,
+    a.footer-brand-logo {
+      position: static !important;
+      transform: none !important;
+      left: auto !important;
+      top: auto !important;
+      right: auto !important;
+      bottom: auto !important;
+      display: inline-block !important;
+      margin: 0 0 1.4rem 0 !important;
+      padding: 0 !important;
+      text-align: left !important;
+      align-self: flex-start !important;
+    }
+    .footer-logo {
+      height: 48px;
+      width: auto;
+      max-width: 175px;
+      object-fit: contain;
+      display: block !important;
+      margin: 0 0 1.4rem 0 !important;
+      margin-left: 0 !important;
+      margin-right: auto !important;
+      padding: 0 !important;
+      filter: none !important;
+      transform: none !important;
+      align-self: flex-start !important;
+    }
+    .footer-brand p {
+      max-width: 330px;
+      color: #94A3B8;
+      font-size: 0.86rem;
+      line-height: 1.75;
+      margin-bottom: 0.5rem;
+      font-weight: 300;
+    }
+    .footer-address {
+      margin-top: 1.2rem;
+      font-size: 0.84rem;
+      line-height: 1.65;
+      color: #94A3B8;
+    }
+    .footer-address p {
+      margin: 0 0 0.4rem;
+      color: #94A3B8;
+      font-size: 0.84rem;
+      line-height: 1.65;
+      font-weight: 300;
+    }
+    .footer-email {
+      display: inline-block;
+      color: var(--accent-gold);
+      text-decoration: none;
+      font-size: 0.84rem;
+      letter-spacing: 0.03em;
+      transition: color 0.2s ease;
+    }
+    .footer-email:hover {
+      color: #FFFFFF;
+      text-decoration: underline;
+    }
+    .footer-col h4 {
+      font-size: 0.76rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin: 4px 0 1.4rem;
+      color: var(--accent-gold);
+    }
+    .footer-col a {
+      display: block;
+      color: #CBD5E1;
+      font-size: 0.85rem;
+      margin: 12px 0;
+      transition: all 0.3s var(--ease-luxury);
+    }
+    .footer-col a:hover {
+      color: #FFFFFF;
+      padding-left: 4px;
+    }
+    .social-instagram-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: #FFFFFF;
+      font-size: 0.84rem;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      padding: 8px 16px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 4px;
+      margin-top: 4px;
+      transition: all 0.3s var(--ease-luxury);
+    }
+    .social-instagram-link i {
+      font-size: 1.25rem;
+      color: var(--accent-gold);
+    }
+    .social-instagram-link:hover {
+      background: rgba(184, 151, 108, 0.15);
+      border-color: var(--accent-gold);
+      color: #FFFFFF;
+      transform: translateY(-2px);
+    }
+    .footer-bottom {
+      max-width: 1360px;
+      margin: auto;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      justify-content: space-between;
+      color: #64748B;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 900px) {
+      .contact-wrap {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .footer-main {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Announcement Bar -->
+  <div class="announcement">
+    Maison ORELLI PARIS &middot; Service Concierge Privil&egrave;ge &middot; Rue de la Paix
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <nav class="nav">
+        <a href="shop.html">Shop</a>
+        <a href="shop.html?concern=all">Concerns</a>
+        <a href="ingredients.html">Ingredients</a>
+        <a href="rituals.html">Rituals</a>
+        <a href="blogs.html">Blogs</a>
+        <a href="about.html">About us</a>
+      </nav>
+      <a class="brand-logo-link" href="index.html" aria-label="ORELLI PARIS home">
+        <img class="site-logo" src="assets/orelli-paris-logo.png" alt="ORELLI PARIS">
+      </a>
+      <div class="nav-actions">
+        <a href="shop.html" class="action-icon-btn" aria-label="Search Formulations">
+          <i class="ph ph-magnifying-glass"></i>
+        </a>
+        <a href="shop.html" class="action-icon-btn" aria-label="Shopping Bag">
+          <i class="ph ph-handbag"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Contact Hero -->
+    <section class="contact-hero">
+      <div class="hero-inner">
+        <div class="eyebrow">Service &agrave; la Client&egrave;le &middot; Paris</div>
+        <h1>Contact the <em>Maison Concierge</em></h1>
+        <p class="hero-sub">
+          Whether you seek a bespoke skincare diagnosis, assistance with your formulation shipment, or boutique inquiries, our Paris team is at your dedicated service.
+        </p>
+      </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="contact-wrap">
+      <!-- Left Column: Form -->
+      <div class="contact-form-card">
+        <h2 class="form-heading">Transmettre Votre Demande</h2>
+        <p class="form-sub">Please complete the dossier below. A dedicated concierge will reply within 12 business hours.</p>
+
+        <form id="conciergeForm" onsubmit="handleInquirySubmit(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">Honorific</label>
+              <select class="form-select" id="honorific">
+                <option value="Madame">Madame</option>
+                <option value="Monsieur">Monsieur</option>
+                <option value="Mx.">Mx.</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Full Name *</label>
+              <input type="text" class="form-input" id="clientName" placeholder="e.g. Camille Laurent" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email Address *</label>
+              <input type="email" class="form-input" id="clientEmail" placeholder="e.g. camille@domain.com" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Order Reference (Optional)</label>
+              <input type="text" class="form-input" id="orderRef" placeholder="e.g. OP-89241">
+            </div>
+            <div class="form-group full">
+              <label class="form-label">Nature of Inquiry</label>
+              <select class="form-select" id="inquiryType">
+                <option value="Skincare Consultation">Personalized Skincare Diagnostic &amp; Ritual Guidance</option>
+                <option value="Order Tracking">Order Dispatch &amp; Courier Tracking</option>
+                <option value="Packaging & Replacement">Packaging, Returns &amp; Replacements</option>
+                <option value="Wholesale & Press">Press, Partnerships &amp; Haute Spas</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label class="form-label">Your Message *</label>
+              <textarea class="form-textarea" id="clientMessage" placeholder="Describe your skin concern or assistance requested..." required></textarea>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-submit-inquiry" id="submitBtn">
+            <i class="ph ph-paper-plane-tilt"></i> Send Inquiry to Paris Concierge
+          </button>
+        </form>
+      </div>
+
+      <!-- Right Column: Channels & Details -->
+      <div class="concierge-channels">
+        <!-- Atelier Location -->
+        <div class="channel-box">
+          <div class="channel-header">
+            <div class="channel-icon"><i class="ph ph-map-pin"></i></div>
+            <h3 class="channel-title">Parisian Flagship &amp; Atelier</h3>
+          </div>
+          <div class="channel-details">
+            <p>
+              <strong>Maison ORELLI PARIS</strong><br>
+              Rue de la Paix<br>
+              75002 Paris, France
+            </p>
+            <p style="margin-top: 0.8rem;">
+              <strong>Atelier Hours:</strong><br>
+              Monday &ndash; Saturday: 09:00 &ndash; 19:00 CET<br>
+              Sunday: Private Appointments Only
+            </p>
+          </div>
+        </div>
+
+        <!-- Electronic Inquiries -->
+        <div class="channel-box">
+          <div class="channel-header">
+            <div class="channel-icon"><i class="ph ph-envelope-simple"></i></div>
+            <h3 class="channel-title">Electronic Correspondence</h3>
+          </div>
+          <div class="channel-details">
+            <p>Direct your inquiries to our client relations division:</p>
+            <a href="mailto:concierge@orelli-paris.com" class="channel-link">
+              concierge@orelli-paris.com &nbsp;&rarr;
+            </a>
+          </div>
+        </div>
+
+        <!-- Private WhatsApp Concierge -->
+        <div class="vip-card">
+          <h4>Instant Concierge via WhatsApp</h4>
+          <p>
+            Need quick consultation on product compatibility, pregnancy suitability, or order changes? Message our senior ritual advisor.
+          </p>
+          <a href="https://wa.me/33142680000" target="_blank" rel="noopener noreferrer" class="whatsapp-btn">
+            <i class="ph ph-whatsapp-logo" style="font-size: 1.25rem;"></i> Direct WhatsApp Chat
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast-msg" id="toastMsg">
+    <i class="ph ph-check-circle" style="color: var(--accent-gold); font-size: 1.4rem;"></i>
+    <span>Merci. Your inquiry has been dispatched to our Paris Concierge. Expect a reply within 12 hours.</span>
+  </div>
+
+  <!-- Unified Homepage-Identical Footer -->
+  <footer>
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a class="footer-brand-logo" href="index.html" aria-label="ORELLI PARIS home">
+          <img class="footer-logo" src="assets/orelli-paris-logo.png" alt="ORELLI PARIS">
+        </a>
+        <p>Thoughtfully crafted beauty essentials for the rituals that make a day your own.</p>
+        <div class="footer-address">
+          <p>Rue de la Paix<br>75002 Paris, France</p>
+          <a href="mailto:concierge@orelli-paris.com" class="footer-email">concierge@orelli-paris.com</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Discover</h4>
+        <a href="shop.html">Shop</a>
+        <a href="shop.html?concern=all">Concerns</a>
+        <a href="ingredients.html">Ingredients</a>
+        <a href="rituals.html">Rituals</a>
+        <a href="blogs.html">Blogs</a>
+        <a href="about.html">About us</a>
+      </div>
+      <div class="footer-col">
+        <h4>Assistance</h4>
+        <a href="contact.html">Contact us</a>
+        <a href="shipping-returns.html">Shipping &amp; returns</a>
+        <a href="faqs.html">FAQs</a>
+        <a href="faqs.html#care-guide">Care guide</a>
+      </div>
+      <div class="footer-col">
+        <h4>Follow us</h4>
+        <div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start;">
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-instagram-link" aria-label="Follow ORELLI PARIS on Instagram">
+            <i class="ph ph-instagram-logo"></i>
+            <span>Instagram</span>
+          </a>
+          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-instagram-link" aria-label="Follow ORELLI PARIS on Facebook">
+            <i class="ph ph-facebook-logo"></i>
+            <span>Facebook</span>
+          </a>
+          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-instagram-link" aria-label="Follow ORELLI PARIS on LinkedIn">
+            <i class="ph ph-linkedin-logo"></i>
+            <span>LinkedIn</span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 ORELLI PARIS. ALL RIGHTS RESERVED.</span>
+      <span>
+        <a href="privacy-policy.html" style="color: inherit;">PRIVACY</a> &middot; 
+        <a href="terms.html" style="color: inherit;">TERMS</a> &middot; 
+        INDIA / INR &#8377;
+      </span>
+    </div>
+  </footer>
+
+  <script>
+    function handleInquirySubmit(e) {
+      e.preventDefault();
+      const btn = document.getElementById('submitBtn');
+      btn.innerHTML = `<i class="ph ph-circle-notch" style="animation: spin 1s infinite linear;"></i> Dispatching Dossier...`;
+      btn.style.pointerEvents = 'none';
+
+      setTimeout(() => {
+        btn.innerHTML = `<i class="ph ph-check"></i> Inquiry Transmitted Successfully`;
+        const toast = document.getElementById('toastMsg');
+        toast.style.display = 'flex';
+        document.getElementById('conciergeForm').reset();
+
+        setTimeout(() => {
+          toast.style.display = 'none';
+          btn.innerHTML = `<i class="ph ph-paper-plane-tilt"></i> Send Inquiry to Paris Concierge`;
+          btn.style.pointerEvents = 'auto';
+        }, 4000);
+      }, 1000);
+    }
+  </script>
+</body>
+</html>

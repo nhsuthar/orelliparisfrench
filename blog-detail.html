@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="pageTitle">Dossier &mdash; ORELLI PARIS</title>
+  <meta name="description" id="metaDescription" content="Discover clinical insights, active ingredient breakdowns, and French skincare methodologies from ORELLI PARIS.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <style>
+    :root {
+      --color-navy: #000731;
+      --bg-canvas: #FAF8F5;
+      --bg-surface: #FFFFFF;
+      --bg-stone: #F3EFEA;
+      --accent-gold: #B8976C;
+      --accent-gold-hover: #9E7D53;
+      --border-light: rgba(0, 7, 49, 0.08);
+      --border-strong: rgba(0, 7, 49, 0.16);
+      --text-noir: #000731;
+      --text-subtle: #5A5D6B;
+      --text-muted: #8E909A;
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      --shadow-soft: 0 4px 20px rgba(0, 7, 49, 0.05);
+      --shadow-elevated: 0 12px 36px rgba(0, 7, 49, 0.09);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--text-noir);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; transition: var(--transition); }
+    img { display: block; max-width: 100%; height: auto; }
+
+    /* Announcement Bar */
+    .announcement {
+      background-color: var(--color-navy);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-align: center;
+      padding: 10px 16px;
+      font-weight: 500;
+    }
+
+    /* Site Header */
+    .site-header {
+      background-color: var(--color-navy);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 4px 25px rgba(0, 7, 49, 0.3);
+    }
+    .header-inner {
+      max-width: 1360px;
+      margin: auto;
+      padding: 0 2rem;
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+    }
+    .nav { display: flex; gap: clamp(0.75rem, 1.2vw, 1.3rem); align-items: center; }
+    .nav a {
+      font-size: 0.76rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 500;
+      color: #CBD5E1;
+      position: relative;
+      transition: color 0.3s ease;
+      white-space: nowrap;
+    }
+    .nav a:hover, .nav a.active { color: #FFFFFF; }
+    .brand-logo-link {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .site-logo { height: 48px; width: auto; max-width: 175px; object-fit: contain; }
+    .nav-actions { display: flex; align-items: center; gap: 1rem; }
+    .action-icon-btn {
+      background: none;
+      border: none;
+      font-size: 1.25rem;
+      color: #CBD5E1;
+      cursor: pointer;
+      position: relative;
+      display: flex;
+      align-items: center;
+      padding: 4px;
+      transition: color 0.3s ease;
+    }
+    .action-icon-btn:hover { color: #FFFFFF; }
+    .cart-badge {
+      position: absolute;
+      top: -4px;
+      right: -8px;
+      background: var(--accent-gold);
+      color: var(--color-navy);
+      font-size: 0.65rem;
+      min-width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+    }
+    .menu-toggle { display: none; background: none; border: none; font-size: 1.4rem; cursor: pointer; color: #FFFFFF; }
+
+    /* Expandable Search */
+    .search-dropdown {
+      display: none;
+      background: var(--color-navy);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 18px 30px;
+    }
+    .search-dropdown.active { display: block; }
+    .search-inner { max-width: 700px; margin: 0 auto; display: flex; gap: 14px; align-items: center; }
+    .search-input-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 10px 16px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 2px;
+    }
+    .search-input-wrap input {
+      border: none;
+      background: none;
+      width: 100%;
+      font-size: 0.95rem;
+      outline: none;
+      font-family: var(--font-sans);
+      color: #FFFFFF;
+    }
+    .search-input-wrap input::placeholder { color: #94A3B8; }
+    .search-input-wrap i { color: var(--accent-gold); }
+    .search-close-btn { background: none; border: none; font-size: 1.2rem; cursor: pointer; color: #CBD5E1; }
+    .search-close-btn:hover { color: #FFFFFF; }
+    .search-dropdown.active { display: block; }
+    .search-inner { max-width: 700px; margin: 0 auto; display: flex; gap: 14px; align-items: center; }
+    .search-input-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border: 1px solid var(--border-strong);
+      padding: 10px 16px;
+      background: var(--bg-canvas);
+    }
+    .search-input-wrap input {
+      border: none;
+      background: none;
+      width: 100%;
+      font-size: 0.95rem;
+      outline: none;
+      font-family: var(--font-sans);
+    }
+    .search-close-btn { background: none; border: none; font-size: 1.2rem; cursor: pointer; color: var(--text-subtle); }
+
+    /* Article Hero & Header */
+    .article-header {
+      max-width: 860px;
+      margin: 40px auto 0;
+      padding: 0 24px;
+      text-align: center;
+    }
+    .breadcrumbs {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+    .breadcrumbs a:hover { color: var(--accent-gold); }
+    .breadcrumbs span.current { color: var(--text-noir); font-weight: 600; max-width: 300px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    
+    .article-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .article-cat-badge {
+      background: rgba(184, 151, 108, 0.15);
+      color: var(--accent-gold);
+      border: 1px solid rgba(184, 151, 108, 0.35);
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 30px;
+      font-weight: 600;
+    }
+    .article-read-time {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+    .article-header h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.2rem, 4.2vw, 3.4rem);
+      font-weight: 400;
+      line-height: 1.18;
+      color: var(--color-navy);
+      margin-bottom: 22px;
+      letter-spacing: -0.015em;
+    }
+    .article-lead {
+      font-size: 1.12rem;
+      line-height: 1.8;
+      color: var(--text-subtle);
+      font-weight: 300;
+      margin-bottom: 30px;
+    }
+    .article-author-date {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      padding-bottom: 30px;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .author-name { color: var(--color-navy); font-weight: 600; }
+
+    /* Featured Image */
+    .article-featured-media {
+      max-width: 1040px;
+      margin: 36px auto 50px;
+      padding: 0 24px;
+    }
+    .media-frame {
+      border-radius: 2px;
+      overflow: hidden;
+      background: var(--bg-stone);
+      box-shadow: var(--shadow-soft);
+      max-height: 520px;
+    }
+    .media-frame img {
+      width: 100%;
+      height: 100%;
+      max-height: 520px;
+      object-fit: cover;
+    }
+
+    /* Article Content Container */
+    .article-body-wrap {
+      max-width: 800px;
+      margin: 0 auto 70px;
+      padding: 0 24px;
+      font-size: 1.05rem;
+      line-height: 1.85;
+      color: #2D3142;
+    }
+    .article-body-wrap p {
+      margin-bottom: 26px;
+      font-weight: 300;
+    }
+    .article-body-wrap h2 {
+      font-family: var(--font-serif);
+      font-size: 1.85rem;
+      font-weight: 500;
+      color: var(--color-navy);
+      margin: 46px 0 18px;
+      line-height: 1.28;
+    }
+    .article-body-wrap h3 {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 500;
+      color: var(--color-navy);
+      margin: 36px 0 14px;
+    }
+    .article-body-wrap ul, .article-body-wrap ol {
+      margin: 0 0 28px 24px;
+      padding: 0;
+    }
+    .article-body-wrap li {
+      margin-bottom: 12px;
+      font-weight: 300;
+    }
+    .article-body-wrap li strong {
+      font-weight: 600;
+      color: var(--color-navy);
+    }
+    .article-body-wrap a {
+      color: var(--accent-gold-hover);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+    .article-body-wrap a:hover {
+      color: var(--color-navy);
+    }
+    .article-quote {
+      margin: 40px 0;
+      padding: 30px 36px;
+      background: var(--bg-surface);
+      border-left: 3px solid var(--accent-gold);
+      box-shadow: var(--shadow-soft);
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-style: italic;
+      color: var(--color-navy);
+      line-height: 1.6;
+    }
+
+    /* Clinical Takeaway Box */
+    .takeaways-box {
+      background: var(--bg-stone);
+      border: 1px solid var(--border-strong);
+      padding: 32px;
+      border-radius: 2px;
+      margin: 40px 0;
+    }
+    .takeaways-box h3 {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      color: var(--color-navy);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .takeaways-box h3 i { color: var(--accent-gold); }
+    .takeaways-box ul {
+      margin: 0 0 0 20px;
+      list-style-type: square;
+    }
+
+    /* Recommended Products Box */
+    .recommended-section {
+      max-width: 900px;
+      margin: 60px auto;
+      padding: 40px 32px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: 2px;
+      box-shadow: var(--shadow-soft);
+    }
+    .recommended-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .recommended-header .eyebrow { margin-bottom: 8px; }
+    .recommended-header h2 {
+      font-family: var(--font-serif);
+      font-size: 1.7rem;
+      color: var(--color-navy);
+      font-weight: 500;
+    }
+    .recommended-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    .rec-card {
+      display: flex;
+      gap: 20px;
+      padding: 20px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-light);
+      align-items: center;
+      transition: var(--transition);
+    }
+    .rec-card:hover { border-color: var(--accent-gold); transform: translateY(-2px); }
+    .rec-img-wrap { width: 90px; height: 90px; background: #fff; padding: 6px; flex-shrink: 0; }
+    .rec-img-wrap img { width: 100%; height: 100%; object-fit: contain; }
+    .rec-details { flex: 1; }
+    .rec-formula { font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-gold); font-weight: 600; margin-bottom: 4px; }
+    .rec-title { font-family: var(--font-serif); font-size: 1.05rem; font-weight: 500; margin-bottom: 6px; }
+    .rec-price { font-size: 0.95rem; font-weight: 600; color: var(--color-navy); margin-bottom: 10px; }
+    .rec-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-navy);
+      font-weight: 600;
+      border-bottom: 1px solid var(--color-navy);
+      padding-bottom: 2px;
+      cursor: pointer;
+      background: none;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+    }
+    .rec-btn:hover { color: var(--accent-gold); border-color: var(--accent-gold); }
+
+    /* Share & Author Section */
+    .article-footer-meta {
+      max-width: 800px;
+      margin: 0 auto 70px;
+      padding: 30px 24px;
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .share-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .share-label {
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .share-icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-navy);
+      cursor: pointer;
+      transition: var(--transition);
+      background: var(--bg-surface);
+      font-size: 1rem;
+    }
+    .share-icon-btn:hover {
+      background: var(--color-navy);
+      color: #fff;
+      border-color: var(--color-navy);
+    }
+    .back-to-blogs-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--color-navy);
+    }
+    .back-to-blogs-btn:hover { color: var(--accent-gold); }
+
+    /* Related Articles Section */
+    .related-wrap {
+      background: var(--bg-stone);
+      padding: 80px 24px;
+      border-top: 1px solid var(--border-light);
+    }
+    .related-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    .related-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .related-header h2 {
+      font-family: var(--font-serif);
+      font-size: 2.2rem;
+      color: var(--color-navy);
+      font-weight: 400;
+    }
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+    .related-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: var(--transition);
+    }
+    .related-card:hover { transform: translateY(-4px); border-color: var(--accent-gold); box-shadow: var(--shadow-elevated); }
+    .related-img-wrap { width: 100%; height: 210px; background: #FAF8F5; overflow: hidden; }
+    .related-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+    .related-card:hover .related-img-wrap img { transform: scale(1.06); }
+    .related-content { padding: 22px; flex: 1; display: flex; flex-direction: column; }
+    .related-cat { font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-gold); font-weight: 600; margin-bottom: 8px; }
+    .related-title { font-family: var(--font-serif); font-size: 1.18rem; line-height: 1.35; margin-bottom: 12px; font-weight: 500; }
+    .related-card:hover .related-title { color: var(--accent-gold-hover); }
+    .related-footer { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--border-light); font-size: 0.74rem; color: var(--text-muted); display: flex; justify-content: space-between; }
+
+    /* Footer */
+    footer {
+      background-color: var(--color-navy);
+      color: #FAF8F5;
+      padding: 80px 30px 40px;
+      font-size: 0.85rem;
+    }
+    .footer-main {
+      max-width: 1250px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 4rem;
+    }
+    .footer-brand {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+    }
+    .footer-brand-logo {
+      display: inline-block;
+      margin: 0 0 1.4rem 0;
+      align-self: flex-start;
+    }
+    .footer-logo {
+      height: 48px;
+      width: auto;
+      max-width: 175px;
+      object-fit: contain;
+      display: block;
+      margin: 0 0 1.4rem 0;
+      align-self: flex-start;
+    }
+    .footer-brand p {
+      max-width: 330px;
+      color: rgba(250, 248, 245, 0.65);
+      line-height: 1.7;
+      margin-bottom: 1.4rem;
+      font-weight: 300;
+    }
+    .footer-address p {
+      color: rgba(250, 248, 245, 0.75);
+      line-height: 1.5;
+      margin-bottom: 6px;
+      font-style: normal;
+    }
+    .footer-email {
+      color: var(--accent-gold);
+      font-size: 0.82rem;
+      letter-spacing: 0.05em;
+    }
+    .footer-col { display: flex; flex-direction: column; gap: 14px; }
+    .footer-col h4 {
+      font: 500 0.8rem/1 var(--font-sans);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 10px;
+    }
+    .footer-col a {
+      color: rgba(250, 248, 245, 0.75);
+      font-size: 0.85rem;
+    }
+    .footer-col a:hover { color: #FFFFFF; }
+    .social-instagram-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 8px 16px;
+      border-radius: 30px;
+      color: #FAF8F5 !important;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transition: var(--transition);
+      align-self: flex-start;
+    }
+    .social-instagram-link:hover {
+      background: var(--accent-gold);
+      color: var(--color-navy) !important;
+      border-color: var(--accent-gold);
+    }
+    .footer-bottom {
+      max-width: 1250px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid rgba(250, 248, 245, 0.12);
+      padding-top: 2rem;
+      color: rgba(250, 248, 245, 0.45);
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+    }
+
+    /* Cart Drawer */
+    .cart-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 7, 49, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+    }
+    .cart-overlay.active { opacity: 1; visibility: visible; }
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 100%;
+      max-width: 440px;
+      height: 100%;
+      background: var(--bg-surface);
+      z-index: 1001;
+      transform: translateX(100%);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      flex-direction: column;
+      box-shadow: -10px 0 40px rgba(0, 0, 0, 0.15);
+    }
+    .cart-drawer.active { transform: translateX(0); }
+    .drawer-header {
+      padding: 24px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .drawer-header h3 { font-family: var(--font-serif); font-size: 1.35rem; font-weight: 500; }
+    .drawer-close-btn { background: none; border: none; font-size: 1.3rem; cursor: pointer; color: var(--text-noir); }
+    .drawer-items { flex: 1; overflow-y: auto; padding: 24px; }
+    .drawer-footer { padding: 24px; border-top: 1px solid var(--border-light); background: var(--bg-canvas); }
+    .drawer-subtotal { display: flex; justify-content: space-between; margin-bottom: 16px; font-weight: 600; font-size: 1.05rem; }
+    .checkout-btn {
+      width: 100%;
+      background: var(--color-navy);
+      color: #fff;
+      border: 1px solid var(--color-navy);
+      padding: 16px;
+      font-size: 0.85rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      transition: var(--transition);
+    }
+    .checkout-btn:hover { background: var(--accent-gold); border-color: var(--accent-gold); color: var(--color-navy); }
+    .drawer-item { display: flex; gap: 16px; margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--border-light); }
+    .drawer-item img { width: 70px; height: 70px; object-fit: contain; background: var(--bg-stone); padding: 4px; }
+    .drawer-item-info { flex: 1; }
+    .drawer-item-title { font-family: var(--font-serif); font-size: 0.95rem; font-weight: 500; margin-bottom: 4px; }
+    .drawer-item-price { font-size: 0.88rem; color: var(--accent-gold); font-weight: 600; }
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      left: 30px;
+      background: var(--color-navy);
+      color: #FAF8F5;
+      padding: 14px 24px;
+      font-size: 0.85rem;
+      border-left: 3px solid var(--accent-gold);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      z-index: 2000;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: var(--transition);
+      pointer-events: none;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    @media (max-width: 1024px) {
+      .related-grid { grid-template-columns: repeat(2, 1fr); }
+      .recommended-grid { grid-template-columns: 1fr; }
+      .footer-main { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .header-inner { height: 70px; padding: 0 1.2rem; }
+      .menu-toggle { display: block; order: 1; }
+      .brand-logo-link { position: absolute; left: 50%; transform: translateX(-50%); }
+      .site-logo { height: 40px; }
+      .nav-actions { order: 3; }
+      .nav {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        width: 100%;
+        background: var(--color-navy);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 22px 6%;
+        gap: 14px;
+        box-shadow: 0 12px 30px rgba(0, 4, 29, 0.6);
+      }
+      .nav.mobile-active { display: flex; }
+      .nav a { color: #E2E8F0; font-size: 0.8rem; }
+      .nav a:hover { color: #FFFFFF; }
+      .related-grid { grid-template-columns: 1fr; }
+      .footer-main { grid-template-columns: 1fr; }
+      .article-footer-meta { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">Complimentary shipping on orders above ₹2,500</div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu">
+        <i class="ph ph-list"></i>
+      </button>
+      <nav class="nav" id="mainNav" aria-label="Main navigation">
+        <a href="shop.html">Shop</a>
+        <a href="shop.html?concern=all">Concerns</a>
+        <a href="ingredients.html">Ingredients</a>
+        <a href="rituals.html">Rituals</a>
+        <a href="blogs.html" class="active">Blogs</a>
+        <a href="about.html">About us</a>
+      </nav>
+      <a class="brand-logo-link" href="index.html" aria-label="ORELLI PARIS home">
+        <img class="site-logo" src="assets/orelli-paris-logo.png" alt="ORELLI PARIS">
+      </a>
+      <div class="nav-actions">
+        <button class="action-icon-btn" id="searchBtn" aria-label="Search Formulations">
+          <i class="ph ph-magnifying-glass"></i>
+        </button>
+        <button class="action-icon-btn" id="openBagBtn" aria-label="View Shopping Bag">
+          <i class="ph ph-handbag"></i>
+          <span class="cart-badge" id="bagBadgeCount">0</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="search-dropdown" id="searchDropdown">
+      <div class="search-inner">
+        <div class="search-input-wrap">
+          <i class="ph ph-magnifying-glass"></i>
+          <input type="text" id="searchInput" placeholder="Search formulations, skin concerns, or ingredients..." aria-label="Search formulations">
+        </div>
+        <button class="search-close-btn" id="closeSearchBtn" aria-label="Close search"><i class="ph ph-x"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Article Header -->
+    <header class="article-header">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span>/</span>
+        <a href="blogs.html">Blogs</a>
+        <span>/</span>
+        <span class="current" id="breadcrumbTitle">Dossier</span>
+      </nav>
+
+      <div class="article-meta">
+        <span class="article-cat-badge" id="articleCategory">Skincare Science</span>
+        <span class="article-read-time" id="articleReadTime">5 min read</span>
+      </div>
+
+      <h1 id="articleTitle">Retinol vs Other Anti-Ageing Ingredients</h1>
+      <p class="article-lead" id="articleLead">Comparing retinol with peptides, bakuchiol, and vitamin C: understanding clinical benchmarks, cellular mechanisms, and layering synergy.</p>
+
+      <div class="article-author-date">
+        <span>By <strong class="author-name">ORELLI Paris Formulation Lab</strong></span>
+        <span>&bull;</span>
+        <span id="articleDate">25 Nov 2025</span>
+        <span>&bull;</span>
+        <span>Rue de la Paix, Paris</span>
+      </div>
+    </header>
+
+    <!-- Featured Image -->
+    <div class="article-featured-media">
+      <div class="media-frame">
+        <img src="assets/blog-retinol-vs-antiageing.png" alt="Dossier Featured Image" id="articleFeaturedImg">
+      </div>
+    </div>
+
+    <!-- Article Content -->
+    <article class="article-body-wrap" id="articleBody">
+      <!-- Body populated dynamically from assets/blogs-data.js -->
+    </article>
+
+    <!-- Recommended Products Section -->
+    <section class="recommended-section" id="recommendedBox">
+      <div class="recommended-header">
+        <div class="eyebrow">Targeted Solutions</div>
+        <h2>Recommended Formulations in this Ritual</h2>
+      </div>
+      <div class="recommended-grid" id="recommendedGrid">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+
+    <!-- Social Share & Return Link -->
+    <div class="article-footer-meta">
+      <div class="share-group">
+        <span class="share-label">Share Dossier:</span>
+        <button class="share-icon-btn" onclick="copyDossierLink()" title="Copy Link" aria-label="Copy Dossier Link">
+          <i class="ph ph-link"></i>
+        </button>
+        <button class="share-icon-btn" onclick="shareWhatsApp()" title="Share on WhatsApp" aria-label="Share on WhatsApp">
+          <i class="ph ph-whatsapp-logo"></i>
+        </button>
+        <button class="share-icon-btn" onclick="shareTwitter()" title="Share on X" aria-label="Share on X">
+          <i class="ph ph-x-logo"></i>
+        </button>
+      </div>
+      <a href="blogs.html" class="back-to-blogs-btn">
+        <i class="ph ph-arrow-left"></i> Back to All Blogs
+      </a>
+    </div>
+
+    <!-- Related Articles -->
+    <section class="related-wrap">
+      <div class="related-inner">
+        <div class="related-header">
+          <div class="eyebrow">Further Reading</div>
+          <h2>Related Formulation Dossiers</h2>
+        </div>
+        <div class="related-grid" id="relatedGrid">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a class="footer-brand-logo" href="index.html" aria-label="ORELLI PARIS home">
+          <img class="footer-logo" src="assets/orelli-paris-logo.png" alt="ORELLI PARIS">
+        </a>
+        <p>Thoughtfully crafted beauty essentials for the rituals that make a day your own.</p>
+        <div class="footer-address">
+          <p>Rue de la Paix<br>75002 Paris, France</p>
+          <a href="mailto:concierge@orelli-paris.com" class="footer-email">concierge@orelli-paris.com</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Discover</h4>
+        <a href="shop.html">Shop</a>
+        <a href="rituals.html">Rituals</a>
+        <a href="ingredients.html">Ingredients</a>
+        <a href="blogs.html">Blogs</a>
+        <a href="about.html">About us</a>
+      </div>
+      <div class="footer-col">
+        <h4>Assistance</h4>
+        <a href="contact.html">Contact us</a>
+        <a href="shipping-returns.html">Shipping &amp; returns</a>
+        <a href="faqs.html">FAQs</a>
+        <a href="faqs.html#care-guide">Care guide</a>
+      </div>
+      <div class="footer-col">
+        <h4>Follow us</h4>
+        <div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start;">
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-instagram-link" aria-label="Follow ORELLI PARIS on Instagram">
+            <i class="ph ph-instagram-logo"></i>
+            <span>Instagram</span>
+          </a>
+          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-instagram-link" aria-label="Follow ORELLI PARIS on Facebook">
+            <i class="ph ph-facebook-logo"></i>
+            <span>Facebook</span>
+          </a>
+          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-instagram-link" aria-label="Follow ORELLI PARIS on LinkedIn">
+            <i class="ph ph-linkedin-logo"></i>
+            <span>LinkedIn</span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 ORELLI PARIS. ALL RIGHTS RESERVED.</span>
+      <span>
+        <a href="privacy-policy.html" style="color: inherit;">PRIVACY</a> &middot; 
+        <a href="terms.html" style="color: inherit;">TERMS</a> &middot; 
+        INDIA / INR &#8377;
+      </span>
+    </div>
+  </footer>
+
+  <!-- Slide-out Shopping Bag Drawer -->
+  <div class="cart-overlay" id="bagOverlay"></div>
+  <aside class="cart-drawer" id="bagDrawer" aria-label="Shopping Bag">
+    <div class="drawer-header">
+      <h3>Shopping Bag (<span id="bagCounterTitle">0</span>)</h3>
+      <button class="drawer-close-btn" id="closeBagBtn" aria-label="Close Shopping Bag">
+        <i class="ph ph-x"></i>
+      </button>
+    </div>
+    <div class="drawer-items" id="bagItems"></div>
+    <div class="drawer-footer">
+      <div class="drawer-subtotal">
+        <span>Subtotal</span>
+        <span id="bagSubtotalVal">₹0.00</span>
+      </div>
+      <button class="checkout-btn" onclick="window.location.href='checkout.html'">
+        Proceed to Checkout <span>→</span>
+      </button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Load Blogs Database -->
+  <script src="assets/blogs-data.js"></script>
+  <script>
+    const toast = document.getElementById('toast');
+    function triggerToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+
+    function copyDossierLink() {
+      navigator.clipboard.writeText(window.location.href)
+        .then(() => triggerToast('Dossier link copied to clipboard.'))
+        .catch(() => triggerToast('Link ready to copy: ' + window.location.href));
+    }
+
+    function shareWhatsApp() {
+      const title = document.getElementById('articleTitle').textContent;
+      window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(title + ' - ' + window.location.href)}`, '_blank');
+    }
+
+    function shareTwitter() {
+      const title = document.getElementById('articleTitle').textContent;
+      window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(title)}&url=${encodeURIComponent(window.location.href)}`, '_blank');
+    }
+
+    // Load Article by Query Param ID
+    function loadArticle() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const articleId = urlParams.get('id') || 'retinol-vs-anti-ageing';
+      const articles = window.ORELLI_BLOGS || [];
+
+      let article = articles.find(a => a.id === articleId);
+      if (!article) article = articles[0]; // Fallback to first article
+
+      if (!article) return;
+
+      // Update Meta & Titles
+      document.title = `${article.title} — ORELLI PARIS Blogs`;
+      document.getElementById('pageTitle').textContent = `${article.title} — ORELLI PARIS`;
+      document.getElementById('breadcrumbTitle').textContent = article.title;
+      document.getElementById('articleCategory').textContent = article.category;
+      document.getElementById('articleReadTime').textContent = article.readTime || '5 min read';
+      document.getElementById('articleTitle').textContent = article.title;
+      document.getElementById('articleLead').textContent = article.excerpt;
+      document.getElementById('articleDate').textContent = article.date;
+      document.getElementById('articleFeaturedImg').src = article.img;
+      document.getElementById('articleFeaturedImg').alt = article.title;
+
+      // Render Body Content
+      const articleBody = document.getElementById('articleBody');
+      if (article.content && article.content.trim().length > 0) {
+        articleBody.innerHTML = article.content;
+      } else {
+        articleBody.innerHTML = `<p>${article.excerpt}</p>`;
+      }
+
+      // Render Recommended Formulations
+      const recommendedGrid = document.getElementById('recommendedGrid');
+      const recommendedBox = document.getElementById('recommendedBox');
+      if (article.recommendedProducts && article.recommendedProducts.length > 0) {
+        recommendedGrid.innerHTML = '';
+        article.recommendedProducts.forEach(prod => {
+          const card = document.createElement('div');
+          card.className = 'rec-card';
+          card.innerHTML = `
+            <div class="rec-img-wrap">
+              <img src="${prod.img}" alt="${prod.name}">
+            </div>
+            <div class="rec-details">
+              <div class="rec-formula">${prod.formula || 'Atelier Formulation'}</div>
+              <h4 class="rec-title">${prod.name}</h4>
+              <div class="rec-price">${prod.price}</div>
+              <div style="display:flex; gap:14px; align-items:center;">
+                <a href="${prod.link}" class="rec-btn">View Formula ↗</a>
+                <button class="rec-btn" onclick="addRecommendedToBag('${prod.name}', '${prod.price}', '${prod.img}', '${prod.formula}')">
+                  <i class="ph ph-handbag"></i> Add to Bag
+                </button>
+              </div>
+            </div>
+          `;
+          recommendedGrid.appendChild(card);
+        });
+      } else {
+        recommendedBox.style.display = 'none';
+      }
+
+      // Render Related Articles
+      const relatedGrid = document.getElementById('relatedGrid');
+      relatedGrid.innerHTML = '';
+      const otherArticles = articles.filter(a => a.id !== article.id).slice(0, 3);
+      otherArticles.forEach(rel => {
+        const relCard = document.createElement('article');
+        relCard.className = 'related-card';
+        relCard.innerHTML = `
+          <a href="blog-detail.html?id=${rel.id}" class="related-img-wrap" aria-label="${rel.title}">
+            <img src="${rel.img}" alt="${rel.title}" loading="lazy">
+          </a>
+          <div class="related-content">
+            <span class="related-cat">${rel.category}</span>
+            <h3 class="related-title">
+              <a href="blog-detail.html?id=${rel.id}">${rel.title}</a>
+            </h3>
+            <div class="related-footer">
+              <span>${rel.date}</span>
+              <span>${rel.readTime || '4 min read'}</span>
+            </div>
+          </div>
+        `;
+        relatedGrid.appendChild(relCard);
+      });
+    }
+
+    function addRecommendedToBag(name, priceStr, img, formula) {
+      const cleanPrice = parseFloat(priceStr.replace(/[^0-9.]/g, '')) || 1699;
+      const bag = JSON.parse(localStorage.getItem('orelli_bag') || '[]');
+      bag.push({
+        name: name,
+        price: cleanPrice,
+        img: img,
+        formula: formula || 'Atelier Treatment'
+      });
+      localStorage.setItem('orelli_bag', JSON.stringify(bag));
+      syncBag();
+      triggerToast(`Added ${name} to shopping bag`);
+      bagOverlay.classList.add('active');
+      bagDrawer.classList.add('active');
+    }
+
+    // Cart Drawer Synchronization
+    const bagOverlay = document.getElementById('bagOverlay');
+    const bagDrawer = document.getElementById('bagDrawer');
+    const openBagBtn = document.getElementById('openBagBtn');
+    const closeBagBtn = document.getElementById('closeBagBtn');
+    const bagItems = document.getElementById('bagItems');
+    const bagBadgeCount = document.getElementById('bagBadgeCount');
+    const bagCounterTitle = document.getElementById('bagCounterTitle');
+    const bagSubtotalVal = document.getElementById('bagSubtotalVal');
+
+    function syncBag() {
+      const bag = JSON.parse(localStorage.getItem('orelli_bag') || '[]');
+      const count = bag.length;
+      if (bagBadgeCount) bagBadgeCount.textContent = count;
+      if (bagCounterTitle) bagCounterTitle.textContent = count;
+
+      if (!bagItems) return;
+      bagItems.innerHTML = '';
+      let total = 0;
+
+      if (count === 0) {
+        bagItems.innerHTML = '<p style="text-align: center; color: var(--text-muted); padding: 40px 0;">Your shopping bag is empty.</p>';
+        if (bagSubtotalVal) bagSubtotalVal.textContent = '₹0.00';
+        return;
+      }
+
+      bag.forEach((item, idx) => {
+        total += Number(item.price) || 0;
+        const row = document.createElement('div');
+        row.className = 'drawer-item';
+        row.innerHTML = `
+          <img src="${item.img || 'assets/prod-gold-elixir.png'}" alt="${item.name}">
+          <div class="drawer-item-info">
+            <h4 class="drawer-item-title">${item.name}</h4>
+            <div class="drawer-item-price">₹${Number(item.price).toLocaleString('en-IN')}.00</div>
+          </div>
+          <button onclick="removeItem(${idx})" style="background:none; border:none; cursor:pointer; color:var(--text-muted); font-size:1.1rem;">
+            <i class="ph ph-trash"></i>
+          </button>
+        `;
+        bagItems.appendChild(row);
+      });
+
+      if (bagSubtotalVal) bagSubtotalVal.textContent = '₹' + total.toLocaleString('en-IN') + '.00';
+    }
+
+    function removeItem(idx) {
+      const bag = JSON.parse(localStorage.getItem('orelli_bag') || '[]');
+      bag.splice(idx, 1);
+      localStorage.setItem('orelli_bag', JSON.stringify(bag));
+      syncBag();
+      triggerToast('Item removed from shopping bag');
+    }
+
+    if (openBagBtn) openBagBtn.addEventListener('click', () => {
+      bagOverlay.classList.add('active');
+      bagDrawer.classList.add('active');
+    });
+    if (closeBagBtn) closeBagBtn.addEventListener('click', () => {
+      bagOverlay.classList.remove('active');
+      bagDrawer.classList.remove('active');
+    });
+    if (bagOverlay) bagOverlay.addEventListener('click', () => {
+      bagOverlay.classList.remove('active');
+      bagDrawer.classList.remove('active');
+    });
+
+    // Mobile Menu Toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+    if (menuToggle && mainNav) {
+      menuToggle.addEventListener('click', () => mainNav.classList.toggle('mobile-active'));
+    }
+
+    // Expandable Search
+    const searchBtn = document.getElementById('searchBtn');
+    const searchDropdown = document.getElementById('searchDropdown');
+    const closeSearchBtn = document.getElementById('closeSearchBtn');
+    if (searchBtn && searchDropdown) {
+      searchBtn.addEventListener('click', () => searchDropdown.classList.toggle('active'));
+      closeSearchBtn.addEventListener('click', () => searchDropdown.classList.remove('active'));
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadArticle();
+      syncBag();
+    });
+  </script>
+</body>
+</html>

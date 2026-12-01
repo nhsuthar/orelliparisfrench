@@ -1,0 +1,301 @@
+<header class="shop-header">
+        <div class="container">
+            <nav class="breadcrumbs" aria-label="Breadcrumbs">
+                <a href="index.html">Home</a>
+                <span>/</span>
+                <span style="color: var(--color-navy); font-weight: 600;">Shop Collection</span>
+            </nav>
+            <h1 class="shop-title">The Parisian <em>Apothecary</em></h1>
+            <p class="shop-subtitle">Masterfully engineered French bio-cellular treatments. Enriched with 24K pure gold, salmon PDRN, SymWhite 377, and pure marine collagen peptides.</p>
+        </div>
+    </header>
+
+    <!-- MAIN SHOPPING SECTION -->
+    <main class="shop-main-section">
+        <div class="container">
+            <div class="shop-layout">
+                
+                <!-- SIDEBAR FILTERS (DESKTOP & MOBILE DRAWER) -->
+                <aside class="filter-sidebar" id="filterSidebar">
+                    <div class="filter-sidebar-header">
+                        <h2 class="filter-sidebar-title"><i class="ph ph-sliders body-icon"></i> Refine By</h2>
+                        <button class="clear-filters-btn" id="clearAllFiltersBtn">Reset All</button>
+                    </div>
+
+                    <!-- Skin Concern Filter -->
+                    <div class="filter-group">
+                        <h3 class="filter-group-title">Skin Concern</h3>
+                        <ul class="filter-options-list">
+                            <li>
+                                <label class="filter-option-label">
+                                    <div class="filter-checkbox-wrap">
+                                        <input type="checkbox" name="concern" value="radiance">
+                                        <span class="custom-checkbox"></span>
+                                        <span>Radiance & Dullness</span>
+                                    </div>
+                                    <span class="filter-count">2</span>
+                                </label>
+                            </li>
+                            <li>
+                                <label class="filter-option-label">
+                                    <div class="filter-checkbox-wrap">
+                                        <input type="checkbox" name="concern" value="dark-spots">
+                                        <span class="custom-checkbox"></span>
+                                        <span>Dark Spots & Tone</span>
+                                    </div>
+                                    <span class="filter-count">1</span>
+                                </label>
+                            </li>
+                            <li>
+                                <label class="filter-option-label">
+                                    <div class="filter-checkbox-wrap">
+                                        <input type="checkbox" name="concern" value="firming">
+                                        <span class="custom-checkbox"></span>
+                                        <span>Collagen & Elasticity</span>
+                                    </div>
+                                    <span class="filter-count">2</span>
+                                </label>
+                            </li>
+                            <li>
+                                <label class="filter-option-label">
+                                    <div class="filter-checkbox-wrap">
+                                        <input type="checkbox" name="concern" value="hydration">
+                                        <span class="custom-checkbox"></span>
+                                        <span>Plumping Hydration</span>
+                                    </div>
+                                    <span class="filter-count">1</span>
+                                </label>
+                            </li>
+                            <li>
+                                <label class="filter-option-label">
+                                    <div class="filter-checkbox-wrap">
+                                        <input type="checkbox" name="concern" value="aging">
+                                        <span class="custom-checkbox"></span>
+                                        <span>Fine Lines & Renewal</span>
+                                    </div>
+                                    <span class="filter-count">1</span>
+                                </label>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Key Bio-Active Filter -->
+                    <div class="filter-group">
+                        <h3 class="filter-group-title">Key Bio-Actives</h3>
+                        <ul class="filter-options-list">
+                            <li>
+                                <label class="filter-option-label">
+                                    <div class="filter-checkbox-wrap">
+                                        <input type="checkbox" name="ingredient" value="gold">
+                                        <span class="custom-checkbox"></span>
+                                        <span>24K Pure Gold Flakes</span>
+                                    </div>
+                                    <span class="filter-count">1</span>
+                                </label>
+                            </li>
+                            <li>
+                                <label class="filter-option-label">
+                                    <div class="filter-checkbox-wrap">
+                                        <input type="checkbox" name="ingredient" value="symwhite">
+                                        <span class="custom-checkbox"></span>
+                                        <span>SymWhite 377</span>
+                                    </div>
+                                    <span class="filter-count">1</span>
+                                </label>
+                            </li>
+                            <li>
+                                <label class="filter-option-label">
+                                    <div class="filter-checkbox-wrap">
+                                        <input type="checkbox" name="ingredient" value="pdrn">
+                                        <span class="custom-checkbox"></span>
+                                        <span>Salmon PDRN</span>
+                                    </div>
+                                    <span class="filter-count">2</span>
+                                </label>
+                            </li>
+                            <li>
+                                <label class="filter-option-label">
+                                    <div class="filter-checkbox-wrap">
+                                        <input type="checkbox" name="ingredient" value="retinol">
+                                        <span class="custom-checkbox"></span>
+                                        <span>Encapsulated Retinol</span>
+                                    </div>
+                                    <span class="filter-count">1</span>
+                                </label>
+                            </li>
+                            <li>
+                                <label class="filter-option-label">
+                                    <div class="filter-checkbox-wrap">
+                                        <input type="checkbox" name="ingredient" value="vitc">
+                                        <span class="custom-checkbox"></span>
+                                        <span>Vitamin C + Niacinamide</span>
+                                    </div>
+                                    <span class="filter-count">1</span>
+                                </label>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Close Mobile Filter Drawer button -->
+                    <button class="btn btn-primary" id="applyMobileFilterBtn" style="width: 100%; display: none; margin-top: 1.5rem;">
+                        Apply Filters
+                    </button>
+                </aside>
+
+                <!-- PRODUCTS CONTENT AREA -->
+                <section class="shop-content-area">
+                    
+                    <!-- TOOLBAR (RESULTS COUNT, FILTER TRIGGER, SORTING) -->
+                    <div class="shop-toolbar">
+                        <div class="toolbar-info">
+                            Showing <strong id="displayedCount">6</strong> of <strong>6</strong> prestige formulations
+                        </div>
+
+                        <div class="toolbar-actions">
+                            <!-- Mobile Filter Button: #000731 -->
+                            <button class="mobile-filter-trigger" id="openMobileFilterBtn" aria-label="Open Filter Options">
+                                <i class="ph ph-sliders"></i> Filters
+                            </button>
+
+                            <!-- Sort Dropdown -->
+                            <div class="sort-select-wrap">
+                                <label for="sortDropdown">Sort:</label>
+                                <select id="sortDropdown" class="sort-select">
+                                    <option value="featured">Featured Formulations</option>
+                                    <option value="price-asc">Price: Low to High</option>
+                                    <option value="price-desc">Price: High to Low</option>
+                                    <option value="rating">Top Rated</option>
+                                    <option value="name-asc">Name: A to Z</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ACTIVE FILTER TAGS ROW -->
+                    <div class="active-tags-row" id="activeTagsContainer"></div>
+
+                    <!-- PRODUCTS GRID -->
+                    <div class="shop-grid" id="productsGridContainer">
+                        <!-- Populated via JavaScript dynamically -->
+                    </div>
+
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- QUICK VIEW MODAL DIALOG -->
+    <div class="modal-overlay" id="quickViewOverlay" onclick="closeQuickView(event)">
+        <div class="quickview-modal" id="quickViewModal" onclick="event.stopPropagation()">
+            <button class="modal-close-btn" onclick="closeQuickView()" aria-label="Close Preview">
+                <i class="ph ph-x"></i>
+            </button>
+            <div class="modal-img-col">
+                <img id="modalImg" src="assets/prod-gold-elixir.png" alt="Product Image">
+            </div>
+            <div class="modal-info-col">
+                <span class="modal-formula" id="modalFormula">Formula N° 01 • Advanced Treatment</span>
+                <h3 class="modal-title" id="modalTitle">24K Gold Radiance Elixir 15-IN-1</h3>
+                <div class="modal-price-row">
+                    <span class="modal-price" id="modalPrice">₹1,699.00</span>
+                    <span class="modal-orig-price" id="modalOrigPrice">₹4,250.00</span>
+                </div>
+                <p class="modal-desc" id="modalDesc">
+                    Infused with pure 24K gold leaves and a multi-molecular peptide matrix. Restores firmness, boosts micro-circulation, and infuses lasting luminosity.
+                </p>
+                <div class="modal-actions-row">
+                    <button class="btn btn-primary" id="modalAddBtn" style="flex: 1;">
+                        <i class="ph ph-handbag"></i> Add to Bag
+                    </button>
+                    <a href="product.html?id=gold-elixir" class="btn btn-outline" id="modalDetailLink" style="padding: 0.95rem 1.4rem;">
+                        View Full Details
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MOBILE NAVIGATION DRAWER (REFINED PARISIAN SLIDE-OUT) -->
+    <div class="mobile-overlay" id="mobileOverlay" onclick="closeMobileMenu()"></div>
+    <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation Menu">
+        <div class="mobile-drawer-header">
+            <a href="index.html" class="mobile-brand-logo" onclick="closeMobileMenu()" aria-label="ORELLI PARIS Homepage">
+                <img src="assets/orelli-paris-logo.png" alt="ORELLI PARIS" style="height: 38px; width: auto; object-fit: contain;">
+            </a>
+            <button class="mobile-close-btn" onclick="closeMobileMenu()" aria-label="Close Navigation Menu">
+                <i class="ph ph-x"></i>
+            </button>
+        </div>
+
+        <div class="mobile-drawer-body">
+            <ul class="mobile-nav-menu">
+                <li><a href="shop.html" onclick="closeMobileMenu()"><span>Shop</span> <i class="ph ph-arrow-up-right"></i></a></li>
+                <li><a href="shop.html?concern=all" onclick="closeMobileMenu()"><span>Concerns</span> <i class="ph ph-arrow-up-right"></i></a></li>
+                <li><a href="ingredients.html" onclick="closeMobileMenu()"><span>Ingredients</span> <i class="ph ph-arrow-up-right"></i></a></li>
+                <li><a href="rituals.html" onclick="closeMobileMenu()"><span>Rituals</span> <i class="ph ph-arrow-up-right"></i></a></li>
+                <li><a href="about.html" onclick="closeMobileMenu()"><span>About us</span> <i class="ph ph-arrow-up-right"></i></a></li>
+            </ul>
+
+            <div class="mobile-drawer-footer">
+                <div class="mobile-origin-badge">
+                    <span class="french-flag-badge">
+                        <span class="stripe-b"></span>
+                        <span class="stripe-w"></span>
+                        <span class="stripe-r"></span>
+                    </span>
+                    <span>Luxury Skincare • Paris</span>
+                </div>
+                <div class="mobile-boutique-info">
+                    <p style="font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-gold); font-weight: 600; margin-bottom: 0.25rem;">Paris Flagship</p>
+                    <p style="font-size: 0.78rem; color: #94A3B8; line-height: 1.5;">14 Rue de la Paix, 75002 Paris</p>
+                    <p style="font-size: 0.78rem; color: #94A3B8; line-height: 1.5;">concierge@orelli-paris.com</p>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- SLIDE-OUT SHOPPING BAG -->
+    <div class="cart-overlay" id="bagOverlay" onclick="closeBag()"></div>
+    <aside class="cart-drawer" id="bagDrawer">
+        <!-- DRAWER HEADER: #000731 -->
+        <div class="drawer-header">
+            <h3>Shopping Bag (<span id="bagCounterTitle">0</span>)</h3>
+            <button class="drawer-close-btn" onclick="closeBag()" aria-label="Close Shopping Bag">
+                <i class="ph ph-x"></i>
+            </button>
+        </div>
+
+        <div class="shipping-progress-box">
+            <span id="shippingStatusText">You have unlocked <strong>Free Express Shipping & 3 Samples</strong>!</span>
+            <div class="progress-bar-rail">
+                <div class="progress-bar-fill" id="shippingFillBar"></div>
+            </div>
+        </div>
+
+        <div class="drawer-items-list" id="bagItemsContainer">
+            <!-- Items populated via JS -->
+        </div>
+
+        <div class="drawer-footer">
+            <div class="subtotal-row">
+                <span class="subtotal-label">Estimated Subtotal</span>
+                <span class="subtotal-amount" id="subtotalVal">₹0.00</span>
+            </div>
+            <!-- CHECKOUT BUTTON: #000731 -->
+            <button class="btn btn-primary" style="width: 100%;" onclick="proceedCheckout()">
+                <i class="ph ph-lock-simple"></i> Proceed to Checkout
+            </button>
+            <p style="font-size: 0.72rem; color: var(--text-muted); text-align: center; margin-top: 0.85rem;">
+                Complimentary French Furoshiki gift wrapping & personalized note included.
+            </p>
+        </div>
+    </aside>
+
+    <!-- TOAST NOTIFICATION -->
+    <div class="toast-box" id="toastBox">
+        <i class="ph ph-check-circle" style="color: var(--accent-gold); font-size: 1.3rem;"></i>
+        <span id="toastText">Item added to your shopping bag</span>
+    </div>
+
+    <!-- FOOTER (STRICT #000731) -->
+        

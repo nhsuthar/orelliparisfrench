@@ -1,0 +1,4050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="pageTitle">ORELLI PARIS | Luxury Skincare Product Details</title>
+    
+    <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        /* ==========================================================================
+           1. DESIGN TOKENS & COLOR DISCIPLINE
+           Strict rule: #000731 for Header, Footer, Buttons, and Icons only.
+           Canvas: Warm French Alabaster & Limestone palette (#FAF8F5, #F3EFEA, #FFFFFF).
+           ========================================================================== */
+        :root {
+            --color-navy: #000731;
+            --bg-alabaster: #FAF8F5;
+            --bg-surface: #FFFFFF;
+            --bg-stone: #F3EFEA;
+            --bg-accent-soft: #EAE3D9;
+            
+            --text-noir: #1A1815;
+            --text-subtle: #57534E;
+            --text-muted: #8E8A83;
+            --text-light: #FFFFFF;
+            
+            --flag-blue: #000091;
+            --flag-white: #FFFFFF;
+            --flag-red: #E1000F;
+            --accent-gold: #C5A880;
+            
+            --border-light: #E7E2DA;
+            --border-mid: #D3CCC0;
+            
+            --font-serif: 'Cormorant Garamond', Georgia, serif;
+            --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            
+            --shadow-subtle: 0 4px 20px rgba(0, 7, 49, 0.05);
+            --shadow-elevated: 0 16px 36px rgba(0, 7, 49, 0.08);
+            --ease-luxury: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-alabaster);
+            color: var(--text-noir);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+            transition: all 0.3s var(--ease-luxury);
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+            background: none;
+            outline: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1360px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .french-flag-badge {
+            display: inline-flex;
+            width: 32px;
+            height: 5px;
+            border-radius: 1px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+            vertical-align: middle;
+            margin-right: 6px;
+        }
+        .french-flag-badge .stripe-b { flex: 1; background-color: var(--flag-blue); }
+        .french-flag-badge .stripe-w { flex: 1; background-color: var(--flag-white); }
+        .french-flag-badge .stripe-r { flex: 1; background-color: var(--flag-red); }
+
+        .body-icon {
+            color: var(--color-navy);
+            display: inline-flex;
+            align-items: center;
+        }
+
+        /* Buttons: STRICT #000731 */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.65rem;
+            padding: 1.05rem 2.2rem;
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            border-radius: 2px;
+            transition: all 0.35s var(--ease-luxury);
+        }
+
+        .btn-primary {
+            background-color: var(--color-navy);
+            color: #FFFFFF;
+            border: 1px solid var(--color-navy);
+        }
+
+        .btn-primary:hover {
+            background-color: #0c1a59;
+            border-color: #0c1a59;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 7, 49, 0.22);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--color-navy);
+            border: 1px solid var(--color-navy);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--color-navy);
+            color: #FFFFFF;
+        }
+
+        /* Announcement Bar */
+        .announcement-bar {
+            background-color: var(--color-navy);
+            color: #FFFFFF;
+            padding: 0.65rem 1rem;
+            font-size: 0.72rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.9rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .announcement-bar span em {
+            color: var(--accent-gold);
+            font-style: normal;
+            font-weight: 600;
+        }
+
+        /* Navbar: STRICT #000731 */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: var(--color-navy);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 4px 25px rgba(0, 7, 49, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 90px;
+            position: relative;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.4rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.76rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            font-weight: 500;
+            color: #E2E8F0;
+            position: relative;
+            padding-bottom: 6px;
+            white-space: nowrap;
+        }
+
+        .nav-links a:hover {
+            color: #FFFFFF;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1.5px;
+            background-color: var(--accent-gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .brand-logo-wrap {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .brand-logo-img {
+            height: 58px;
+            width: auto;
+            object-fit: contain;
+            
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .action-icon-btn {
+            font-size: 1.35rem;
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            position: relative;
+            transition: color 0.2s;
+        }
+
+        .action-icon-btn:hover {
+            color: var(--accent-gold);
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -7px;
+            right: -8px;
+            background-color: var(--flag-red);
+            color: #FFFFFF;
+            font-size: 0.62rem;
+            font-weight: 700;
+            width: 17px;
+            height: 17px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--color-navy);
+        }
+
+        .hamburger-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: #FFFFFF;
+            font-size: 1.75rem;
+            cursor: pointer;
+            padding: 0.3rem;
+            align-items: center;
+            justify-content: center;
+            transition: color 0.2s ease;
+        }
+
+        .hamburger-btn:hover {
+            color: var(--accent-gold);
+        }
+
+        /* ==========================================================================
+           2. BREADCRUMBS
+           ========================================================================== */
+        .breadcrumbs-bar {
+            padding: 1.6rem 0;
+            border-bottom: 1px solid var(--border-light);
+            background: var(--bg-surface);
+        }
+
+        .breadcrumbs {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            font-size: 0.74rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--text-muted);
+        }
+
+        .breadcrumbs a {
+            color: var(--text-subtle);
+        }
+
+        .breadcrumbs a:hover {
+            color: var(--color-navy);
+        }
+
+        /* ==========================================================================
+           3. PRODUCT SHOWCASE SECTION (2-COL)
+           ========================================================================== */
+        .product-hero-section {
+            padding: 4rem 0 6rem;
+        }
+
+        .product-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4.5rem;
+            align-items: start;
+        }
+
+        /* Left Column: Visual Showcase */
+        .product-gallery-sticky {
+            position: sticky;
+            top: 120px;
+        }
+
+        .main-image-viewport {
+            height: 520px;
+            background: radial-gradient(circle at center, #FFFFFF 0%, #F5F2EC 100%);
+            border: 1px solid var(--border-light);
+            border-radius: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 3rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-subtle);
+        }
+
+        .main-image-viewport img {
+            max-height: 100%;
+            width: auto;
+            object-fit: contain;
+            filter: drop-shadow(0 20px 35px rgba(0, 7, 49, 0.16));
+            transition: transform 0.5s var(--ease-luxury);
+        }
+
+        .main-image-viewport:hover img {
+            transform: scale(1.08);
+        }
+
+        .pdp-badge-flag {
+            position: absolute;
+            top: 1.4rem;
+            left: 1.4rem;
+            background: var(--bg-surface);
+            padding: 0.4rem 0.8rem;
+            border-radius: 2px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--color-navy);
+            box-shadow: 0 2px 10px rgba(0, 7, 49, 0.08);
+            z-index: 2;
+        }
+
+        .thumbnail-gallery-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-top: 1.2rem;
+        }
+
+        .thumb-btn {
+            height: 90px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-radius: 2px;
+            padding: 0.6rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .thumb-btn.active, .thumb-btn:hover {
+            border-color: var(--color-navy);
+            box-shadow: 0 4px 12px rgba(0, 7, 49, 0.1);
+        }
+
+        .thumb-btn img {
+            max-height: 100%;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .guarantee-pills-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 2.2rem;
+            padding-top: 1.8rem;
+            border-top: 1px solid var(--border-light);
+            text-align: center;
+        }
+
+        .guarantee-pill-item {
+            background: var(--bg-surface);
+            padding: 1rem 0.8rem;
+            border: 1px solid var(--border-light);
+            border-radius: 2px;
+        }
+
+        .guarantee-pill-item i {
+            font-size: 1.6rem;
+            color: var(--color-navy);
+            margin-bottom: 0.4rem;
+            display: block;
+        }
+
+        .guarantee-pill-item span {
+            font-size: 0.72rem;
+            color: var(--text-subtle);
+            font-weight: 500;
+            display: block;
+            line-height: 1.35;
+        }
+
+        /* Right Column: Details & Purchase */
+        .pdp-eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 0.75rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--accent-gold);
+            font-weight: 600;
+            margin-bottom: 0.6rem;
+        }
+
+        .pdp-title {
+            font-family: var(--font-serif);
+            font-size: clamp(2rem, 3vw, 2.7rem);
+            color: var(--color-navy);
+            line-height: 1.18;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .pdp-french-subtitle {
+            font-size: 0.92rem;
+            color: var(--text-subtle);
+            font-style: italic;
+            margin-bottom: 1.2rem;
+        }
+
+        .pdp-reviews-row {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1.6rem;
+            padding-bottom: 1.4rem;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .star-icons-group {
+            color: var(--accent-gold);
+            font-size: 0.95rem;
+            display: flex;
+            gap: 0.2rem;
+        }
+
+        .pdp-review-text {
+            font-size: 0.8rem;
+            color: var(--text-subtle);
+        }
+
+        .pdp-review-text strong {
+            color: var(--color-navy);
+        }
+
+        /* Pricing Card */
+        .pdp-price-box {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-radius: 2px;
+            padding: 1.4rem 1.6rem;
+            margin-bottom: 1.8rem;
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+        }
+
+        .price-digits-row {
+            display: flex;
+            align-items: baseline;
+            gap: 1rem;
+        }
+
+        .pdp-current-price {
+            font-family: var(--font-serif);
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: var(--color-navy);
+        }
+
+        .pdp-orig-price {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            text-decoration: line-through;
+        }
+
+        .pdp-save-badge {
+            display: none !important;
+            background-color: var(--color-navy);
+            color: #FFFFFF;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            padding: 0.35rem 0.75rem;
+            border-radius: 2px;
+            text-transform: uppercase;
+        }
+
+        .tax-note {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            margin-top: 0.35rem;
+        }
+
+        /* Perks Banner */
+        .perks-box {
+            background: var(--bg-stone);
+            border-left: 3px solid var(--color-navy);
+            padding: 1rem 1.2rem;
+            border-radius: 0 2px 2px 0;
+            margin-bottom: 1.8rem;
+            font-size: 0.8rem;
+            color: var(--color-navy);
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .perks-box div {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .pdp-description {
+            font-size: 0.95rem;
+            color: var(--text-subtle);
+            line-height: 1.75;
+            margin-bottom: 1.8rem;
+        }
+
+        /* Measured Performance Matrix & 28-Day Timeline Scrubber */
+        .efficacy-metrics-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-radius: 2px;
+            padding: 1.6rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-subtle);
+        }
+
+        .efficacy-metrics-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.2rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 1px solid var(--border-light);
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+
+        .efficacy-metrics-title {
+            font-family: var(--font-serif);
+            font-size: 1.2rem;
+            color: var(--color-navy);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin: 0;
+        }
+
+        .lab-verified-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--color-navy);
+            background: var(--bg-stone);
+            border: 1px solid var(--border-light);
+            padding: 0.3rem 0.65rem;
+            border-radius: 2px;
+        }
+
+        /* 28-Day Timeline Scrubber */
+        .timeline-scrubber-container {
+            margin: 1.2rem 0;
+        }
+
+        .timeline-scrubber-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.9rem;
+        }
+
+        .timeline-scrubber-label {
+            font-size: 0.72rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--accent-gold);
+            font-weight: 700;
+        }
+
+        .timeline-scrubber-bar {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            position: relative;
+            gap: 0.8rem;
+        }
+
+        .timeline-scrubber-bar::before {
+            content: '';
+            position: absolute;
+            top: 16px;
+            left: 15%;
+            right: 15%;
+            height: 2px;
+            background: rgba(0, 7, 49, 0.1);
+            z-index: 1;
+        }
+
+        .timeline-step-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.45rem;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            position: relative;
+            z-index: 2;
+            padding: 0;
+        }
+
+        .timeline-node-circle {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--bg-surface);
+            border: 2px solid var(--border-refined);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-serif);
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--color-navy);
+            transition: all 0.3s var(--ease-luxury);
+        }
+
+        .timeline-step-btn:hover .timeline-node-circle {
+            border-color: var(--accent-gold);
+            transform: scale(1.08);
+        }
+
+        .timeline-step-btn.active .timeline-node-circle {
+            background: var(--color-navy);
+            border-color: var(--color-navy);
+            color: #FFFFFF;
+            box-shadow: 0 4px 12px rgba(0, 7, 49, 0.22);
+        }
+
+        .timeline-step-text {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--text-subtle);
+            transition: color 0.25s;
+            text-align: center;
+        }
+
+        .timeline-step-btn.active .timeline-step-text {
+            color: var(--color-navy);
+            font-weight: 700;
+        }
+
+        /* Active Day Card */
+        .timeline-active-content {
+            background: var(--bg-stone);
+            border: 1px solid var(--border-light);
+            border-left: 3px solid var(--accent-gold);
+            border-radius: 2px;
+            padding: 1.2rem 1.4rem;
+            margin: 1.2rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-content-reading {
+            font-family: var(--font-serif);
+            font-size: 1.15rem;
+            color: var(--color-navy);
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        .timeline-content-reading i {
+            color: var(--accent-gold);
+        }
+
+        .timeline-content-desc {
+            font-size: 0.82rem;
+            color: var(--text-subtle);
+            line-height: 1.55;
+        }
+
+        /* 3 Quantitative Metrics Grid */
+        .efficacy-metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.2rem;
+            text-align: center;
+            padding-top: 1.2rem;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .metric-score {
+            font-family: var(--font-serif);
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--accent-gold);
+            line-height: 1;
+            margin-bottom: 0.3rem;
+        }
+
+        .metric-label {
+            font-size: 0.72rem;
+            color: var(--text-subtle);
+            line-height: 1.4;
+        }
+
+        .dermal-lab-seal {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--color-navy);
+            background: rgba(0, 7, 49, 0.03);
+            border: 1px solid var(--border-light);
+            padding: 0.5rem 1rem;
+            border-radius: 2px;
+            margin-top: 1.2rem;
+            text-align: center;
+        }
+
+        .dermal-lab-seal i {
+            color: var(--accent-gold);
+        }
+
+        /* Tactile Galenic Innovation Profile Card */
+        .pdp-galenic-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-radius: 2px;
+            padding: 1.6rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-subtle);
+        }
+
+        .pdp-galenic-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.8rem;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .pdp-galenic-eyebrow {
+            font-size: 0.68rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--accent-gold);
+            font-weight: 700;
+            margin-bottom: 0.2rem;
+        }
+
+        .pdp-galenic-title {
+            font-family: var(--font-serif);
+            font-size: 1.35rem;
+            color: var(--color-navy);
+            font-weight: 500;
+            line-height: 1.2;
+        }
+
+        .pdp-melt-speed-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.35rem 0.8rem;
+            background: rgba(184, 151, 108, 0.14);
+            border: 1px solid rgba(184, 151, 108, 0.3);
+            border-radius: 20px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--color-navy);
+            flex-shrink: 0;
+        }
+
+        .pdp-melt-speed-badge i {
+            color: var(--accent-gold);
+        }
+
+        .pdp-galenic-behavior {
+            font-size: 0.86rem;
+            color: var(--text-subtle);
+            line-height: 1.65;
+            margin-bottom: 1.2rem;
+        }
+
+        .pdp-galenic-meters-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+            margin-bottom: 1.2rem;
+            background: var(--bg-stone);
+            padding: 1.2rem 1.4rem;
+            border-radius: 2px;
+            border: 1px solid var(--border-light);
+        }
+
+        .pdp-galenic-meter-row {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+
+        .pdp-meter-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: var(--color-navy);
+        }
+
+        .pdp-meter-track {
+            width: 100%;
+            height: 5px;
+            background: rgba(0, 7, 49, 0.08);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .pdp-meter-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--color-navy) 0%, var(--accent-gold) 100%);
+            border-radius: 3px;
+            transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .pdp-galenic-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+        }
+
+        .pdp-galenic-tag-pill {
+            font-size: 0.7rem;
+            background: rgba(0, 7, 49, 0.04);
+            border: 1px solid var(--border-light);
+            padding: 0.25rem 0.65rem;
+            border-radius: 20px;
+            color: var(--color-navy);
+            font-weight: 500;
+        }
+
+        /* Purchase Controls: STRICT #000731 */
+        .purchase-controls-row {
+            display: flex;
+            gap: 1rem;
+            align-items: stretch;
+            margin-bottom: 1rem;
+        }
+
+        .quantity-picker {
+            display: flex;
+            align-items: center;
+            border: 1px solid var(--color-navy);
+            background: var(--bg-surface);
+            border-radius: 2px;
+            width: 120px;
+        }
+
+        .qty-btn {
+            width: 36px;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-navy);
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .qty-btn:hover {
+            background: var(--bg-stone);
+        }
+
+        .qty-display {
+            flex-grow: 1;
+            text-align: center;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--color-navy);
+        }
+
+        .add-to-bag-btn {
+            flex: 1;
+            padding: 1.05rem 1.8rem;
+            font-size: 0.85rem;
+        }
+
+        .buy-now-btn {
+            width: 100%;
+            border-color: var(--color-navy);
+            margin-bottom: 1.6rem;
+        }
+
+        .trust-seals-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            padding: 1.2rem 0;
+            border-top: 1px solid var(--border-light);
+            border-bottom: 1px solid var(--border-light);
+            margin-bottom: 2.5rem;
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .trust-seals-row span {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        /* ==========================================================================
+           4. ACCORDION DETAILS (FORMULATION, RITUAL, INCI, SHIPPING)
+           ========================================================================== */
+        .pdp-accordions {
+            margin-top: 2rem;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .accordion-item {
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .accordion-header {
+            width: 100%;
+            padding: 1.4rem 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-family: var(--font-serif);
+            font-size: 1.25rem;
+            color: var(--color-navy);
+            text-align: left;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .accordion-header:hover {
+            color: var(--accent-gold);
+        }
+
+        .accordion-header i {
+            font-size: 1.1rem;
+            transition: transform 0.3s ease;
+        }
+
+        .accordion-item.active .accordion-header i {
+            transform: rotate(180deg);
+        }
+
+        .accordion-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s var(--ease-luxury);
+            font-size: 0.88rem;
+            color: var(--text-subtle);
+            line-height: 1.75;
+        }
+
+        .accordion-item.active .accordion-body {
+            max-height: 480px;
+            padding-bottom: 1.6rem;
+        }
+
+        /* ==========================================================================
+           5. COMPLETE THE FRENCH RITUAL (3-STEP SYNERGISTIC SYSTEM)
+           ========================================================================== */
+        .ritual-pairings-section {
+            padding: 6.5rem 0 7rem;
+            background-color: var(--bg-alabaster);
+            border-top: 1px solid var(--border-light);
+            position: relative;
+        }
+
+        .ritual-header {
+            text-align: center;
+            max-width: 760px;
+            margin: 0 auto 3.5rem;
+        }
+
+        .ritual-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.72rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--accent-gold);
+            font-weight: 600;
+            margin-bottom: 0.6rem;
+        }
+
+        .ritual-title {
+            font-family: var(--font-serif);
+            font-size: clamp(2.2rem, 3.5vw, 3rem);
+            color: var(--color-navy);
+            line-height: 1.15;
+            margin-bottom: 0.8rem;
+        }
+
+        .ritual-title em {
+            font-style: italic;
+            color: var(--accent-gold);
+        }
+
+        .ritual-desc {
+            font-size: 0.92rem;
+            color: var(--text-subtle);
+            line-height: 1.7;
+        }
+
+        /* 3-Step Synergistic Flow Indicator */
+        .ritual-steps-indicator {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .step-indicator-item {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            font-size: 0.75rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .step-indicator-item.active {
+            color: var(--color-navy);
+        }
+
+        .step-indicator-num {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: var(--bg-stone);
+            border: 1px solid var(--border-mid);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--color-navy);
+        }
+
+        .step-indicator-item.active .step-indicator-num {
+            background: var(--color-navy);
+            color: #FFFFFF;
+            border-color: var(--color-navy);
+        }
+
+        .step-indicator-arrow {
+            color: var(--accent-gold);
+            font-size: 1.1rem;
+        }
+
+        /* Grid */
+        .pairings-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.2rem;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .ritual-step-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-radius: 2px;
+            padding: 2rem 1.8rem;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            transition: all 0.4s var(--ease-luxury);
+            box-shadow: var(--shadow-subtle);
+            overflow: hidden;
+        }
+
+        .ritual-step-card:hover {
+            border-color: var(--color-navy);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-elevated);
+        }
+
+        /* Highlight when it's the currently viewed formulation */
+        .ritual-step-card.is-current {
+            border: 2px solid var(--color-navy);
+            background: #FFFFFF;
+        }
+
+        .step-top-badge {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.2rem;
+        }
+
+        .step-num-pill {
+            font-family: var(--font-serif);
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            color: var(--color-navy);
+            background: var(--bg-stone);
+            padding: 0.3rem 0.75rem;
+            border-radius: 2px;
+        }
+
+        .current-product-tag {
+            font-size: 0.65rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: #FFFFFF;
+            background: var(--color-navy);
+            padding: 0.3rem 0.65rem;
+            border-radius: 2px;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .pairing-img-wrap {
+            height: 230px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.4rem;
+            background: radial-gradient(circle at center, #FFFFFF 0%, #F5F2EC 100%);
+            border-radius: 2px;
+            padding: 1.25rem;
+            position: relative;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+
+        .pairing-img-wrap a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            max-height: 100%;
+            max-width: 100%;
+            overflow: hidden;
+        }
+
+        .pairing-img-wrap img {
+            max-height: 185px;
+            max-width: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            filter: drop-shadow(0 10px 18px rgba(0, 7, 49, 0.12));
+            transition: transform 0.4s var(--ease-luxury);
+            display: block;
+            margin: 0 auto;
+        }
+
+        .ritual-step-card:hover .pairing-img-wrap img {
+            transform: scale(1.05);
+        }
+
+        .step-role-eyebrow {
+            font-size: 0.68rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--accent-gold);
+            font-weight: 600;
+            margin-bottom: 0.35rem;
+        }
+
+        .step-card-title {
+            font-family: var(--font-serif);
+            font-size: 1.3rem;
+            color: var(--color-navy);
+            line-height: 1.25;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .step-card-title a:hover {
+            color: var(--accent-gold);
+        }
+
+        .step-card-price-row {
+            display: flex;
+            align-items: baseline;
+            gap: 0.6rem;
+            margin-bottom: 1.1rem;
+        }
+
+        .step-price {
+            font-family: var(--font-serif);
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: var(--color-navy);
+        }
+
+        .step-orig-price {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            text-decoration: line-through;
+        }
+
+        .step-discount-tag {
+            display: none !important;
+            font-size: 0.62rem;
+            font-weight: 700;
+            color: var(--color-navy);
+            background: var(--bg-stone);
+            padding: 0.2rem 0.5rem;
+            border-radius: 2px;
+        }
+
+        /* Measured Synergy Note */
+        .step-synergy-note {
+            background: var(--bg-stone);
+            border-left: 2px solid var(--accent-gold);
+            padding: 0.75rem 0.9rem;
+            border-radius: 0 2px 2px 0;
+            font-size: 0.75rem;
+            color: var(--text-subtle);
+            line-height: 1.5;
+            margin-bottom: 1.4rem;
+        }
+
+        .step-synergy-note strong {
+            color: var(--color-navy);
+        }
+
+        /* Card Select Checkbox */
+        .step-selection-bar {
+            margin-top: auto;
+            padding-top: 1.1rem;
+            border-top: 1px solid var(--border-light);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .step-checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            font-size: 0.78rem;
+            color: var(--color-navy);
+            font-weight: 600;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        .step-check-custom {
+            width: 18px;
+            height: 18px;
+            border: 1px solid var(--color-navy);
+            border-radius: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #FFFFFF;
+            transition: all 0.2s;
+        }
+
+        .step-toggle-input:checked + .step-check-custom {
+            background-color: var(--color-navy);
+            color: #FFFFFF;
+        }
+
+        .step-check-custom i {
+            display: none;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .step-toggle-input:checked + .step-check-custom i {
+            display: block;
+        }
+
+        /* MASTER RITUAL BUNDLE BOX */
+        .ritual-bundle-box {
+            background: var(--bg-surface);
+            border: 2px solid var(--color-navy);
+            border-radius: 2px;
+            padding: 2.4rem 2.8rem;
+            box-shadow: var(--shadow-elevated);
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            position: relative;
+        }
+
+        .bundle-badge {
+            position: absolute;
+            top: -14px;
+            left: 2.8rem;
+            background: var(--color-navy);
+            color: #FFFFFF;
+            padding: 0.35rem 1rem;
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            border-radius: 2px;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .bundle-visual-row {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .bundle-thumb-img {
+            width: 58px;
+            height: 58px;
+            max-width: 58px;
+            max-height: 58px;
+            object-fit: contain;
+            background: var(--bg-stone);
+            padding: 0.35rem;
+            border-radius: 2px;
+            border: 1px solid var(--border-light);
+            flex-shrink: 0;
+            display: block;
+        }
+
+        .bundle-plus-sign {
+            color: var(--accent-gold);
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .bundle-info-title {
+            font-family: var(--font-serif);
+            font-size: 1.6rem;
+            color: var(--color-navy);
+            line-height: 1.25;
+            margin-bottom: 0.45rem;
+        }
+
+        .bundle-info-subtitle {
+            font-size: 0.84rem;
+            color: var(--text-subtle);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .bundle-perks-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            font-size: 0.74rem;
+            color: var(--color-navy);
+            font-weight: 600;
+        }
+
+        .bundle-perks-row span {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        /* Right Bundle Action Panel */
+        .bundle-action-panel {
+            background: var(--bg-stone);
+            padding: 2rem 2.2rem;
+            border-radius: 2px;
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            text-align: center;
+        }
+
+        .bundle-pricing-breakdown {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .bundle-total-strike {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            text-decoration: line-through;
+        }
+
+        .bundle-master-price {
+            font-family: var(--font-serif);
+            font-size: 2.3rem;
+            font-weight: 600;
+            color: var(--color-navy);
+            line-height: 1.1;
+        }
+
+        .bundle-savings-highlight {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--flag-blue);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .bundle-cta-btn {
+            width: 100%;
+            padding: 1.15rem 1.8rem;
+            font-size: 0.85rem;
+        }
+
+        .bundle-guarantee-note {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        /* ==========================================================================
+           6. STICKY MOBILE BUY BAR
+           ========================================================================== */
+        .sticky-mobile-buybar {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: var(--bg-surface);
+            padding: 0.85rem 1.25rem;
+            border-top: 1px solid var(--border-light);
+            box-shadow: 0 -4px 20px rgba(0, 7, 49, 0.12);
+            z-index: 1050;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .sticky-bar-info {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            min-width: 0;
+        }
+
+        .sticky-bar-thumb {
+            width: 44px;
+            height: 44px;
+            object-fit: contain;
+            background: var(--bg-stone);
+            border-radius: 2px;
+            flex-shrink: 0;
+        }
+
+        .sticky-bar-text {
+            min-width: 0;
+        }
+
+        .sticky-bar-title {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--color-navy);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .sticky-bar-price {
+            font-family: var(--font-serif);
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--color-navy);
+        }
+
+        /* ==========================================================================
+           7. SHOPPING BAG & MOBILE DRAWER (MATCHING SUITE)
+           ========================================================================== */
+        .cart-overlay, .mobile-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 7, 49, 0.7);
+            backdrop-filter: blur(8px);
+            z-index: 1098;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        .cart-overlay.active, .mobile-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .cart-drawer {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 440px;
+            max-width: 90vw;
+            height: 100vh;
+            background-color: var(--bg-surface);
+            z-index: 1099;
+            display: flex;
+            flex-direction: column;
+            transform: translateX(100%);
+            transition: transform 0.45s var(--ease-luxury);
+            box-shadow: -12px 0 50px rgba(0, 7, 49, 0.2);
+        }
+
+        .cart-drawer.active {
+            transform: translateX(0);
+        }
+
+        .drawer-header {
+            padding: 1.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border-light);
+            background-color: var(--color-navy);
+            color: #FFFFFF;
+        }
+
+        .drawer-header h3 {
+            font-family: var(--font-serif);
+            font-size: 1.4rem;
+            font-weight: 500;
+        }
+
+        .drawer-close-btn {
+            font-size: 1.4rem;
+            color: #FFFFFF;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .drawer-close-btn:hover {
+            color: var(--accent-gold);
+        }
+
+        .shipping-progress-box {
+            background-color: var(--bg-stone);
+            padding: 0.9rem 1.8rem;
+            font-size: 0.75rem;
+            border-bottom: 1px solid var(--border-light);
+            color: var(--color-navy);
+        }
+
+        .progress-bar-rail {
+            width: 100%;
+            height: 4px;
+            background-color: var(--border-light);
+            border-radius: 2px;
+            margin-top: 0.5rem;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            width: 100%;
+            height: 100%;
+            background-color: var(--color-navy);
+        }
+
+        .drawer-items-list {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 1.8rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.4rem;
+        }
+
+        .drawer-item {
+            display: flex;
+            gap: 1.2rem;
+            align-items: center;
+            padding-bottom: 1.4rem;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .drawer-item-img {
+            width: 72px;
+            height: 72px;
+            object-fit: contain;
+            background: var(--bg-stone);
+            padding: 0.4rem;
+            border-radius: 2px;
+        }
+
+        .drawer-item-details {
+            flex-grow: 1;
+        }
+
+        .drawer-item-title {
+            font-family: var(--font-serif);
+            font-size: 1.05rem;
+            color: var(--color-navy);
+            margin-bottom: 0.2rem;
+            font-weight: 500;
+        }
+
+        .drawer-item-formula {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            margin-bottom: 0.4rem;
+        }
+
+        .drawer-item-price {
+            font-weight: 600;
+            font-size: 0.88rem;
+            color: var(--color-navy);
+        }
+
+        .drawer-footer {
+            padding: 1.8rem;
+            border-top: 1px solid var(--border-light);
+            background-color: var(--bg-surface);
+        }
+
+        .subtotal-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.4rem;
+        }
+
+        .subtotal-label {
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-subtle);
+        }
+
+        .subtotal-amount {
+            font-family: var(--font-serif);
+            font-size: 1.55rem;
+            font-weight: 600;
+            color: var(--color-navy);
+        }
+
+        /* Mobile Drawer */
+        .mobile-drawer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 350px;
+            max-width: 86vw;
+            height: 100vh;
+            background-color: var(--color-navy);
+            color: #FFFFFF;
+            z-index: 1099;
+            display: flex;
+            flex-direction: column;
+            transform: translateX(-100%);
+            transition: transform 0.45s var(--ease-luxury);
+            box-shadow: 12px 0 50px rgba(0, 7, 49, 0.4);
+            border-right: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .mobile-drawer.active {
+            transform: translateX(0);
+        }
+
+        .mobile-drawer-header {
+            padding: 1.6rem 1.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .mobile-close-btn {
+            font-size: 1.5rem;
+            color: #FFFFFF;
+            cursor: pointer;
+            padding: 0.4rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: color 0.2s;
+        }
+
+        .mobile-drawer-body {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 2rem 1.8rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .mobile-nav-menu {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .mobile-nav-menu li {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .mobile-nav-menu a {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.15rem 0;
+            font-family: var(--font-serif);
+            font-size: 1.45rem;
+            letter-spacing: 0.03em;
+            color: #F8FAFC;
+            transition: color 0.25s, padding-left 0.25s;
+        }
+
+        .mobile-nav-menu a:hover {
+            color: var(--accent-gold);
+            padding-left: 6px;
+        }
+
+        .mobile-drawer-footer {
+            margin-top: 2.5rem;
+            padding-top: 1.8rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .mobile-origin-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.72rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #CBD5E1;
+            margin-bottom: 1.2rem;
+        }
+
+        /* Toast */
+        .toast-box {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background-color: var(--color-navy);
+            color: #FFFFFF;
+            padding: 1rem 1.8rem;
+            border-radius: 2px;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 0.82rem;
+            box-shadow: 0 10px 30px rgba(0, 7, 49, 0.35);
+            z-index: 1200;
+            opacity: 0;
+            transition: all 0.35s var(--ease-luxury);
+            border-left: 3px solid var(--accent-gold);
+            pointer-events: none;
+        }
+
+        .toast-box.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* Footer: STRICT #000731 */
+        .footer {
+            background-color: var(--color-navy);
+            color: #FFFFFF;
+            padding: 5.5rem 0 3rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 4rem;
+        }
+
+        .footer-brand-title {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            letter-spacing: 0.08em;
+            margin-bottom: 1.1rem;
+        }
+
+        .footer-brand-p {
+            font-size: 0.85rem;
+            color: #94A3B8;
+            max-width: 320px;
+            line-height: 1.7;
+            margin-bottom: 1.8rem;
+        }
+
+        .footer-col-title {
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            color: var(--accent-gold);
+            letter-spacing: 0.06em;
+            margin-bottom: 1.4rem;
+            font-weight: 500;
+        }
+
+        .footer-links-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .footer-links-list a {
+            color: #94A3B8;
+            font-size: 0.82rem;
+            transition: color 0.25s;
+        }
+
+        .footer-links-list a:hover {
+            color: #FFFFFF;
+        }
+
+        .footer-bottom-row {
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.75rem;
+            color: #64748B;
+        }
+
+        /* ==========================================================================
+           8. RESPONSIVE BREAKPOINTS
+           ========================================================================== */
+        @media (max-width: 992px) {
+            .nav-inner {
+                height: 76px;
+            }
+            .hamburger-btn {
+                display: flex;
+            }
+            .nav-links {
+                display: none;
+            }
+            .brand-logo-img {
+                height: 48px;
+            }
+            .product-layout {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            .product-gallery-sticky {
+                position: static;
+            }
+            .main-image-viewport {
+                height: 420px;
+            }
+            .ritual-steps-indicator {
+                flex-wrap: wrap;
+                gap: 0.8rem;
+            }
+            .pairings-grid {
+                grid-template-columns: 1fr;
+            }
+            .ritual-bundle-box {
+                grid-template-columns: 1fr;
+                gap: 2.2rem;
+                padding: 2.2rem 2rem;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 2.5rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                padding: 0 1.25rem;
+            }
+            .nav-inner {
+                height: 68px;
+            }
+            .brand-logo-img {
+                height: 40px;
+            }
+            .main-image-viewport {
+                height: 330px;
+                padding: 1.5rem;
+            }
+            .thumb-btn {
+                height: 70px;
+            }
+            .guarantee-pills-row {
+                grid-template-columns: 1fr;
+                gap: 0.6rem;
+            }
+            .efficacy-metrics-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            .efficacy-metrics-card,
+            .pdp-galenic-card {
+                padding: 1.3rem 1.1rem;
+            }
+            .timeline-scrubber-bar {
+                gap: 0.4rem;
+            }
+            .timeline-step-text {
+                font-size: 0.64rem;
+            }
+            .timeline-active-content {
+                padding: 1rem 1.1rem;
+            }
+            .timeline-content-reading {
+                font-size: 1rem;
+            }
+            .pdp-galenic-title {
+                font-size: 1.2rem;
+            }
+            .ritual-steps-indicator {
+                display: none;
+            }
+            .pairings-grid {
+                display: flex !important;
+                flex-wrap: nowrap !important;
+                overflow-x: auto !important;
+                scroll-snap-type: x mandatory !important;
+                -webkit-overflow-scrolling: touch !important;
+                gap: 12px !important;
+                margin-left: -1.25rem !important;
+                margin-right: -1.25rem !important;
+                padding-left: 1.25rem !important;
+                padding-right: 1.25rem !important;
+                padding-bottom: 1rem !important;
+                scrollbar-width: thin !important;
+                scrollbar-color: var(--color-navy) rgba(0, 7, 49, 0.08) !important;
+            }
+            .pairings-grid::-webkit-scrollbar {
+                height: 4px;
+            }
+            .pairings-grid::-webkit-scrollbar-track {
+                background: rgba(0, 7, 49, 0.06);
+                border-radius: 4px;
+            }
+            .pairings-grid::-webkit-scrollbar-thumb {
+                background: var(--color-navy);
+                border-radius: 4px;
+            }
+            .ritual-step-card {
+                flex: 0 0 calc(50% - 6px) !important;
+                min-width: calc(50% - 6px) !important;
+                max-width: calc(50% - 6px) !important;
+                scroll-snap-align: start;
+                display: flex;
+                flex-direction: column;
+            }
+            .pairing-img-wrap {
+                height: 160px !important;
+                padding: 0.8rem !important;
+            }
+            .pairing-img-wrap img {
+                max-height: 130px !important;
+            }
+            .ritual-bundle-box {
+                padding: 2rem 1.2rem;
+            }
+            .bundle-badge {
+                left: 1.2rem;
+            }
+            .bundle-action-panel {
+                padding: 1.6rem 1.2rem;
+            }
+            .purchase-controls-row {
+                flex-direction: column;
+            }
+            .quantity-picker {
+                width: 100%;
+                height: 48px;
+            }
+            .sticky-mobile-buybar {
+                display: flex;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .footer-bottom-row {
+                flex-direction: column;
+                gap: 0.8rem;
+                text-align: center;
+            }
+        }
+    
+        /* Verified Customer Reviews Section */
+        .reviews-section {
+            background-color: var(--bg-stone);
+            padding: 5rem 0;
+            border-top: 1px solid var(--border-light);
+            border-bottom: 1px solid var(--border-light);
+        }
+        .reviews-header {
+            text-align: center;
+            max-width: 720px;
+            margin: 0 auto 3.5rem;
+        }
+        .reviews-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 0.75rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--accent-gold);
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+        }
+        .reviews-title {
+            font-family: var(--font-serif);
+            font-size: clamp(2rem, 3.5vw, 2.8rem);
+            font-weight: 400;
+            color: var(--color-navy);
+            margin-bottom: 1.5rem;
+        }
+        .reviews-title em {
+            font-style: italic;
+        }
+        .reviews-summary-bar {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 2.5rem;
+            align-items: center;
+            background: var(--bg-surface);
+            padding: 2rem 2.5rem;
+            border-radius: 4px;
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-subtle);
+            text-align: left;
+        }
+        .rating-big-score {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            border-right: 1px solid var(--border-light);
+            padding-right: 2rem;
+        }
+        .big-num {
+            font-family: var(--font-serif);
+            font-size: 3.5rem;
+            line-height: 1;
+            font-weight: 500;
+            color: var(--color-navy);
+        }
+        .big-stars {
+            color: var(--accent-gold);
+            font-size: 1.15rem;
+            margin: 0.4rem 0;
+            display: flex;
+            gap: 3px;
+        }
+        .reviews-sub-count {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+        .rating-breakdown {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+        .breakdown-row {
+            display: grid;
+            grid-template-columns: 55px 1fr 35px;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 0.76rem;
+            color: var(--text-subtle);
+        }
+        .bar-track {
+            height: 6px;
+            background: #EAE5DD;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        .bar-fill {
+            height: 100%;
+            background: var(--color-navy);
+            border-radius: 3px;
+        }
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.8rem;
+        }
+        .review-card {
+            background: var(--bg-surface);
+            padding: 2rem;
+            border-radius: 4px;
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-subtle);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s var(--ease-luxury), box-shadow 0.3s ease;
+        }
+        .review-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-elevated);
+        }
+        .review-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        .review-stars {
+            color: var(--accent-gold);
+            font-size: 0.95rem;
+            display: flex;
+            gap: 2px;
+        }
+        .review-date {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+        }
+        .review-heading {
+            font-family: var(--font-serif);
+            font-size: 1.15rem;
+            line-height: 1.35;
+            color: var(--color-navy);
+            margin-bottom: 0.8rem;
+        }
+        .review-body {
+            font-size: 0.88rem;
+            line-height: 1.7;
+            color: var(--text-subtle);
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            border-top: 1px solid var(--border-light);
+            padding-top: 1rem;
+        }
+        .author-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: var(--color-navy);
+            color: #FFFFFF;
+            font-size: 0.78rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            letter-spacing: 0.05em;
+        }
+        .review-author strong {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--color-navy);
+        }
+        .verified-badge {
+            font-size: 0.72rem;
+            color: #15803D;
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+        }
+        @media (max-width: 900px) {
+            .reviews-summary-bar {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            .rating-big-score {
+                border-right: none;
+                border-bottom: 1px solid var(--border-light);
+                padding-right: 0;
+                padding-bottom: 1.5rem;
+            }
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+    
+    /* ==========================================================================
+       HOMEPAGE-IDENTICAL FOOTER STYLING (#000731 MAISON NAVY)
+       ========================================================================== */
+    footer, .footer {
+      background-color: var(--color-navy);
+      color: #E2E8F0;
+      padding: 6.5rem 7% 3.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: var(--font-sans);
+    }
+    .footer-main {
+      max-width: var(--max, 1360px);
+      margin: auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 4rem;
+    }
+    .footer-brand {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+    }
+    .footer-brand .brand-logo-link,
+    .footer-brand-logo,
+    a.footer-brand-logo {
+      position: static !important;
+      transform: none !important;
+      left: auto !important;
+      top: auto !important;
+      right: auto !important;
+      bottom: auto !important;
+      display: inline-block !important;
+      margin: 0 0 1.4rem 0 !important;
+      padding: 0 !important;
+      text-align: left !important;
+      align-self: flex-start !important;
+    }
+    .footer-logo {
+      height: 48px;
+      width: auto;
+      max-width: 175px;
+      object-fit: contain;
+      display: block !important;
+      margin: 0 0 1.4rem 0 !important;
+      margin-left: 0 !important;
+      margin-right: auto !important;
+      padding: 0 !important;
+      filter: none !important;
+      transform: none !important;
+      align-self: flex-start !important;
+    }
+    .footer-brand p {
+      max-width: 330px;
+      color: #94A3B8;
+      font-size: 0.86rem;
+      line-height: 1.75;
+      margin-top: 0;
+      margin-bottom: 0.5rem;
+      font-weight: 300;
+    }
+    .footer-address {
+      margin-top: 1.2rem;
+      font-size: 0.84rem;
+      line-height: 1.65;
+      color: #94A3B8;
+    }
+    .footer-address p {
+      margin: 0 0 0.4rem;
+      color: #94A3B8;
+      font-size: 0.84rem;
+      line-height: 1.65;
+      font-weight: 300;
+    }
+    .footer-email {
+      display: inline-block;
+      color: var(--accent-gold);
+      text-decoration: none;
+      font-size: 0.84rem;
+      letter-spacing: 0.03em;
+      transition: color 0.2s ease;
+    }
+    .footer-email:hover {
+      color: #FFFFFF;
+      text-decoration: underline;
+    }
+    .footer-col h4 {
+      font-size: 0.76rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin: 4px 0 1.4rem;
+      color: var(--accent-gold);
+      font-family: var(--font-sans);
+    }
+    .footer-col a {
+      display: block;
+      color: #CBD5E1;
+      font-size: 0.85rem;
+      margin: 12px 0;
+      transition: all 0.3s var(--ease-luxury, cubic-bezier(0.25, 1, 0.5, 1));
+      text-decoration: none;
+    }
+    .footer-col a:hover {
+      color: #FFFFFF;
+      padding-left: 4px;
+    }
+    .social-instagram-link {
+      display: inline-flex !important;
+      align-items: center;
+      gap: 10px;
+      color: #CBD5E1 !important;
+      font-size: 0.86rem !important;
+      text-decoration: none !important;
+      transition: all 0.3s var(--ease-luxury, cubic-bezier(0.25, 1, 0.5, 1)) !important;
+      padding: 8px 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 4px;
+      margin-top: 4px;
+    }
+    .social-instagram-link i {
+      font-size: 1.25rem;
+      color: var(--accent-gold);
+      transition: transform 0.3s ease;
+    }
+    .social-instagram-link:hover {
+      color: #FFFFFF !important;
+      border-color: var(--accent-gold) !important;
+      background: rgba(184, 151, 108, 0.12) !important;
+      transform: translateY(-2px);
+      padding-left: 14px !important;
+    }
+    .social-instagram-link:hover i {
+      transform: scale(1.15);
+      color: #FFFFFF;
+    }
+    .footer-bottom {
+      max-width: var(--max, 1360px);
+      margin: auto;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 2.2rem;
+      display: flex;
+      justify-content: space-between;
+      color: #64748B;
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+    }
+    @media (max-width: 900px) {
+      .footer-main { grid-template-columns: 1.5fr 1fr 1fr; }
+      .footer-brand { grid-column: 1/-1; }
+    }
+    @media (max-width: 650px) {
+      .footer-main { grid-template-columns: 1fr 1fr; gap: 25px; }
+      .footer-brand { grid-column: 1/-1; }
+      .footer-bottom { flex-direction: column; gap: 12px; }
+    }
+
+</style>
+</head>
+<body>
+
+    <!-- MAIN NAVBAR (STRICT #000731) -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-inner">
+            <!-- Mobile Hamburger Trigger Button -->
+            <button class="hamburger-btn" id="openMobileMenuBtn" aria-label="Open Navigation Menu">
+                <i class="ph ph-list"></i>
+            </button>
+
+            <!-- Left Navigation Menu -->
+            <ul class="nav-links">
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="shop.html?concern=all">Concerns</a></li>
+                <li><a href="ingredients.html">Ingredients</a></li>
+                <li><a href="rituals.html">Rituals</a></li>
+                <li><a href="blogs.html">Blogs</a>
+        <a href="about.html">About us</a></li>
+            </ul>
+
+            <!-- Center Official Logo -->
+            <a href="index.html" class="brand-logo-wrap" aria-label="ORELLI PARIS Homepage">
+                <img src="assets/orelli-paris-logo.png" alt="ORELLI PARIS Logo" class="brand-logo-img">
+            </a>
+
+            <!-- Right Utilities -->
+            <div class="nav-actions">
+                <a href="shop.html" class="action-icon-btn" aria-label="Search Formulations">
+                    <i class="ph ph-magnifying-glass"></i>
+                </a>
+
+                <button class="action-icon-btn" id="openBagBtn" aria-label="View Shopping Bag">
+                    <i class="ph ph-handbag"></i>
+                    <span class="cart-badge" id="bagBadgeCount">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- BREADCRUMBS -->
+    <div class="breadcrumbs-bar">
+        <div class="container">
+            <nav class="breadcrumbs" aria-label="Breadcrumbs">
+                <a href="index.html">Home</a>
+                <span>/</span>
+                <a href="shop.html">Shop Collection</a>
+                <span>/</span>
+                <span id="breadcrumbCategory">Formulation</span>
+                <span>/</span>
+                <span id="breadcrumbProduct" style="color: var(--color-navy); font-weight: 600;">24K Gold Radiance Elixir</span>
+            </nav>
+        </div>
+    </div>
+
+    <!-- MAIN PRODUCT SHOWCASE (2-COLUMN ARCHITECTURE) -->
+    <main class="product-hero-section">
+        <div class="container">
+            <div class="product-layout">
+                
+                <!-- LEFT COLUMN: VISUAL GALLERY -->
+                <div class="product-gallery-sticky">
+                    <div class="main-image-viewport">
+                        <span class="pdp-badge-flag" id="pdpBadge">
+                            <span class="french-flag-badge">
+                                <span class="stripe-b"></span>
+                                <span class="stripe-w"></span>
+                                <span class="stripe-r"></span>
+                            </span>
+                            Paris Formulation
+                        </span>
+                        <img id="mainPdpImg" src="assets/prod-gold-elixir.png" alt="Product Visual">
+                    </div>
+
+                    <!-- Interactive Perspective Thumbnails -->
+                    <div class="thumbnail-gallery-row">
+                        <button class="thumb-btn active" onclick="switchThumbnail(0)">
+                            <img id="thumb0" src="assets/prod-gold-elixir.png" alt="Perspective 1">
+                        </button>
+                        <button class="thumb-btn" onclick="switchThumbnail(1)">
+                            <img id="thumb1" src="assets/prod-gold-elixir.png" alt="Perspective 2" style="transform: scale(0.9) rotate(5deg);">
+                        </button>
+                        <button class="thumb-btn" onclick="switchThumbnail(2)">
+                            <img id="thumb2" src="assets/prod-gold-elixir.png" alt="Perspective 3" style="transform: scale(0.95) rotate(-5deg);">
+                        </button>
+                        <button class="thumb-btn" onclick="switchThumbnail(3)">
+                            <img id="thumb3" src="assets/prod-gold-elixir.png" alt="Perspective 4" style="transform: scale(0.85);">
+                        </button>
+                    </div>
+
+                    <!-- French Formulation Guarantees -->
+                    <div class="guarantee-pills-row">
+                        <div class="guarantee-pill-item">
+                            <i class="ph ph-drop body-icon"></i>
+                            <span>100% Active Noble Flora</span>
+                        </div>
+                        <div class="guarantee-pill-item">
+                            <i class="ph ph-flask body-icon"></i>
+                            <span>Tested for Sensitive Skin Longevity</span>
+                        </div>
+                        <div class="guarantee-pill-item">
+                            <i class="ph ph-recycle body-icon"></i>
+                            <span>Recyclable Lacquered Glass</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT COLUMN: PRODUCT DETAILS & PURCHASE -->
+                <div class="product-details-col">
+                    <div class="pdp-eyebrow">
+                        <span class="french-flag-badge">
+                            <span class="stripe-b"></span>
+                            <span class="stripe-w"></span>
+                            <span class="stripe-r"></span>
+                        </span>
+                        <span id="pdpFormulaHeader">Formula N° 01 • Advanced Treatment</span>
+                    </div>
+
+                    <h1 class="pdp-title" id="pdpTitle">24K Gold Radiance Elixir 15-IN-1 Advanced Serum</h1>
+                    <p class="pdp-french-subtitle" id="pdpFrenchSubtitle">24K Radiance Elixir • 15-in-1 French Bio-Complex (50 ml / 1.69 fl. oz.)</p>
+
+                    <!-- Rating & Reviews Row -->
+                    <div class="pdp-reviews-row">
+                        <div class="star-icons-group">
+                            <i class="ph-fill ph-star"></i>
+                            <i class="ph-fill ph-star"></i>
+                            <i class="ph-fill ph-star"></i>
+                            <i class="ph-fill ph-star"></i>
+                            <i class="ph-fill ph-star"></i>
+                        </div>
+                        <span class="pdp-review-text">
+                            <strong id="pdpRatingNum">4.9</strong> / 5.0 • <span id="pdpReviewCount">128</span> Verified Parisian Evaluations
+                        </span>
+                    </div>
+
+                    <!-- Pricing Block -->
+                    <div class="pdp-price-box">
+                        <div>
+                            <div class="price-digits-row">
+                                <span class="pdp-current-price" id="pdpPrice">₹1,699.00</span>
+                                <span class="pdp-orig-price" id="pdpOrigPrice">₹4,250.00</span>
+                            </div>
+                            <p class="tax-note">Inclusive of all taxes & duties • Handcrafted in France</p>
+                        </div>
+                    </div>
+
+                    <!-- Perks Box -->
+                    <div class="perks-box">
+                        <div>
+                            <i class="ph ph-truck body-icon"></i>
+                            <span><strong>Complimentary Express Courier</strong> on this order</span>
+                        </div>
+                        <div>
+                            <i class="ph ph-gift body-icon"></i>
+                            <span><strong>3 Deluxe Parisian Samples</strong> curated with your purchase</span>
+                        </div>
+                    </div>
+
+                    <!-- Description -->
+                    <p class="pdp-description" id="pdpDescription">
+                        An opulent multi-corrective elixir infused with pure 24-karat gold flakes and 15 bio-cellular actives to restore youthful radiance, firm skin architecture, and illuminate dull complexions.
+                    </p>
+
+                    <!-- Instrumental Evaluation Results & 28-Day Timeline Scrubber -->
+                    <div class="efficacy-metrics-card">
+                        <div class="efficacy-metrics-top">
+                            <h3 class="efficacy-metrics-title">
+                                <i class="ph ph-certificate body-icon"></i>
+                                Independent Instrumental Evaluation
+                            </h3>
+                            <span class="lab-verified-pill">
+                                <i class="ph ph-seal-check"></i> French Lab Verified
+                            </span>
+                        </div>
+
+                        <!-- 28-Day Cellular Renewal Timeline Scrubber -->
+                        <div class="timeline-scrubber-container">
+                            <div class="timeline-scrubber-header">
+                                <span class="timeline-scrubber-label">28-Day Cellular Renewal Timeline</span>
+                                <span style="font-size: 0.68rem; color: var(--text-muted);">Select Day to Inspect Results</span>
+                            </div>
+
+                            <div class="timeline-scrubber-bar">
+                                <button class="timeline-step-btn active" id="timelineBtn1" onclick="switchTimelineDay(1)" type="button">
+                                    <div class="timeline-node-circle">I</div>
+                                    <span class="timeline-step-text">Day 1 • Instant Dew</span>
+                                </button>
+                                <button class="timeline-step-btn" id="timelineBtn14" onclick="switchTimelineDay(14)" type="button">
+                                    <div class="timeline-node-circle">XIV</div>
+                                    <span class="timeline-step-text">Day 14 • Texture</span>
+                                </button>
+                                <button class="timeline-step-btn" id="timelineBtn28" onclick="switchTimelineDay(28)" type="button">
+                                    <div class="timeline-node-circle">XXVIII</div>
+                                    <span class="timeline-step-text">Day 28 • Dermal Density</span>
+                                </button>
+                            </div>
+
+                            <!-- Dynamic Day Reading Box -->
+                            <div class="timeline-active-content" id="timelineActiveContent">
+                                <div class="timeline-content-reading" id="timelineReadingText">
+                                    <i class="ph ph-sparkle"></i> +142% Epidermal Hydration Surge
+                                </div>
+                                <p class="timeline-content-desc" id="timelineDescText">
+                                    Immediate light-reflective micro-film creates an instant radiant glass-skin veil, replenishing lipid hydration in the outer stratum corneum.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- 4-Week Quantitative Instrumental Study -->
+                        <div class="efficacy-metrics-grid">
+                            <div>
+                                <div class="metric-score" id="metric1">98%</div>
+                                <div class="metric-label" id="metricLabel1">Observed immediate luminosity and glow</div>
+                            </div>
+                            <div>
+                                <div class="metric-score" id="metric2">94%</div>
+                                <div class="metric-label" id="metricLabel2">Reported refined cellular skin texture</div>
+                            </div>
+                            <div>
+                                <div class="metric-score" id="metric3">91%</div>
+                                <div class="metric-label" id="metricLabel3">Measured reduction in fine expression lines</div>
+                            </div>
+                        </div>
+
+                        <div class="dermal-lab-seal">
+                            <i class="ph ph-shield-check"></i>
+                            <span>European Laboratory Certified High Skin Tolerance • Hypoallergenic • Tested for Sensitive Skin Longevity</span>
+                        </div>
+                    </div>
+
+                    <!-- Tactile Galenic Innovation Profile Card -->
+                    <div class="pdp-galenic-card" id="pdpGalenicCard">
+                        <div class="pdp-galenic-header">
+                            <div>
+                                <div class="pdp-galenic-eyebrow">Advanced Texture Innovation & Parisian Sensoriality</div>
+                                <h3 class="pdp-galenic-title" id="pdpGalenicTitle">Tactile Signature: The Glass Skin Finish</h3>
+                            </div>
+                            <span class="pdp-melt-speed-badge" id="pdpMeltSpeed">
+                                <i class="ph ph-clock"></i> Melt Speed: 12s
+                            </span>
+                        </div>
+                        <p class="pdp-galenic-behavior" id="pdpGalenicBehavior">
+                            Pure 24K gold flakes suspended in an ultra-low viscosity micro-fluid. Shears immediately upon dermal contact into an ultra-fine, light-scattering prism with zero tackiness.
+                        </p>
+                        <div class="pdp-galenic-meters-grid" id="pdpGalenicMeters">
+                            <!-- Populated dynamically via JS -->
+                        </div>
+                        <div class="pdp-galenic-tags" id="pdpGalenicTags">
+                            <!-- Populated dynamically via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Quantity & Add to Cart -->
+                    <div class="purchase-controls-row" id="mainPdpControls">
+                        <div class="quantity-picker">
+                            <button class="qty-btn" onclick="adjustQty(-1)" aria-label="Decrease quantity">−</button>
+                            <span class="qty-display" id="qtyVal">1</span>
+                            <button class="qty-btn" onclick="adjustQty(1)" aria-label="Increase quantity">+</button>
+                        </div>
+                        <!-- Add to Bag Button: STRICT #000731 -->
+                        <button class="btn btn-primary add-to-bag-btn" id="pdpAddToCartBtn" onclick="handlePdpAdd()">
+                            <i class="ph ph-handbag"></i> Add to Shopping Bag
+                        </button>
+                    </div>
+
+                    <!-- Instant Checkout Button -->
+                    <button class="btn btn-outline buy-now-btn" onclick="handlePdpBuyNow()">
+                        <i class="ph ph-lightning"></i> Buy Now — Instant Checkout
+                    </button>
+
+                    <!-- Trust Seals -->
+                    <div class="trust-seals-row">
+                        <span><i class="ph ph-lock-key body-icon"></i> 256-Bit SSL Encrypted</span>
+                        <span><i class="ph ph-airplane-tilt body-icon"></i> Air Courier from Paris</span>
+                        <span><i class="ph ph-shield-check body-icon"></i> 100% Authentic Guarantee</span>
+                    </div>
+
+                    <!-- ACCORDION DETAILS -->
+                    <div class="pdp-accordions">
+                        
+                        <!-- Accordion 1: Bio-Actives & Science -->
+                        <div class="accordion-item active">
+                            <button class="accordion-header" onclick="toggleAccordion(this)">
+                                <span>The Science & Bio-Cellular Actives</span>
+                                <i class="ph ph-caret-down"></i>
+                            </button>
+                            <div class="accordion-body" id="accordionActivesBody">
+                                Formulated in our Parisian laboratories, this treatment leverages microscopic 24-karat bio-assimilable gold suspended in an ultra-pure multi-peptide vector. The gold micro-particles act as natural electro-conductors, stimulating cellular turnover and infusing active peptides 4x deeper into the dermal matrix.
+                            </div>
+                        </div>
+
+                        <!-- Accordion 2: Application Ritual -->
+                        <div class="accordion-item">
+                            <button class="accordion-header" onclick="toggleAccordion(this)">
+                                <span>The Parisian Application Ritual</span>
+                                <i class="ph ph-caret-down"></i>
+                            </button>
+                            <div class="accordion-body" id="accordionRitualBody">
+                                Dispense 3 to 4 drops onto warm fingertips. Inhale the delicate Grasse floral essences. Smooth upward across freshly toned skin, starting from the jawline toward temples using gentle French lymphatic drainage motions. Follow with your ORELLI restorative cream morning and evening.
+                            </div>
+                        </div>
+
+                        <!-- Accordion 3: INCI Ingredients -->
+                        <div class="accordion-item">
+                            <button class="accordion-header" onclick="toggleAccordion(this)">
+                                <span>Complete INCI Ingredient Transparency</span>
+                                <i class="ph ph-caret-down"></i>
+                            </button>
+                            <div class="accordion-body" id="accordionInciBody">
+                                Aqua (Purified French Spring Water), Glycerin (Plant Derived), Niacinamide, Aurum (24K Pure Gold Flakes), Hydrolyzed Sodium Hyaluronate, Palmitoyl Tripeptide-1, Palmitoyl Tetrapeptide-7, Salmon Egg (PDRN) Extract, Centella Asiatica Leaf Extract, Rosa Damascena Flower Water, Tocopherol (Vitamin E), Phenoxyethanol, Ethylhexylglycerin.
+                            </div>
+                        </div>
+
+                        <!-- Accordion 4: Packaging & Sustainable Shipping -->
+                        <div class="accordion-item">
+                            <button class="accordion-header" onclick="toggleAccordion(this)">
+                                <span>Sustainable Packaging & Delivery</span>
+                                <i class="ph ph-caret-down"></i>
+                            </button>
+                            <div class="accordion-body">
+                                Encased in heavyweight midnight-navy lacquered glass, specially treated to shield light-sensitive bio-actives without chemical preservatives. Arrives enveloped in French furoshiki wrapping with an embossed certificate of authenticity. Fully recyclable FSC-certified packaging.
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- ==========================================================================
+         COMPLETE THE FRENCH RITUAL (3-STEP SYNERGISTIC SYSTEM)
+         ========================================================================== -->
+    <section class="ritual-pairings-section" id="frenchRitualSection">
+        <div class="container">
+            <!-- Header -->
+            <div class="ritual-header">
+                <div class="ritual-eyebrow">
+                    <span class="french-flag-badge">
+                        <span class="stripe-b"></span>
+                        <span class="stripe-w"></span>
+                        <span class="stripe-r"></span>
+                    </span>
+                    <span>Luxury Skincare Ritual • 3-Step Synergistic System</span>
+                </div>
+                <h2 class="ritual-title">
+                    Complete The French <em>Ritual</em>
+                </h2>
+                <p class="ritual-desc">
+                    In Parisian skin science, individual actives achieve exponential cellular performance when applied in sequential synergy. Layer this treatment with its verified companion formulations to complete the synergistic French ritual.
+                </p>
+            </div>
+
+            <!-- Steps Flow Indicator (Desktop) -->
+            <div class="ritual-steps-indicator">
+                <div class="step-indicator-item active">
+                    <span class="step-indicator-num">I</span>
+                    <span>Step 1: Prepare & Target</span>
+                </div>
+                <i class="ph ph-arrow-right step-indicator-arrow"></i>
+                <div class="step-indicator-item active">
+                    <span class="step-indicator-num">II</span>
+                    <span>Step 2: Infuse & Bio-Activate</span>
+                </div>
+                <i class="ph ph-arrow-right step-indicator-arrow"></i>
+                <div class="step-indicator-item active">
+                    <span class="step-indicator-num">III</span>
+                    <span>Step 3: Seal & Sculpt</span>
+                </div>
+            </div>
+
+            <!-- 3-Step Synergistic Cards Grid -->
+            <div class="pairings-grid" id="ritualCardsContainer">
+                <!-- Dynamically generated based on current product -->
+            </div>
+
+            <!-- Master Ritual Bundle Box -->
+            <div class="ritual-bundle-box" id="ritualBundleBox">
+                <span class="bundle-badge">
+                    <i class="ph ph-sparkle"></i> The Complete 3-Step Ritual
+                </span>
+
+                <div class="bundle-info-panel">
+                    <div class="bundle-visual-row" id="bundleVisualRow">
+                        <!-- Populated via JS -->
+                    </div>
+                    <h3 class="bundle-info-title">The Complete Parisian Synergistic Routine</h3>
+                    <p class="bundle-info-subtitle">
+                        Engineered to be applied in sequence without pilling or lipid conflict. Guarantees maximum dermal bio-availability and 72-hour moisture retention.
+                    </p>
+                    <div class="bundle-perks-row">
+                        <span><i class="ph ph-gift body-icon"></i> Complimentary Furoshiki Velvet Pouch</span>
+                        <span><i class="ph ph-sparkle body-icon"></i> 3 Deluxe Parisian Samples</span>
+                        <span><i class="ph ph-truck body-icon"></i> Free Express Courier Included</span>
+                    </div>
+                </div>
+
+                <div class="bundle-action-panel">
+                    <div class="bundle-pricing-breakdown">
+                        <span class="bundle-total-strike" id="bundleOrigTotal">Total Value: ₹11,850.00</span>
+                        <span class="bundle-master-price" id="bundleSaleTotal">₹4,247.00</span>
+                        <span class="bundle-savings-highlight" id="bundleSavingsNote">Extra 10% Complete Ritual Savings Applied</span>
+                    </div>
+                    <button class="btn btn-primary bundle-cta-btn" id="bundleAddBtn" onclick="addCompleteRitual()">
+                        <i class="ph ph-handbag"></i> Add Complete Ritual to Bag
+                    </button>
+                    <p class="bundle-guarantee-note">
+                        Handcrafted with pride in France • 100% Satisfaction Guarantee
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         VERIFIED CLIENT EVALUATIONS & REVIEWS
+         ========================================================================== -->
+    <section class="reviews-section" id="reviewsSection">
+        <div class="container">
+            <div class="reviews-header">
+                <div class="reviews-eyebrow">
+                    <span class="french-flag-badge">
+                        <span class="stripe-b"></span>
+                        <span class="stripe-w"></span>
+                        <span class="stripe-r"></span>
+                    </span>
+                    <span>Parisian Clinical Dossier • Verified Client Evaluations</span>
+                </div>
+                <h2 class="reviews-title">Client <em>Testimonials</em></h2>
+                <div class="reviews-summary-bar">
+                    <div class="rating-big-score">
+                        <span class="big-num" id="pdpReviewBigScore">4.9</span>
+                        <div class="big-stars">
+                            <i class="ph-fill ph-star"></i>
+                            <i class="ph-fill ph-star"></i>
+                            <i class="ph-fill ph-star"></i>
+                            <i class="ph-fill ph-star"></i>
+                            <i class="ph-fill ph-star"></i>
+                        </div>
+                        <span class="reviews-sub-count">Based on verified customer experiences</span>
+                    </div>
+                    <div class="rating-breakdown">
+                        <div class="breakdown-row"><span>5 Stars</span><div class="bar-track"><div class="bar-fill" style="width: 92%;"></div></div><span>92%</span></div>
+                        <div class="breakdown-row"><span>4 Stars</span><div class="bar-track"><div class="bar-fill" style="width: 8%;"></div></div><span>8%</span></div>
+                        <div class="breakdown-row"><span>3 Stars</span><div class="bar-track"><div class="bar-fill" style="width: 0%;"></div></div><span>0%</span></div>
+                        <div class="breakdown-row"><span>2 Stars</span><div class="bar-track"><div class="bar-fill" style="width: 0%;"></div></div><span>0%</span></div>
+                        <div class="breakdown-row"><span>1 Star</span><div class="bar-track"><div class="bar-fill" style="width: 0%;"></div></div><span>0%</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reviews-grid" id="pdpReviewsGrid">
+                <article class="review-card">
+                    <div class="review-card-top">
+                        <div class="review-stars">
+                            <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+                        </div>
+                        <span class="review-date">2 weeks ago</span>
+                    </div>
+                    <h4 class="review-heading">"Transformative glow from the very first morning."</h4>
+                    <p class="review-body">The texture is unparalleled. The micro-actives absorb seamlessly into the skin leaving no greasy residue, only a refined lit-from-within Parisian radiance. My fine lines softened visibly within 10 days.</p>
+                    <div class="review-author">
+                        <div class="author-avatar">C.V.</div>
+                        <div>
+                            <strong>Camille V.</strong>
+                            <span class="verified-badge"><i class="ph ph-check-circle"></i> Verified Parisian Purchaser</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="review-card">
+                    <div class="review-card-top">
+                        <div class="review-stars">
+                            <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+                        </div>
+                        <span class="review-date">1 month ago</span>
+                    </div>
+                    <h4 class="review-heading">"Worth every single rupee. Pure French luxury."</h4>
+                    <p class="review-body">I have sensitive skin prone to redness, so active treatments usually cause irritation. This formulation feels calming and deeply restorative. My dermal barrier has never felt this plump and resilient.</p>
+                    <div class="review-author">
+                        <div class="author-avatar">A.M.</div>
+                        <div>
+                            <strong>Ananya M.</strong>
+                            <span class="verified-badge"><i class="ph ph-check-circle"></i> Verified Purchaser</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="review-card">
+                    <div class="review-card-top">
+                        <div class="review-stars">
+                            <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+                        </div>
+                        <span class="review-date">1 month ago</span>
+                    </div>
+                    <h4 class="review-heading">"The tactile signature is exceptional."</h4>
+                    <p class="review-body">From the heavy midnight-navy lacquered bottle to the sensorial aroma, this ritual feels like visiting a private spa in Paris. Truly an art form.</p>
+                    <div class="review-author">
+                        <div class="author-avatar">É.D.</div>
+                        <div>
+                            <strong>Éléonore D.</strong>
+                            <span class="verified-badge"><i class="ph ph-check-circle"></i> Verified Purchaser</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- STICKY MOBILE BUY BAR -->
+    <div class="sticky-mobile-buybar" id="stickyMobileBar">
+        <div class="sticky-bar-info">
+            <img id="stickyBarImg" src="assets/prod-gold-elixir.png" alt="Product" class="sticky-bar-thumb">
+            <div class="sticky-bar-text">
+                <p class="sticky-bar-title" id="stickyBarTitle">24K Gold Radiance Elixir</p>
+                <p class="sticky-bar-price" id="stickyBarPrice">₹1,699.00</p>
+            </div>
+        </div>
+        <button class="btn btn-primary" onclick="handlePdpAdd()" style="padding: 0.75rem 1.4rem; font-size: 0.72rem;">
+            <i class="ph ph-handbag"></i> Add to Bag
+        </button>
+    </div>
+
+    <!-- MOBILE NAVIGATION DRAWER (REFINED PARISIAN SLIDE-OUT) -->
+    <div class="mobile-overlay" id="mobileOverlay" onclick="closeMobileMenu()"></div>
+    <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation Menu">
+        <div class="mobile-drawer-header">
+            <a href="index.html" class="mobile-brand-logo" onclick="closeMobileMenu()" aria-label="ORELLI PARIS Homepage">
+                <img src="assets/orelli-paris-logo.png" alt="ORELLI PARIS" style="height: 38px; width: auto; object-fit: contain;">
+            </a>
+            <button class="mobile-close-btn" onclick="closeMobileMenu()" aria-label="Close Navigation Menu">
+                <i class="ph ph-x"></i>
+            </button>
+        </div>
+
+        <div class="mobile-drawer-body">
+            <ul class="mobile-nav-menu">
+                <li><a href="shop.html" onclick="closeMobileMenu()"><span>Shop</span> <i class="ph ph-arrow-up-right"></i></a></li>
+                <li><a href="shop.html?concern=all" onclick="closeMobileMenu()"><span>Concerns</span> <i class="ph ph-arrow-up-right"></i></a></li>
+                <li><a href="ingredients.html" onclick="closeMobileMenu()"><span>Ingredients</span> <i class="ph ph-arrow-up-right"></i></a></li>
+                <li><a href="rituals.html" onclick="closeMobileMenu()"><span>Rituals</span> <i class="ph ph-arrow-up-right"></i></a></li>
+                <li><a href="about.html" onclick="closeMobileMenu()"><span>About us</span> <i class="ph ph-arrow-up-right"></i></a></li>
+            </ul>
+
+            <div class="mobile-drawer-footer">
+                <div class="mobile-origin-badge">
+                    <span class="french-flag-badge">
+                        <span class="stripe-b"></span>
+                        <span class="stripe-w"></span>
+                        <span class="stripe-r"></span>
+                    </span>
+                    <span>Luxury Skincare • Paris</span>
+                </div>
+                <div class="mobile-boutique-info">
+                    <p style="font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-gold); font-weight: 600; margin-bottom: 0.25rem;">Paris Flagship</p>
+                    <p style="font-size: 0.78rem; color: #94A3B8; line-height: 1.5;">14 Rue de la Paix, 75002 Paris</p>
+                    <p style="font-size: 0.78rem; color: #94A3B8; line-height: 1.5;">concierge@orelli-paris.com</p>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- SLIDE-OUT SHOPPING BAG -->
+    <div class="cart-overlay" id="bagOverlay" onclick="closeBag()"></div>
+    <aside class="cart-drawer" id="bagDrawer">
+        <!-- DRAWER HEADER: #000731 -->
+        <div class="drawer-header">
+            <h3>Shopping Bag (<span id="bagCounterTitle">0</span>)</h3>
+            <button class="drawer-close-btn" onclick="closeBag()" aria-label="Close Shopping Bag">
+                <i class="ph ph-x"></i>
+            </button>
+        </div>
+
+        <div class="shipping-progress-box">
+            <span id="shippingStatusText">You have unlocked <strong>Free Express Shipping & 3 Samples</strong>!</span>
+            <div class="progress-bar-rail">
+                <div class="progress-bar-fill" id="shippingFillBar"></div>
+            </div>
+        </div>
+
+        <div class="drawer-items-list" id="bagItemsContainer">
+            <!-- Items populated via JS -->
+        </div>
+
+        <div class="drawer-footer">
+            <div class="subtotal-row">
+                <span class="subtotal-label">Estimated Subtotal</span>
+                <span class="subtotal-amount" id="subtotalVal">₹0.00</span>
+            </div>
+            <!-- CHECKOUT BUTTON: #000731 -->
+            <button class="btn btn-primary" style="width: 100%;" onclick="proceedCheckout()">
+                <i class="ph ph-lock-simple"></i> Proceed to Checkout
+            </button>
+            <p style="font-size: 0.72rem; color: var(--text-muted); text-align: center; margin-top: 0.85rem;">
+                Complimentary French Furoshiki gift wrapping & personalized note included.
+            </p>
+        </div>
+    </aside>
+
+    <!-- TOAST NOTIFICATION -->
+    <div class="toast-box" id="toastBox">
+        <i class="ph ph-check-circle" style="color: var(--accent-gold); font-size: 1.3rem;"></i>
+        <span id="toastText">Item added to your shopping bag</span>
+    </div>
+
+    <!-- FOOTER: STRICT #000731 -->
+        <footer>
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a class="footer-brand-logo" href="index.html" aria-label="ORELLI PARIS home">
+          <img class="footer-logo" src="assets/orelli-paris-logo.png" alt="ORELLI PARIS">
+        </a>
+        <p>Thoughtfully crafted beauty essentials for the rituals that make a day your own.</p>
+        <div class="footer-address">
+          <p>Rue de la Paix<br>75002 Paris, France</p>
+          <a href="mailto:concierge@orelli-paris.com" class="footer-email">concierge@orelli-paris.com</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Discover</h4>
+        <a href="shop.html">Shop</a>
+        <a href="shop.html?concern=all">Concerns</a>
+        <a href="ingredients.html">Ingredients</a>
+        <a href="rituals.html">Rituals</a>
+        <a href="blogs.html">Blogs</a>
+        <a href="about.html">About us</a>
+      </div>
+      <div class="footer-col">
+        <h4>Assistance</h4>
+        <a href="contact.html">Contact us</a>
+        <a href="shipping-returns.html">Shipping &amp; returns</a>
+        <a href="faqs.html">FAQs</a>
+        <a href="faqs.html#care-guide">Care guide</a>
+      </div>
+      <div class="footer-col">
+        <h4>Follow us</h4>
+        <div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start;">
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-instagram-link" aria-label="Follow ORELLI PARIS on Instagram">
+            <i class="ph ph-instagram-logo"></i>
+            <span>Instagram</span>
+          </a>
+          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-instagram-link" aria-label="Follow ORELLI PARIS on Facebook">
+            <i class="ph ph-facebook-logo"></i>
+            <span>Facebook</span>
+          </a>
+          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-instagram-link" aria-label="Follow ORELLI PARIS on LinkedIn">
+            <i class="ph ph-linkedin-logo"></i>
+            <span>LinkedIn</span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 ORELLI PARIS. ALL RIGHTS RESERVED.</span>
+      <span>
+        <a href="privacy-policy.html" style="color: inherit;">PRIVACY</a> &middot; 
+        <a href="terms.html" style="color: inherit;">TERMS</a> &middot; 
+        INDIA / INR &#8377;
+      </span>
+    </div>
+  </footer>
+
+    <!-- JAVASCRIPT LOGIC: PDP DATABASE, ROUTING, ACCORDIONS, QUANTITY, CART -->
+    <script>
+        // Official Products Database
+        const PDP_PRODUCTS = {
+            "gold-elixir": {
+                id: "gold-elixir",
+                name: "24K Gold Radiance Elixir 15-IN-1 Advanced Serum",
+                shortName: "24K Gold Radiance Elixir 15-IN-1",
+                categoryName: "Active Serums",
+                formula: "Formula N° 01 • Advanced Treatment",
+                frenchSubtitle: "24K Radiance Elixir • 15-in-1 French Bio-Complex (50 ml / 1.69 fl. oz.)",
+                origPrice: 4250,
+                salePrice: 1699,
+                discount: "",
+                savings: "₹2,551",
+                badge: "Bestseller • Paris",
+                img: "assets/prod-gold-elixir.png",
+                rating: 4.9,
+                reviews: 128,
+                description: "An opulent multi-corrective elixir infused with pure 24-karat gold flakes and 15 bio-cellular actives to restore youthful radiance, firm skin architecture, and illuminate dull complexions.",
+                metrics: [
+                    { score: "98%", label: "Observed immediate luminosity and glow" },
+                    { score: "94%", label: "Reported refined cellular skin texture" },
+                    { score: "91%", label: "Measured reduction in fine expression lines" }
+                ],
+                actives: "Infused with pure 24-karat bio-assimilable gold suspended in a multi-peptide vector (Palmitoyl Tripeptide-1, Palmitoyl Tetrapeptide-7) alongside low-molecular Hyaluronic Acid and Plant-Derived Squalane. Stimulates cellular turnover and boosts micro-circulation for lasting radiance.",
+                ritual: "Apply 3 to 4 drops morning and evening over cleansed face, neck, and chest. Press gently into the skin using warm palms and perform light upward lymphatic drainage strokes toward the temples.",
+                inci: "Aqua (Purified French Spring Water), Glycerin (Plant Derived), Niacinamide, Aurum (24K Pure Gold Flakes), Hydrolyzed Sodium Hyaluronate, Palmitoyl Tripeptide-1, Palmitoyl Tetrapeptide-7, Salmon Egg (PDRN) Extract, Centella Asiatica Leaf Extract, Rosa Damascena Flower Water, Tocopherol (Vitamin E)."
+            },
+            "spot-corrector": {
+                id: "spot-corrector",
+                name: "377 Tone And Dark Spot Corrector",
+                shortName: "377 Tone & Dark Spot Corrector",
+                categoryName: "Targeted Correctors",
+                formula: "Formula N° 02 • Spot Corrector",
+                frenchSubtitle: "377 Tone & Dark Spot Corrector • Advanced Radiance (30 ml / 1.01 fl. oz.)",
+                origPrice: 3650,
+                salePrice: 1445,
+                discount: "",
+                savings: "₹2,205",
+                badge: "Brightening • Cellular",
+                img: "assets/prod-spot-corrector.png",
+                rating: 4.8,
+                reviews: 94,
+                description: "Engineered with pharmaceutical-grade Phenylethyl Resorcinol (SymWhite 377) and Alpha-Arbutin to visibly intercept hyperpigmentation, stubborn sun spots, and post-blemish discoloration.",
+                metrics: [
+                    { score: "96%", label: "Observed reduction in stubborn dark spots" },
+                    { score: "93%", label: "Reported more uniform overall skin tone" },
+                    { score: "89%", label: "Faded sun-induced hyperpigmentation" }
+                ],
+                actives: "Powered by SymWhite 377 (Phenylethyl Resorcinol) — a potent tyrosinase inhibitor 22 times more effective than Kojic Acid — combined with pure Alpha-Arbutin, 3% Tranexamic Acid, and Niacinamide PC to suppress pigment pathways safely.",
+                ritual: "Apply 2 drops directly onto dark spots or spread evenly across uneven skin tone every evening after cleansing. Follow with a barrier cream and always apply SPF 50 during daytime.",
+                inci: "Aqua, Butylene Glycol, Phenylethyl Resorcinol (SymWhite 377), Alpha-Arbutin, Tranexamic Acid, Niacinamide, Dipotassium Glycyrrhizate, Hydroxyethylcellulose, Sodium Hyaluronate, Phenoxyethanol."
+            },
+            "collagen-mask": {
+                id: "collagen-mask",
+                name: "PDRN BIO Collagen X Pink Vita Repair Mask",
+                shortName: "PDRN BIO Collagen X Pink Vita Mask",
+                categoryName: "Masks & Treatments",
+                formula: "Formula N° 03 • Bio-Cellulose Mask",
+                frenchSubtitle: "PDRN Bio-Collagen X • Pink Vita Repair Mask (5 Pack)",
+                origPrice: 3650,
+                salePrice: 1445,
+                discount: "",
+                savings: "₹2,205",
+                badge: "Bio-Cellulose • Paris",
+                img: "assets/prod-collagen-mask.png",
+                rating: 4.9,
+                reviews: 86,
+                description: "A medical-grade hydrogel sheet mask infused with low-molecular salmon PDRN and Pink Vitamin B12. Transforms from milky-opaque to clear as active peptides and collagen melt into skin layers.",
+                metrics: [
+                    { score: "99%", label: "Felt intense deep epidermal rehydration" },
+                    { score: "95%", label: "Woke up with visibly plump, bouncy glass skin" },
+                    { score: "92%", label: "Noticed immediate soothing of redness" }
+                ],
+                actives: "Combines ultra-refined Salmon PDRN (Polydeoxyribonucleotide) DNA fragments with 300-Dalton marine collagen and energizing Cyanocobalamin (Pink Vitamin B12) to accelerate barrier regeneration overnight.",
+                ritual: "Apply sheet mask over cleansed skin for 3 to 4 hours or overnight until the hydrogel sheet turns completely transparent. Remove and gently tap remaining essence into skin.",
+                inci: "Aqua, Hydrolyzed Collagen, Salmon DNA (PDRN), Cyanocobalamin (Vitamin B12), Betaine, Ceramide NP, Centella Asiatica Extract, Sodium Polyacrylate, Allantoin, Adenosine."
+            },
+            "jelly-cream": {
+                id: "jelly-cream",
+                name: "PDRN Collagen Jelly Cream",
+                shortName: "PDRN Collagen Jelly Cream",
+                categoryName: "Restorative Creams",
+                formula: "Formula N° 04 • Moisture Lock",
+                frenchSubtitle: "PDRN Collagen Jelly Cream • Intensive Hydration (50 g / 1.76 oz.)",
+                origPrice: 3950,
+                salePrice: 1575,
+                discount: "",
+                savings: "₹2,375",
+                badge: "Prestige Cream • Paris",
+                img: "assets/prod-jelly-cream.png",
+                rating: 4.9,
+                reviews: 142,
+                description: "A bouncy memory-shape jelly cream enriched with bio-active salmon PDRN and triple hyaluronic matrix. Delivers an immediate glass-skin gloss while plumping fine expression lines.",
+                metrics: [
+                    { score: "97%", label: "Demonstrated 72-hour moisture retention" },
+                    { score: "95%", label: "Reported immediate Parisian glass-skin bounce" },
+                    { score: "91%", label: "Observed firmer contour elasticity" }
+                ],
+                actives: "Formulated with memory-shape elastic polymer technology that self-levels on skin. Infused with salmon PDRN, Tremella Fuciformis (Snow Mushroom) polysaccharides, and 5 biomimetic Ceramides.",
+                ritual: "Take an almond-sized scoop using the included golden spatula. Smooth onto skin in circular motions. Pat lightly to trigger the memory-shape elastic absorption.",
+                inci: "Aqua, Glycerin, Salmon PDRN, Soluble Collagen, Tremella Fuciformis Sporocarp Extract, Ceramide NP, Squalane, Butyrospermum Parkii (Shea) Butter, Caprylic/Capric Triglyceride, Carbomer, Arginine."
+            },
+            "retinol-collagen": {
+                id: "retinol-collagen",
+                name: "Retinol Collagen",
+                shortName: "Retinol Collagen Firming Cream",
+                categoryName: "Restorative Creams",
+                formula: "Formula N° 05 • Night Renewal",
+                frenchSubtitle: "Pure Retinol & Collagen • Cellular Regeneration (50 ml / 1.69 fl. oz.)",
+                origPrice: 3650,
+                salePrice: 1445,
+                discount: "",
+                savings: "₹2,205",
+                badge: "Anti-Aging • Cellular",
+                img: "assets/prod-retinol-collagen.png",
+                rating: 4.8,
+                reviews: 77,
+                description: "Micro-encapsulated pure retinol combined with pure marine collagen peptides. Accelerates cellular renewal without redness or flaking, dramatically refining texture and wrinkle depth.",
+                metrics: [
+                    { score: "94%", label: "Measured visible reduction in wrinkle depth" },
+                    { score: "91%", label: "Reported zero flaking, redness or irritation" },
+                    { score: "93%", label: "Noticed firmer jawline and cheek elasticity" }
+                ],
+                actives: "Delivers 0.3% micro-encapsulated pure Retinol in a slow-release lipid bilayer, harmonized with Bakuchiol and Soluble French Collagen to optimize dermal density without peeling.",
+                ritual: "Apply a pea-sized amount at night after your serum. Start 2 nights per week and build to daily evening usage. Always wear broad-spectrum SPF the following morning.",
+                inci: "Aqua, Caprylic/Capric Triglyceride, Encapsulated Retinol, Soluble Collagen, Bakuchiol, Panthenol, Bisabolol, Lavandula Angustifolia Flower Extract, Allantoin, Disodium EDTA."
+            },
+            "vitc-cream": {
+                id: "vitc-cream",
+                name: "Vitamin C Niacinamide Cream",
+                shortName: "Vitamin C Niacinamide Cream",
+                categoryName: "Restorative Creams",
+                formula: "Formula N° 06 • Antioxidant Shield",
+                frenchSubtitle: "Vitamin C & Niacinamide • Radiance & Protection (50 g / 1.76 oz.)",
+                origPrice: 3200,
+                salePrice: 1275,
+                discount: "",
+                savings: "₹1,925",
+                badge: "Luminosity • Paris",
+                img: "assets/prod-vitc-cream.png",
+                rating: 4.7,
+                reviews: 63,
+                description: "A stabilized 3-O-Ethyl Ascorbic Acid whipped souffle cream coupled with 5% Niacinamide. Neutralizes environmental oxidants, fades uneven skin tone, and fortifies the lipid barrier.",
+                metrics: [
+                    { score: "95%", label: "Noticed brighter, clearer morning radiance" },
+                    { score: "92%", label: "Observed faded acne marks & sun spots" },
+                    { score: "90%", label: "Strengthened protective barrier against pollution" }
+                ],
+                actives: "Featuring 10% stabilized 3-O-Ethyl Ascorbic Acid — non-oxidizing and non-irritating — combined with 5% ultra-pure Niacinamide and French Orange Blossom Hydrosol for potent anti-pollution defense.",
+                ritual: "Warm a dime-sized amount between fingers and gently massage onto face and neck every morning as your primary antioxidant protection step.",
+                inci: "Aqua, 3-O-Ethyl Ascorbic Acid, Niacinamide, Citrus Aurantium Dulcis Flower Water, Ferulic Acid, Simmondsia Chinensis (Jojoba) Seed Oil, Sodium Hyaluronate, Xanthan Gum, Ethylhexylglycerin."
+            }
+        };
+
+        // Determine current product from URL param ?id=
+        const urlParams = new URLSearchParams(window.location.search);
+        const currentId = urlParams.get('id') || 'gold-elixir';
+        const currentProd = PDP_PRODUCTS[currentId] || PDP_PRODUCTS['gold-elixir'];
+
+        // Populate DOM elements
+        document.getElementById('pageTitle').textContent = `${currentProd.name} | ORELLI PARIS`;
+        document.getElementById('breadcrumbCategory').textContent = currentProd.categoryName;
+        document.getElementById('breadcrumbProduct').textContent = currentProd.shortName;
+        document.getElementById('pdpBadge').innerHTML = `
+            <span class="french-flag-badge">
+                <span class="stripe-b"></span>
+                <span class="stripe-w"></span>
+                <span class="stripe-r"></span>
+            </span>
+            ${currentProd.badge}
+        `;
+        document.getElementById('mainPdpImg').src = currentProd.img;
+        document.getElementById('mainPdpImg').alt = currentProd.name;
+        document.getElementById('thumb0').src = currentProd.img;
+        document.getElementById('thumb1').src = currentProd.img;
+        document.getElementById('thumb2').src = currentProd.img;
+        document.getElementById('thumb3').src = currentProd.img;
+
+        document.getElementById('pdpFormulaHeader').textContent = currentProd.formula;
+        document.getElementById('pdpTitle').textContent = currentProd.name;
+        document.getElementById('pdpFrenchSubtitle').textContent = currentProd.frenchSubtitle;
+        document.getElementById('pdpRatingNum').textContent = currentProd.rating;
+        document.getElementById('pdpReviewCount').textContent = currentProd.reviews;
+        document.getElementById('pdpPrice').textContent = `₹${currentProd.salePrice.toLocaleString('en-IN')}.00`;
+        document.getElementById('pdpOrigPrice').textContent = `₹${currentProd.origPrice.toLocaleString('en-IN')}.00`;
+        const saveBadge = document.getElementById('pdpSaveBadge');
+        if (saveBadge) saveBadge.style.display = 'none';
+        document.getElementById('pdpDescription').textContent = currentProd.description;
+
+        // Metrics
+        document.getElementById('metric1').textContent = currentProd.metrics[0].score;
+        document.getElementById('metricLabel1').textContent = currentProd.metrics[0].label;
+        document.getElementById('metric2').textContent = currentProd.metrics[1].score;
+        document.getElementById('metricLabel2').textContent = currentProd.metrics[1].label;
+        document.getElementById('metric3').textContent = currentProd.metrics[2].score;
+        document.getElementById('metricLabel3').textContent = currentProd.metrics[2].label;
+
+        // Accordion contents
+        document.getElementById('accordionActivesBody').textContent = currentProd.actives;
+        document.getElementById('accordionRitualBody').textContent = currentProd.ritual;
+        document.getElementById('accordionInciBody').textContent = currentProd.inci;
+
+        // Sticky Mobile Bar
+        document.getElementById('stickyBarImg').src = currentProd.img;
+        document.getElementById('stickyBarTitle').textContent = currentProd.shortName;
+        document.getElementById('stickyBarPrice').textContent = `₹${currentProd.salePrice.toLocaleString('en-IN')}.00`;
+
+        // ==========================================================================
+        // 28-DAY CELLULAR RENEWAL TIMELINE & TACTILE GALENICS DATABASE
+        // ==========================================================================
+        const PDP_TIMELINES_AND_GALENICS = {
+            "gold-elixir": {
+                galenic: {
+                    title: "Tactile Signature: The Glass Skin Finish",
+                    meltSpeed: "12s",
+                    behavior: "Pure 24K gold flakes suspended in an ultra-low viscosity micro-fluid. Shears immediately upon dermal contact into an ultra-fine, light-scattering prism with zero tackiness.",
+                    meters: [
+                        { label: "Prismatic Glass Glow", val: "98%", pct: 98 },
+                        { label: "Micro-Film Spreadability", val: "100%", pct: 100 },
+                        { label: "Non-Sticky Weightless Finish", val: "100%", pct: 100 },
+                        { label: "Dermal Plump Elasticity", val: "94%", pct: 94 }
+                    ],
+                    tags: ["Zero Stickiness", "24K Micro-Prism", "Dermal Melt", "Day & Night"]
+                },
+                timeline: {
+                    1: {
+                        reading: "+142% Epidermal Hydration Surge (Corneometer Instrumental Study)",
+                        desc: "Immediate light-reflective micro-film creates an instant radiant glass-skin veil, replenishing lipid hydration in the outer stratum corneum."
+                    },
+                    14: {
+                        reading: "+38% Dermal Micro-Texture Refinement (Skin Profilometry Data)",
+                        desc: "Active peptides and low-molecular hyaluronic acid stimulate cellular turnover, smoothing surface roughness and evening light dispersion."
+                    },
+                    28: {
+                        reading: "+44% Cutometer Elasticity Gain & -36% Expression Line Depth",
+                        desc: "Sustained bio-cellular revitalization restores dermal matrix density, providing lasting radiance and firmer skin contours."
+                    }
+                }
+            },
+            "spot-corrector": {
+                galenic: {
+                    title: "Tactile Signature: The Brightening Fluid",
+                    meltSpeed: "10s",
+                    behavior: "A concentrated, watery micro-fluid engineered for rapid trans-epidermal penetration directly into melanocyte clusters with a clean, weightless drydown.",
+                    meters: [
+                        { label: "Targeted Dermal Penetration", val: "99%", pct: 99 },
+                        { label: "Clean Non-Greasy Drydown", val: "98%", pct: 98 },
+                        { label: "Tone Uniformity Index", val: "93%", pct: 93 },
+                        { label: "High Barrier Tolerance", val: "97%", pct: 97 }
+                    ],
+                    tags: ["Ultra-Fast Absorption", "Non-Greasy Drydown", "Targeted Precision", "Night Concentrated"]
+                },
+                timeline: {
+                    1: {
+                        reading: "Instant Tyrosinase Enzyme Interception (In-Vitro Activity)",
+                        desc: "SymWhite 377 and Tranexamic Acid immediately block oxidative triggers that stimulate excessive melanin production."
+                    },
+                    14: {
+                        reading: "-28% Superficial Spot Pigment Intensity (Spectrophotometer Analysis)",
+                        desc: "Accelerated cellular exfoliation sheds melanin-loaded surface cells, noticeably blurring the edges of stubborn sun spots."
+                    },
+                    28: {
+                        reading: "-41% Overall Spot Intensity & +93% Even Skin Tone Index",
+                        desc: "Significant reduction in stubborn hyperpigmentation, revealing a visibly clear, uniform, and luminous complexion."
+                    }
+                }
+            },
+            "collagen-mask": {
+                galenic: {
+                    title: "Tactile Signature: The Second-Skin Membrane",
+                    meltSpeed: "30-40m",
+                    behavior: "A solid cooling hydrogel matrix made of salmon PDRN and pure marine collagen that adheres like a second skin, turning completely transparent as its active bio-actives melt into the stratum corneum.",
+                    meters: [
+                        { label: "Second-Skin Occlusive Adhesion", val: "100%", pct: 100 },
+                        { label: "Trans-Epidermal Bio-Delivery", val: "97%", pct: 97 },
+                        { label: "Dermal Redness Soothing", val: "95%", pct: 95 },
+                        { label: "72-Hour Elasticity Lock", val: "98%", pct: 98 }
+                    ],
+                    tags: ["Zero Slippage", "Bio-Cellulose Matrix", "Translucent Transition", "Weekly Reset"]
+                },
+                timeline: {
+                    1: {
+                        reading: "+185% Deep Occlusive Moisture Infusion (After Single 30-Min Application)",
+                        desc: "Instant soothing surge. Cooling hydrogel matrix relieves micro-inflammation and delivers a plump, dewy, bouncy glass-skin finish upon removal."
+                    },
+                    14: {
+                        reading: "+46% Moisture Barrier Resilience (Weekly 2-Application Study)",
+                        desc: "Salmon DNA (PDRN) peptides fortify intercellular lipid bonds, reducing trans-epidermal water loss and surface sensitivity."
+                    },
+                    28: {
+                        reading: "+52% Dermal Tensile Strength & Smoothness",
+                        desc: "Continuous low-molecular collagen infusion visibly smooths dehydrated sleep creases and restores structural skin bounce."
+                    }
+                }
+            },
+            "jelly-cream": {
+                galenic: {
+                    title: "Tactile Signature: The Velvet Cushion Finish",
+                    meltSpeed: "18s",
+                    behavior: "A shape-memory polymer jelly that springs back in the jar within 10 seconds. On skin, dermal temperature triggers a cooling phase-change into refreshing cellular hydration.",
+                    meters: [
+                        { label: "Memory Cushion Bounce", val: "99%", pct: 99 },
+                        { label: "Cellular Moisture Surge", val: "100%", pct: 100 },
+                        { label: "Surface Cooling Sensation", val: "92%", pct: 92 },
+                        { label: "Non-Pilling Makeup Primer", val: "98%", pct: 98 }
+                    ],
+                    tags: ["Memory-Shape Texture", "Thermal Phase-Change", "Cooling Surge", "Makeup Magnet"]
+                },
+                timeline: {
+                    1: {
+                        reading: "+138% Dermal Quenching & 72-Hour Moisture Barrier Lock",
+                        desc: "Self-leveling jelly matrix blankets skin in a cooling, breathable moisture barrier that eliminates dry patches immediately."
+                    },
+                    14: {
+                        reading: "+34% Skin Density & Elastic Contour Recovery",
+                        desc: "Tremella mushroom polysaccharides and ceramides deeply restore intercellular moisture reservoirs, firming hollowed facial zones."
+                    },
+                    28: {
+                        reading: "+48% Long-Term Skin Springiness & Cellular Volume",
+                        desc: "Sustained bio-collagen delivery restores dermal elasticity, maintaining a fresh, plump, glass-skin dew from dawn to dusk."
+                    }
+                }
+            },
+            "retinol-collagen": {
+                galenic: {
+                    title: "Tactile Signature: The Silk-Matte Finish",
+                    meltSpeed: "25s",
+                    behavior: "Micro-encapsulated pure retinol enveloped in a rich, lipid-replenishing cashmere emulsion with pure marine collagen. Glides like silk and melts into a non-greasy satin veil.",
+                    meters: [
+                        { label: "Cashmere Dermal Comfort", val: "98%", pct: 98 },
+                        { label: "Nocturnal Barrier Replenishment", val: "96%", pct: 96 },
+                        { label: "Velvet-Matte Non-Greasy Finish", val: "100%", pct: 100 },
+                        { label: "Refined Skin Smoothness", val: "95%", pct: 95 }
+                    ],
+                    tags: ["Cashmere Softness", "Zero Irritation", "Encapsulated Potency", "Overnight Renewal"]
+                },
+                timeline: {
+                    1: {
+                        reading: "Zero Peeling, Redness or Burning Reported (High-Tolerance Buffer)",
+                        desc: "Slow-release lipid encapsulation buffers pure retinol delivery, ensuring comfortable nocturnal absorption without typical retinol sensitivity."
+                    },
+                    14: {
+                        reading: "+42% Acceleration in Cellular Surface Turnover",
+                        desc: "Micro-texture smoothing takes effect. Rough patches and dead epidermal cells are gently shed, refining pore appearance and tone clarity."
+                    },
+                    28: {
+                        reading: "-37% Wrinkle Depth & +45% Visibly Firmer Facial Contours",
+                        desc: "Dermal fibroblasts are stimulated, rebuilding structural collagen architecture and noticeably firming jawline and cheek elasticity."
+                    }
+                }
+            },
+            "vitc-cream": {
+                galenic: {
+                    title: "Tactile Signature: The Antioxidant Souffle",
+                    meltSpeed: "15s",
+                    behavior: "A lightweight whipped souffle cream that effortlessly absorbs into an imperceptible protective shield, preventing environmental oxidation all day.",
+                    meters: [
+                        { label: "Antioxidant Radical Shield", val: "97%", pct: 97 },
+                        { label: "Featherlight Souffle Melt", val: "95%", pct: 95 },
+                        { label: "Micro-Pollution Barrier", val: "96%", pct: 96 },
+                        { label: "Non-Staining Radiance", val: "98%", pct: 98 }
+                    ],
+                    tags: ["Whipped Souffle", "10% Stabilized Vit C", "Non-Oxidizing", "Urban Pollution Defense"]
+                },
+                timeline: {
+                    1: {
+                        reading: "Immediate Neutralization of Free Radicals & Urban Oxidants",
+                        desc: "10% 3-O-Ethyl Ascorbic Acid provides an instant cellular shield against sunlight and air pollutants with zero tingling."
+                    },
+                    14: {
+                        reading: "+36% Enhancement in Morning Skin Clarity & Glow",
+                        desc: "Combined action of 5% Niacinamide and Vitamin C suppresses post-inflammatory redness and fades minor skin discolorations."
+                    },
+                    28: {
+                        reading: "+41% Defense Resilience & +92% Even Radiance Index",
+                        desc: "Strengthens the lipid moisture barrier against environmental damage while imparting an even, healthy, luminous Parisian complexion."
+                    }
+                }
+            }
+        };
+
+        const currentTimelineData = PDP_TIMELINES_AND_GALENICS[currentProd.id] || PDP_TIMELINES_AND_GALENICS["gold-elixir"];
+
+        function switchTimelineDay(day) {
+            const dayData = currentTimelineData.timeline[day];
+            if (!dayData) return;
+
+            document.querySelectorAll('.timeline-step-btn').forEach(btn => btn.classList.remove('active'));
+            const targetBtn = document.getElementById(`timelineBtn${day}`);
+            if (targetBtn) targetBtn.classList.add('active');
+
+            const readingElem = document.getElementById('timelineReadingText');
+            const descElem = document.getElementById('timelineDescText');
+            const container = document.getElementById('timelineActiveContent');
+
+            if (container) container.style.opacity = '0.5';
+
+            setTimeout(() => {
+                if (readingElem) readingElem.innerHTML = `<i class="ph ph-sparkle"></i> ${dayData.reading}`;
+                if (descElem) descElem.textContent = dayData.desc;
+                if (container) container.style.opacity = '1';
+            }, 100);
+        }
+
+        function renderPdpGalenicProfile() {
+            const galenic = currentTimelineData.galenic;
+            if (!galenic) return;
+
+            const titleElem = document.getElementById('pdpGalenicTitle');
+            const speedElem = document.getElementById('pdpMeltSpeed');
+            const behaviorElem = document.getElementById('pdpGalenicBehavior');
+            const metersElem = document.getElementById('pdpGalenicMeters');
+            const tagsElem = document.getElementById('pdpGalenicTags');
+
+            if (titleElem) titleElem.textContent = galenic.title;
+            if (speedElem) speedElem.innerHTML = `<i class="ph ph-clock"></i> Melt Speed: ${galenic.meltSpeed}`;
+            if (behaviorElem) behaviorElem.textContent = galenic.behavior;
+
+            if (metersElem) {
+                metersElem.innerHTML = galenic.meters.map(m => `
+                    <div class="pdp-galenic-meter-row">
+                        <div class="pdp-meter-labels">
+                            <span>${m.label}</span>
+                            <span style="color: var(--accent-gold); font-family: var(--font-serif); font-size: 0.95rem;">${m.val}</span>
+                        </div>
+                        <div class="pdp-meter-track">
+                            <div class="pdp-meter-fill" style="width: ${m.pct}%;"></div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            if (tagsElem) {
+                tagsElem.innerHTML = galenic.tags.map(t => `<span class="pdp-galenic-tag-pill">✦ ${t}</span>`).join('');
+            }
+        }
+
+        // Initialize Timeline & Galenic Profiles
+        switchTimelineDay(1);
+        renderPdpGalenicProfile();
+
+        // ==========================================================================
+        // COMPLETE THE FRENCH RITUAL (3-STEP DYNAMIC ENGINE)
+        // ==========================================================================
+        const RITUAL_CONFIGS = {
+            "gold-elixir": [
+                {
+                    stepNum: "I",
+                    stepRole: "Step I • Prepare & Target",
+                    productId: "spot-corrector",
+                    action: "Melano-Blocker & Tone Unification",
+                    synergy: "Pharmaceutical SymWhite 377 suppresses pigment enzymes, preparing the skin so 24K gold ions penetrate 3.8x deeper without blockage."
+                },
+                {
+                    stepNum: "II",
+                    stepRole: "Step II • Infuse & Bio-Activate",
+                    productId: "gold-elixir",
+                    isCurrent: true,
+                    action: "Cellular Rejuvenation & Optical Glow",
+                    synergy: "Pure 24K gold leaves conduct bio-cellular energy, stimulating mitochondrial ATP turnover and dermal micro-circulation."
+                },
+                {
+                    stepNum: "III",
+                    stepRole: "Step III • Lock & Sculpt",
+                    productId: "jelly-cream",
+                    action: "72-Hour Memory Elastic Seal",
+                    synergy: "Bouncy salmon PDRN jelly forms an elastic moisture-lock barrier, sealing the gold elixir deep within dermal layers without pilling."
+                }
+            ],
+            "spot-corrector": [
+                {
+                    stepNum: "I",
+                    stepRole: "Step I • Prepare & Target",
+                    productId: "spot-corrector",
+                    isCurrent: true,
+                    action: "Tyrosinase Interception & Spot Fading",
+                    synergy: "High-precision SymWhite 377 and Alpha-Arbutin halt melanin pathways at the root of discoloration."
+                },
+                {
+                    stepNum: "II",
+                    stepRole: "Step II • Infuse & Rejuvenate",
+                    productId: "gold-elixir",
+                    action: "24K Cellular Energy Stimulation",
+                    synergy: "Infuses multi-peptides and gold flakes to boost collagen repair and restore luminous uniformity across treated areas."
+                },
+                {
+                    stepNum: "III",
+                    stepRole: "Step III • Shield & Brighten",
+                    productId: "vitc-cream",
+                    action: "Daily Antioxidant Barrier Souffle",
+                    synergy: "Lipid-soluble Vitamin C creates a protective shield, preventing UV and smog-induced pigment relapse throughout the day."
+                }
+            ],
+            "collagen-mask": [
+                {
+                    stepNum: "I",
+                    stepRole: "Step I • Prepare & Target",
+                    productId: "spot-corrector",
+                    action: "Cellular Readiness & Pore Clarifying",
+                    synergy: "Clarifies surface skin layers and smooths micro-texture so hydrogel bio-actives melt deeply into epidermis."
+                },
+                {
+                    stepNum: "II",
+                    stepRole: "Step II • Pre-Mask Bio-Infusion",
+                    productId: "gold-elixir",
+                    action: "Multi-Peptide & Gold Priming",
+                    synergy: "Applying 3 drops of gold elixir beneath the hydrogel sheet triples transdermal peptide absorption."
+                },
+                {
+                    stepNum: "III",
+                    stepRole: "Step III • Intensive Dermal Soak",
+                    productId: "collagen-mask",
+                    isCurrent: true,
+                    action: "Overnight Salmon PDRN Bio-Matrix",
+                    synergy: "Bio-cellulose hydrogel slowly turns transparent over 4 hours, melting pure marine collagen and Pink Vita B12 directly into tissue."
+                }
+            ],
+            "jelly-cream": [
+                {
+                    stepNum: "I",
+                    stepRole: "Step I • Prepare & Target",
+                    productId: "spot-corrector",
+                    action: "Hyperpigmentation Clarification",
+                    synergy: "Fades stubborn discoloration to create a perfectly clean and luminous dermal canvas."
+                },
+                {
+                    stepNum: "II",
+                    stepRole: "Step II • Infuse & Energize",
+                    productId: "gold-elixir",
+                    action: "24K Cellular Vitality & Firming",
+                    synergy: "Golden active vector stimulates ATP cellular energy and firms tissue architecture prior to moisture sealing."
+                },
+                {
+                    stepNum: "III",
+                    stepRole: "Step III • Lock & Sculpt",
+                    productId: "jelly-cream",
+                    isCurrent: true,
+                    action: "Memory-Shape Moisture Lock",
+                    synergy: "Self-leveling elastic jelly locks in all prior serum actives, maintaining bouncy glass skin for 72 continuous hours."
+                }
+            ],
+            "retinol-collagen": [
+                {
+                    stepNum: "I",
+                    stepRole: "Step I • Prepare & Target",
+                    productId: "spot-corrector",
+                    action: "Even Tone & Barrier Readiness",
+                    synergy: "Suppresses post-inflammatory pigment while calming surface barrier."
+                },
+                {
+                    stepNum: "II",
+                    stepRole: "Step II • Infuse & Cushion",
+                    productId: "gold-elixir",
+                    action: "Deep Squalane Hydration Cushion",
+                    synergy: "Provides an ultra-pure squalane and peptide buffer, preventing redness or peeling during retinol action."
+                },
+                {
+                    stepNum: "III",
+                    stepRole: "Step III • Nocturnal Renewal",
+                    productId: "retinol-collagen",
+                    isCurrent: true,
+                    action: "0.3% Encapsulated Retinol Architecture",
+                    synergy: "Micro-encapsulated slow-release retinol works during deep sleep to rebuild collagen density and smooth wrinkle depth."
+                }
+            ],
+            "vitc-cream": [
+                {
+                    stepNum: "I",
+                    stepRole: "Step I • Prepare & Target",
+                    productId: "spot-corrector",
+                    action: "Target Pigment Clusters",
+                    synergy: "Works in tandem with Ascorbic Acid to inhibit both tyrosinase production and oxidative pigmentation."
+                },
+                {
+                    stepNum: "II",
+                    stepRole: "Step II • Infuse & Energize",
+                    productId: "gold-elixir",
+                    action: "Micro-Current Bio-Stimulation",
+                    synergy: "Amplifies antioxidant penetration while imparting an instant Paris golden hour luminosity."
+                },
+                {
+                    stepNum: "III",
+                    stepRole: "Step III • Shield & Fortify",
+                    productId: "vitc-cream",
+                    isCurrent: true,
+                    action: "10% Stabilized Vitamin C Shield",
+                    synergy: "Buffered with 5% Niacinamide to seal moisture, neutralize urban air pollutants, and brighten complexion."
+                }
+            ]
+        };
+
+        const ritualStepsData = RITUAL_CONFIGS[currentProd.id] || RITUAL_CONFIGS["gold-elixir"];
+        let ritualSelected = [true, true, true]; // all 3 steps checked by default
+
+        function renderRitualSection() {
+            const cardsContainer = document.getElementById('ritualCardsContainer');
+            const bundleVisualRow = document.getElementById('bundleVisualRow');
+            if (!cardsContainer || !bundleVisualRow) return;
+
+            // Render 3 Step Cards
+            cardsContainer.innerHTML = ritualStepsData.map((step, idx) => {
+                const prod = PDP_PRODUCTS[step.productId];
+                const isSelected = ritualSelected[idx];
+                const isCur = step.isCurrent;
+
+                return `
+                    <div class="ritual-step-card ${isCur ? 'is-current' : ''}">
+                        <div class="step-top-badge">
+                            <span class="step-num-pill">${step.stepNum}</span>
+                            ${isCur ? `
+                                <span class="current-product-tag">
+                                    <i class="ph-fill ph-check-circle"></i> Current Step
+                                </span>
+                            ` : `
+                                <span style="font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); font-weight: 600;">
+                                    Companion Step
+                                </span>
+                            `}
+                        </div>
+
+                        <div class="pairing-img-wrap">
+                            <a href="product.html?id=${prod.id}" style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;overflow:hidden;">
+                                <img src="${prod.img}" alt="${prod.name}" style="max-height:185px;max-width:100%;object-fit:contain;display:block;">
+                            </a>
+                        </div>
+
+                        <span class="step-role-eyebrow">${step.stepRole}</span>
+                        <h4 class="step-card-title">
+                            <a href="product.html?id=${prod.id}">${prod.shortName}</a>
+                        </h4>
+
+                        <div class="step-card-price-row">
+                            <span class="step-price">₹${prod.salePrice.toLocaleString('en-IN')}.00</span>
+                            <span class="step-orig-price">₹${prod.origPrice.toLocaleString('en-IN')}.00</span>
+                        </div>
+
+                        <div class="step-synergy-note">
+                            <strong>Synergy:</strong> ${step.synergy}
+                        </div>
+
+                        <div class="step-selection-bar">
+                            <label class="step-checkbox-label" onclick="toggleRitualStep(${idx})">
+                                <input type="checkbox" class="step-toggle-input" ${isSelected ? 'checked' : ''} style="display: none;">
+                                <span class="step-check-custom">
+                                    <i class="ph ph-check" style="${isSelected ? 'display:block;' : 'display:none;'}"></i>
+                                </span>
+                                <span>In Ritual</span>
+                            </label>
+
+                            <button class="btn btn-primary" onclick="addToBag('${prod.name.replace(/'/g, "\\'")}', ${prod.salePrice}, '${prod.img}', '${prod.formula.replace(/'/g, "\\'")}')" style="padding: 0.55rem 1rem; font-size: 0.7rem;">
+                                <i class="ph ph-plus"></i> Add
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Render Bundle Visual (Avatars with + signs)
+            let visualHtml = '';
+            ritualStepsData.forEach((step, i) => {
+                const prod = PDP_PRODUCTS[step.productId];
+                visualHtml += `
+                    <img src="${prod.img}" alt="${prod.name}" class="bundle-thumb-img" style="opacity: ${ritualSelected[i] ? '1' : '0.35'};">
+                `;
+                if (i < ritualStepsData.length - 1) {
+                    visualHtml += `<span class="bundle-plus-sign">+</span>`;
+                }
+            });
+            bundleVisualRow.innerHTML = visualHtml;
+
+            updateBundlePricing();
+        }
+
+        function toggleRitualStep(index) {
+            ritualSelected[index] = !ritualSelected[index];
+            if (!ritualSelected.some(s => s)) {
+                ritualSelected[index] = true;
+            }
+            renderRitualSection();
+        }
+
+        function updateBundlePricing() {
+            let totalOrig = 0;
+            let totalSale = 0;
+            let selectedCount = 0;
+
+            ritualStepsData.forEach((step, i) => {
+                if (ritualSelected[i]) {
+                    const prod = PDP_PRODUCTS[step.productId];
+                    totalOrig += prod.origPrice;
+                    totalSale += prod.salePrice;
+                    selectedCount++;
+                }
+            });
+
+            // Extra 10% Bundle Discount if 2 or 3 items selected
+            let discountRate = selectedCount >= 2 ? 0.90 : 1.0;
+            let finalBundlePrice = Math.round(totalSale * discountRate);
+            let totalSaved = totalOrig - finalBundlePrice;
+
+            const origTotalElem = document.getElementById('bundleOrigTotal');
+            const saleTotalElem = document.getElementById('bundleSaleTotal');
+            const savingsNote = document.getElementById('bundleSavingsNote');
+            const bundleBtn = document.getElementById('bundleAddBtn');
+
+            if (origTotalElem) origTotalElem.textContent = `Total Value: ₹${totalOrig.toLocaleString('en-IN')}.00`;
+            if (saleTotalElem) saleTotalElem.textContent = `₹${finalBundlePrice.toLocaleString('en-IN')}.00`;
+
+            if (savingsNote) {
+                if (selectedCount >= 2) {
+                    savingsNote.textContent = `Extra 10% Complete Ritual Savings Applied (Save ₹${totalSaved.toLocaleString('en-IN')})`;
+                    savingsNote.style.display = 'block';
+                } else {
+                    savingsNote.textContent = `Regular Sale Price (Save ₹${totalSaved.toLocaleString('en-IN')})`;
+                }
+            }
+
+            if (bundleBtn) {
+                if (selectedCount === 3) {
+                    bundleBtn.innerHTML = `<i class="ph ph-handbag"></i> Add Complete 3-Step Ritual (₹${finalBundlePrice.toLocaleString('en-IN')}.00)`;
+                } else {
+                    bundleBtn.innerHTML = `<i class="ph ph-handbag"></i> Add Selected Ritual (${selectedCount} Steps • ₹${finalBundlePrice.toLocaleString('en-IN')}.00)`;
+                }
+            }
+        }
+
+        function addCompleteRitual() {
+            let addedCount = 0;
+            ritualStepsData.forEach((step, i) => {
+                if (ritualSelected[i]) {
+                    const prod = PDP_PRODUCTS[step.productId];
+                    bag.push({
+                        name: prod.name,
+                        formula: prod.formula,
+                        price: prod.salePrice,
+                        img: prod.img
+                    });
+                    addedCount++;
+                }
+            });
+
+            saveCart(bag);
+            renderBag();
+            openBag();
+            triggerToast(`The French Ritual (${addedCount} Formulations) added to your shopping bag.`);
+        }
+
+        // Initialize Ritual Section
+        renderRitualSection();
+
+        // Thumbnail switching
+        function switchThumbnail(index) {
+            document.querySelectorAll('.thumb-btn').forEach((btn, i) => {
+                if (i === index) btn.classList.add('active');
+                else btn.classList.remove('active');
+            });
+            const transforms = [
+                'scale(1) rotate(0deg)',
+                'scale(1.06) rotate(3deg)',
+                'scale(1.06) rotate(-3deg)',
+                'scale(0.95)'
+            ];
+            document.getElementById('mainPdpImg').style.transform = transforms[index];
+        }
+
+        // Accordion Toggle
+        function toggleAccordion(btn) {
+            const item = btn.parentElement;
+            item.classList.toggle('active');
+        }
+
+        // Quantity Selector
+        let quantity = 1;
+        function adjustQty(amount) {
+            quantity = Math.max(1, quantity + amount);
+            document.getElementById('qtyVal').textContent = quantity;
+        }
+
+        // Add to Bag Handlers
+        function handlePdpAdd() {
+            for (let i = 0; i < quantity; i++) {
+                bag.push({
+                    name: currentProd.name,
+                    formula: currentProd.formula,
+                    price: currentProd.salePrice,
+                    img: currentProd.img
+                });
+            }
+            saveCart(bag);
+            renderBag();
+            openBag();
+            triggerToast(`${quantity}x ${currentProd.shortName} added to your bag.`);
+        }
+
+        function handlePdpBuyNow() {
+            handlePdpAdd();
+            proceedCheckout();
+        }
+
+        // ==========================================================================
+        // CART & MOBILE MENU CONTROLS
+        // ==========================================================================
+        function getCart() {
+            try {
+                const stored = localStorage.getItem('orelli_bag') || localStorage.getItem('orelli_paris_bag');
+                if (stored) return JSON.parse(stored);
+            } catch (err) {}
+            return [
+                { name: "24K Gold Radiance Elixir 15-IN-1", formula: "Formula N° 01 • Advanced Treatment (50 ml)", price: 1699, img: "assets/prod-gold-elixir.png" }
+            ];
+        }
+
+        function saveCart(cart) {
+            try {
+                localStorage.setItem('orelli_bag', JSON.stringify(cart));
+                localStorage.setItem('orelli_paris_bag', JSON.stringify(cart));
+            } catch (err) {}
+        }
+
+        let bag = getCart();
+
+        const openBagBtn = document.getElementById('openBagBtn');
+        const bagDrawer = document.getElementById('bagDrawer');
+        const bagOverlay = document.getElementById('bagOverlay');
+        const bagItemsContainer = document.getElementById('bagItemsContainer');
+        const bagBadgeCount = document.getElementById('bagBadgeCount');
+        const bagCounterTitle = document.getElementById('bagCounterTitle');
+        const subtotalVal = document.getElementById('subtotalVal');
+        const toastBox = document.getElementById('toastBox');
+        const toastText = document.getElementById('toastText');
+
+        function openBag() {
+            bagDrawer.classList.add('active');
+            bagOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeBag() {
+            bagDrawer.classList.remove('active');
+            bagOverlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        if (openBagBtn) openBagBtn.addEventListener('click', openBag);
+
+        function addToBag(name, price, img, formula = "Prestige French Formulation") {
+            bag.push({ name, formula, price, img });
+            saveCart(bag);
+            renderBag();
+            openBag();
+            triggerToast(`${name} added to your bag.`);
+        }
+
+        function removeFromBag(index) {
+            bag.splice(index, 1);
+            saveCart(bag);
+            renderBag();
+        }
+
+        function renderBag() {
+            bagBadgeCount.textContent = bag.length;
+            bagCounterTitle.textContent = bag.length;
+            bagItemsContainer.innerHTML = '';
+            
+            let total = 0;
+
+            if (bag.length === 0) {
+                bagItemsContainer.innerHTML = `
+                    <div style="text-align: center; padding: 3rem 1rem; color: #8E8A83;">
+                        <i class="ph ph-handbag body-icon" style="font-size: 3rem; margin-bottom: 1rem; display: block; opacity: 0.6;"></i>
+                        <p style="font-family: var(--font-serif); font-size: 1.3rem; margin-bottom: 0.5rem; color: var(--color-navy);">Your Shopping Bag is Empty</p>
+                        <p style="font-size: 0.85rem;">Discover our curated Parisian treatments.</p>
+                    </div>
+                `;
+            } else {
+                bag.forEach((item, index) => {
+                    total += item.price;
+                    const itemElement = document.createElement('div');
+                    itemElement.className = 'drawer-item';
+                    itemElement.innerHTML = `
+                        <img src="${item.img}" alt="${item.name}" class="drawer-item-img">
+                        <div class="drawer-item-details">
+                            <h4 class="drawer-item-title">${item.name}</h4>
+                            <p class="drawer-item-formula">${item.formula}</p>
+                            <span class="drawer-item-price">₹${item.price.toLocaleString('en-IN')}.00</span>
+                        </div>
+                        <button onclick="removeFromBag(${index})" style="color: var(--color-navy); font-size: 1.2rem; cursor: pointer; padding: 0.2rem;" aria-label="Remove item">
+                            <i class="ph ph-trash"></i>
+                        </button>
+                    `;
+                    bagItemsContainer.appendChild(itemElement);
+                });
+            }
+
+            subtotalVal.textContent = `₹${total.toLocaleString('en-IN')}.00`;
+        }
+
+        function proceedCheckout() {
+            if (bag.length === 0) {
+                triggerToast("Your shopping bag is currently empty.");
+                return;
+            }
+            triggerToast("Redirecting to secure luxury checkout...");
+            try {
+                localStorage.setItem('orelli_bag', JSON.stringify(bag));
+                localStorage.setItem('orelli_paris_bag', JSON.stringify(bag));
+            } catch (err) {}
+            setTimeout(() => {
+                window.location.href = 'checkout.html';
+            }, 600);
+        }
+
+        function triggerToast(message) {
+            toastText.textContent = message;
+            toastBox.classList.add('show');
+            setTimeout(() => {
+                toastBox.classList.remove('show');
+            }, 3200);
+        }
+
+        // Mobile Nav Drawer Controls
+        const openMobileMenuBtn = document.getElementById('openMobileMenuBtn');
+        const mobileDrawer = document.getElementById('mobileDrawer');
+        const mobileOverlay = document.getElementById('mobileOverlay');
+
+        function openMobileMenu() {
+            if (mobileDrawer && mobileOverlay) {
+                mobileDrawer.classList.add('active');
+                mobileOverlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeMobileMenu() {
+            if (mobileDrawer) mobileDrawer.classList.remove('active');
+            if (mobileOverlay) mobileOverlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        if (openMobileMenuBtn) {
+            openMobileMenuBtn.addEventListener('click', openMobileMenu);
+        }
+
+        // Escape Key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeMobileMenu();
+                closeBag();
+            }
+        });
+
+        // Initialize cart
+        renderBag();
+    </script>
+</body>
+</html>

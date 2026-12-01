@@ -1,0 +1,67 @@
+'use client';
+
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import {
+  BarChart3,
+  ShoppingCart,
+  Package,
+  FileText,
+  Tags,
+  Users,
+  CreditCard,
+  Truck,
+  Menu,
+  Palette,
+} from 'lucide-react';
+
+const navItems = [
+  { href: '/admin', label: 'Dashboard', icon: BarChart3, exact: true },
+  { href: '/admin/products', label: 'Products & Stock', icon: Package },
+  { href: '/admin/categories', label: 'Categories', icon: Tags },
+  { href: '/admin/orders', label: 'Orders & AWBs', icon: ShoppingCart },
+  { href: '/admin/customers', label: 'Customers', icon: Users },
+  { href: '/admin/cms', label: 'CMS Pages', icon: FileText },
+  { href: '/admin/settings/payments', label: 'Payment Gateway', icon: CreditCard },
+  { href: '/admin/settings/shiprocket', label: 'Shiprocket Logistics', icon: Truck },
+  { href: '/admin/settings/menus', label: 'Navigation Menus', icon: Menu },
+  { href: '/admin/settings/branding', label: 'Branding & Logo', icon: Palette },
+];
+
+export default function AdminSubnav() {
+  const pathname = usePathname();
+
+  if (pathname === '/admin/login') return null;
+
+  return (
+    <div className="bg-white border-b border-[#000731]/10 px-4 sm:px-6 overflow-x-auto shadow-sm sticky top-0 z-40">
+      <div className="max-w-[1500px] mx-auto flex items-center gap-4 sm:gap-6 text-[0.72rem] font-semibold uppercase tracking-wider whitespace-nowrap py-0.5">
+        {navItems.map((item) => {
+          const Icon = item.icon;
+          const isActive = item.exact
+            ? pathname === item.href
+            : pathname === item.href || (item.href !== '/admin' && pathname.startsWith(item.href));
+
+          return (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={`py-3.5 border-b-2 flex items-center gap-1.5 transition-all ${
+                isActive
+                  ? 'border-[#000731] text-[#000731] font-bold'
+                  : 'border-transparent text-[#5A5D6B] hover:text-[#000731] hover:border-[#000731]/30'
+              }`}
+            >
+              <Icon
+                className={`w-3.5 h-3.5 transition-colors ${
+                  isActive ? 'text-[#B8976C]' : 'text-[#8E909A]'
+                }`}
+              />
+              <span>{item.label}</span>
+            </Link>
+          );
+        })}
+      </div>
+    </div>
+  );
+}

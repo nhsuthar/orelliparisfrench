@@ -1,0 +1,73 @@
+
+
+  <main>
+    <!-- Hero Section -->
+    <section class="blogs-hero">
+      <div class="eyebrow">L'Atelier Journal · Skincare Science</div>
+      <h1>Reflections on beauty &amp; formulation.</h1>
+      <p>Clinical evaluations, active ingredient dossiers, and French cellular formulation insights from our Parisian development lab.</p>
+    </section>
+
+    <!-- Filters & Live Search -->
+    <div class="filter-bar-wrap">
+      <div class="filter-bar">
+        <ul class="filter-tabs" id="filterTabs">
+          <li><button class="filter-btn active" data-category="all">All Articles (9)</button></li>
+          <li><button class="filter-btn" data-category="Skincare Science">Skincare Science</button></li>
+          <li><button class="filter-btn" data-category="Formulation Dossier">Formulation Dossiers</button></li>
+          <li><button class="filter-btn" data-category="Daily Rituals">Daily Rituals</button></li>
+          <li><button class="filter-btn" data-category="Cellular Bio-Tech">Cellular Bio-Tech</button></li>
+          <li><button class="filter-btn" data-category="Beginner Guide">Beginner Guide</button></li>
+        </ul>
+        <div class="blog-search-box">
+          <i class="ph ph-magnifying-glass"></i>
+          <input type="text" id="blogSearchInput" placeholder="Filter by keyword (e.g. Retinol, Gold, PDRN)..." aria-label="Filter blog articles">
+        </div>
+      </div>
+    </div>
+
+    <!-- Featured Editorial Hero Card -->
+    <div class="featured-wrap" id="featuredSection">
+      <article class="featured-card">
+        <div class="featured-img-wrap">
+          <img src="assets/blog-retinol-vs-antiageing.png" alt="Retinol vs Other Anti-Ageing Ingredients" id="featuredImg">
+          <span class="featured-badge">Featured Dossier</span>
+        </div>
+        <div class="featured-content">
+          <div class="meta-line">
+            <span id="featuredCat">Skincare Science</span>
+            <span class="dot"></span>
+            <span id="featuredRead">6 min read</span>
+          </div>
+          <h2 class="featured-title" id="featuredTitle">Retinol vs Other Anti-Ageing Ingredients</h2>
+          <p class="featured-excerpt" id="featuredExcerpt">How does retinol compare with other anti-ageing ingredients like bakuchiol, peptides, vitamin C and hyaluronic acid? We deconstruct the cellular mechanisms, clinical benchmarks, and layering synergy.</p>
+          <a href="blog-detail.html?id=retinol-vs-anti-ageing" class="read-more-link" id="featuredLink">Read Full Dossier <span>→</span></a>
+        </div>
+      </article>
+    </div>
+
+    <!-- Main Blogs Grid -->
+    <section class="blogs-container">
+      <div class="blogs-grid" id="blogsGrid">
+        <!-- Rendered dynamically from assets/blogs-data.js with full fallback -->
+      </div>
+      <div class="empty-state" id="emptyState">
+        <h3>No matching articles found</h3>
+        <p>Try refining your search keyword or selecting a different category filter.</p>
+        <button class="filter-btn active" onclick="resetFilters()">Reset All Filters</button>
+      </div>
+    </section>
+
+    <!-- Consultation & Newsletter CTA -->
+    <section class="blogs-newsletter">
+      <div class="eyebrow">Atelier Correspondence</div>
+      <h2>Receive our clinical dossiers.</h2>
+      <p>Subscribe for considered notes on French cellular beauty, ingredient breakthroughs, and private release invitations.</p>
+      <form class="newsletter-form" onsubmit="handleNewsletter(event)">
+        <input type="email" placeholder="Your email address" required aria-label="Your email address">
+        <button type="submit">Subscribe ↗</button>
+      </form>
+    </section>
+  </main>
+
+  

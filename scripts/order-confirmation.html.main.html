@@ -1,0 +1,173 @@
+<body>
+
+  <!-- Announcement Bar -->
+  <div class="announcement">
+    Maison ORELLI PARIS &middot; Haute Parfumerie &amp; Cellular Skincare
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <nav class="nav">
+        <a href="shop.html">Shop</a>
+        <a href="shop.html?concern=all">Concerns</a>
+        <a href="ingredients.html">Ingredients</a>
+        <a href="rituals.html">Rituals</a>
+        <a href="blogs.html">Blogs</a>
+        <a href="about.html">About us</a>
+      </nav>
+      <a class="brand-logo-link" href="index.html" aria-label="ORELLI PARIS home">
+        <img class="site-logo" src="assets/orelli-paris-logo.png" alt="ORELLI PARIS">
+      </a>
+      <div class="nav-actions">
+        <a href="shop.html" class="action-icon-btn" aria-label="Search Formulations">
+          <i class="ph ph-magnifying-glass"></i>
+        </a>
+        <a href="shop.html" class="action-icon-btn" aria-label="Shopping Bag">
+          <i class="ph ph-handbag"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="confirmation-container">
+    <!-- Hero Confirmation -->
+    <div class="order-hero">
+      <div class="seal-icon">
+        <i class="ph ph-check"></i>
+      </div>
+      <div class="hero-eyebrow">Merci Pour Votre Confiance</div>
+      <h1>Your Parisian Order is Confirmed</h1>
+      <div class="order-ref-pill">
+        Order Reference: <span id="displayOrderRef">OP-89241</span>
+      </div>
+      <p class="hero-desc">
+        We have received your order. Our laboratory formulation specialists in Paris are preparing your fresh bio-actives under cold-press conditions. A formal verification receipt has been transmitted to <strong id="displayEmail">your email address</strong>.
+      </p>
+    </div>
+
+    <!-- Milestones Progress Tracker -->
+    <div class="tracking-card">
+      <div class="tracking-title">
+        <span>Formulation &amp; Dispatch Timeline</span>
+        <span class="est-delivery-badge"><i class="ph ph-lightning"></i> White-Glove Transit: 2-3 Days</span>
+      </div>
+      <div class="milestones-rail">
+        <div class="milestone-step done">
+          <div class="step-circle"><i class="ph ph-check"></i></div>
+          <div class="step-name">1. Order Placed</div>
+          <div class="step-time" id="orderDateText">Today, Paris Time</div>
+        </div>
+        <div class="milestone-step active">
+          <div class="step-circle"><i class="ph ph-flask"></i></div>
+          <div class="step-name">2. Formulation &amp; QC</div>
+          <div class="step-time">Currently In Progress</div>
+        </div>
+        <div class="milestone-step">
+          <div class="step-circle"><i class="ph ph-package"></i></div>
+          <div class="step-name">3. Temperature Courier</div>
+          <div class="step-time">Within 24 Hours</div>
+        </div>
+        <div class="milestone-step">
+          <div class="step-circle"><i class="ph ph-house-line"></i></div>
+          <div class="step-name">4. Doorstep Delivery</div>
+          <div class="step-time">Estimated 2-3 Days</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2-Column Order Summary -->
+    <div class="order-details-grid">
+      <!-- Left Column: Formulations Itemized -->
+      <div class="order-items-card">
+        <h2 class="card-heading">Curated Formulations</h2>
+        <div id="receiptItemsContainer">
+          <!-- Dynamically populated or luxury fallback -->
+          <div class="receipt-item">
+            <img src="assets/prod-gold-elixir.png" alt="24K Gold Radiance Elixir" class="receipt-img">
+            <div class="receipt-info">
+              <h3 class="receipt-title">24K Gold Radiance Elixir 15-IN-1</h3>
+              <p class="receipt-meta">Qty: 1 &middot; 30ml / 1.0 fl. oz. &middot; Midnight Mineral Glass</p>
+            </div>
+            <div class="receipt-price">₹1,699.00</div>
+          </div>
+        </div>
+
+        <div class="receipt-breakdown">
+          <div class="breakdown-row">
+            <span>Formulations Subtotal</span>
+            <span id="receiptSubtotal">₹1,699.00</span>
+          </div>
+          <div class="breakdown-row">
+            <span>French Luxury Presentation Box</span>
+            <span style="color: #15803D; font-weight: 500;">Complimentary</span>
+          </div>
+          <div class="breakdown-row">
+            <span>Temperature-Insulated Courier</span>
+            <span style="color: #15803D; font-weight: 500;">Complimentary (Free)</span>
+          </div>
+          <div class="breakdown-row">
+            <span>European Import Duty &amp; Local GST</span>
+            <span>All Taxes Included</span>
+          </div>
+          <div class="breakdown-total">
+            <span class="label">Total Amount Paid</span>
+            <span class="amount" id="receiptTotal">₹1,699.00</span>
+          </div>
+        </div>
+
+        <div class="order-actions">
+          <button class="btn-secondary-paris" onclick="window.print()">
+            <i class="ph ph-printer"></i> Print Invoice
+          </button>
+          <a href="shop.html" class="btn-primary-paris">
+            <i class="ph ph-arrow-left"></i> Return to Boutique
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Column: Shipping Details & Concierge -->
+      <div class="order-sidebar-col">
+        <!-- Delivery Destination -->
+        <div class="info-card">
+          <div class="info-card-header">
+            <i class="ph ph-map-pin"></i>
+            <h3>Delivery Address</h3>
+          </div>
+          <div class="client-data-text" id="displayAddress">
+            <strong>Client Name:</strong> <span id="clientName">Madame / Monsieur</span><br>
+            <strong>Destination:</strong> <span id="clientFullAddress">Express Delivery Destination</span><br>
+            <strong>City &amp; PIN:</strong> <span id="clientCityPin">Major Metro, India</span><br>
+            <strong>Dispatch Method:</strong> Insulated White-Glove Air Express
+          </div>
+        </div>
+
+        <!-- Payment Method -->
+        <div class="info-card">
+          <div class="info-card-header">
+            <i class="ph ph-shield-check"></i>
+            <h3>Payment Status</h3>
+          </div>
+          <div class="client-data-text">
+            <strong>Method:</strong> <span id="displayPaymentMethod">UPI / Net Banking Express</span><br>
+            <strong>Status:</strong> <span style="color: #15803D; font-weight: 600;">Authorized &amp; Verified</span><br>
+            <strong>Security:</strong> 256-Bit European SSL Encryption
+          </div>
+        </div>
+
+        <!-- Parisian Concierge Support -->
+        <div class="concierge-card">
+          <h4>Maison Concierge Service</h4>
+          <p>
+            Should you wish to customize delivery hours, include a personalized handwritten gift card, or consult our dermatological formulation team:
+          </p>
+          <a href="mailto:concierge@orelli-paris.com?subject=Inquiry regarding Order" class="concierge-action">
+            <i class="ph ph-envelope-simple"></i> concierge@orelli-paris.com
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Unified Homepage-Identical Footer -->
+  

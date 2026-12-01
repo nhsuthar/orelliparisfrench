@@ -1,0 +1,729 @@
+{
+  "categories": [
+    {
+      "id": "cat-1",
+      "name": "Cellular Serums",
+      "slug": "serum",
+      "type": "PRODUCT_TYPE",
+      "description": "Concentrated French botanical elixirs delivering direct cellular rejuvenation.",
+      "sortOrder": 1,
+      "isActive": true
+    },
+    {
+      "id": "cat-2",
+      "name": "Treatment Crèmes",
+      "slug": "creme",
+      "type": "PRODUCT_TYPE",
+      "description": "Deep barrier restoration crèmes enriched with ocean marine collagen and golden actives.",
+      "sortOrder": 2,
+      "isActive": true
+    },
+    {
+      "id": "cat-3",
+      "name": "Bio-Cellulose Masks",
+      "slug": "mask",
+      "type": "PRODUCT_TYPE",
+      "description": "Infusion recovery masks for immediate post-treatment plumping and barrier repair.",
+      "sortOrder": 3,
+      "isActive": true
+    },
+    {
+      "id": "cat-4",
+      "name": "Anti-Ageing & Firming",
+      "slug": "anti-ageing",
+      "type": "CONCERN",
+      "description": "Target fine lines, cellular density loss, and architectural contour firmness.",
+      "sortOrder": 4,
+      "isActive": true
+    },
+    {
+      "id": "cat-5",
+      "name": "Dark Spots & Pigmentation",
+      "slug": "dark-spots",
+      "type": "CONCERN",
+      "description": "Inhibit melanogenesis and clarify post-inflammatory hyperpigmentation.",
+      "sortOrder": 5,
+      "isActive": true
+    },
+    {
+      "id": "cat-6",
+      "name": "Hydration & Barrier Repair",
+      "slug": "hydration",
+      "type": "CONCERN",
+      "description": "Multi-depth dermal hydration with high-weight hyaluronic reservoirs.",
+      "sortOrder": 6,
+      "isActive": true
+    },
+    {
+      "id": "cat-7",
+      "name": "Dullness & Radiance Loss",
+      "slug": "dullness",
+      "type": "CONCERN",
+      "description": "24K optical radiance and micro-circulation brightening for tired complexions.",
+      "sortOrder": 7,
+      "isActive": true
+    },
+    {
+      "id": "cat-1796065030251",
+      "name": "Neck & Décolleté Firming",
+      "slug": "neck-d-collet-firming",
+      "type": "PRODUCT_TYPE",
+      "description": "",
+      "bannerImage": "",
+      "sortOrder": 8,
+      "isActive": true
+    }
+  ],
+  "products": [
+    {
+      "id": "1",
+      "name": "15-in-1 24K Gold Elixir Serum",
+      "slug": "gold-elixir",
+      "formulaNumber": "Formula N° 01 · Serum",
+      "subtitle": "A gold-flecked serum for radiance and hydration.",
+      "description": "A turn of the bottle sets fine flakes of 24K gold in motion. On skin, the Elixir has a light, silky glide. Vitamin C, niacinamide, peptides, and hyaluronic acid come together in a multi-active serum for a fresh, luminous-looking complexion. A few drops before cream give the formula a place of its own in the morning ritual.",
+      "howToUse": "Smooth over clean skin before moisturiser, using the amount indicated on your pack.",
+      "fullIngredients": "Aqua (Water), Glycerin, Niacinamide, Gold (24K Gold Flakes), Sodium Hyaluronate, Palmitoyl Tripeptide-1, Palmitoyl Tetrapeptide-7, Centella Asiatica Extract, Rosa Damascena Flower Water, Panthenol, Tocopherol, Phenoxyethanol, Ethylhexylglycerin.",
+      "keyActives": [
+        {
+          "name": "24K Colloidal Gold",
+          "benefit": "Mitochondrial ATP energizer & optical prism diffusion"
+        },
+        {
+          "name": "Niacinamide (5%)",
+          "benefit": "Strengthens epidermal barrier & minimizes pore elasticity"
+        },
+        {
+          "name": "Multi-Weight Hyaluronic Acid",
+          "benefit": "Dual-depth dermal hydration"
+        }
+      ],
+      "volume": "50 ml / 1.69 fl. oz.",
+      "basePrice": 1699,
+      "comparePrice": 4250,
+      "sku": "OR-ELX-01",
+      "stockQuantity": 47,
+      "status": "ACTIVE",
+      "categorySlug": "serum",
+      "categoryName": "Serums",
+      "concern": "Dullness & Lack of Glow",
+      "imageUrl": "/assets/prod-gold-elixir.png",
+      "gallery": [
+        "/assets/story-science-pipette.jpg",
+        "/assets/story-grasse-harvest.jpg",
+        "/assets/story-dermatology.jpg"
+      ],
+      "isFeatured": true,
+      "metaTitle": "24K Gold Radiance Elixir 15-IN-1 — Haute Skincare | ORELLI PARIS",
+      "metaDescription": "24K Radiance Elixir • 15-in-1 French Bio-Complex",
+      "createdAt": "2025-10-01T00:00:00Z",
+      "updatedAt": "2026-12-01T07:53:29.038Z",
+      "videoUrl": "/assets/hero-video.mp4"
+    },
+    {
+      "id": "2",
+      "name": "377 Tone & Dark Spot Corrector",
+      "slug": "spot-corrector",
+      "formulaNumber": "Formula N° 02 · Dark spot corrector",
+      "subtitle": "Focused care for visible dark marks.",
+      "description": "A blemish has passed. One area on the cheek still draws your eye. The 377 Corrector was created for this particular concern. Its focused formula helps improve the appearance of dark spots and lingering post-blemish marks, with the natural colour of your complexion as its reference.",
+      "howToUse": "Follow the directions on your pack for placement and frequency. Finish daytime skincare with sunscreen.",
+      "fullIngredients": "Aqua (Water), Butylene Glycol, Phenylethyl Resorcinol (377), Tranexamic Acid, Niacinamide, Alpha-Arbutin, Dipotassium Glycyrrhizate, Sodium Hyaluronate, Hydroxyethylcellulose, Caprylyl Glycol, Phenoxyethanol.",
+      "keyActives": [
+        {
+          "name": "SymWhite 377",
+          "benefit": "22x more potent than Kojic Acid in tyrosinase suppression"
+        },
+        {
+          "name": "Alpha-Arbutin 2%",
+          "benefit": "Halts pre-melanin dopaquinone formation"
+        },
+        {
+          "name": "Tranexamic Acid",
+          "benefit": "Fades post-inflammatory erythema"
+        }
+      ],
+      "volume": "30 ml / 1.01 fl. oz.",
+      "basePrice": 1445,
+      "comparePrice": 3650,
+      "sku": "OR-SPT-02",
+      "stockQuantity": 38,
+      "status": "ACTIVE",
+      "categorySlug": "creme",
+      "categoryName": "Creams & correctors",
+      "concern": "Dark Spots & Uneven Tone",
+      "imageUrl": "/assets/prod-spot-corrector.png",
+      "gallery": [
+        "/assets/story-science-pipette.jpg",
+        "/assets/story-grasse-harvest.jpg",
+        "/assets/story-dermatology.jpg"
+      ],
+      "isFeatured": true,
+      "metaTitle": "377 Tone & Dark Spot Corrector — Haute Skincare | ORELLI PARIS",
+      "metaDescription": "SymWhite 377 Melanin Regulation • Pigment Fading",
+      "createdAt": "2025-10-01T00:00:00Z",
+      "updatedAt": "2026-12-01T07:53:29.039Z",
+      "videoUrl": "/assets/hero-video.mp4"
+    },
+    {
+      "id": "3",
+      "name": "PDRN Pink-Vita Collagen Deep Mask",
+      "slug": "collagen-mask",
+      "formulaNumber": "Formula N° 03 · Hydration mask",
+      "subtitle": "An occasional mask for skin that craves moisture.",
+      "description": "Before an occasion or at the end of a long week, there are evenings when skincare deserves a little more time. Pink-Vita pairs PDRN and collagen in a dedicated mask ritual for skin that feels thirsty and looks tired. Set aside a moment for a softer, fresher-looking complexion.",
+      "howToUse": "Apply and remove according to your pack. Follow its stated wear time and finishing instructions.",
+      "fullIngredients": "Aqua (Water), Glycerin, Sodium DNA (PDRN), Hydrolyzed Collagen, Sodium Hyaluronate, Cyanocobalamin (Vitamin B12), Betaine, Ceramide NP, Centella Asiatica Extract, Allantoin, Adenosine, Ethylhexylglycerin.",
+      "keyActives": [
+        {
+          "name": "Salmon PDRN",
+          "benefit": "Stimulates Adenosine A2A pathway for accelerated DNA repair"
+        },
+        {
+          "name": "Low-Molecular Marine Collagen",
+          "benefit": "Restores skin cushion and bounce"
+        },
+        {
+          "name": "Pink Vita B12",
+          "benefit": "Calms stressed skin and imparts healthy rosy undertone"
+        }
+      ],
+      "volume": "4 Masks",
+      "basePrice": 1445,
+      "comparePrice": 3650,
+      "sku": "OR-MSK-03",
+      "stockQuantity": 72,
+      "status": "ACTIVE",
+      "categorySlug": "mask",
+      "categoryName": "Masks",
+      "concern": "Fine Lines & Elasticity",
+      "imageUrl": "/assets/prod-collagen-mask.png",
+      "gallery": [
+        "/assets/story-science-pipette.jpg",
+        "/assets/story-grasse-harvest.jpg",
+        "/assets/story-dermatology.jpg"
+      ],
+      "isFeatured": true,
+      "metaTitle": "PDRN BIO Collagen X Pink Vita Mask — Haute Skincare | ORELLI PARIS",
+      "metaDescription": "Salmon PDRN Rejuvenation • Dermal Matrix Restoration",
+      "createdAt": "2025-10-01T00:00:00Z",
+      "updatedAt": "2026-12-01T07:53:29.039Z",
+      "videoUrl": "/assets/hero-video.mp4"
+    },
+    {
+      "id": "4",
+      "name": "PDRN Collagen Jelly Cream",
+      "slug": "jelly-cream",
+      "formulaNumber": "Formula N° 04 · Daily moisturiser",
+      "subtitle": "Daily hydration with a cool, light touch.",
+      "description": "A fingertip lifts the jelly. Its cool surface gives way, then glides over the cheek in a light layer. PDRN Collagen Jelly Cream was created for skin that feels tight and a wearer who loves the feeling of bare skin. The finish is fresh, soft, and dewy.",
+      "howToUse": "Smooth over the face as your moisturising step, following the directions on your pack. Apply after serum if you use one.",
+      "fullIngredients": "Aqua (Water), Glycerin, Sodium DNA (PDRN), Panthenol, Sodium Hyaluronate, Soluble Collagen, Squalane, Ceramide NP, Butyrospermum Parkii (Shea) Butter, Caprylic/Capric Triglyceride, Carbomer, Arginine.",
+      "keyActives": [
+        {
+          "name": "Bio-Identical Ceramide Trio",
+          "benefit": "Locks intercellular lipids preventing moisture evaporation"
+        },
+        {
+          "name": "Salmon PDRN",
+          "benefit": "Dermal elasticity reinforcement"
+        },
+        {
+          "name": "Squalane",
+          "benefit": "Mimics natural skin sebum for non-greasy softness"
+        }
+      ],
+      "volume": "50 ml / 1.69 fl. oz.",
+      "basePrice": 1575,
+      "comparePrice": 3950,
+      "sku": "OR-JEL-04",
+      "stockQuantity": 50,
+      "status": "ACTIVE",
+      "categorySlug": "creme",
+      "categoryName": "Creams & correctors",
+      "concern": "Dehydration & Barrier Repair",
+      "imageUrl": "/assets/prod-jelly-cream.png",
+      "gallery": [
+        "/assets/story-science-pipette.jpg",
+        "/assets/story-grasse-harvest.jpg",
+        "/assets/story-dermatology.jpg"
+      ],
+      "isFeatured": true,
+      "metaTitle": "PDRN Collagen Jelly Cream — Haute Skincare | ORELLI PARIS",
+      "metaDescription": "Dermal Elasticity & Lipid Barrier Repair",
+      "createdAt": "2025-10-01T00:00:00Z",
+      "updatedAt": "2026-12-01T07:53:29.039Z",
+      "videoUrl": "/assets/hero-video.mp4"
+    },
+    {
+      "id": "5",
+      "name": "Retinol Collagen Advanced Repair Day & Night Cream",
+      "slug": "retinol-collagen",
+      "formulaNumber": "Formula N° 05 · Retinol cream",
+      "subtitle": "A silky cream for fine lines and uneven-looking texture.",
+      "description": "Sometimes the first change is the way make-up settles on the cheek. Sometimes it is a fine line that catches the afternoon light. This silky cream pairs encapsulated retinol with hydrolysed collagen to help refine the appearance of fine lines and uneven skin texture with continued use.",
+      "howToUse": "Follow the pack directions for amount, frequency, and time of application. Observe the precautions and daytime sun-protection guidance supplied with your product.",
+      "fullIngredients": "Aqua (Water), Caprylic/Capric Triglyceride, Retinol (Encapsulated), Hydrolyzed Collagen, Sodium Hyaluronate, Panthenol, Bisabolol, Allantoin, Tocopherol, Cetearyl Olivate, Sorbitan Olivate, Phenoxyethanol.",
+      "keyActives": [
+        {
+          "name": "Liposomal Encapsulated Retinol",
+          "benefit": "Slow-release epidermal renewal without retinoid irritation"
+        },
+        {
+          "name": "Bakuchiol (1%)",
+          "benefit": "Botanical retinoid amplifier"
+        },
+        {
+          "name": "Matrixyl Peptides",
+          "benefit": "Triggers Collagen Type I and Type III synthesis"
+        }
+      ],
+      "volume": "50 ml / 1.69 fl. oz.",
+      "basePrice": 1445,
+      "comparePrice": 3650,
+      "sku": "OR-RET-05",
+      "stockQuantity": 32,
+      "status": "ACTIVE",
+      "categorySlug": "creme",
+      "categoryName": "Creams & correctors",
+      "concern": "Fine Lines & Deep Wrinkles",
+      "imageUrl": "/assets/prod-retinol-collagen.png",
+      "gallery": [
+        "/assets/story-science-pipette.jpg",
+        "/assets/story-grasse-harvest.jpg",
+        "/assets/story-dermatology.jpg"
+      ],
+      "isFeatured": true,
+      "metaTitle": "Retinol Collagen Firming Cream — Haute Skincare | ORELLI PARIS",
+      "metaDescription": "Encapsulated Retinol 0.5% • Overnight Dermal Renewal",
+      "createdAt": "2025-10-01T00:00:00Z",
+      "updatedAt": "2026-12-01T07:53:29.039Z",
+      "videoUrl": "/assets/hero-video.mp4"
+    },
+    {
+      "id": "6",
+      "name": "Vitamin C + Niacinamide Radiance Cream",
+      "slug": "vitc-cream",
+      "formulaNumber": "Formula N° 06 · Radiance cream",
+      "subtitle": "A daily cream for all-over radiance.",
+      "description": "Some mornings there is no single mark to point to. It is the whole complexion that looks a little flat. This lightweight cream pairs vitamin C with niacinamide for a fresher, more even-looking appearance in one familiar gesture.",
+      "howToUse": "Apply to clean skin according to the directions on your pack. Follow with sunscreen during the day.",
+      "fullIngredients": "Aqua (Water), 3-O-Ethyl Ascorbic Acid (Vitamin C), Niacinamide, Alpha-Arbutin, Glycerin, Simmondsia Chinensis (Jojoba) Seed Oil, Sodium Hyaluronate, Panthenol, Tocopherol, Xanthan Gum, Ethylhexylglycerin.",
+      "keyActives": [
+        {
+          "name": "3-O-Ethyl Ascorbic Acid (10%)",
+          "benefit": "Highly stable non-oxidizing Vitamin C for all-day glow"
+        },
+        {
+          "name": "Niacinamide (5%)",
+          "benefit": "Soothes inflammation and refines skin texture"
+        },
+        {
+          "name": "Ferulic Acid",
+          "benefit": "Doubles antioxidant photoprotection"
+        }
+      ],
+      "volume": "50 ml / 1.69 fl. oz.",
+      "basePrice": 1275,
+      "comparePrice": 3200,
+      "sku": "OR-VTC-06",
+      "stockQuantity": 60,
+      "status": "ACTIVE",
+      "categorySlug": "creme",
+      "categoryName": "Creams & correctors",
+      "concern": "Dullness & Lack of Glow",
+      "imageUrl": "/assets/prod-vitc-cream.png",
+      "gallery": [
+        "/assets/story-science-pipette.jpg",
+        "/assets/story-grasse-harvest.jpg",
+        "/assets/story-dermatology.jpg"
+      ],
+      "isFeatured": true,
+      "metaTitle": "Vitamin C Niacinamide Cream — Haute Skincare | ORELLI PARIS",
+      "metaDescription": "Vitamin C Niacinamide Radiance Cream • Antioxidant Shield",
+      "createdAt": "2025-10-01T00:00:00Z",
+      "updatedAt": "2026-12-01T07:53:29.039Z",
+      "videoUrl": "/assets/hero-video.mp4"
+    }
+  ],
+  "cmsPages": [
+    {
+      "id": "cms-1",
+      "slug": "about",
+      "title": "About Our Atelier & Heritage",
+      "metaTitle": "About ORELLI PARIS — Parisian Haute Skincare Atelier",
+      "metaDescription": "Discover the heritage of ORELLI PARIS, formulated on Rue de la Paix with rare botanicals and cellular science.",
+      "contentHtml": "<h3>Rue de la Paix Heritage</h3><p>Founded at the intersection of haute couture and cellular dermatology, ORELLI PARIS crafts exquisite skincare formulations in limited micro-batches.</p>",
+      "isPublished": true,
+      "updatedAt": "2026-11-30T18:53:55.246Z"
+    },
+    {
+      "id": "cms-2",
+      "slug": "ingredients",
+      "title": "Active Ingredients Codex",
+      "metaTitle": "Active Ingredients Codex — 15 Synergistic Bio-Actives | ORELLI PARIS",
+      "metaDescription": "Explore our master ingredient glossary: 24K colloidal gold, SymWhite 377, pure marine collagen, and ethyl ascorbic acid.",
+      "contentHtml": "<h3>Clinical Bio-Actives</h3><p>Every active is harvested in Grasse, France or sourced from verified European biotechnological laboratories.</p>",
+      "isPublished": true,
+      "updatedAt": "2026-11-30T18:53:55.248Z"
+    },
+    {
+      "id": "cms-3",
+      "slug": "faqs",
+      "title": "Frequently Asked Questions",
+      "metaTitle": "Concierge FAQs & Customer Care | ORELLI PARIS",
+      "metaDescription": "Answers to inquiries regarding formulation synergy, application rituals, shipping, and returns.",
+      "contentHtml": "<h3>Haute Concierge FAQs</h3><p>All formulations are formulated without parabens, silicones, sulfates, or artificial fragrances.</p>",
+      "isPublished": true,
+      "updatedAt": "2026-11-30T18:53:55.248Z"
+    },
+    {
+      "id": "cms-4",
+      "slug": "shipping-returns",
+      "title": "Shipping & White-Glove Returns",
+      "metaTitle": "Express Shipping & Returns | ORELLI PARIS",
+      "metaDescription": "Complimentary BlueDart air express across India on orders above ₹2,500. 14-day boutique return policy.",
+      "contentHtml": "<h3>Express Logistics</h3><p>Orders are dispatched within 24 hours from our climate-controlled boutique fulfillment centers in Mumbai and Gurugram.</p>",
+      "isPublished": true,
+      "updatedAt": "2026-11-30T18:53:55.248Z"
+    },
+    {
+      "id": "cms-5",
+      "slug": "privacy-policy",
+      "title": "Privacy & Data Protection",
+      "metaTitle": "Privacy Policy | ORELLI PARIS",
+      "metaDescription": "Your personal data and payment credentials are encrypted using 256-bit bank-grade SSL protocol.",
+      "contentHtml": "<h3>Data Security</h3><p>We respect client discretion and never monetize or disclose customer personal data.</p>",
+      "isPublished": true,
+      "updatedAt": "2026-11-30T18:53:55.248Z"
+    },
+    {
+      "id": "cms-6",
+      "slug": "terms",
+      "title": "Terms of Service & Atelier Privileges",
+      "metaTitle": "Terms of Service | ORELLI PARIS",
+      "metaDescription": "Official terms governing orders, deliveries, intellectual property, and client satisfaction.",
+      "contentHtml": "<h3>Maison Terms</h3><p>By engaging with ORELLI PARIS, clients enjoy access to exclusive formulations and consultation privileges.</p>",
+      "isPublished": true,
+      "updatedAt": "2026-11-30T18:53:55.248Z"
+    }
+  ],
+  "orders": [
+    {
+      "id": "ord_1",
+      "orderNumber": "OR-892104",
+      "invoiceNumber": "INV-2025-0104",
+      "customerName": "Aarav Sharma",
+      "customerEmail": "aarav@example.com",
+      "customerPhone": "+91 98765 43210",
+      "shippingAddress": {
+        "line1": "B-402, Signature Towers",
+        "line2": "Sector 54, Golf Course Road",
+        "city": "Gurugram",
+        "state": "Haryana",
+        "pincode": "122002"
+      },
+      "items": [
+        {
+          "id": 1,
+          "name": "24K Gold Radiance Elixir 15-IN-1",
+          "slug": "gold-elixir",
+          "formula": "Formula N° 01",
+          "unitPrice": 1699,
+          "quantity": 1,
+          "total": 1699
+        },
+        {
+          "id": 2,
+          "name": "Retinol Collagen Firming Cream",
+          "slug": "retinol-collagen",
+          "formula": "Formula N° 02",
+          "unitPrice": 1899,
+          "quantity": 1,
+          "total": 1899
+        }
+      ],
+      "subtotal": 3598,
+      "shippingFee": 0,
+      "taxAmount": 549,
+      "grandTotal": 3598,
+      "paymentMethod": "RAZORPAY",
+      "paymentStatus": "PAID",
+      "orderStatus": "SHIPPED",
+      "shiprocketAwb": "14328901239",
+      "shiprocketCourier": "BlueDart Air Express (Shiprocket)",
+      "trackingStatus": "In Transit — Dispatched from Delhi Hub",
+      "notes": "Fragile handling requested by client.",
+      "createdAt": "2025-11-28T10:30:00Z",
+      "updatedAt": "2025-11-28T16:00:00Z"
+    },
+    {
+      "id": "ord_2",
+      "orderNumber": "OR-781902",
+      "invoiceNumber": "INV-2025-0098",
+      "customerName": "Kavita Iyer",
+      "customerEmail": "kavita@example.com",
+      "customerPhone": "+91 98201 12345",
+      "shippingAddress": {
+        "line1": "14, Silver Beach Enclave",
+        "line2": "Juhu Tara Road",
+        "city": "Mumbai",
+        "state": "Maharashtra",
+        "pincode": "400049"
+      },
+      "items": [
+        {
+          "id": 3,
+          "name": "377 Tone & Dark Spot Corrector",
+          "slug": "spot-corrector",
+          "formula": "Formula N° 03",
+          "unitPrice": 1599,
+          "quantity": 1,
+          "total": 1599
+        }
+      ],
+      "subtotal": 1599,
+      "shippingFee": 0,
+      "taxAmount": 244,
+      "grandTotal": 1599,
+      "paymentMethod": "RAZORPAY",
+      "paymentStatus": "PAID",
+      "orderStatus": "DELIVERED",
+      "shiprocketAwb": "14328892110",
+      "shiprocketCourier": "Delhivery Priority Air",
+      "trackingStatus": "Delivered — Signature on delivery by recipient",
+      "notes": "Complimentary sample included.",
+      "createdAt": "2025-10-14T14:15:00Z",
+      "updatedAt": "2025-10-17T11:20:00Z"
+    },
+    {
+      "id": "ord_3",
+      "orderNumber": "OR-991205",
+      "invoiceNumber": "INV-2025-0105",
+      "customerName": "Rohan Mehra",
+      "customerEmail": "rohan@example.com",
+      "customerPhone": "+91 99110 54321",
+      "shippingAddress": {
+        "line1": "House 42, Vasant Vihar",
+        "city": "New Delhi",
+        "state": "Delhi",
+        "pincode": "110057"
+      },
+      "items": [
+        {
+          "id": "combo-1",
+          "name": "Radiant Glass Skin Quad (Combo Ritual)",
+          "slug": "glass-skin-quad",
+          "formula": "Atelier Synergy Set",
+          "unitPrice": 4999,
+          "quantity": 1,
+          "total": 4999
+        }
+      ],
+      "subtotal": 4999,
+      "shippingFee": 0,
+      "taxAmount": 762,
+      "grandTotal": 4999,
+      "paymentMethod": "COD",
+      "paymentStatus": "PENDING",
+      "orderStatus": "SHIPPED",
+      "shiprocketAwb": "SR29831001IN",
+      "shiprocketCourier": "Shadowfax Air",
+      "trackingStatus": "Manifested — Scheduled for Courier Pickup",
+      "notes": "Verify contact before delivery.",
+      "createdAt": "2025-11-29T18:45:00Z",
+      "updatedAt": "2026-11-30T18:57:55.495Z"
+    }
+  ],
+  "customers": [
+    {
+      "id": "cust-1",
+      "fullName": "Aarav Sharma",
+      "email": "aarav@example.com",
+      "phone": "+91 98765 43210",
+      "skinConcern": "Dullness & Radiance Loss",
+      "totalOrders": 2,
+      "totalSpent": 7196,
+      "address": {
+        "line1": "B-402, Signature Towers",
+        "line2": "Sector 54, Golf Course Road",
+        "city": "Gurugram",
+        "state": "Haryana",
+        "pincode": "122002"
+      },
+      "status": "ACTIVE",
+      "createdAt": "2025-10-12T08:30:00Z"
+    },
+    {
+      "id": "cust-2",
+      "fullName": "Kavita Iyer",
+      "email": "kavita@example.com",
+      "phone": "+91 98201 12345",
+      "skinConcern": "Dark Spots & Pigmentation",
+      "totalOrders": 1,
+      "totalSpent": 1599,
+      "address": {
+        "line1": "14, Silver Beach Enclave",
+        "line2": "Juhu Tara Road",
+        "city": "Mumbai",
+        "state": "Maharashtra",
+        "pincode": "400049"
+      },
+      "status": "ACTIVE",
+      "createdAt": "2025-10-14T12:00:00Z"
+    },
+    {
+      "id": "cust-3",
+      "fullName": "Rohan Mehra",
+      "email": "rohan@example.com",
+      "phone": "+91 99110 54321",
+      "skinConcern": "Anti-Ageing & Firming",
+      "totalOrders": 1,
+      "totalSpent": 4999,
+      "address": {
+        "line1": "House 42, Vasant Vihar",
+        "city": "New Delhi",
+        "state": "Delhi",
+        "pincode": "110057"
+      },
+      "status": "ACTIVE",
+      "createdAt": "2025-11-20T14:15:00Z"
+    }
+  ],
+  "paymentSettings": {
+    "razorpayEnabled": true,
+    "razorpayKeyId": "rzp_test_placeholder",
+    "razorpayKeySecret": "rzp_secret_placeholder",
+    "razorpayWebhookSecret": "whsec_placeholder",
+    "currency": "INR",
+    "isTestMode": true,
+    "codEnabled": true
+  },
+  "shiprocketSettings": {
+    "email": "concierge@orelli-paris.com",
+    "password": "••••••••••••",
+    "token": "sr_live_token_verified",
+    "pickupPincode": "400001",
+    "defaultWarehouse": "ORELLI Mumbai Atelier Hub",
+    "preferredCourier": "BlueDart Air Express",
+    "autoGenerateAwb": true,
+    "freeShippingThreshold": 2500,
+    "standardShippingFee": 150
+  },
+  "navigation": {
+    "headerMenu": [
+      {
+        "id": "nav-1",
+        "label": "Shop",
+        "url": "/shop",
+        "sortOrder": 1
+      },
+      {
+        "id": "nav-2",
+        "label": "Concerns",
+        "url": "/concerns",
+        "sortOrder": 2
+      },
+      {
+        "id": "nav-3",
+        "label": "Ingredients",
+        "url": "/ingredients",
+        "sortOrder": 3
+      },
+      {
+        "id": "nav-4",
+        "label": "Rituals",
+        "url": "/rituals",
+        "sortOrder": 4
+      },
+      {
+        "id": "nav-6",
+        "label": "About us",
+        "url": "/about",
+        "sortOrder": 5
+      }
+    ],
+    "footerDiscoverMenu": [
+      {
+        "id": "fnav-1",
+        "label": "The collection",
+        "url": "/shop",
+        "sortOrder": 1
+      },
+      {
+        "id": "fnav-2",
+        "label": "Shop by concern",
+        "url": "/concerns",
+        "sortOrder": 2
+      },
+      {
+        "id": "fnav-3",
+        "label": "Ingredients",
+        "url": "/ingredients",
+        "sortOrder": 3
+      },
+      {
+        "id": "fnav-4",
+        "label": "Rituals",
+        "url": "/rituals",
+        "sortOrder": 4
+      },
+      {
+        "id": "fnav-5",
+        "label": "The Orelli Journal",
+        "url": "/blogs",
+        "sortOrder": 5
+      }
+    ],
+    "footerAssistanceMenu": [
+      {
+        "id": "fnav-6",
+        "label": "Contact us",
+        "url": "/contact",
+        "sortOrder": 1
+      },
+      {
+        "id": "fnav-7",
+        "label": "Questions & care guide",
+        "url": "/faqs",
+        "sortOrder": 2
+      },
+      {
+        "id": "fnav-8",
+        "label": "Care guide",
+        "url": "/care-guide",
+        "sortOrder": 3
+      },
+      {
+        "id": "fnav-9",
+        "label": "Shipping & returns",
+        "url": "/shipping-returns",
+        "sortOrder": 4
+      },
+      {
+        "id": "fnav-10",
+        "label": "Track an order",
+        "url": "/account/orders",
+        "sortOrder": 5
+      }
+    ]
+  },
+  "branding": {
+    "storeName": "ORELLI PARIS",
+    "tagline": "Glow, the French Way.",
+    "logoUrl": "/assets/orelli-paris-logo.png",
+    "faviconUrl": "/favicon.ico",
+    "announcementText": "Complimentary shipping on orders above ₹2,500 · Discover the first skincare collection from Orelli Paris",
+    "announcementActive": true,
+    "supportEmail": "contact@orelliparis.com",
+    "supportPhone": "",
+    "addressLine": "",
+    "socialInstagram": "https://instagram.com/orelliparis",
+    "socialFacebook": "https://facebook.com/orelliparis",
+    "socialLinkedin": "https://linkedin.com/company/orelli-paris"
+  },
+  "adminCredentials": {
+    "email": "admin@orelli-paris.com",
+    "passwordHashOrPlain": "Admin@Orelli2026!"
+  }
+}

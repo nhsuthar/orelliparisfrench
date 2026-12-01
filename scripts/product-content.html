@@ -1,0 +1,571 @@
+
+
+    <!-- BREADCRUMBS -->
+    <div class="breadcrumbs-bar">
+        <div class="container">
+            <nav class="breadcrumbs" aria-label="Breadcrumbs">
+                <a href="index.html">Home</a>
+                <span>/</span>
+                <a href="shop.html">Shop Collection</a>
+                <span>/</span>
+                <span id="breadcrumbCategory">Formulation</span>
+                <span>/</span>
+                <span id="breadcrumbProduct" style="color: var(--color-navy); font-weight: 600;">24K Gold Radiance Elixir</span>
+            </nav>
+        </div>
+    </div>
+
+    <!-- MAIN PRODUCT SHOWCASE (2-COLUMN ARCHITECTURE) -->
+    <main class="product-hero-section">
+        <div class="container">
+            <div class="product-layout">
+                
+                <!-- LEFT COLUMN: VISUAL GALLERY -->
+                <div class="product-gallery-sticky">
+                    <div class="main-image-viewport">
+                        <span class="pdp-badge-flag" id="pdpBadge">
+                            <span class="french-flag-badge">
+                                <span class="stripe-b"></span>
+                                <span class="stripe-w"></span>
+                                <span class="stripe-r"></span>
+                            </span>
+                            Paris Formulation
+                        </span>
+                        <img id="mainPdpImg" src="assets/prod-gold-elixir.png" alt="Product Visual">
+                    </div>
+
+                    <!-- Interactive Perspective Thumbnails -->
+                    <div class="thumbnail-gallery-row">
+                        <button class="thumb-btn active" onclick="switchThumbnail(0)">
+                            <img id="thumb0" src="assets/prod-gold-elixir.png" alt="Perspective 1">
+                        </button>
+                        <button class="thumb-btn" onclick="switchThumbnail(1)">
+                            <img id="thumb1" src="assets/prod-gold-elixir.png" alt="Perspective 2" style="transform: scale(0.9) rotate(5deg);">
+                        </button>
+                        <button class="thumb-btn" onclick="switchThumbnail(2)">
+                            <img id="thumb2" src="assets/prod-gold-elixir.png" alt="Perspective 3" style="transform: scale(0.95) rotate(-5deg);">
+                        </button>
+                        <button class="thumb-btn" onclick="switchThumbnail(3)">
+                            <img id="thumb3" src="assets/prod-gold-elixir.png" alt="Perspective 4" style="transform: scale(0.85);">
+                        </button>
+                    </div>
+
+                    <!-- French Formulation Guarantees -->
+                    <div class="guarantee-pills-row">
+                        <div class="guarantee-pill-item">
+                            <i class="ph ph-drop body-icon"></i>
+                            <span>100% Active Noble Flora</span>
+                        </div>
+                        <div class="guarantee-pill-item">
+                            <i class="ph ph-flask body-icon"></i>
+                            <span>Tested for Sensitive Skin Longevity</span>
+                        </div>
+                        <div class="guarantee-pill-item">
+                            <i class="ph ph-recycle body-icon"></i>
+                            <span>Recyclable Lacquered Glass</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT COLUMN: PRODUCT DETAILS & PURCHASE -->
+                <div class="product-details-col">
+                    <div class="pdp-eyebrow">
+                        <span class="french-flag-badge">
+                            <span class="stripe-b"></span>
+                            <span class="stripe-w"></span>
+                            <span class="stripe-r"></span>
+                        </span>
+                        <span id="pdpFormulaHeader">Formula N° 01 • Advanced Treatment</span>
+                    </div>
+
+                    <h1 class="pdp-title" id="pdpTitle">24K Gold Radiance Elixir 15-IN-1 Advanced Serum</h1>
+                    <p class="pdp-french-subtitle" id="pdpFrenchSubtitle">24K Radiance Elixir • 15-in-1 French Bio-Complex (50 ml / 1.69 fl. oz.)</p>
+
+                    <!-- Rating & Reviews Row -->
+                    <div class="pdp-reviews-row">
+                        <div class="star-icons-group">
+                            <i class="ph-fill ph-star"></i>
+                            <i class="ph-fill ph-star"></i>
+                            <i class="ph-fill ph-star"></i>
+                            <i class="ph-fill ph-star"></i>
+                            <i class="ph-fill ph-star"></i>
+                        </div>
+                        <span class="pdp-review-text">
+                            <strong id="pdpRatingNum">4.9</strong> / 5.0 • <span id="pdpReviewCount">128</span> Verified Parisian Evaluations
+                        </span>
+                    </div>
+
+                    <!-- Pricing Block -->
+                    <div class="pdp-price-box">
+                        <div>
+                            <div class="price-digits-row">
+                                <span class="pdp-current-price" id="pdpPrice">₹1,699.00</span>
+                                <span class="pdp-orig-price" id="pdpOrigPrice">₹4,250.00</span>
+                            </div>
+                            <p class="tax-note">Inclusive of all taxes & duties • Handcrafted in France</p>
+                        </div>
+                    </div>
+
+                    <!-- Perks Box -->
+                    <div class="perks-box">
+                        <div>
+                            <i class="ph ph-truck body-icon"></i>
+                            <span><strong>Complimentary Express Courier</strong> on this order</span>
+                        </div>
+                        <div>
+                            <i class="ph ph-gift body-icon"></i>
+                            <span><strong>3 Deluxe Parisian Samples</strong> curated with your purchase</span>
+                        </div>
+                    </div>
+
+                    <!-- Description -->
+                    <p class="pdp-description" id="pdpDescription">
+                        An opulent multi-corrective elixir infused with pure 24-karat gold flakes and 15 bio-cellular actives to restore youthful radiance, firm skin architecture, and illuminate dull complexions.
+                    </p>
+
+                    <!-- Instrumental Evaluation Results & 28-Day Timeline Scrubber -->
+                    <div class="efficacy-metrics-card">
+                        <div class="efficacy-metrics-top">
+                            <h3 class="efficacy-metrics-title">
+                                <i class="ph ph-certificate body-icon"></i>
+                                Independent Instrumental Evaluation
+                            </h3>
+                            <span class="lab-verified-pill">
+                                <i class="ph ph-seal-check"></i> French Lab Verified
+                            </span>
+                        </div>
+
+                        <!-- 28-Day Cellular Renewal Timeline Scrubber -->
+                        <div class="timeline-scrubber-container">
+                            <div class="timeline-scrubber-header">
+                                <span class="timeline-scrubber-label">28-Day Cellular Renewal Timeline</span>
+                                <span style="font-size: 0.68rem; color: var(--text-muted);">Select Day to Inspect Results</span>
+                            </div>
+
+                            <div class="timeline-scrubber-bar">
+                                <button class="timeline-step-btn active" id="timelineBtn1" onclick="switchTimelineDay(1)" type="button">
+                                    <div class="timeline-node-circle">I</div>
+                                    <span class="timeline-step-text">Day 1 • Instant Dew</span>
+                                </button>
+                                <button class="timeline-step-btn" id="timelineBtn14" onclick="switchTimelineDay(14)" type="button">
+                                    <div class="timeline-node-circle">XIV</div>
+                                    <span class="timeline-step-text">Day 14 • Texture</span>
+                                </button>
+                                <button class="timeline-step-btn" id="timelineBtn28" onclick="switchTimelineDay(28)" type="button">
+                                    <div class="timeline-node-circle">XXVIII</div>
+                                    <span class="timeline-step-text">Day 28 • Dermal Density</span>
+                                </button>
+                            </div>
+
+                            <!-- Dynamic Day Reading Box -->
+                            <div class="timeline-active-content" id="timelineActiveContent">
+                                <div class="timeline-content-reading" id="timelineReadingText">
+                                    <i class="ph ph-sparkle"></i> +142% Epidermal Hydration Surge
+                                </div>
+                                <p class="timeline-content-desc" id="timelineDescText">
+                                    Immediate light-reflective micro-film creates an instant radiant glass-skin veil, replenishing lipid hydration in the outer stratum corneum.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- 4-Week Quantitative Instrumental Study -->
+                        <div class="efficacy-metrics-grid">
+                            <div>
+                                <div class="metric-score" id="metric1">98%</div>
+                                <div class="metric-label" id="metricLabel1">Observed immediate luminosity and glow</div>
+                            </div>
+                            <div>
+                                <div class="metric-score" id="metric2">94%</div>
+                                <div class="metric-label" id="metricLabel2">Reported refined cellular skin texture</div>
+                            </div>
+                            <div>
+                                <div class="metric-score" id="metric3">91%</div>
+                                <div class="metric-label" id="metricLabel3">Measured reduction in fine expression lines</div>
+                            </div>
+                        </div>
+
+                        <div class="dermal-lab-seal">
+                            <i class="ph ph-shield-check"></i>
+                            <span>European Laboratory Certified High Skin Tolerance • Hypoallergenic • Tested for Sensitive Skin Longevity</span>
+                        </div>
+                    </div>
+
+                    <!-- Tactile Galenic Innovation Profile Card -->
+                    <div class="pdp-galenic-card" id="pdpGalenicCard">
+                        <div class="pdp-galenic-header">
+                            <div>
+                                <div class="pdp-galenic-eyebrow">Advanced Texture Innovation & Parisian Sensoriality</div>
+                                <h3 class="pdp-galenic-title" id="pdpGalenicTitle">Tactile Signature: The Glass Skin Finish</h3>
+                            </div>
+                            <span class="pdp-melt-speed-badge" id="pdpMeltSpeed">
+                                <i class="ph ph-clock"></i> Melt Speed: 12s
+                            </span>
+                        </div>
+                        <p class="pdp-galenic-behavior" id="pdpGalenicBehavior">
+                            Pure 24K gold flakes suspended in an ultra-low viscosity micro-fluid. Shears immediately upon dermal contact into an ultra-fine, light-scattering prism with zero tackiness.
+                        </p>
+                        <div class="pdp-galenic-meters-grid" id="pdpGalenicMeters">
+                            <!-- Populated dynamically via JS -->
+                        </div>
+                        <div class="pdp-galenic-tags" id="pdpGalenicTags">
+                            <!-- Populated dynamically via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Quantity & Add to Cart -->
+                    <div class="purchase-controls-row" id="mainPdpControls">
+                        <div class="quantity-picker">
+                            <button class="qty-btn" onclick="adjustQty(-1)" aria-label="Decrease quantity">−</button>
+                            <span class="qty-display" id="qtyVal">1</span>
+                            <button class="qty-btn" onclick="adjustQty(1)" aria-label="Increase quantity">+</button>
+                        </div>
+                        <!-- Add to Bag Button: STRICT #000731 -->
+                        <button class="btn btn-primary add-to-bag-btn" id="pdpAddToCartBtn" onclick="handlePdpAdd()">
+                            <i class="ph ph-handbag"></i> Add to Shopping Bag
+                        </button>
+                    </div>
+
+                    <!-- Instant Checkout Button -->
+                    <button class="btn btn-outline buy-now-btn" onclick="handlePdpBuyNow()">
+                        <i class="ph ph-lightning"></i> Buy Now — Instant Checkout
+                    </button>
+
+                    <!-- Trust Seals -->
+                    <div class="trust-seals-row">
+                        <span><i class="ph ph-lock-key body-icon"></i> 256-Bit SSL Encrypted</span>
+                        <span><i class="ph ph-airplane-tilt body-icon"></i> Air Courier from Paris</span>
+                        <span><i class="ph ph-shield-check body-icon"></i> 100% Authentic Guarantee</span>
+                    </div>
+
+                    <!-- ACCORDION DETAILS -->
+                    <div class="pdp-accordions">
+                        
+                        <!-- Accordion 1: Bio-Actives & Science -->
+                        <div class="accordion-item active">
+                            <button class="accordion-header" onclick="toggleAccordion(this)">
+                                <span>The Science & Bio-Cellular Actives</span>
+                                <i class="ph ph-caret-down"></i>
+                            </button>
+                            <div class="accordion-body" id="accordionActivesBody">
+                                Formulated in our Parisian laboratories, this treatment leverages microscopic 24-karat bio-assimilable gold suspended in an ultra-pure multi-peptide vector. The gold micro-particles act as natural electro-conductors, stimulating cellular turnover and infusing active peptides 4x deeper into the dermal matrix.
+                            </div>
+                        </div>
+
+                        <!-- Accordion 2: Application Ritual -->
+                        <div class="accordion-item">
+                            <button class="accordion-header" onclick="toggleAccordion(this)">
+                                <span>The Parisian Application Ritual</span>
+                                <i class="ph ph-caret-down"></i>
+                            </button>
+                            <div class="accordion-body" id="accordionRitualBody">
+                                Dispense 3 to 4 drops onto warm fingertips. Inhale the delicate Grasse floral essences. Smooth upward across freshly toned skin, starting from the jawline toward temples using gentle French lymphatic drainage motions. Follow with your ORELLI restorative cream morning and evening.
+                            </div>
+                        </div>
+
+                        <!-- Accordion 3: INCI Ingredients -->
+                        <div class="accordion-item">
+                            <button class="accordion-header" onclick="toggleAccordion(this)">
+                                <span>Complete INCI Ingredient Transparency</span>
+                                <i class="ph ph-caret-down"></i>
+                            </button>
+                            <div class="accordion-body" id="accordionInciBody">
+                                Aqua (Purified French Spring Water), Glycerin (Plant Derived), Niacinamide, Aurum (24K Pure Gold Flakes), Hydrolyzed Sodium Hyaluronate, Palmitoyl Tripeptide-1, Palmitoyl Tetrapeptide-7, Salmon Egg (PDRN) Extract, Centella Asiatica Leaf Extract, Rosa Damascena Flower Water, Tocopherol (Vitamin E), Phenoxyethanol, Ethylhexylglycerin.
+                            </div>
+                        </div>
+
+                        <!-- Accordion 4: Packaging & Sustainable Shipping -->
+                        <div class="accordion-item">
+                            <button class="accordion-header" onclick="toggleAccordion(this)">
+                                <span>Sustainable Packaging & Delivery</span>
+                                <i class="ph ph-caret-down"></i>
+                            </button>
+                            <div class="accordion-body">
+                                Encased in heavyweight midnight-navy lacquered glass, specially treated to shield light-sensitive bio-actives without chemical preservatives. Arrives enveloped in French furoshiki wrapping with an embossed certificate of authenticity. Fully recyclable FSC-certified packaging.
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- ==========================================================================
+         COMPLETE THE FRENCH RITUAL (3-STEP SYNERGISTIC SYSTEM)
+         ========================================================================== -->
+    <section class="ritual-pairings-section" id="frenchRitualSection">
+        <div class="container">
+            <!-- Header -->
+            <div class="ritual-header">
+                <div class="ritual-eyebrow">
+                    <span class="french-flag-badge">
+                        <span class="stripe-b"></span>
+                        <span class="stripe-w"></span>
+                        <span class="stripe-r"></span>
+                    </span>
+                    <span>Luxury Skincare Ritual • 3-Step Synergistic System</span>
+                </div>
+                <h2 class="ritual-title">
+                    Complete The French <em>Ritual</em>
+                </h2>
+                <p class="ritual-desc">
+                    In Parisian skin science, individual actives achieve exponential cellular performance when applied in sequential synergy. Layer this treatment with its verified companion formulations to complete the synergistic French ritual.
+                </p>
+            </div>
+
+            <!-- Steps Flow Indicator (Desktop) -->
+            <div class="ritual-steps-indicator">
+                <div class="step-indicator-item active">
+                    <span class="step-indicator-num">I</span>
+                    <span>Step 1: Prepare & Target</span>
+                </div>
+                <i class="ph ph-arrow-right step-indicator-arrow"></i>
+                <div class="step-indicator-item active">
+                    <span class="step-indicator-num">II</span>
+                    <span>Step 2: Infuse & Bio-Activate</span>
+                </div>
+                <i class="ph ph-arrow-right step-indicator-arrow"></i>
+                <div class="step-indicator-item active">
+                    <span class="step-indicator-num">III</span>
+                    <span>Step 3: Seal & Sculpt</span>
+                </div>
+            </div>
+
+            <!-- 3-Step Synergistic Cards Grid -->
+            <div class="pairings-grid" id="ritualCardsContainer">
+                <!-- Dynamically generated based on current product -->
+            </div>
+
+            <!-- Master Ritual Bundle Box -->
+            <div class="ritual-bundle-box" id="ritualBundleBox">
+                <span class="bundle-badge">
+                    <i class="ph ph-sparkle"></i> The Complete 3-Step Ritual
+                </span>
+
+                <div class="bundle-info-panel">
+                    <div class="bundle-visual-row" id="bundleVisualRow">
+                        <!-- Populated via JS -->
+                    </div>
+                    <h3 class="bundle-info-title">The Complete Parisian Synergistic Routine</h3>
+                    <p class="bundle-info-subtitle">
+                        Engineered to be applied in sequence without pilling or lipid conflict. Guarantees maximum dermal bio-availability and 72-hour moisture retention.
+                    </p>
+                    <div class="bundle-perks-row">
+                        <span><i class="ph ph-gift body-icon"></i> Complimentary Furoshiki Velvet Pouch</span>
+                        <span><i class="ph ph-sparkle body-icon"></i> 3 Deluxe Parisian Samples</span>
+                        <span><i class="ph ph-truck body-icon"></i> Free Express Courier Included</span>
+                    </div>
+                </div>
+
+                <div class="bundle-action-panel">
+                    <div class="bundle-pricing-breakdown">
+                        <span class="bundle-total-strike" id="bundleOrigTotal">Total Value: ₹11,850.00</span>
+                        <span class="bundle-master-price" id="bundleSaleTotal">₹4,247.00</span>
+                        <span class="bundle-savings-highlight" id="bundleSavingsNote">Extra 10% Complete Ritual Savings Applied</span>
+                    </div>
+                    <button class="btn btn-primary bundle-cta-btn" id="bundleAddBtn" onclick="addCompleteRitual()">
+                        <i class="ph ph-handbag"></i> Add Complete Ritual to Bag
+                    </button>
+                    <p class="bundle-guarantee-note">
+                        Handcrafted with pride in France • 100% Satisfaction Guarantee
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         VERIFIED CLIENT EVALUATIONS & REVIEWS
+         ========================================================================== -->
+    <section class="reviews-section" id="reviewsSection">
+        <div class="container">
+            <div class="reviews-header">
+                <div class="reviews-eyebrow">
+                    <span class="french-flag-badge">
+                        <span class="stripe-b"></span>
+                        <span class="stripe-w"></span>
+                        <span class="stripe-r"></span>
+                    </span>
+                    <span>Parisian Clinical Dossier • Verified Client Evaluations</span>
+                </div>
+                <h2 class="reviews-title">Client <em>Testimonials</em></h2>
+                <div class="reviews-summary-bar">
+                    <div class="rating-big-score">
+                        <span class="big-num" id="pdpReviewBigScore">4.9</span>
+                        <div class="big-stars">
+                            <i class="ph-fill ph-star"></i>
+                            <i class="ph-fill ph-star"></i>
+                            <i class="ph-fill ph-star"></i>
+                            <i class="ph-fill ph-star"></i>
+                            <i class="ph-fill ph-star"></i>
+                        </div>
+                        <span class="reviews-sub-count">Based on verified customer experiences</span>
+                    </div>
+                    <div class="rating-breakdown">
+                        <div class="breakdown-row"><span>5 Stars</span><div class="bar-track"><div class="bar-fill" style="width: 92%;"></div></div><span>92%</span></div>
+                        <div class="breakdown-row"><span>4 Stars</span><div class="bar-track"><div class="bar-fill" style="width: 8%;"></div></div><span>8%</span></div>
+                        <div class="breakdown-row"><span>3 Stars</span><div class="bar-track"><div class="bar-fill" style="width: 0%;"></div></div><span>0%</span></div>
+                        <div class="breakdown-row"><span>2 Stars</span><div class="bar-track"><div class="bar-fill" style="width: 0%;"></div></div><span>0%</span></div>
+                        <div class="breakdown-row"><span>1 Star</span><div class="bar-track"><div class="bar-fill" style="width: 0%;"></div></div><span>0%</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reviews-grid" id="pdpReviewsGrid">
+                <article class="review-card">
+                    <div class="review-card-top">
+                        <div class="review-stars">
+                            <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+                        </div>
+                        <span class="review-date">2 weeks ago</span>
+                    </div>
+                    <h4 class="review-heading">"Transformative glow from the very first morning."</h4>
+                    <p class="review-body">The texture is unparalleled. The micro-actives absorb seamlessly into the skin leaving no greasy residue, only a refined lit-from-within Parisian radiance. My fine lines softened visibly within 10 days.</p>
+                    <div class="review-author">
+                        <div class="author-avatar">C.V.</div>
+                        <div>
+                            <strong>Camille V.</strong>
+                            <span class="verified-badge"><i class="ph ph-check-circle"></i> Verified Parisian Purchaser</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="review-card">
+                    <div class="review-card-top">
+                        <div class="review-stars">
+                            <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+                        </div>
+                        <span class="review-date">1 month ago</span>
+                    </div>
+                    <h4 class="review-heading">"Worth every single rupee. Pure French luxury."</h4>
+                    <p class="review-body">I have sensitive skin prone to redness, so active treatments usually cause irritation. This formulation feels calming and deeply restorative. My dermal barrier has never felt this plump and resilient.</p>
+                    <div class="review-author">
+                        <div class="author-avatar">A.M.</div>
+                        <div>
+                            <strong>Ananya M.</strong>
+                            <span class="verified-badge"><i class="ph ph-check-circle"></i> Verified Purchaser</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="review-card">
+                    <div class="review-card-top">
+                        <div class="review-stars">
+                            <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+                        </div>
+                        <span class="review-date">1 month ago</span>
+                    </div>
+                    <h4 class="review-heading">"The tactile signature is exceptional."</h4>
+                    <p class="review-body">From the heavy midnight-navy lacquered bottle to the sensorial aroma, this ritual feels like visiting a private spa in Paris. Truly an art form.</p>
+                    <div class="review-author">
+                        <div class="author-avatar">É.D.</div>
+                        <div>
+                            <strong>Éléonore D.</strong>
+                            <span class="verified-badge"><i class="ph ph-check-circle"></i> Verified Purchaser</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- STICKY MOBILE BUY BAR -->
+    <div class="sticky-mobile-buybar" id="stickyMobileBar">
+        <div class="sticky-bar-info">
+            <img id="stickyBarImg" src="assets/prod-gold-elixir.png" alt="Product" class="sticky-bar-thumb">
+            <div class="sticky-bar-text">
+                <p class="sticky-bar-title" id="stickyBarTitle">24K Gold Radiance Elixir</p>
+                <p class="sticky-bar-price" id="stickyBarPrice">₹1,699.00</p>
+            </div>
+        </div>
+        <button class="btn btn-primary" onclick="handlePdpAdd()" style="padding: 0.75rem 1.4rem; font-size: 0.72rem;">
+            <i class="ph ph-handbag"></i> Add to Bag
+        </button>
+    </div>
+
+    <!-- MOBILE NAVIGATION DRAWER (REFINED PARISIAN SLIDE-OUT) -->
+    <div class="mobile-overlay" id="mobileOverlay" onclick="closeMobileMenu()"></div>
+    <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation Menu">
+        <div class="mobile-drawer-header">
+            <a href="index.html" class="mobile-brand-logo" onclick="closeMobileMenu()" aria-label="ORELLI PARIS Homepage">
+                <img src="assets/orelli-paris-logo.png" alt="ORELLI PARIS" style="height: 38px; width: auto; object-fit: contain;">
+            </a>
+            <button class="mobile-close-btn" onclick="closeMobileMenu()" aria-label="Close Navigation Menu">
+                <i class="ph ph-x"></i>
+            </button>
+        </div>
+
+        <div class="mobile-drawer-body">
+            <ul class="mobile-nav-menu">
+                <li><a href="shop.html" onclick="closeMobileMenu()"><span>Shop</span> <i class="ph ph-arrow-up-right"></i></a></li>
+                <li><a href="shop.html?concern=all" onclick="closeMobileMenu()"><span>Concerns</span> <i class="ph ph-arrow-up-right"></i></a></li>
+                <li><a href="ingredients.html" onclick="closeMobileMenu()"><span>Ingredients</span> <i class="ph ph-arrow-up-right"></i></a></li>
+                <li><a href="rituals.html" onclick="closeMobileMenu()"><span>Rituals</span> <i class="ph ph-arrow-up-right"></i></a></li>
+                <li><a href="about.html" onclick="closeMobileMenu()"><span>About us</span> <i class="ph ph-arrow-up-right"></i></a></li>
+            </ul>
+
+            <div class="mobile-drawer-footer">
+                <div class="mobile-origin-badge">
+                    <span class="french-flag-badge">
+                        <span class="stripe-b"></span>
+                        <span class="stripe-w"></span>
+                        <span class="stripe-r"></span>
+                    </span>
+                    <span>Luxury Skincare • Paris</span>
+                </div>
+                <div class="mobile-boutique-info">
+                    <p style="font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-gold); font-weight: 600; margin-bottom: 0.25rem;">Paris Flagship</p>
+                    <p style="font-size: 0.78rem; color: #94A3B8; line-height: 1.5;">14 Rue de la Paix, 75002 Paris</p>
+                    <p style="font-size: 0.78rem; color: #94A3B8; line-height: 1.5;">concierge@orelli-paris.com</p>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- SLIDE-OUT SHOPPING BAG -->
+    <div class="cart-overlay" id="bagOverlay" onclick="closeBag()"></div>
+    <aside class="cart-drawer" id="bagDrawer">
+        <!-- DRAWER HEADER: #000731 -->
+        <div class="drawer-header">
+            <h3>Shopping Bag (<span id="bagCounterTitle">0</span>)</h3>
+            <button class="drawer-close-btn" onclick="closeBag()" aria-label="Close Shopping Bag">
+                <i class="ph ph-x"></i>
+            </button>
+        </div>
+
+        <div class="shipping-progress-box">
+            <span id="shippingStatusText">You have unlocked <strong>Free Express Shipping & 3 Samples</strong>!</span>
+            <div class="progress-bar-rail">
+                <div class="progress-bar-fill" id="shippingFillBar"></div>
+            </div>
+        </div>
+
+        <div class="drawer-items-list" id="bagItemsContainer">
+            <!-- Items populated via JS -->
+        </div>
+
+        <div class="drawer-footer">
+            <div class="subtotal-row">
+                <span class="subtotal-label">Estimated Subtotal</span>
+                <span class="subtotal-amount" id="subtotalVal">₹0.00</span>
+            </div>
+            <!-- CHECKOUT BUTTON: #000731 -->
+            <button class="btn btn-primary" style="width: 100%;" onclick="proceedCheckout()">
+                <i class="ph ph-lock-simple"></i> Proceed to Checkout
+            </button>
+            <p style="font-size: 0.72rem; color: var(--text-muted); text-align: center; margin-top: 0.85rem;">
+                Complimentary French Furoshiki gift wrapping & personalized note included.
+            </p>
+        </div>
+    </aside>
+
+    <!-- TOAST NOTIFICATION -->
+    <div class="toast-box" id="toastBox">
+        <i class="ph ph-check-circle" style="color: var(--accent-gold); font-size: 1.3rem;"></i>
+        <span id="toastText">Item added to your shopping bag</span>
+    </div>
+
+    <!-- FOOTER: STRICT #000731 -->
+        
