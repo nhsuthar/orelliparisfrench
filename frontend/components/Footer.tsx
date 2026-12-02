@@ -27,6 +27,7 @@ export default function Footer() {
   });
 
   useEffect(() => {
+    if (pathname.startsWith('/admin')) return;
     fetch('/api/admin/settings?type=branding')
       .then((res) => res.json())
       .then((data) => {
@@ -50,7 +51,7 @@ export default function Footer() {
         }
       })
       .catch(() => {});
-  }, []);
+  }, [pathname]);
 
   if (pathname.startsWith('/admin')) return null;
 

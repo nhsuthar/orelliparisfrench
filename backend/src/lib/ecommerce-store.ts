@@ -1,5 +1,5 @@
 import { RowDataPacket, ResultSetHeader } from 'mysql2/promise';
-import { requirePool } from './db/index.js';
+import { getPool, requirePool } from './db/index.js';
 import type {
   StoreCategory,
   StoreProduct,
@@ -130,13 +130,15 @@ class MySqlStoreRepository {
 
   async saveCategory(cat: Partial<StoreCategory>): Promise<StoreCategory> {
     const pool = requirePool();
-    const slug =
-      cat.slug ||
-      (cat.name || 'category')
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/(^-|-$)/g, '');
     const numericId = cat.id && /^\d+$/.test(String(cat.id)) ? Number(cat.id) : null;
+    const generatedSlug =
+      cat.slug ||
+      (cat.name
+        ? cat.name
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, '-')
+            .replace(/(^-|-$)/g, '')
+        : '');
 
     if (numericId) {
       await pool.query(
@@ -151,7 +153,7 @@ class MySqlStoreRepository {
          WHERE id = ?`,
         [
           cat.name ?? null,
-          slug,
+          cat.slug || (cat.name ? generatedSlug : null),
           cat.type ?? null,
           cat.description ?? null,
           cat.bannerImage ?? null,
@@ -175,6 +177,8 @@ class MySqlStoreRepository {
         isActive: Boolean(r.is_active),
       };
     }
+
+    const slug = generatedSlug || `category-${Date.now().toString().slice(-5)}`;
 
     const [result] = await pool.query<ResultSetHeader>(
       `INSERT INTO categories (name, slug, type, description, banner_image, sort_order, is_active)
@@ -304,12 +308,15 @@ class MySqlStoreRepository {
     try {
       await conn.beginTransaction();
 
-      const slug =
+      const generatedSlug =
         prod.slug ||
-        (prod.name || 'product')
-          .toLowerCase()
-          .replace(/[^a-z0-9]+/g, '-')
-          .replace(/(^-|-$)/g, '');
+        (prod.name
+          ? prod.name
+              .toLowerCase()
+              .replace(/[^a-z0-9]+/g, '-')
+              .replace(/(^-|-$)/g, '')
+          : '');
+      const slug = generatedSlug || `product-${Date.now().toString().slice(-5)}`;
       const sku = prod.sku || `OR-${Date.now().toString().slice(-5)}`;
       const numericId = prod.id && /^\d+$/.test(String(prod.id)) ? Number(prod.id) : null;
 
@@ -323,6 +330,7 @@ class MySqlStoreRepository {
       }
 
       if (existingId) {
+        const hasFullPayload = prod.name !== undefined;
         await conn.query(
           `UPDATE products
            SET name = COALESCE(?, name),
@@ -335,7 +343,7 @@ class MySqlStoreRepository {
                key_actives = COALESCE(?, key_actives),
                volume = COALESCE(?, volume),
                base_price = COALESCE(?, base_price),
-               compare_price = ?,
+               compare_price = IF(? = 1, ?, compare_price),
                sku = COALESCE(?, sku),
                stock_quantity = COALESCE(?, stock_quantity),
                low_stock_threshold = COALESCE(?, low_stock_threshold),
@@ -343,14 +351,14 @@ class MySqlStoreRepository {
                category_slug = COALESCE(?, category_slug),
                category_name = COALESCE(?, category_name),
                concern = COALESCE(?, concern),
-               video_url = ?,
+               video_url = IF(? = 1, ?, video_url),
                is_featured = COALESCE(?, is_featured),
                meta_title = COALESCE(?, meta_title),
                meta_description = COALESCE(?, meta_description)
            WHERE id = ?`,
           [
             prod.name ?? null,
-            slug,
+            prod.slug || (prod.name ? generatedSlug : null),
             prod.formulaNumber ?? null,
             prod.subtitle ?? null,
             prod.description ?? null,
@@ -359,14 +367,16 @@ class MySqlStoreRepository {
             prod.keyActives ? JSON.stringify(prod.keyActives) : null,
             prod.volume ?? null,
             prod.basePrice !== undefined ? Number(prod.basePrice) : null,
-            prod.comparePrice !== undefined ? Number(prod.comparePrice) : null,
-            sku,
+            hasFullPayload || Object.prototype.hasOwnProperty.call(prod, 'comparePrice') ? 1 : 0,
+            prod.comparePrice !== undefined && prod.comparePrice !== null ? Number(prod.comparePrice) : null,
+            prod.sku ?? null,
             prod.stockQuantity !== undefined ? Number(prod.stockQuantity) : null,
             prod.lowStockThreshold !== undefined ? Number(prod.lowStockThreshold) : null,
             prod.status ?? null,
             prod.categorySlug ?? null,
             prod.categoryName ?? null,
             prod.concern ?? null,
+            hasFullPayload || Object.prototype.hasOwnProperty.call(prod, 'videoUrl') ? 1 : 0,
             prod.videoUrl ?? null,
             prod.isFeatured === undefined ? null : prod.isFeatured ? 1 : 0,
             prod.metaTitle ?? null,
@@ -491,12 +501,14 @@ class MySqlStoreRepository {
 
   async saveCmsPage(page: Partial<StoreCmsPage>): Promise<StoreCmsPage> {
     const pool = requirePool();
-    const slug =
+    const generatedSlug =
       page.slug ||
-      (page.title || 'page')
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/(^-|-$)/g, '');
+      (page.title
+        ? page.title
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, '-')
+            .replace(/(^-|-$)/g, '')
+        : '');
     const numericId = page.id && /^\d+$/.test(String(page.id)) ? Number(page.id) : null;
 
     if (numericId) {
@@ -510,7 +522,7 @@ class MySqlStoreRepository {
              is_published = COALESCE(?, is_published)
          WHERE id = ?`,
         [
-          slug,
+          page.slug || (page.title ? generatedSlug : null),
           page.title ?? null,
           page.metaTitle ?? null,
           page.metaDescription ?? null,
@@ -535,6 +547,8 @@ class MySqlStoreRepository {
         updatedAt: toIso(r.updated_at),
       };
     }
+
+    const slug = generatedSlug || `page-${Date.now().toString().slice(-5)}`;
 
     const [ins] = await pool.query<ResultSetHeader>(
       `INSERT INTO content_pages (slug, title, meta_title, meta_description, content_html, is_published)
@@ -829,6 +843,10 @@ class MySqlStoreRepository {
   }
 
   // ---------------- SETTINGS ----------------
+  isDatabaseConfigured(): boolean {
+    return getPool() !== null;
+  }
+
   private async getSetting<T>(key: string, fallback: T): Promise<T> {
     const pool = requirePool();
     const [rows] = await pool.query<RowDataPacket[]>(
@@ -837,6 +855,11 @@ class MySqlStoreRepository {
     );
     if (rows.length === 0) return fallback;
     return parseJson<T>(rows[0].setting_value, fallback);
+  }
+
+  private async getSettingOrFallback<T>(key: string, fallback: T): Promise<T> {
+    if (!getPool()) return fallback;
+    return this.getSetting(key, fallback);
   }
 
   private async upsertSetting<T>(key: string, value: T): Promise<T> {
@@ -851,7 +874,7 @@ class MySqlStoreRepository {
   }
 
   async getPaymentSettings(): Promise<PaymentGatewaySettings> {
-    return this.getSetting('payments', DEFAULT_PAYMENT_SETTINGS);
+    return this.getSettingOrFallback('payments', DEFAULT_PAYMENT_SETTINGS);
   }
 
   async updatePaymentSettings(
@@ -862,7 +885,7 @@ class MySqlStoreRepository {
   }
 
   async getShiprocketSettings(): Promise<ShiprocketSettings> {
-    return this.getSetting('shiprocket', DEFAULT_SHIPROCKET_SETTINGS);
+    return this.getSettingOrFallback('shiprocket', DEFAULT_SHIPROCKET_SETTINGS);
   }
 
   async updateShiprocketSettings(
@@ -873,7 +896,7 @@ class MySqlStoreRepository {
   }
 
   async getNavigation(): Promise<NavigationSettings> {
-    return this.getSetting('navigation', DEFAULT_NAVIGATION);
+    return this.getSettingOrFallback('navigation', DEFAULT_NAVIGATION);
   }
 
   async updateNavigation(updates: Partial<NavigationSettings>): Promise<NavigationSettings> {
@@ -882,7 +905,7 @@ class MySqlStoreRepository {
   }
 
   async getBrandingSettings(): Promise<BrandingSettings> {
-    return this.getSetting('branding', DEFAULT_BRANDING);
+    return this.getSettingOrFallback('branding', DEFAULT_BRANDING);
   }
 
   async updateBrandingSettings(
@@ -902,10 +925,14 @@ class MySqlStoreRepository {
       return normalizedInput === envEmail && pass === envPass;
     }
 
-    const stored = await this.getSetting<AdminCredentials>('admin_credentials', {
+    const defaultCreds: AdminCredentials = {
       email: 'admin@orelli-paris.com',
       passwordHashOrPlain: 'Admin@Orelli2026!',
-    });
+    };
+
+    const stored = getPool()
+      ? await this.getSetting<AdminCredentials>('admin_credentials', defaultCreds)
+      : defaultCreds;
     return normalizedInput === stored.email.toLowerCase().trim() && pass === stored.passwordHashOrPlain;
   }
 }

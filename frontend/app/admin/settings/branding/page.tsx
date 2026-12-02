@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { BrandingSettings } from '@/lib/types';
 import MediaUploader from '@/components/admin/MediaUploader';
+import AdminConfirmModal, { ConfirmDialogConfig } from '@/components/admin/AdminConfirmModal';
 
 const LOGO_PRESETS = [
   { label: 'Original Dark Navy Emblem', url: '/assets/orelli-paris-logo.png' },
@@ -33,8 +34,12 @@ const FAVICON_PRESETS = [
 export default function AdminBrandingSettingsPage() {
   const [settings, setSettings] = useState<BrandingSettings | null>(null);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [dbWarning, setDbWarning] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [feedback, setFeedback] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
+  const [confirmConfig, setConfirmConfig] = useState<ConfirmDialogConfig | null>(null);
+  const [confirmBusy, setConfirmBusy] = useState(false);
 
   useEffect(() => {
     document.title = 'Site Branding & Identity | ORELLI PARIS Maison Admin';
@@ -44,23 +49,27 @@ export default function AdminBrandingSettingsPage() {
   const fetchSettings = async () => {
     try {
       setLoading(true);
+      setLoadError(null);
       const res = await fetch('/api/admin/settings?type=branding');
       const data = await res.json();
-      if (data.success) {
-        setSettings(data.settings);
+      if (!res.ok || !data.success) {
+        throw new Error(data.error || 'Failed to load brand identity controls.');
       }
-    } catch (err) {
+      setSettings(data.settings);
+      setDbWarning(data.dbConnected === false ? (data.warning || 'MySQL database is not connected. Showing default settings; saving requires DATABASE_URL.') : null);
+    } catch (err: any) {
       console.error('Error fetching branding settings:', err);
+      setLoadError(err?.message || 'Unable to load brand identity controls.');
     } finally {
       setLoading(false);
     }
   };
 
-  const handleSave = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const performSave = async () => {
     if (!settings) return;
 
     setSaving(true);
+    setConfirmBusy(true);
     setFeedback(null);
 
     try {
@@ -77,14 +86,28 @@ export default function AdminBrandingSettingsPage() {
 
       setFeedback({ type: 'success', message: 'Maison brand identity, logo, and favicon updated successfully.' });
       setSettings(data.settings);
+      setConfirmConfig(null);
     } catch (err: any) {
       setFeedback({ type: 'error', message: err.message || 'Error updating branding.' });
+      setConfirmConfig(null);
     } finally {
       setSaving(false);
+      setConfirmBusy(false);
     }
   };
 
-  if (loading || !settings) {
+  const handleSave = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!settings) return;
+    setConfirmConfig({
+      title: 'Save Brand Identity Settings',
+      message: `Confirm updating brand name "${settings.storeName}", logo, favicon, and announcement settings across the storefront?`,
+      confirmLabel: 'Save Brand Identity',
+      onConfirm: performSave,
+    });
+  };
+
+  if (loading) {
     return (
       <div className="bg-white p-12 text-center rounded border border-[#000731]/10 text-xs text-[#8E909A]">
         Loading brand identity controls...
@@ -92,8 +115,31 @@ export default function AdminBrandingSettingsPage() {
     );
   }
 
+  if (loadError || !settings) {
+    return (
+      <div className="max-w-4xl mx-auto bg-rose-50 border border-rose-200 text-rose-900 p-6 rounded-sm space-y-3 text-xs">
+        <div className="flex items-center gap-2 font-semibold">
+          <AlertCircle className="w-4 h-4 text-rose-600 flex-shrink-0" />
+          <span>{loadError || 'Unable to load brand identity controls.'}</span>
+        </div>
+        <button
+          type="button"
+          onClick={fetchSettings}
+          className="bg-[#000731] hover:bg-[#B8976C] text-white px-4 py-2 text-xs uppercase font-bold tracking-wider rounded-sm transition-colors"
+        >
+          Retry
+        </button>
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-6 max-w-4xl mx-auto">
+      {dbWarning && (
+        <div className="bg-amber-50 border border-amber-200 text-amber-900 px-4 py-3 rounded-sm text-xs">
+          <strong>MySQL Connection Notice:</strong> {dbWarning}
+        </div>
+      )}
       {/* Header */}
       <div className="bg-white p-6 rounded-sm border border-[#000731]/10 shadow-sm flex flex-col sm:flex-row justify-between sm:items-center gap-4">
         <div>
@@ -160,7 +206,13 @@ export default function AdminBrandingSettingsPage() {
                 <button
                   key={p.label}
                   type="button"
-                  onClick={() => setSettings({ ...settings, logoUrl: p.url })}
+                  onClick={() => {
+                    setSettings({ ...settings, logoUrl: p.url });
+                    setFeedback({
+                      type: 'success',
+                      message: `Logo preset "${p.label}" selected — click Save Brand Identity to publish.`,
+                    });
+                  }}
                   className="text-[0.68rem] bg-white hover:bg-[#B8976C]/20 hover:text-[#000731] border border-[#000731]/10 px-2.5 py-0.5 rounded text-[#5A5D6B] transition-colors"
                 >
                   {p.label}
@@ -185,7 +237,13 @@ export default function AdminBrandingSettingsPage() {
                 <button
                   key={p.label}
                   type="button"
-                  onClick={() => setSettings({ ...settings, faviconUrl: p.url })}
+                  onClick={() => {
+                    setSettings({ ...settings, faviconUrl: p.url });
+                    setFeedback({
+                      type: 'success',
+                      message: `Favicon preset "${p.label}" selected — click Save Brand Identity to publish.`,
+                    });
+                  }}
                   className="text-[0.68rem] bg-white hover:bg-[#B8976C]/20 hover:text-[#000731] border border-[#000731]/10 px-2.5 py-0.5 rounded text-[#5A5D6B] transition-colors"
                 >
                   {p.label}
@@ -365,6 +423,12 @@ export default function AdminBrandingSettingsPage() {
           </button>
         </div>
       </form>
+
+      <AdminConfirmModal
+        config={confirmConfig}
+        busy={confirmBusy}
+        onClose={() => setConfirmConfig(null)}
+      />
     </div>
   );
 }

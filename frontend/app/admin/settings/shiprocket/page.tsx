@@ -16,12 +16,17 @@ import {
   ArrowRight,
 } from 'lucide-react';
 import { ShiprocketSettings } from '@/lib/types';
+import AdminConfirmModal, { ConfirmDialogConfig } from '@/components/admin/AdminConfirmModal';
 
 export default function AdminShiprocketSettingsPage() {
   const [settings, setSettings] = useState<ShiprocketSettings | null>(null);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [dbWarning, setDbWarning] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [feedback, setFeedback] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
+  const [confirmConfig, setConfirmConfig] = useState<ConfirmDialogConfig | null>(null);
+  const [confirmBusy, setConfirmBusy] = useState(false);
 
   // Live Pincode Checker Sandbox
   const [testPincode, setTestPincode] = useState('110001');
@@ -36,23 +41,27 @@ export default function AdminShiprocketSettingsPage() {
   const fetchSettings = async () => {
     try {
       setLoading(true);
+      setLoadError(null);
       const res = await fetch('/api/admin/settings?type=shiprocket');
       const data = await res.json();
-      if (data.success) {
-        setSettings(data.settings);
+      if (!res.ok || !data.success) {
+        throw new Error(data.error || 'Failed to load shiprocket settings.');
       }
-    } catch (err) {
+      setSettings(data.settings);
+      setDbWarning(data.dbConnected === false ? (data.warning || 'MySQL database is not connected. Showing default settings; saving requires DATABASE_URL.') : null);
+    } catch (err: any) {
       console.error('Error fetching shiprocket settings:', err);
+      setLoadError(err?.message || 'Unable to load logistics configuration.');
     } finally {
       setLoading(false);
     }
   };
 
-  const handleSave = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const performSave = async () => {
     if (!settings) return;
 
     setSaving(true);
+    setConfirmBusy(true);
     setFeedback(null);
 
     try {
@@ -69,39 +78,58 @@ export default function AdminShiprocketSettingsPage() {
 
       setFeedback({ type: 'success', message: 'Shiprocket logistics configuration updated successfully.' });
       setSettings(data.settings);
+      setConfirmConfig(null);
     } catch (err: any) {
       setFeedback({ type: 'error', message: err.message || 'Error saving logistics settings.' });
+      setConfirmConfig(null);
     } finally {
       setSaving(false);
+      setConfirmBusy(false);
     }
   };
 
+  const handleSave = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!settings) return;
+    setConfirmConfig({
+      title: 'Save Shiprocket Configuration',
+      message: `Confirm updating Shiprocket logistics settings (Origin Pincode: ${settings.pickupPincode})?`,
+      confirmLabel: 'Save Configuration',
+      onConfirm: performSave,
+    });
+  };
+
   const handleTestPincode = async () => {
-    if (!testPincode || testPincode.length !== 6) {
-      alert('Please enter a valid 6-digit Indian postal code.');
+    if (!testPincode || !/^\d{6}$/.test(testPincode.trim())) {
+      setFeedback({ type: 'error', message: 'Please enter a valid 6-digit Indian postal code.' });
       return;
     }
 
     setCheckingPincode(true);
     setTestResult(null);
+    setFeedback(null);
 
     try {
-      const res = await fetch(`/api/shiprocket/pincode?pincode=${testPincode}`);
+      const res = await fetch(`/api/shiprocket/pincode?pincode=${encodeURIComponent(testPincode.trim())}`);
       const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error || 'Pincode check failed.');
+      }
       setTestResult(data);
-    } catch (err) {
-      setTestResult({
-        serviceable: true,
-        city: 'Verified Metro',
-        estimatedDays: 2,
-        courier: settings?.preferredCourier || 'BlueDart Air Express',
+      setFeedback({
+        type: data.serviceable ? 'success' : 'error',
+        message: data.serviceable
+          ? `Pincode ${testPincode.trim()} verified serviceable (${data.estimatedDays || '2-3 Business Days'}).`
+          : `Pincode ${testPincode.trim()} is currently not serviceable.`,
       });
+    } catch (err: any) {
+      setFeedback({ type: 'error', message: err?.message || 'Unable to verify pincode serviceability.' });
     } finally {
       setCheckingPincode(false);
     }
   };
 
-  if (loading || !settings) {
+  if (loading) {
     return (
       <div className="bg-white p-12 text-center rounded border border-[#000731]/10 text-xs text-[#8E909A]">
         Loading logistics configuration...
@@ -109,8 +137,31 @@ export default function AdminShiprocketSettingsPage() {
     );
   }
 
+  if (loadError || !settings) {
+    return (
+      <div className="max-w-4xl mx-auto bg-rose-50 border border-rose-200 text-rose-900 p-6 rounded-sm space-y-3 text-xs">
+        <div className="flex items-center gap-2 font-semibold">
+          <AlertCircle className="w-4 h-4 text-rose-600 flex-shrink-0" />
+          <span>{loadError || 'Unable to load logistics configuration.'}</span>
+        </div>
+        <button
+          type="button"
+          onClick={fetchSettings}
+          className="bg-[#000731] hover:bg-[#B8976C] text-white px-4 py-2 text-xs uppercase font-bold tracking-wider rounded-sm transition-colors"
+        >
+          Retry
+        </button>
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-6 max-w-4xl mx-auto">
+      {dbWarning && (
+        <div className="bg-amber-50 border border-amber-200 text-amber-900 px-4 py-3 rounded-sm text-xs">
+          <strong>MySQL Connection Notice:</strong> {dbWarning}
+        </div>
+      )}
       {/* Header */}
       <div className="bg-white p-6 rounded-sm border border-[#000731]/10 shadow-sm flex flex-col sm:flex-row justify-between sm:items-center gap-4">
         <div>
@@ -365,13 +416,28 @@ export default function AdminShiprocketSettingsPage() {
 
           {testResult && (
             <div className="mt-2 p-3 bg-white rounded border border-[#000731]/10 text-xs text-[#000731]">
-              <div className="flex items-center gap-1.5 text-emerald-700 font-bold">
-                <CheckCircle className="w-4 h-4" />
-                <span>Serviceable Destination ({testResult.city || 'Metro Hub'})</span>
+              <div
+                className={`flex items-center gap-1.5 font-bold ${
+                  testResult.serviceable ? 'text-emerald-700' : 'text-rose-700'
+                }`}
+              >
+                {testResult.serviceable ? (
+                  <CheckCircle className="w-4 h-4" />
+                ) : (
+                  <AlertCircle className="w-4 h-4" />
+                )}
+                <span>
+                  {testResult.serviceable
+                    ? `Serviceable Destination (${testResult.city || 'Metro Hub'})`
+                    : 'Not Serviceable'}
+                </span>
               </div>
-              <div className="text-[0.7rem] text-[#5A5D6B] mt-1">
-                Estimated Delivery: 2 business days via {testResult.courier || settings.preferredCourier}.
-              </div>
+              {testResult.serviceable && (
+                <div className="text-[0.7rem] text-[#5A5D6B] mt-1">
+                  Estimated Delivery: {testResult.estimatedDays || '2-3 Business Days'} via{' '}
+                  {testResult.couriers?.[0]?.name || testResult.courier || settings.preferredCourier}.
+                </div>
+              )}
             </div>
           )}
         </div>
@@ -388,6 +454,12 @@ export default function AdminShiprocketSettingsPage() {
           </button>
         </div>
       </form>
+
+      <AdminConfirmModal
+        config={confirmConfig}
+        busy={confirmBusy}
+        onClose={() => setConfirmConfig(null)}
+      />
     </div>
   );
 }

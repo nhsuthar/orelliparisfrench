@@ -69,12 +69,12 @@ router.post('/auth/login', async (req, res) => {
 
     const normalizedEmail = String(email).toLowerCase().trim();
     const token = createAdminToken(normalizedEmail);
-    const isProd = process.env.NODE_ENV === 'production';
+    const isHttps = req.secure || req.header('x-forwarded-proto') === 'https';
 
     res.cookie(COOKIE_NAME, token, {
       path: '/',
       httpOnly: true,
-      secure: isProd,
+      secure: isHttps,
       sameSite: process.env.CROSS_SITE_COOKIES === 'true' ? 'none' : 'lax',
       maxAge: 60 * 60 * 24 * 7 * 1000,
     });
@@ -101,14 +101,16 @@ router.post('/auth/logout', (_req, res) => {
 router.get('/auth/me', (req, res) => {
   const token = extractAdminToken(req);
   const verified = verifyAdminToken(token);
+  const authRequired = process.env.REQUIRE_ADMIN_AUTH === 'true';
   if (verified) {
     return res.json({
       authenticated: true,
       email: verified.email,
       role: verified.role,
+      authRequired,
     });
   }
-  return res.json({ authenticated: false });
+  return res.json({ authenticated: false, authRequired });
 });
 
 // ---------------- PRODUCTS ----------------
@@ -338,18 +340,22 @@ router.put('/orders', requireAdminIfEnabled, async (req, res) => {
 // ---------------- SETTINGS ----------------
 router.get('/settings', async (req, res) => {
   try {
+    const dbConnected = ecommerceStore.isDatabaseConfigured();
+    const warning = dbConnected
+      ? undefined
+      : 'DATABASE_URL environment variable is not configured. Serving default settings.';
     const type = String(req.query.type || '');
     if (type === 'navigation') {
-      return res.json({ success: true, settings: await ecommerceStore.getNavigation() });
+      return res.json({ success: true, dbConnected, warning, settings: await ecommerceStore.getNavigation() });
     }
     if (type === 'branding') {
-      return res.json({ success: true, settings: await ecommerceStore.getBrandingSettings() });
+      return res.json({ success: true, dbConnected, warning, settings: await ecommerceStore.getBrandingSettings() });
     }
     if (type === 'payments') {
-      return res.json({ success: true, settings: await ecommerceStore.getPaymentSettings() });
+      return res.json({ success: true, dbConnected, warning, settings: await ecommerceStore.getPaymentSettings() });
     }
     if (type === 'shiprocket') {
-      return res.json({ success: true, settings: await ecommerceStore.getShiprocketSettings() });
+      return res.json({ success: true, dbConnected, warning, settings: await ecommerceStore.getShiprocketSettings() });
     }
 
     const [payments, shiprocket, navigation, branding] = await Promise.all([
@@ -359,7 +365,7 @@ router.get('/settings', async (req, res) => {
       ecommerceStore.getBrandingSettings(),
     ]);
 
-    return res.json({ success: true, payments, shiprocket, navigation, branding });
+    return res.json({ success: true, dbConnected, warning, payments, shiprocket, navigation, branding });
   } catch (error: any) {
     return res.status(500).json({ success: false, error: error.message });
   }

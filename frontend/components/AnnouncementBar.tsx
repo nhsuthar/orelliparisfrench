@@ -11,6 +11,7 @@ export default function AnnouncementBar() {
   const [active, setActive] = useState(true);
 
   useEffect(() => {
+    if (pathname === '/checkout' || pathname.startsWith('/admin')) return;
     fetch('/api/admin/settings?type=branding')
       .then((res) => res.json())
       .then((data) => {
@@ -20,7 +21,7 @@ export default function AnnouncementBar() {
         }
       })
       .catch(() => {});
-  }, []);
+  }, [pathname]);
 
   if (pathname === '/checkout' || pathname.startsWith('/admin') || !active) return null;
 

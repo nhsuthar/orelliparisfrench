@@ -15,12 +15,17 @@ import {
   Compass,
 } from 'lucide-react';
 import { NavigationSettings, MenuItem } from '@/lib/types';
+import AdminConfirmModal, { ConfirmDialogConfig } from '@/components/admin/AdminConfirmModal';
 
 export default function AdminNavigationSettingsPage() {
   const [navigation, setNavigation] = useState<NavigationSettings | null>(null);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [dbWarning, setDbWarning] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [feedback, setFeedback] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
+  const [confirmConfig, setConfirmConfig] = useState<ConfirmDialogConfig | null>(null);
+  const [confirmBusy, setConfirmBusy] = useState(false);
 
   useEffect(() => {
     document.title = 'Navigation Menu Management | ORELLI PARIS Maison Admin';
@@ -30,23 +35,27 @@ export default function AdminNavigationSettingsPage() {
   const fetchNavigation = async () => {
     try {
       setLoading(true);
+      setLoadError(null);
       const res = await fetch('/api/admin/settings?type=navigation');
       const data = await res.json();
-      if (data.success) {
-        setNavigation(data.settings);
+      if (!res.ok || !data.success) {
+        throw new Error(data.error || 'Failed to load navigation menu structures.');
       }
-    } catch (err) {
+      setNavigation(data.settings);
+      setDbWarning(data.dbConnected === false ? (data.warning || 'MySQL database is not connected. Showing default menus; saving requires DATABASE_URL.') : null);
+    } catch (err: any) {
       console.error('Error fetching navigation settings:', err);
+      setLoadError(err?.message || 'Unable to load navigation menu structures.');
     } finally {
       setLoading(false);
     }
   };
 
-  const handleSave = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const performSave = async () => {
     if (!navigation) return;
 
     setSaving(true);
+    setConfirmBusy(true);
     setFeedback(null);
 
     try {
@@ -63,11 +72,25 @@ export default function AdminNavigationSettingsPage() {
 
       setFeedback({ type: 'success', message: 'Navigation menus updated successfully across storefront.' });
       setNavigation(data.settings);
+      setConfirmConfig(null);
     } catch (err: any) {
       setFeedback({ type: 'error', message: err.message || 'Error saving navigation.' });
+      setConfirmConfig(null);
     } finally {
       setSaving(false);
+      setConfirmBusy(false);
     }
+  };
+
+  const handleSave = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!navigation) return;
+    setConfirmConfig({
+      title: 'Save Navigation Menus',
+      message: 'Confirm publishing the updated header and footer navigation links to the storefront?',
+      confirmLabel: 'Save Navigation Menus',
+      onConfirm: performSave,
+    });
   };
 
   // Menu item manipulation helpers
@@ -84,6 +107,10 @@ export default function AdminNavigationSettingsPage() {
       ...navigation,
       [menuKey]: [...current, newItem],
     });
+    setFeedback({
+      type: 'success',
+      message: 'New menu link added — remember to click "Save Navigation Menus" to publish.',
+    });
   };
 
   const updateItem = (menuKey: keyof NavigationSettings, index: number, field: keyof MenuItem, value: any) => {
@@ -95,8 +122,22 @@ export default function AdminNavigationSettingsPage() {
 
   const removeItem = (menuKey: keyof NavigationSettings, index: number) => {
     if (!navigation) return;
-    const current = navigation[menuKey].filter((_, i) => i !== index);
-    setNavigation({ ...navigation, [menuKey]: current });
+    const targetLabel = navigation[menuKey][index]?.label || 'this menu item';
+    setConfirmConfig({
+      title: 'Remove Menu Link',
+      message: `Remove "${targetLabel}" from the navigation menu? (Click Save Navigation Menus afterward to apply live.)`,
+      confirmLabel: 'Remove Item',
+      tone: 'danger',
+      onConfirm: () => {
+        const current = navigation[menuKey].filter((_, i) => i !== index);
+        setNavigation({ ...navigation, [menuKey]: current });
+        setFeedback({
+          type: 'success',
+          message: `Removed "${targetLabel}" from draft menu — click "Save Navigation Menus" to publish.`,
+        });
+        setConfirmConfig(null);
+      },
+    });
   };
 
   const moveItem = (menuKey: keyof NavigationSettings, index: number, direction: 'up' | 'down') => {
@@ -110,12 +151,34 @@ export default function AdminNavigationSettingsPage() {
     current[targetIndex] = temp;
 
     setNavigation({ ...navigation, [menuKey]: current });
+    setFeedback({
+      type: 'success',
+      message: `Reordered "${current[targetIndex]?.label || 'menu item'}" — click "Save Navigation Menus" to publish.`,
+    });
   };
 
-  if (loading || !navigation) {
+  if (loading) {
     return (
       <div className="bg-white p-12 text-center rounded border border-[#000731]/10 text-xs text-[#8E909A]">
         Loading navigation menu structures...
+      </div>
+    );
+  }
+
+  if (loadError || !navigation) {
+    return (
+      <div className="max-w-4xl mx-auto bg-rose-50 border border-rose-200 text-rose-900 p-6 rounded-sm space-y-3 text-xs">
+        <div className="flex items-center gap-2 font-semibold">
+          <AlertCircle className="w-4 h-4 text-rose-600 flex-shrink-0" />
+          <span>{loadError || 'Unable to load navigation menu structures.'}</span>
+        </div>
+        <button
+          type="button"
+          onClick={fetchNavigation}
+          className="bg-[#000731] hover:bg-[#B8976C] text-white px-4 py-2 text-xs uppercase font-bold tracking-wider rounded-sm transition-colors"
+        >
+          Retry
+        </button>
       </div>
     );
   }
@@ -199,6 +262,11 @@ export default function AdminNavigationSettingsPage() {
 
   return (
     <div className="space-y-6 max-w-4xl mx-auto">
+      {dbWarning && (
+        <div className="bg-amber-50 border border-amber-200 text-amber-900 px-4 py-3 rounded-sm text-xs">
+          <strong>MySQL Connection Notice:</strong> {dbWarning}
+        </div>
+      )}
       {/* Header */}
       <div className="bg-white p-6 rounded-sm border border-[#000731]/10 shadow-sm flex flex-col sm:flex-row justify-between sm:items-center gap-4">
         <div>
@@ -267,6 +335,12 @@ export default function AdminNavigationSettingsPage() {
           </button>
         </div>
       </form>
+
+      <AdminConfirmModal
+        config={confirmConfig}
+        busy={confirmBusy}
+        onClose={() => setConfirmConfig(null)}
+      />
     </div>
   );
 }

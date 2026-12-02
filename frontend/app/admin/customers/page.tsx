@@ -11,6 +11,7 @@ import {
   ShoppingBag,
   DollarSign,
   CheckCircle,
+  AlertCircle,
   X,
   Plus,
   Eye,
@@ -19,6 +20,7 @@ import {
   UserCheck,
 } from 'lucide-react';
 import { StoreCustomer, StoreOrder } from '@/lib/types';
+import AdminConfirmModal, { ConfirmDialogConfig } from '@/components/admin/AdminConfirmModal';
 
 export default function AdminCustomersPage() {
   const [customers, setCustomers] = useState<StoreCustomer[]>([]);
@@ -29,6 +31,9 @@ export default function AdminCustomersPage() {
   const [editingCustomer, setEditingCustomer] = useState<Partial<StoreCustomer> | null>(null);
   const [isNew, setIsNew] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [feedback, setFeedback] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
+  const [confirmConfig, setConfirmConfig] = useState<ConfirmDialogConfig | null>(null);
+  const [confirmBusy, setConfirmBusy] = useState(false);
 
   useEffect(() => {
     document.title = 'Clientele Directory | ORELLI PARIS Maison Admin';
@@ -46,10 +51,17 @@ export default function AdminCustomersPage() {
       const dataCust = await resCust.json();
       const dataOrd = await resOrd.json();
 
-      if (dataCust.success) setCustomers(dataCust.customers);
-      if (dataOrd.success) setOrders(dataOrd.orders);
-    } catch (err) {
+      if (resCust.ok && dataCust.success) {
+        setCustomers(dataCust.customers);
+      } else {
+        setFeedback({ type: 'error', message: dataCust.error || 'Failed to load client profiles from database.' });
+      }
+      if (resOrd.ok && dataOrd.success) {
+        setOrders(dataOrd.orders);
+      }
+    } catch (err: any) {
       console.error('Error loading customer data:', err);
+      setFeedback({ type: 'error', message: err?.message || 'Network error while loading client profiles.' });
     } finally {
       setLoading(false);
     }
@@ -106,29 +118,48 @@ export default function AdminCustomersPage() {
     setEditingCustomer({ ...c });
   };
 
-  const handleSaveCustomer = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const performSaveCustomer = async () => {
     if (!editingCustomer?.fullName || !editingCustomer?.email || !editingCustomer?.phone) return;
 
     setSaving(true);
+    setConfirmBusy(true);
+    setFeedback(null);
     try {
       const res = await fetch('/api/admin/customers', {
         method: isNew ? 'POST' : 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(editingCustomer),
       });
-
-      if (res.ok) {
+      const data = await res.json();
+      if (res.ok && data.success) {
+        setFeedback({ type: 'success', message: `Client "${editingCustomer.fullName}" saved successfully.` });
         setEditingCustomer(null);
+        setConfirmConfig(null);
         loadData();
       } else {
-        alert('Failed to save client profile.');
+        setFeedback({ type: 'error', message: data.error || 'Failed to save client profile.' });
+        setConfirmConfig(null);
       }
-    } catch (err) {
-      alert('Error saving client profile.');
+    } catch (err: any) {
+      setFeedback({ type: 'error', message: err?.message || 'Error saving client profile.' });
+      setConfirmConfig(null);
     } finally {
       setSaving(false);
+      setConfirmBusy(false);
     }
+  };
+
+  const handleSaveCustomer = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!editingCustomer?.fullName || !editingCustomer?.email || !editingCustomer?.phone) return;
+    setConfirmConfig({
+      title: isNew ? 'Register New Client' : 'Save Client Profile',
+      message: isNew
+        ? `Confirm registering client "${editingCustomer.fullName}" (${editingCustomer.email})?`
+        : `Confirm saving profile updates for "${editingCustomer.fullName}"?`,
+      confirmLabel: isNew ? 'Register Client' : 'Save Changes',
+      onConfirm: performSaveCustomer,
+    });
   };
 
   return (
@@ -156,6 +187,28 @@ export default function AdminCustomersPage() {
           <span>Register New Client</span>
         </button>
       </div>
+
+      {feedback && (
+        <div
+          className={`p-3.5 rounded text-xs flex items-center justify-between gap-2 shadow-sm ${
+            feedback.type === 'success'
+              ? 'bg-emerald-50 border border-emerald-200 text-emerald-800'
+              : 'bg-rose-50 border border-rose-200 text-rose-800'
+          }`}
+        >
+          <div className="flex items-center gap-2">
+            {feedback.type === 'success' ? (
+              <CheckCircle className="w-4 h-4 text-emerald-600 flex-shrink-0" />
+            ) : (
+              <AlertCircle className="w-4 h-4 text-rose-600 flex-shrink-0" />
+            )}
+            <span>{feedback.message}</span>
+          </div>
+          <button onClick={() => setFeedback(null)} className="text-gray-400 hover:text-gray-700">
+            <X className="w-3.5 h-3.5" />
+          </button>
+        </div>
+      )}
 
       {/* KPI Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
@@ -311,8 +364,8 @@ export default function AdminCustomersPage() {
 
       {/* Client Dossier Modal */}
       {selectedCustomer && (
-        <div className="fixed inset-0 bg-[#000731]/75 backdrop-blur-md z-[9999] flex items-center justify-center p-4">
-          <div className="bg-white w-full max-w-2xl rounded-sm shadow-2xl p-6 sm:p-8 space-y-6 max-h-[90vh] overflow-y-auto animate-fadeIn">
+        <div className="!mt-0 fixed inset-0 bg-[#000731]/75 backdrop-blur-md z-[9999] overflow-y-auto flex items-start sm:items-center justify-center p-4 sm:p-6">
+          <div className="bg-white w-full max-w-2xl rounded-sm shadow-2xl p-6 sm:p-8 space-y-6 my-auto max-h-[88vh] overflow-y-auto animate-fadeIn">
             <div className="flex items-center justify-between border-b border-[#000731]/10 pb-4">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-full bg-[#000731] text-[#B8976C] font-serif font-bold text-sm flex items-center justify-center">
@@ -426,8 +479,8 @@ export default function AdminCustomersPage() {
 
       {/* Add / Edit Customer Modal */}
       {editingCustomer && (
-        <div className="fixed inset-0 bg-[#000731]/75 backdrop-blur-md z-[9999] flex items-center justify-center p-4">
-          <div className="bg-white w-full max-w-lg rounded-sm shadow-2xl p-6 sm:p-8 space-y-5 animate-fadeIn">
+        <div className="!mt-0 fixed inset-0 bg-[#000731]/75 backdrop-blur-md z-[9999] overflow-y-auto flex items-start sm:items-center justify-center p-4 sm:p-6">
+          <div className="bg-white w-full max-w-lg rounded-sm shadow-2xl p-6 sm:p-8 space-y-5 my-auto max-h-[88vh] overflow-y-auto animate-fadeIn">
             <div className="flex items-center justify-between border-b border-[#000731]/10 pb-3">
               <div>
                 <span className="text-[0.68rem] uppercase tracking-wider text-[#8E909A] block font-semibold">
@@ -605,6 +658,12 @@ export default function AdminCustomersPage() {
           </div>
         </div>
       )}
+
+      <AdminConfirmModal
+        config={confirmConfig}
+        busy={confirmBusy}
+        onClose={() => setConfirmConfig(null)}
+      />
     </div>
   );
 }

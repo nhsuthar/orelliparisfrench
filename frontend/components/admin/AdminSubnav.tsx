@@ -34,8 +34,8 @@ export default function AdminSubnav() {
   if (pathname === '/admin/login') return null;
 
   return (
-    <div className="bg-white border-b border-[#000731]/10 px-4 sm:px-6 overflow-x-auto shadow-sm sticky top-0 z-40">
-      <div className="max-w-[1500px] mx-auto flex items-center gap-4 sm:gap-6 text-[0.72rem] font-semibold uppercase tracking-wider whitespace-nowrap py-0.5">
+    <nav className="bg-white border-b border-[#000731]/10 px-4 sm:px-6 shadow-sm sticky top-0 z-40">
+      <div className="max-w-[1500px] mx-auto flex flex-wrap items-center gap-x-4 xl:gap-x-6 gap-y-0.5 text-[0.7rem] font-semibold uppercase tracking-wider py-0.5">
         {navItems.map((item) => {
           const Icon = item.icon;
           const isActive = item.exact
@@ -46,7 +46,7 @@ export default function AdminSubnav() {
             <Link
               key={item.href}
               href={item.href}
-              className={`py-3.5 border-b-2 flex items-center gap-1.5 transition-all ${
+              className={`py-2.5 sm:py-3 border-b-2 flex items-center gap-1.5 transition-all whitespace-nowrap ${
                 isActive
                   ? 'border-[#000731] text-[#000731] font-bold'
                   : 'border-transparent text-[#5A5D6B] hover:text-[#000731] hover:border-[#000731]/30'
@@ -62,6 +62,6 @@ export default function AdminSubnav() {
           );
         })}
       </div>
-    </div>
+    </nav>
   );
 }

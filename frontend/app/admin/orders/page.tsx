@@ -23,6 +23,7 @@ import {
   User,
 } from 'lucide-react';
 import { StoreOrder } from '@/lib/types';
+import AdminConfirmModal, { ConfirmDialogConfig } from '@/components/admin/AdminConfirmModal';
 
 export default function AdminOrdersPage() {
   const [orders, setOrders] = useState<StoreOrder[]>([]);
@@ -32,6 +33,9 @@ export default function AdminOrdersPage() {
   const [selectedOrder, setSelectedOrder] = useState<StoreOrder | null>(null);
   const [statusUpdating, setStatusUpdating] = useState(false);
   const [feedback, setFeedback] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
+  const [modalNotice, setModalNotice] = useState<string | null>(null);
+  const [confirmConfig, setConfirmConfig] = useState<ConfirmDialogConfig | null>(null);
+  const [confirmBusy, setConfirmBusy] = useState(false);
 
   // Edit fields for selected modal
   const [modalOrderStatus, setModalOrderStatus] = useState<StoreOrder['orderStatus']>('PENDING');
@@ -45,16 +49,25 @@ export default function AdminOrdersPage() {
     fetchOrders();
   }, []);
 
-  const fetchOrders = async () => {
+  const fetchOrders = async (showConfirmation = false) => {
     try {
       setLoading(true);
       const res = await fetch('/api/admin/orders');
       const data = await res.json();
-      if (data.success) {
+      if (res.ok && data.success) {
         setOrders(data.orders);
+        if (showConfirmation) {
+          setFeedback({
+            type: 'success',
+            message: `Consignments refreshed cleanly (${data.orders.length} orders synced from MySQL).`,
+          });
+        }
+      } else {
+        setFeedback({ type: 'error', message: data.error || 'Failed to load orders from database.' });
       }
-    } catch (err) {
+    } catch (err: any) {
       console.error('Error fetching orders:', err);
+      setFeedback({ type: 'error', message: err?.message || 'Network error while loading orders.' });
     } finally {
       setLoading(false);
     }
@@ -87,11 +100,13 @@ export default function AdminOrdersPage() {
     setModalAwb(ord.shiprocketAwb || '');
     setModalCourier(ord.shiprocketCourier || 'BlueDart Air Express (Shiprocket)');
     setModalNotes(ord.notes || '');
+    setModalNotice(null);
   };
 
-  const handleSaveModalStatus = async () => {
+  const performSaveModalStatus = async () => {
     if (!selectedOrder) return;
     setStatusUpdating(true);
+    setConfirmBusy(true);
     setFeedback(null);
 
     try {
@@ -120,33 +135,61 @@ export default function AdminOrdersPage() {
       }
 
       setFeedback({ type: 'success', message: `Order #${selectedOrder.orderNumber} updated to ${modalOrderStatus}.` });
+      setModalNotice(`Saved: Order #${selectedOrder.orderNumber} updated to ${modalOrderStatus}.`);
       setSelectedOrder(data.order);
+      setConfirmConfig(null);
       fetchOrders();
     } catch (err: any) {
       setFeedback({ type: 'error', message: err.message || 'Error updating order.' });
+      setConfirmConfig(null);
     } finally {
       setStatusUpdating(false);
+      setConfirmBusy(false);
     }
   };
 
-  const handleQuickStatusChange = async (orderNumber: string, nextStatus: StoreOrder['orderStatus']) => {
-    try {
-      const res = await fetch('/api/admin/orders', {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          orderNumber,
-          orderStatus: nextStatus,
-          paymentStatus: nextStatus === 'DELIVERED' ? 'PAID' : undefined,
-        }),
-      });
+  const handleSaveModalStatus = () => {
+    if (!selectedOrder) return;
+    setConfirmConfig({
+      title: `Confirm Order #${selectedOrder.orderNumber} Update`,
+      message: `Apply order status "${modalOrderStatus}" and payment status "${modalPaymentStatus}"?`,
+      confirmLabel: 'Apply Update',
+      onConfirm: performSaveModalStatus,
+    });
+  };
 
-      if (res.ok) {
-        fetchOrders();
-      }
-    } catch (err) {
-      console.error('Error updating order quick status:', err);
-    }
+  const handleQuickStatusChange = (orderNumber: string, nextStatus: StoreOrder['orderStatus']) => {
+    setConfirmConfig({
+      title: `Update Order #${orderNumber}`,
+      message: `Confirm changing order #${orderNumber} status to ${nextStatus}?`,
+      confirmLabel: `Set ${nextStatus}`,
+      onConfirm: async () => {
+        setConfirmBusy(true);
+        try {
+          const res = await fetch('/api/admin/orders', {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              orderNumber,
+              orderStatus: nextStatus,
+              paymentStatus: nextStatus === 'DELIVERED' ? 'PAID' : undefined,
+            }),
+          });
+          const data = await res.json();
+          if (!res.ok || !data.success) {
+            throw new Error(data.error || 'Failed to update order status.');
+          }
+          setFeedback({ type: 'success', message: `Order #${orderNumber} updated to ${nextStatus}.` });
+          fetchOrders();
+        } catch (err: any) {
+          console.error('Error updating order quick status:', err);
+          setFeedback({ type: 'error', message: err?.message || 'Error updating order status.' });
+        } finally {
+          setConfirmBusy(false);
+          setConfirmConfig(null);
+        }
+      },
+    });
   };
 
   return (
@@ -167,7 +210,7 @@ export default function AdminOrdersPage() {
         </div>
 
         <button
-          onClick={fetchOrders}
+          onClick={() => fetchOrders(true)}
           className="bg-white hover:bg-gray-50 border border-[#000731]/15 text-[#000731] px-4 py-2 text-xs uppercase font-semibold rounded-sm transition-colors flex items-center gap-2 shadow-xs w-fit"
         >
           <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin text-[#B8976C]' : ''}`} />
@@ -398,8 +441,8 @@ export default function AdminOrdersPage() {
 
       {/* Order Inspection & Status Modifier Modal */}
       {selectedOrder && (
-        <div className="fixed inset-0 bg-[#000731]/75 backdrop-blur-md z-[9999] flex items-center justify-center p-4">
-          <div className="bg-white w-full max-w-2xl rounded-sm shadow-2xl p-6 sm:p-8 space-y-6 max-h-[90vh] overflow-y-auto animate-fadeIn">
+        <div className="!mt-0 fixed inset-0 bg-[#000731]/75 backdrop-blur-md z-[9999] overflow-y-auto flex items-start sm:items-center justify-center p-4 sm:p-6">
+          <div className="bg-white w-full max-w-2xl rounded-sm shadow-2xl p-6 sm:p-8 space-y-6 my-auto max-h-[88vh] overflow-y-auto animate-fadeIn">
             {/* Modal Header */}
             <div className="flex items-center justify-between border-b border-[#000731]/10 pb-4">
               <div>
@@ -541,7 +584,11 @@ export default function AdminOrdersPage() {
                     />
                     <button
                       type="button"
-                      onClick={() => setModalAwb(`AWB_${Date.now().toString().slice(-8)}`)}
+                      onClick={() => {
+                        const nextAwb = `AWB_${Date.now().toString().slice(-8)}`;
+                        setModalAwb(nextAwb);
+                        setModalNotice(`Generated AWB ${nextAwb} — click Apply Status Update to save.`);
+                      }}
                       className="px-2.5 py-1 text-[0.68rem] bg-gray-100 hover:bg-gray-200 text-[#000731] rounded font-semibold"
                     >
                       Gen AWB
@@ -577,6 +624,13 @@ export default function AdminOrdersPage() {
               </div>
             </div>
 
+            {modalNotice && (
+              <div className="p-2.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs flex items-center gap-2">
+                <CheckCircle className="w-4 h-4 text-emerald-600 flex-shrink-0" />
+                <span>{modalNotice}</span>
+              </div>
+            )}
+
             {/* Actions */}
             <div className="border-t border-[#000731]/10 pt-4 flex flex-wrap items-center justify-between gap-3">
               <a
@@ -611,6 +665,12 @@ export default function AdminOrdersPage() {
           </div>
         </div>
       )}
+
+      <AdminConfirmModal
+        config={confirmConfig}
+        busy={confirmBusy}
+        onClose={() => setConfirmConfig(null)}
+      />
     </div>
   );
 }

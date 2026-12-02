@@ -27,6 +27,7 @@ export default function Header() {
 
   useEffect(() => {
     setMounted(true);
+    if (pathname === '/checkout' || pathname.startsWith('/admin')) return;
     fetch('/api/admin/settings?type=branding')
       .then((res) => res.json())
       .then((data) => {
@@ -44,7 +45,7 @@ export default function Header() {
         }
       })
       .catch(() => {});
-  }, []);
+  }, [pathname]);
 
   const totalItems = mounted ? cartItemsCount : 0;
 

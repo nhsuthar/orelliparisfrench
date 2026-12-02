@@ -1,21 +1,31 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import Image from 'next/image';
-import { Lock, Mail, ArrowRight, ShieldCheck, Sparkles, AlertCircle } from 'lucide-react';
+import { Lock, Mail, ArrowRight, ShieldCheck, Sparkles, AlertCircle, CheckCircle2 } from 'lucide-react';
 
 export default function AdminLoginPage() {
   const router = useRouter();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('loggedOut') === '1') {
+        setNotice('Signed out of Maison Admin successfully.');
+      }
+    }
+  }, []);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
+    setNotice(null);
     setLoading(true);
 
     try {
@@ -31,6 +41,7 @@ export default function AdminLoginPage() {
         throw new Error(data.error || 'Invalid credentials.');
       }
 
+      setNotice('Authentication confirmed. Entering Operations Hub...');
       // Successful login -> go to admin hub
       router.push('/admin');
       router.refresh();
@@ -45,6 +56,7 @@ export default function AdminLoginPage() {
     setEmail('admin@orelli-paris.com');
     setPassword('Admin@Orelli2026!');
     setError(null);
+    setNotice('Demo admin credentials populated. Click "Enter Operations Hub" to sign in.');
   };
 
   return (
@@ -74,6 +86,13 @@ export default function AdminLoginPage() {
             Access orders, inventory formulations, logistics &amp; site controls.
           </p>
         </div>
+
+        {notice && (
+          <div className="mb-6 p-3 bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs rounded flex items-center gap-2 animate-fadeIn">
+            <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
+            <span>{notice}</span>
+          </div>
+        )}
 
         {error && (
           <div className="mb-6 p-3 bg-rose-50 border border-rose-200 text-rose-800 text-xs rounded flex items-center gap-2 animate-fadeIn">

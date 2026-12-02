@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { StoreCategory } from '@/lib/types';
 import MediaUploader from '@/components/admin/MediaUploader';
+import AdminConfirmModal, { ConfirmDialogConfig } from '@/components/admin/AdminConfirmModal';
 
 export default function AdminCategoriesPage() {
   const [categories, setCategories] = useState<StoreCategory[]>([]);
@@ -26,6 +27,8 @@ export default function AdminCategoriesPage() {
   const [isNew, setIsNew] = useState(false);
   const [saving, setSaving] = useState(false);
   const [feedback, setFeedback] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
+  const [confirmConfig, setConfirmConfig] = useState<ConfirmDialogConfig | null>(null);
+  const [confirmBusy, setConfirmBusy] = useState(false);
 
   useEffect(() => {
     document.title = 'Categories & Taxonomies | ORELLI PARIS Maison Admin';
@@ -37,11 +40,14 @@ export default function AdminCategoriesPage() {
       setLoading(true);
       const res = await fetch('/api/admin/categories');
       const data = await res.json();
-      if (data.success) {
+      if (res.ok && data.success) {
         setCategories(data.categories);
+      } else {
+        setFeedback({ type: 'error', message: data.error || 'Failed to load categories from database.' });
       }
-    } catch (err) {
+    } catch (err: any) {
       console.error('Error fetching categories:', err);
+      setFeedback({ type: 'error', message: err?.message || 'Network error while loading categories.' });
     } finally {
       setLoading(false);
     }
@@ -76,11 +82,11 @@ export default function AdminCategoriesPage() {
     setEditingCategory({ ...cat });
   };
 
-  const handleSave = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const performSave = async () => {
     if (!editingCategory?.name) return;
 
     setSaving(true);
+    setConfirmBusy(true);
     setFeedback(null);
 
     try {
@@ -98,47 +104,91 @@ export default function AdminCategoriesPage() {
 
       setFeedback({ type: 'success', message: `Category "${data.category.name}" saved successfully.` });
       setEditingCategory(null);
+      setConfirmConfig(null);
       fetchCategories();
     } catch (err: any) {
       setFeedback({ type: 'error', message: err.message || 'Error saving category.' });
+      setConfirmConfig(null);
     } finally {
       setSaving(false);
+      setConfirmBusy(false);
     }
   };
 
-  const handleDelete = async (id: string, name: string) => {
-    if (!confirm(`Are you sure you want to delete category "${name}"?`)) return;
-
-    try {
-      const res = await fetch(`/api/admin/categories?id=${encodeURIComponent(id)}`, {
-        method: 'DELETE',
-      });
-      const data = await res.json();
-      if (data.success) {
-        setFeedback({ type: 'success', message: `Category "${name}" deleted.` });
-        fetchCategories();
-      } else {
-        alert(data.error || 'Failed to delete category.');
-      }
-    } catch (err) {
-      alert('Error deleting category.');
-    }
+  const handleSave = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!editingCategory?.name) return;
+    setConfirmConfig({
+      title: isNew ? 'Create Category' : 'Save Category Changes',
+      message: isNew
+        ? `Confirm creating category "${editingCategory.name}"?`
+        : `Confirm saving changes to category "${editingCategory.name}"?`,
+      confirmLabel: isNew ? 'Create Category' : 'Save Changes',
+      onConfirm: performSave,
+    });
   };
 
-  const handleToggleActive = async (cat: StoreCategory) => {
-    try {
-      const updated = { ...cat, isActive: !cat.isActive };
-      const res = await fetch('/api/admin/categories', {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(updated),
-      });
-      if (res.ok) {
-        fetchCategories();
-      }
-    } catch (err) {
-      console.error('Error toggling active status:', err);
-    }
+  const handleDelete = (id: string, name: string) => {
+    setConfirmConfig({
+      title: 'Delete Category',
+      message: `Are you sure you want to delete category "${name}"?`,
+      confirmLabel: 'Delete Category',
+      tone: 'danger',
+      onConfirm: async () => {
+        setConfirmBusy(true);
+        try {
+          const res = await fetch(`/api/admin/categories?id=${encodeURIComponent(id)}`, {
+            method: 'DELETE',
+          });
+          const data = await res.json();
+          if (res.ok && data.success) {
+            setFeedback({ type: 'success', message: `Category "${name}" deleted successfully.` });
+            fetchCategories();
+          } else {
+            setFeedback({ type: 'error', message: data.error || 'Failed to delete category.' });
+          }
+        } catch (err: any) {
+          setFeedback({ type: 'error', message: err?.message || 'Error deleting category.' });
+        } finally {
+          setConfirmBusy(false);
+          setConfirmConfig(null);
+        }
+      },
+    });
+  };
+
+  const handleToggleActive = (cat: StoreCategory) => {
+    const nextActive = !cat.isActive;
+    setConfirmConfig({
+      title: 'Update Category Visibility',
+      message: `Confirm setting category "${cat.name}" to ${nextActive ? 'Active' : 'Deactivated'}?`,
+      confirmLabel: nextActive ? 'Activate' : 'Deactivate',
+      onConfirm: async () => {
+        setConfirmBusy(true);
+        try {
+          const updated = { ...cat, isActive: nextActive };
+          const res = await fetch('/api/admin/categories', {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(updated),
+          });
+          const data = await res.json();
+          if (!res.ok || !data.success) {
+            throw new Error(data.error || 'Failed to update category visibility.');
+          }
+          setFeedback({
+            type: 'success',
+            message: `Category "${cat.name}" is now ${nextActive ? 'Active' : 'Deactivated'}.`,
+          });
+          fetchCategories();
+        } catch (err: any) {
+          setFeedback({ type: 'error', message: err?.message || 'Error toggling active status.' });
+        } finally {
+          setConfirmBusy(false);
+          setConfirmConfig(null);
+        }
+      },
+    });
   };
 
   return (
@@ -322,8 +372,8 @@ export default function AdminCategoriesPage() {
 
       {/* Add / Edit Category Modal */}
       {editingCategory && (
-        <div className="fixed inset-0 bg-[#000731]/75 backdrop-blur-md z-[9999] flex items-center justify-center p-4">
-          <div className="bg-white w-full max-w-lg rounded-sm shadow-2xl p-6 sm:p-8 space-y-5 animate-fadeIn">
+        <div className="!mt-0 fixed inset-0 bg-[#000731]/75 backdrop-blur-md z-[9999] overflow-y-auto flex items-start sm:items-center justify-center p-4 sm:p-6">
+          <div className="bg-white w-full max-w-lg rounded-sm shadow-2xl p-6 sm:p-8 space-y-5 my-auto max-h-[88vh] overflow-y-auto animate-fadeIn">
             <div className="flex items-center justify-between border-b border-[#000731]/10 pb-3">
               <div>
                 <span className="text-[0.68rem] uppercase tracking-wider text-[#8E909A] block font-semibold">
@@ -466,6 +516,12 @@ export default function AdminCategoriesPage() {
           </div>
         </div>
       )}
+
+      <AdminConfirmModal
+        config={confirmConfig}
+        busy={confirmBusy}
+        onClose={() => setConfirmConfig(null)}
+      />
     </div>
   );
 }

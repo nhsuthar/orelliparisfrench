@@ -1653,7 +1653,8 @@ footer { background-color: var(--color-navy); color: #E2E8F0; padding: 6.5rem 7%
             transition: all 0.2s;
         }
 
-        input[type="checkbox"], input[type="radio"] {
+        .filter-checkbox-wrap input[type="checkbox"],
+        .filter-checkbox-wrap input[type="radio"] {
             display: none;
         }
 

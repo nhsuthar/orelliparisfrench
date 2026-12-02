@@ -2,6 +2,7 @@
 
 import { useState, useRef } from 'react';
 import { Upload, X, Film, Image as ImageIcon, Loader2, CheckCircle2, Play } from 'lucide-react';
+import AdminConfirmModal, { ConfirmDialogConfig } from './AdminConfirmModal';
 
 interface MediaUploaderProps {
   label: string;
@@ -22,6 +23,8 @@ export default function MediaUploader({
 }: MediaUploaderProps) {
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
+  const [confirmClear, setConfirmClear] = useState<ConfirmDialogConfig | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const isVideo = mediaType === 'video';
@@ -37,6 +40,7 @@ export default function MediaUploader({
 
     setUploading(true);
     setError(null);
+    setNotice(null);
 
     try {
       const formData = new FormData();
@@ -55,6 +59,7 @@ export default function MediaUploader({
       }
 
       onChange(data.url);
+      setNotice(`Uploaded ${data.originalName || data.fileName || 'media'} cleanly.`);
     } catch (err: any) {
       setError(err.message || 'File upload error.');
     } finally {
@@ -72,7 +77,19 @@ export default function MediaUploader({
         {value && (
           <button
             type="button"
-            onClick={() => onChange('')}
+            onClick={() =>
+              setConfirmClear({
+                title: 'Clear Media Attachment',
+                message: `Remove attached media for "${label}"?`,
+                confirmLabel: 'Clear Media',
+                tone: 'danger',
+                onConfirm: () => {
+                  onChange('');
+                  setNotice('Media cleared. Remember to save changes.');
+                  setConfirmClear(null);
+                },
+              })
+            }
             className="text-[0.68rem] text-rose-600 hover:text-rose-800 flex items-center gap-0.5"
           >
             <X className="w-3 h-3" />
@@ -89,6 +106,13 @@ export default function MediaUploader({
         </div>
       )}
 
+      {notice && (
+        <div className="text-[0.68rem] text-emerald-800 bg-emerald-50 border border-emerald-200 p-2 rounded flex items-center gap-1.5">
+          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 flex-shrink-0" />
+          <span>{notice}</span>
+        </div>
+      )}
+
       {/* Input & Upload Controls */}
       <div className="flex gap-2">
         <input
@@ -96,7 +120,7 @@ export default function MediaUploader({
           value={value || ''}
           onChange={(e) => onChange(e.target.value)}
           placeholder={placeholder || (isVideo ? 'e.g. /uploads/video.mp4 or URL' : 'e.g. /uploads/image.png or URL')}
-          className="flex-1 px-3 py-2 text-xs font-mono border border-[#000731]/15 rounded focus:outline-none focus:border-[#B8976C] bg-white"
+          className="min-w-0 flex-1 px-3 py-2 text-xs font-mono border border-[#000731]/15 rounded focus:outline-none focus:border-[#B8976C] bg-white"
         />
 
         <input
@@ -165,6 +189,8 @@ export default function MediaUploader({
           )}
         </div>
       )}
+
+      <AdminConfirmModal config={confirmClear} onClose={() => setConfirmClear(null)} />
     </div>
   );
 }

@@ -1,23 +1,61 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, usePathname } from 'next/navigation';
 import { ExternalLink, LogOut, UserCheck } from 'lucide-react';
+import AdminConfirmModal, { ConfirmDialogConfig } from './AdminConfirmModal';
 
 export default function AdminHeader() {
   const router = useRouter();
   const pathname = usePathname();
+  const [adminEmail, setAdminEmail] = useState<string>('Atelier Session');
+  const [confirmConfig, setConfirmConfig] = useState<ConfirmDialogConfig | null>(null);
+  const [signingOut, setSigningOut] = useState(false);
+
+  useEffect(() => {
+    if (pathname === '/admin/login') return;
+    let active = true;
+    fetch('/api/admin/auth/me', { cache: 'no-store' })
+      .then((res) => res.json())
+      .then((data) => {
+        if (!active) return;
+        if (data?.authenticated && data.email) {
+          setAdminEmail(data.email);
+        } else if (data?.authRequired && !data?.authenticated) {
+          router.replace('/admin/login');
+        } else {
+          setAdminEmail('Atelier Session');
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [pathname, router]);
 
   if (pathname === '/admin/login') return null;
 
-  const handleLogout = async () => {
+  const performLogout = async () => {
+    setSigningOut(true);
     try {
       await fetch('/api/admin/auth/logout', { method: 'POST' });
-      router.push('/admin/login');
+    } finally {
+      setSigningOut(false);
+      setConfirmConfig(null);
+      router.push('/admin/login?loggedOut=1');
       router.refresh();
-    } catch (err) {
-      router.push('/admin/login');
     }
+  };
+
+  const handleLogout = () => {
+    setConfirmConfig({
+      title: 'Confirm Sign Out',
+      message: 'Are you sure you want to sign out of Maison Admin?',
+      confirmLabel: 'Sign Out',
+      tone: 'danger',
+      onConfirm: performLogout,
+    });
   };
 
   return (
@@ -37,7 +75,7 @@ export default function AdminHeader() {
       <div className="flex items-center gap-2 sm:gap-4 text-xs">
         <div className="hidden md:flex items-center gap-1.5 text-[#CBD5E1] bg-white/5 px-2.5 py-1 rounded border border-white/10">
           <UserCheck className="w-3.5 h-3.5 text-[#B8976C]" />
-          <span>admin@orelli-paris.com</span>
+          <span>{adminEmail}</span>
         </div>
 
         <Link
@@ -59,6 +97,11 @@ export default function AdminHeader() {
           <span className="hidden sm:inline">Sign Out</span>
         </button>
       </div>
+      <AdminConfirmModal
+        config={confirmConfig}
+        busy={signingOut}
+        onClose={() => setConfirmConfig(null)}
+      />
     </header>
   );
 }

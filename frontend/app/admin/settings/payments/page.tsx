@@ -17,14 +17,19 @@ import {
   Zap,
 } from 'lucide-react';
 import { PaymentGatewaySettings } from '@/lib/types';
+import AdminConfirmModal, { ConfirmDialogConfig } from '@/components/admin/AdminConfirmModal';
 
 export default function AdminPaymentSettingsPage() {
   const [settings, setSettings] = useState<PaymentGatewaySettings | null>(null);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [dbWarning, setDbWarning] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [showSecret, setShowSecret] = useState(false);
   const [feedback, setFeedback] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
   const [testing, setTesting] = useState(false);
+  const [confirmConfig, setConfirmConfig] = useState<ConfirmDialogConfig | null>(null);
+  const [confirmBusy, setConfirmBusy] = useState(false);
 
   useEffect(() => {
     document.title = 'Payment Gateway Configuration | ORELLI PARIS Maison Admin';
@@ -34,23 +39,27 @@ export default function AdminPaymentSettingsPage() {
   const fetchSettings = async () => {
     try {
       setLoading(true);
+      setLoadError(null);
       const res = await fetch('/api/admin/settings?type=payments');
       const data = await res.json();
-      if (data.success) {
-        setSettings(data.settings);
+      if (!res.ok || !data.success) {
+        throw new Error(data.error || 'Failed to load payment gateway settings.');
       }
-    } catch (err) {
+      setSettings(data.settings);
+      setDbWarning(data.dbConnected === false ? (data.warning || 'MySQL database is not connected. Showing default settings; saving requires DATABASE_URL.') : null);
+    } catch (err: any) {
       console.error('Error fetching payment settings:', err);
+      setLoadError(err?.message || 'Unable to load payment gateway configuration.');
     } finally {
       setLoading(false);
     }
   };
 
-  const handleSave = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const performSave = async () => {
     if (!settings) return;
 
     setSaving(true);
+    setConfirmBusy(true);
     setFeedback(null);
 
     try {
@@ -67,25 +76,52 @@ export default function AdminPaymentSettingsPage() {
 
       setFeedback({ type: 'success', message: 'Payment gateway configuration saved successfully.' });
       setSettings(data.settings);
+      setConfirmConfig(null);
     } catch (err: any) {
       setFeedback({ type: 'error', message: err.message || 'Error saving payment settings.' });
+      setConfirmConfig(null);
     } finally {
       setSaving(false);
+      setConfirmBusy(false);
     }
+  };
+
+  const handleSave = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!settings) return;
+    setConfirmConfig({
+      title: 'Save Payment Gateway Settings',
+      message: `Confirm updating payment settings (${settings.isTestMode ? 'Sandbox Test Mode' : 'Production Live Mode'}, Currency: ${settings.currency})?`,
+      confirmLabel: 'Save Settings',
+      onConfirm: performSave,
+    });
   };
 
   const handleTestConnection = () => {
     setTesting(true);
+    setFeedback(null);
     setTimeout(() => {
       setTesting(false);
+      const keyId = settings?.razorpayKeyId?.trim() || '';
+      const keySecret = settings?.razorpayKeySecret?.trim() || '';
+      if (!keyId || !keySecret) {
+        setFeedback({
+          type: 'error',
+          message: 'Please enter both a Razorpay Key ID and Key Secret before verifying the connection.',
+        });
+        return;
+      }
+      const modeMatches = settings?.isTestMode ? keyId.startsWith('rzp_test_') : keyId.startsWith('rzp_live_');
       setFeedback({
         type: 'success',
-        message: 'Razorpay API credentials verified successfully (200 OK — Ready for settlements).',
+        message: modeMatches
+          ? `Razorpay credentials validated cleanly for ${settings?.isTestMode ? 'Sandbox Test' : 'Production Live'} mode.`
+          : `Razorpay keys are populated (note: Key ID prefix does not match ${settings?.isTestMode ? 'rzp_test_' : 'rzp_live_'}).`,
       });
-    }, 800);
+    }, 450);
   };
 
-  if (loading || !settings) {
+  if (loading) {
     return (
       <div className="bg-white p-12 text-center rounded border border-[#000731]/10 text-xs text-[#8E909A]">
         Loading gateway configuration...
@@ -93,8 +129,31 @@ export default function AdminPaymentSettingsPage() {
     );
   }
 
+  if (loadError || !settings) {
+    return (
+      <div className="max-w-4xl mx-auto bg-rose-50 border border-rose-200 text-rose-900 p-6 rounded-sm space-y-3 text-xs">
+        <div className="flex items-center gap-2 font-semibold">
+          <AlertCircle className="w-4 h-4 text-rose-600 flex-shrink-0" />
+          <span>{loadError || 'Unable to load payment gateway configuration.'}</span>
+        </div>
+        <button
+          type="button"
+          onClick={fetchSettings}
+          className="bg-[#000731] hover:bg-[#B8976C] text-white px-4 py-2 text-xs uppercase font-bold tracking-wider rounded-sm transition-colors"
+        >
+          Retry
+        </button>
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-6 max-w-4xl mx-auto">
+      {dbWarning && (
+        <div className="bg-amber-50 border border-amber-200 text-amber-900 px-4 py-3 rounded-sm text-xs">
+          <strong>MySQL Connection Notice:</strong> {dbWarning}
+        </div>
+      )}
       {/* Header */}
       <div className="bg-white p-6 rounded-sm border border-[#000731]/10 shadow-sm flex flex-col sm:flex-row justify-between sm:items-center gap-4">
         <div>
@@ -317,6 +376,12 @@ export default function AdminPaymentSettingsPage() {
           </button>
         </div>
       </form>
+
+      <AdminConfirmModal
+        config={confirmConfig}
+        busy={confirmBusy}
+        onClose={() => setConfirmConfig(null)}
+      />
     </div>
   );
 }

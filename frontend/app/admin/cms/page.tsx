@@ -20,6 +20,7 @@ import {
 import { BLOGS } from '@/lib/blogs';
 import { StoreCmsPage } from '@/lib/types';
 import MediaUploader from '@/components/admin/MediaUploader';
+import AdminConfirmModal, { ConfirmDialogConfig } from '@/components/admin/AdminConfirmModal';
 
 export default function AdminCmsPage() {
   const [pages, setPages] = useState<StoreCmsPage[]>([]);
@@ -30,6 +31,8 @@ export default function AdminCmsPage() {
   const [previewTab, setPreviewTab] = useState<'editor' | 'preview'>('editor');
   const [feedback, setFeedback] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
   const [uploadedImgUrl, setUploadedImgUrl] = useState('');
+  const [confirmConfig, setConfirmConfig] = useState<ConfirmDialogConfig | null>(null);
+  const [confirmBusy, setConfirmBusy] = useState(false);
 
   useEffect(() => {
     document.title = 'CMS Content & Page Builder | ORELLI PARIS Maison Admin';
@@ -41,11 +44,14 @@ export default function AdminCmsPage() {
       setLoading(true);
       const res = await fetch('/api/admin/cms');
       const data = await res.json();
-      if (data.success) {
+      if (res.ok && data.success) {
         setPages(data.pages);
+      } else {
+        setFeedback({ type: 'error', message: data.error || 'Failed to load CMS pages from database.' });
       }
-    } catch (err) {
+    } catch (err: any) {
       console.error('Error fetching CMS pages:', err);
+      setFeedback({ type: 'error', message: err?.message || 'Network error while loading CMS pages.' });
     } finally {
       setLoading(false);
     }
@@ -70,11 +76,11 @@ export default function AdminCmsPage() {
     setEditingPage({ ...p });
   };
 
-  const handleSavePage = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const performSavePage = async () => {
     if (!editingPage?.title) return;
 
     setSaving(true);
+    setConfirmBusy(true);
     setFeedback(null);
 
     try {
@@ -92,47 +98,91 @@ export default function AdminCmsPage() {
 
       setFeedback({ type: 'success', message: `Page "${data.page.title}" saved successfully.` });
       setEditingPage(null);
+      setConfirmConfig(null);
       fetchPages();
     } catch (err: any) {
       setFeedback({ type: 'error', message: err.message || 'Error saving page.' });
+      setConfirmConfig(null);
     } finally {
       setSaving(false);
+      setConfirmBusy(false);
     }
   };
 
-  const handleDelete = async (id: string, title: string) => {
-    if (!confirm(`Are you sure you want to delete page "${title}"?`)) return;
-
-    try {
-      const res = await fetch(`/api/admin/cms?id=${encodeURIComponent(id)}`, {
-        method: 'DELETE',
-      });
-      const data = await res.json();
-      if (data.success) {
-        setFeedback({ type: 'success', message: `Page "${title}" removed.` });
-        fetchPages();
-      } else {
-        alert(data.error || 'Failed to delete page.');
-      }
-    } catch (err) {
-      alert('Error deleting page.');
-    }
+  const handleSavePage = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!editingPage?.title) return;
+    setConfirmConfig({
+      title: isNew ? 'Create CMS Page' : 'Save CMS Page Changes',
+      message: isNew
+        ? `Confirm creating CMS page "${editingPage.title}"?`
+        : `Confirm saving changes to "${editingPage.title}"?`,
+      confirmLabel: isNew ? 'Create Page' : 'Save Changes',
+      onConfirm: performSavePage,
+    });
   };
 
-  const handleTogglePublish = async (p: StoreCmsPage) => {
-    try {
-      const updated = { ...p, isPublished: !p.isPublished };
-      const res = await fetch('/api/admin/cms', {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(updated),
-      });
-      if (res.ok) {
-        fetchPages();
-      }
-    } catch (err) {
-      console.error('Error toggling publish status:', err);
-    }
+  const handleDelete = (id: string, title: string) => {
+    setConfirmConfig({
+      title: 'Delete CMS Page',
+      message: `Are you sure you want to delete page "${title}"?`,
+      confirmLabel: 'Delete Page',
+      tone: 'danger',
+      onConfirm: async () => {
+        setConfirmBusy(true);
+        try {
+          const res = await fetch(`/api/admin/cms?id=${encodeURIComponent(id)}`, {
+            method: 'DELETE',
+          });
+          const data = await res.json();
+          if (res.ok && data.success) {
+            setFeedback({ type: 'success', message: `Page "${title}" removed successfully.` });
+            fetchPages();
+          } else {
+            setFeedback({ type: 'error', message: data.error || 'Failed to delete page.' });
+          }
+        } catch (err: any) {
+          setFeedback({ type: 'error', message: err?.message || 'Error deleting page.' });
+        } finally {
+          setConfirmBusy(false);
+          setConfirmConfig(null);
+        }
+      },
+    });
+  };
+
+  const handleTogglePublish = (p: StoreCmsPage) => {
+    const nextPublished = !p.isPublished;
+    setConfirmConfig({
+      title: 'Update Page Publication Status',
+      message: `Confirm setting "${p.title}" to ${nextPublished ? 'Published' : 'Draft'}?`,
+      confirmLabel: nextPublished ? 'Publish Page' : 'Move to Draft',
+      onConfirm: async () => {
+        setConfirmBusy(true);
+        try {
+          const updated = { ...p, isPublished: nextPublished };
+          const res = await fetch('/api/admin/cms', {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(updated),
+          });
+          const data = await res.json();
+          if (!res.ok || !data.success) {
+            throw new Error(data.error || 'Failed to update page visibility.');
+          }
+          setFeedback({
+            type: 'success',
+            message: `Page "${p.title}" is now ${nextPublished ? 'Published' : 'Draft'}.`,
+          });
+          fetchPages();
+        } catch (err: any) {
+          setFeedback({ type: 'error', message: err?.message || 'Error toggling publish status.' });
+        } finally {
+          setConfirmBusy(false);
+          setConfirmConfig(null);
+        }
+      },
+    });
   };
 
   return (
@@ -332,8 +382,8 @@ export default function AdminCmsPage() {
 
       {/* Add / Edit CMS Page Modal */}
       {editingPage && (
-        <div className="fixed inset-0 bg-[#000731]/75 backdrop-blur-md z-[9999] flex items-center justify-center p-4">
-          <div className="bg-white w-full max-w-3xl rounded-sm shadow-2xl p-6 sm:p-8 space-y-5 max-h-[90vh] overflow-y-auto animate-fadeIn">
+        <div className="!mt-0 fixed inset-0 bg-[#000731]/75 backdrop-blur-md z-[9999] overflow-y-auto flex items-start sm:items-center justify-center p-4 sm:p-6">
+          <div className="bg-white w-full max-w-3xl rounded-sm shadow-2xl p-6 sm:p-8 space-y-5 my-auto max-h-[88vh] overflow-y-auto animate-fadeIn">
             <div className="flex items-center justify-between border-b border-[#000731]/10 pb-4">
               <div>
                 <span className="text-[0.68rem] uppercase tracking-wider text-[#8E909A] block font-semibold">
@@ -438,6 +488,10 @@ export default function AdminCmsPage() {
                           contentHtml: (editingPage.contentHtml || '') + '\n' + imgTag,
                         });
                         setUploadedImgUrl('');
+                        setFeedback({
+                          type: 'success',
+                          message: 'Inserted <img> tag into page content — save page to publish.',
+                        });
                       }}
                       className="bg-[#000731] hover:bg-[#B8976C] text-white text-[0.65rem] uppercase font-bold tracking-wider px-3 py-1 rounded transition-colors"
                     >
@@ -526,6 +580,12 @@ export default function AdminCmsPage() {
           </div>
         </div>
       )}
+
+      <AdminConfirmModal
+        config={confirmConfig}
+        busy={confirmBusy}
+        onClose={() => setConfirmConfig(null)}
+      />
     </div>
   );
 }
