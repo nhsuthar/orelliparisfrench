@@ -162,6 +162,8 @@ export default function AdminProductsPage() {
       concern: 'Anti-Ageing & Firming',
       concernSlugs: [],
       ingredientSlugs: [],
+      highlightBadges: ['', '', '', ''],
+      insideFormula: '',
       volume: '50 ml',
       imageUrl: '/assets/prod-gold-elixir.png',
       gallery: [
@@ -1180,6 +1182,48 @@ export default function AdminProductsPage() {
                       value={editingProduct.description || ''}
                       onChange={(e) => setEditingProduct({ ...editingProduct, description: e.target.value })}
                       placeholder="Dermal rejuvenation and bio-active benefits..."
+                      className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded-sm focus:outline-none focus:border-[#B8976C]"
+                    />
+                  </div>
+
+                  {/* Four Icon Labels Beneath Gallery */}
+                  <div className="bg-[#FAF8F5] p-4 rounded border border-[#000731]/10 space-y-2.5">
+                    <span className="text-[0.68rem] uppercase font-bold text-[#B8976C] tracking-wider block">
+                      Four Gallery Icon Labels (Displayed Ordered Beneath PDP Gallery)
+                    </span>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      {[0, 1, 2, 3].map((idx) => (
+                        <input
+                          key={idx}
+                          type="text"
+                          value={editingProduct.highlightBadges?.[idx] || ''}
+                          onChange={(e) => {
+                            const next = [
+                              editingProduct.highlightBadges?.[0] || '',
+                              editingProduct.highlightBadges?.[1] || '',
+                              editingProduct.highlightBadges?.[2] || '',
+                              editingProduct.highlightBadges?.[3] || '',
+                            ];
+                            next[idx] = e.target.value;
+                            setEditingProduct({ ...editingProduct, highlightBadges: next });
+                          }}
+                          placeholder={`Icon label ${idx + 1}`}
+                          className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded-sm bg-white"
+                        />
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Inside the Formula Editorial Overview (Accordion 1) */}
+                  <div>
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731] mb-1">
+                      Inside the Formula (Accordion 1 Narrative)
+                    </label>
+                    <textarea
+                      rows={3}
+                      value={editingProduct.insideFormula || ''}
+                      onChange={(e) => setEditingProduct({ ...editingProduct, insideFormula: e.target.value })}
+                      placeholder="Editorial explanation shown inside the 'Inside the formula' accordion..."
                       className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded-sm focus:outline-none focus:border-[#B8976C]"
                     />
                   </div>

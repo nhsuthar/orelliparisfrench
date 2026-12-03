@@ -16,9 +16,11 @@ export interface StoreProduct {
   formulaNumber: string;
   subtitle: string;
   description: string;
+  insideFormula?: string;
   howToUse: string;
   fullIngredients: string;
   packagingDelivery?: string;
+  highlightBadges?: string[];
   keyActives: Array<{ name: string; benefit: string; percentage?: string }>;
   volume: string;
   basePrice: number;
@@ -268,6 +270,7 @@ export interface PdpCopySettings {
   trustSeal2: string;
   trustSeal3: string;
   defaultPackagingDelivery: string;
+  formulationStandards?: Array<{ icon: string; label: string; isActive?: boolean }>;
 }
 
 export interface StoreProductReview {

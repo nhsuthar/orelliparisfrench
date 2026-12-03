@@ -565,6 +565,56 @@ export default function AdminBrandingSettingsPage() {
                   className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded"
                 />
               </div>
+
+              <div className="md:col-span-2 pt-3 border-t border-[#000731]/10 space-y-2.5">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#000731] block">
+                  House Formulation &amp; Safety Standards Bar (Shown on PDP &amp; Homepage)
+                </span>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                  {(pdpCopy.formulationStandards || []).map((std, idx) => (
+                    <div
+                      key={idx}
+                      className="flex items-center gap-2 bg-[#FAF8F5] p-2.5 rounded border border-[#000731]/10"
+                    >
+                      <input
+                        type="text"
+                        value={std.icon}
+                        onChange={(e) => {
+                          const next = [...(pdpCopy.formulationStandards || [])];
+                          next[idx] = { ...std, icon: e.target.value };
+                          setPdpCopy({ ...pdpCopy, formulationStandards: next });
+                        }}
+                        placeholder="ph-flask"
+                        className="w-28 px-2 py-1.5 text-[0.7rem] font-mono border border-[#000731]/15 rounded bg-white"
+                      />
+                      <input
+                        type="text"
+                        value={std.label}
+                        onChange={(e) => {
+                          const next = [...(pdpCopy.formulationStandards || [])];
+                          next[idx] = { ...std, label: e.target.value };
+                          setPdpCopy({ ...pdpCopy, formulationStandards: next });
+                        }}
+                        placeholder="Badge label"
+                        className="flex-1 px-2.5 py-1.5 text-xs border border-[#000731]/15 rounded bg-white"
+                      />
+                      <label className="flex items-center gap-1 text-[0.7rem] text-[#000731] cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={std.isActive !== false}
+                          onChange={(e) => {
+                            const next = [...(pdpCopy.formulationStandards || [])];
+                            next[idx] = { ...std, isActive: e.target.checked };
+                            setPdpCopy({ ...pdpCopy, formulationStandards: next });
+                          }}
+                          className="accent-[#000731]"
+                        />
+                        <span>Show</span>
+                      </label>
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
         )}

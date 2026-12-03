@@ -6,6 +6,7 @@ import { useCartStore } from '@/lib/cart-store';
 import type {
   BrandingSettings,
   HomePageConfig,
+  PdpCopySettings,
   StoreBlogPost,
   StoreCategory,
   StoreConcern,
@@ -21,7 +22,17 @@ interface HomeClientProps {
   journalPosts: StoreBlogPost[];
   branding?: BrandingSettings | null;
   pageConfig?: HomePageConfig | null;
+  pdpCopy?: PdpCopySettings | null;
 }
+
+const DEFAULT_STANDARDS = [
+  { icon: 'ph-flask', label: 'Dermatologically tested', isActive: true },
+  { icon: 'ph-plant', label: 'Vegan & cruelty-free', isActive: true },
+  { icon: 'ph-prohibit', label: 'Paraben-free', isActive: true },
+  { icon: 'ph-drop-slash', label: 'Mineral oil-free', isActive: true },
+  { icon: 'ph-waves', label: 'Sulphate-free', isActive: true },
+  { icon: 'ph-percent', label: 'Designed with transparent active percentages', isActive: true },
+];
 
 export default function HomeClient({
   products,
@@ -31,7 +42,13 @@ export default function HomeClient({
   journalPosts,
   branding = null,
   pageConfig = null,
+  pdpCopy = null,
 }: HomeClientProps) {
+  const activeStandards = (
+    pdpCopy?.formulationStandards && pdpCopy.formulationStandards.length > 0
+      ? pdpCopy.formulationStandards
+      : DEFAULT_STANDARDS
+  ).filter((s) => s.isActive !== false && s.label);
   const [activeFilter, setActiveFilter] = useState<string>('all');
   const [showFinalHeroFrame, setShowFinalHeroFrame] = useState(false);
   const [newsletterMsg, setNewsletterMsg] = useState<string | null>(null);
@@ -94,7 +111,7 @@ export default function HomeClient({
         <div className="hero-overlay">
           {showFinalHeroFrame && (
             <div className="hero-frame hero-final-signature" style={{ opacity: 1 }}>
-              <h1>{pageConfig?.heroHeading || 'We Glow The French Way'}</h1>
+              <h1>{pageConfig?.heroHeading || 'Glow, the French Way'}</h1>
               <p>
                 {pageConfig?.heroSubtitle ||
                   'Skincare formulated in France, shaped by Next Gen Korean Skin Science.'}
@@ -321,6 +338,61 @@ export default function HomeClient({
           </div>
         </div>
       </section>
+
+      {/* FORMULATION STANDARDS TRUST BAR */}
+      {activeStandards.length > 0 && (
+        <section
+          aria-label="Formulation Standards"
+          style={{
+            background: '#FFFFFF',
+            borderTop: '1px solid var(--border-light)',
+            borderBottom: '1px solid var(--border-light)',
+            padding: '28px 6%',
+          }}
+        >
+          <div
+            style={{
+              maxWidth: '1250px',
+              margin: '0 auto',
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))',
+              gap: '18px 16px',
+              textAlign: 'center',
+            }}
+          >
+            {activeStandards.map((item, idx) => (
+              <div
+                key={idx}
+                style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '8px',
+                  padding: '8px 6px',
+                }}
+              >
+                <i
+                  className={`ph ${item.icon || 'ph-check-circle'}`}
+                  style={{ fontSize: '1.5rem', color: 'var(--accent-gold)' }}
+                  aria-hidden="true"
+                />
+                <span
+                  style={{
+                    fontSize: '0.74rem',
+                    letterSpacing: '0.04em',
+                    color: 'var(--color-navy)',
+                    fontWeight: 500,
+                    lineHeight: 1.35,
+                  }}
+                >
+                  {item.label}
+                </span>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* SECTION: INGREDIENTS */}
       <section className="section" id="ingredients">

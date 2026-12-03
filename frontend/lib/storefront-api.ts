@@ -158,6 +158,7 @@ export async function fetchStorefrontHomePage(): Promise<{
   journalPosts: StoreBlogPost[];
   branding: BrandingSettings | null;
   pageConfig: HomePageConfig | null;
+  pdpCopy: PdpCopySettings | null;
 }> {
   const data = await fetchBackendJson<{
     success: boolean;
@@ -168,6 +169,7 @@ export async function fetchStorefrontHomePage(): Promise<{
     journalPosts?: StoreBlogPost[];
     branding?: BrandingSettings;
     pageConfig?: HomePageConfig;
+    pdpCopy?: PdpCopySettings;
   }>('/api/storefront/home');
   return {
     products: data?.success && Array.isArray(data.products) ? data.products : [],
@@ -177,6 +179,7 @@ export async function fetchStorefrontHomePage(): Promise<{
     journalPosts: data?.success && Array.isArray(data.journalPosts) ? data.journalPosts : [],
     branding: data?.success && data.branding ? data.branding : null,
     pageConfig: data?.success && data.pageConfig ? data.pageConfig : null,
+    pdpCopy: data?.success && data.pdpCopy ? data.pdpCopy : null,
   };
 }
 

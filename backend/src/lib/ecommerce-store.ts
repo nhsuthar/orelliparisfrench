@@ -149,12 +149,20 @@ const DEFAULT_PDP_COPY: PdpCopySettings = {
   trustSeal3: 'Authentic Orelli Paris',
   defaultPackagingDelivery:
     'This product’s net contents ({volume}), ingredient list, and packaging details appear on its pack. Enter your delivery PIN code above to see the options available for your address. For hygiene reasons, opened, used, or partially used skincare products are not eligible for returns or refunds.',
+  formulationStandards: [
+    { icon: 'ph-flask', label: 'Dermatologically tested', isActive: true },
+    { icon: 'ph-plant', label: 'Vegan & cruelty-free', isActive: true },
+    { icon: 'ph-prohibit', label: 'Paraben-free', isActive: true },
+    { icon: 'ph-drop-slash', label: 'Mineral oil-free', isActive: true },
+    { icon: 'ph-waves', label: 'Sulphate-free', isActive: true },
+    { icon: 'ph-percent', label: 'Designed with transparent active percentages', isActive: true },
+  ],
 };
 
 const DEFAULT_HOME_PAGE: HomePageConfig = {
   heroVideoUrl: '/assets/hero-video.mp4',
   heroPosterUrl: '/assets/hero-cosmetic-elixir.jpg',
-  heroHeading: 'We Glow The French Way',
+  heroHeading: 'Glow, the French Way',
   heroSubtitle: 'Skincare formulated in France, shaped by Next Gen Korean Skin Science.',
   heroCtaLabel: 'Discover the collection',
   heroCtaHref: '#shop',
@@ -236,7 +244,7 @@ class MySqlStoreRepository {
 
       const [filterCols] = await pool.query<RowDataPacket[]>(
         `SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS
-         WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'products' AND COLUMN_NAME IN ('concern_slugs', 'ingredient_slugs')`
+         WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'products' AND COLUMN_NAME IN ('concern_slugs', 'ingredient_slugs', 'highlight_badges', 'inside_formula')`
       );
       const existingProdCols = new Set(filterCols.map((c) => String(c.COLUMN_NAME)));
       if (!existingProdCols.has('concern_slugs')) {
@@ -247,6 +255,16 @@ class MySqlStoreRepository {
       if (!existingProdCols.has('ingredient_slugs')) {
         await pool.query(
           `ALTER TABLE products ADD COLUMN ingredient_slugs JSON NULL AFTER concern_slugs`
+        );
+      }
+      if (!existingProdCols.has('highlight_badges')) {
+        await pool.query(
+          `ALTER TABLE products ADD COLUMN highlight_badges JSON NULL AFTER key_actives`
+        );
+      }
+      if (!existingProdCols.has('inside_formula')) {
+        await pool.query(
+          `ALTER TABLE products ADD COLUMN inside_formula TEXT NULL AFTER description`
         );
       }
 
@@ -296,6 +314,38 @@ class MySqlStoreRepository {
           CONSTRAINT fk_reviews_product FOREIGN KEY (product_id) REFERENCES products (id) ON DELETE CASCADE
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
       `);
+      const [reviewCntRows] = await pool.query<RowDataPacket[]>(
+        `SELECT COUNT(*) AS cnt FROM product_reviews`
+      );
+      if (Number(reviewCntRows[0]?.cnt || 0) === 0) {
+        const seedReviews: Array<[string, string, number, string, string]> = [
+          ['gold-elixir', 'Ananya Verma', 5, 'Silky luminosity without heaviness', 'Two drops right after cleansing give my skin a rested morning sheen and layer cleanly under moisturiser.'],
+          ['gold-elixir', 'Camille Laurent', 5, 'Refined texture and subtle radiance', 'The gold flakes melt smoothly on the fingertips and my skin feels supple all afternoon.'],
+          ['retinol-collagen', 'Meera Nair', 5, 'Gentle evening renewal', 'Started two nights a week as directed. Zero dryness around the cheeks and my fine lines look noticeably softer.'],
+          ['retinol-collagen', 'Claire Beaumont', 5, 'Cushioning cream texture', 'Rich enough for dry areas yet absorbs cleanly before sleep. Waking up with smoother skin texture.'],
+          ['jelly-cream', 'Rhea Kapoor', 5, 'Cool dewy comfort', 'Swiping this over serum feels immediately soothing. Locks in hydration all day without any sticky film.'],
+          ['jelly-cream', 'Sophie Moreau', 5, 'Bouncy hydration for sensitive days', 'My barrier felt tight after cleansing and this light jelly brought comfort back in the very first week.'],
+          ['spot-corrector', 'Nandini Rao', 5, 'Targeted care for post-blemish marks', 'Easy to dab right onto lingering cheek marks before morning SPF. Tone looks visibly calmer and more even.'],
+          ['spot-corrector', 'Elena Rossi', 5, 'Light texture that layers cleanly', 'Concentrated without feeling heavy or chalky under makeup or sunscreen.'],
+          ['vitc-cream', 'Divya Menon', 5, 'Brightening morning staple', 'Gives an understated daytime radiance and sits so smoothly beneath sunscreen and tint.'],
+          ['vitc-cream', 'juliette Moreau', 5, 'Balanced daily moisture & glow', 'Zero sting from the vitamin C derivative and leaves skin feeling soft and calm.'],
+          ['collagen-mask', 'Kavya Sharma', 5, 'Glass-skin reset before events', 'Generous 34 ml essence in every sachet. Skin feels bouncy and deeply hydrated right after lifting the sheet.'],
+          ['collagen-mask', 'Amélie Girard', 5, 'Sunday evening ritual essential', 'Love pressing the extra serum into the neck afterwards—feels cool, calming, and refreshing.'],
+        ];
+        const [prodSlugRows] = await pool.query<RowDataPacket[]>(`SELECT id, slug FROM products`);
+        const slugToId = new Map(prodSlugRows.map((r) => [String(r.slug), Number(r.id)]));
+        for (const [slug, name, rating, title, comment] of seedReviews) {
+          const pid = slugToId.get(slug);
+          if (pid) {
+            await pool.query(
+              `INSERT INTO product_reviews (product_id, reviewer_name, rating, title, comment, status)
+               VALUES (?, ?, ?, ?, ?, 'APPROVED')`,
+              [pid, name, rating, title, comment]
+            );
+          }
+        }
+      }
+
       await pool.query(`
         CREATE TABLE IF NOT EXISTS contact_inquiries (
           id INT NOT NULL AUTO_INCREMENT,
@@ -702,9 +752,11 @@ class MySqlStoreRepository {
       formulaNumber: r.formula_number || 'Formula N° 01',
       subtitle: r.subtitle || '',
       description: r.description || '',
+      insideFormula: r.inside_formula || '',
       howToUse: r.how_to_use || '',
       fullIngredients: r.full_ingredients || '',
       packagingDelivery: r.packaging_delivery || '',
+      highlightBadges: parseJson<string[]>(r.highlight_badges, []),
       keyActives: parseJson<Array<{ name: string; benefit: string; percentage?: string }>>(
         r.key_actives,
         []
@@ -806,9 +858,11 @@ class MySqlStoreRepository {
                formula_number = COALESCE(?, formula_number),
                subtitle = COALESCE(?, subtitle),
                description = COALESCE(?, description),
+               inside_formula = COALESCE(?, inside_formula),
                how_to_use = COALESCE(?, how_to_use),
                full_ingredients = COALESCE(?, full_ingredients),
                packaging_delivery = COALESCE(?, packaging_delivery),
+               highlight_badges = IF(? = 1, ?, highlight_badges),
                key_actives = COALESCE(?, key_actives),
                volume = COALESCE(?, volume),
                base_price = COALESCE(?, base_price),
@@ -833,9 +887,12 @@ class MySqlStoreRepository {
             prod.formulaNumber ?? null,
             prod.subtitle ?? null,
             prod.description ?? null,
+            prod.insideFormula ?? null,
             prod.howToUse ?? null,
             prod.fullIngredients ?? null,
             prod.packagingDelivery ?? null,
+            Object.prototype.hasOwnProperty.call(prod, 'highlightBadges') ? 1 : 0,
+            JSON.stringify(Array.isArray(prod.highlightBadges) ? prod.highlightBadges : []),
             prod.keyActives ? JSON.stringify(prod.keyActives) : null,
             prod.volume ?? null,
             prod.basePrice !== undefined ? Number(prod.basePrice) : null,
@@ -863,20 +920,22 @@ class MySqlStoreRepository {
       } else {
         const [ins] = await conn.query<ResultSetHeader>(
           `INSERT INTO products
-             (name, slug, formula_number, subtitle, description, how_to_use, full_ingredients, packaging_delivery, key_actives,
+             (name, slug, formula_number, subtitle, description, inside_formula, how_to_use, full_ingredients, packaging_delivery, highlight_badges, key_actives,
               volume, base_price, compare_price, sku, stock_quantity, low_stock_threshold, weight_grams, status,
               category_slug, category_name, concern, concern_slugs, ingredient_slugs, video_url, is_featured, meta_title, meta_description)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 150, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 150, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
           [
             prod.name || 'New Formula',
             slug,
             prod.formulaNumber || 'Formula N° 07',
             prod.subtitle || '',
             prod.description || '',
+            prod.insideFormula || '',
             prod.howToUse || '',
             prod.fullIngredients || '',
             prod.packagingDelivery ||
               `This product’s net contents (${prod.volume || '50 ml'}), ingredient list, and packaging details appear on its pack. Enter your delivery PIN code above to see the options available for your address. For hygiene reasons, opened, used, or partially used skincare products are not eligible for returns or refunds.`,
+            JSON.stringify(Array.isArray(prod.highlightBadges) ? prod.highlightBadges : []),
             JSON.stringify(prod.keyActives || []),
             prod.volume || '50 ml',
             Number(prod.basePrice || 0),
@@ -2547,7 +2606,15 @@ class MySqlStoreRepository {
 
   async getPdpCopySettings(): Promise<PdpCopySettings> {
     await this.ensureSchemaExtensions();
-    return this.getSetting('pdp_copy', DEFAULT_PDP_COPY);
+    const stored = await this.getSetting<Partial<PdpCopySettings>>('pdp_copy', DEFAULT_PDP_COPY);
+    return {
+      ...DEFAULT_PDP_COPY,
+      ...stored,
+      formulationStandards:
+        Array.isArray(stored.formulationStandards) && stored.formulationStandards.length > 0
+          ? stored.formulationStandards
+          : DEFAULT_PDP_COPY.formulationStandards,
+    };
   }
 
   async updatePdpCopySettings(

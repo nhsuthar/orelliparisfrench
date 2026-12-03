@@ -134,7 +134,7 @@ router.get('/shop', async (_req, res) => {
 
 router.get('/home', async (_req, res) => {
   try {
-    const [products, categories, concerns, ingredients, journalPosts, branding, pageConfig] =
+    const [products, categories, concerns, ingredients, journalPosts, branding, pageConfig, pdpCopy] =
       await Promise.all([
         ecommerceStore.getActiveProducts(),
         ecommerceStore.getActiveCategories(),
@@ -143,6 +143,7 @@ router.get('/home', async (_req, res) => {
         ecommerceStore.getBlogPosts(false),
         ecommerceStore.getBrandingSettings(),
         ecommerceStore.getHomePageSettings(),
+        ecommerceStore.getPdpCopySettings(),
       ]);
     return res.json({
       success: true,
@@ -153,6 +154,7 @@ router.get('/home', async (_req, res) => {
       journalPosts,
       branding,
       pageConfig,
+      pdpCopy,
     });
   } catch (error: any) {
     return res.status(500).json({ success: false, error: error.message });

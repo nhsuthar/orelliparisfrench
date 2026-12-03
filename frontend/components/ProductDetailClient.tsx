@@ -62,19 +62,50 @@ export default function ProductDetailClient({
   const openCart = useCartStore((state) => state.openCart);
 
   const mainHeroImg = normalizeAssetUrl(product.imageUrl);
-  const galleryList: string[] = [
+  const rawGallery = [
     mainHeroImg,
-    ...(product.gallery || []).slice(0, 3).map((g) => (g ? normalizeAssetUrl(g) : mainHeroImg)),
+    ...(product.gallery || []).map((g) => (g ? normalizeAssetUrl(g) : '')).filter(Boolean),
   ];
-  while (galleryList.length < 4) {
-    galleryList.push(mainHeroImg);
-  }
+  const galleryList = Array.from(new Set(rawGallery));
+  const videoIndex = galleryList.length;
+
+  const badgeIcons = ['ph-sparkle', 'ph-drop', 'ph-flask', 'ph-leaf'];
+  const highlightBadges =
+    Array.isArray(product.highlightBadges) && product.highlightBadges.filter(Boolean).length > 0
+      ? product.highlightBadges.filter(Boolean)
+      : [
+          pdpCopy?.originBadgeText || 'Formulated in France',
+          product.volume,
+          product.categoryName,
+          ...(product.concern ? [product.concern] : []),
+        ];
+
+  const defaultStandards = [
+    { icon: 'ph-flask', label: 'Dermatologically tested', isActive: true },
+    { icon: 'ph-plant', label: 'Vegan & cruelty-free', isActive: true },
+    { icon: 'ph-prohibit', label: 'Paraben-free', isActive: true },
+    { icon: 'ph-drop-slash', label: 'Mineral oil-free', isActive: true },
+    { icon: 'ph-waves', label: 'Sulphate-free', isActive: true },
+    { icon: 'ph-percent', label: 'Designed with transparent active percentages', isActive: true },
+  ];
+  const formulationStandards = (
+    pdpCopy?.formulationStandards && pdpCopy.formulationStandards.length > 0
+      ? pdpCopy.formulationStandards
+      : defaultStandards
+  ).filter((s) => s.isActive !== false && s.label);
+
+  const avgRating =
+    reviews.length > 0
+      ? (reviews.reduce((sum, r) => sum + Number(r.rating || 5), 0) / reviews.length).toFixed(1)
+      : '5.0';
 
   const videoUrl = product.videoUrl || '';
   const keyActives = Array.isArray(product.keyActives) ? product.keyActives : [];
-  const activesSummary = keyActives.length
-    ? keyActives.map((a) => `${a.name}: ${a.benefit}`).join(' · ')
-    : product.fullIngredients || product.subtitle;
+  const activesSummary =
+    product.insideFormula ||
+    (keyActives.length
+      ? keyActives.map((a) => `${a.name}: ${a.benefit}`).join(' · ')
+      : product.fullIngredients || product.subtitle);
 
   const ritualSteps = ritual?.items || [];
   const ritualTotalPrice = ritual
@@ -238,7 +269,7 @@ export default function ProductDetailClient({
                   {pdpCopy?.originBadgeText || 'Formulated in France'}
                 </span>
 
-                {activeThumb === 4 && videoUrl ? (
+                {activeThumb === videoIndex && videoUrl ? (
                   <video
                     src={videoUrl}
                     controls
@@ -267,14 +298,14 @@ export default function ProductDetailClient({
                 className="thumbnail-gallery-row"
                 style={{
                   display: 'grid',
-                  gridTemplateColumns: 'repeat(5, 1fr)',
+                  gridTemplateColumns: 'repeat(auto-fill, minmax(60px, 1fr))',
                   gap: '8px',
                   marginBottom: '24px',
                 }}
               >
-                {galleryList.slice(0, 4).map((imgUrl, idx) => (
+                {galleryList.map((imgUrl, idx) => (
                   <button
-                    key={idx}
+                    key={`${imgUrl}-${idx}`}
                     type="button"
                     className={`thumb-btn ${activeThumb === idx ? 'active' : ''}`}
                     onClick={() => setActiveThumb(idx)}
@@ -297,8 +328,8 @@ export default function ProductDetailClient({
                 {videoUrl && (
                   <button
                     type="button"
-                    className={`thumb-btn ${activeThumb === 4 ? 'active' : ''}`}
-                    onClick={() => setActiveThumb(4)}
+                    className={`thumb-btn ${activeThumb === videoIndex ? 'active' : ''}`}
+                    onClick={() => setActiveThumb(videoIndex)}
                     aria-label="Formula Demonstration Video"
                     title="Watch Formula Demonstration Video"
                     style={{
@@ -346,26 +377,14 @@ export default function ProductDetailClient({
                 )}
               </div>
 
-              {/* Distinctive Product Badges */}
+              {/* Four Ordered Product Icon Labels Beneath Gallery */}
               <div className="guarantee-pills-row">
-                <div className="guarantee-pill-item">
-                  <i className="ph ph-flag body-icon"></i>
-                  <span>{pdpCopy?.originBadgeText || 'Formulated in France'}</span>
-                </div>
-                <div className="guarantee-pill-item">
-                  <i className="ph ph-drop body-icon"></i>
-                  <span>{product.volume}</span>
-                </div>
-                <div className="guarantee-pill-item">
-                  <i className="ph ph-sparkle body-icon"></i>
-                  <span>{product.categoryName}</span>
-                </div>
-                {product.concern && (
-                  <div className="guarantee-pill-item">
-                    <i className="ph ph-check-circle body-icon"></i>
-                    <span>{product.concern}</span>
+                {highlightBadges.map((label, idx) => (
+                  <div key={`${label}-${idx}`} className="guarantee-pill-item">
+                    <i className={`ph ${badgeIcons[idx % badgeIcons.length]} body-icon`}></i>
+                    <span>{label}</span>
                   </div>
-                )}
+                ))}
               </div>
             </div>
 
@@ -384,6 +403,21 @@ export default function ProductDetailClient({
               <p className="pdp-french-subtitle" id="pdpFrenchSubtitle">
                 {product.subtitle}
               </p>
+
+              {/* Rating & Reviews Summary Link */}
+              <a
+                href="#reviewsSection"
+                className="pdp-reviews-row"
+                style={{ textDecoration: 'none' }}
+              >
+                <span style={{ color: 'var(--accent-gold)', letterSpacing: '2px' }}>
+                  {'★'.repeat(Math.round(Number(avgRating)))}
+                </span>
+                <span className="pdp-review-text">
+                  <strong>{avgRating}</strong> / 5.0 ·{' '}
+                  <span>{reviews.length} Client {reviews.length === 1 ? 'Review' : 'Reviews'}</span>
+                </span>
+              </a>
 
               {/* Pricing Block */}
               <div className="pdp-price-box">
@@ -645,6 +679,61 @@ export default function ProductDetailClient({
           </div>
         </div>
       </section>
+
+      {/* OPTION A: HOUSE FORMULATION STANDARDS BAR (6 SYMBOLS) */}
+      {formulationStandards.length > 0 && (
+        <section
+          id="formulationStandardsBar"
+          aria-label="Formulation & Safety Standards"
+          style={{
+            background: '#FFFFFF',
+            borderTop: '1px solid var(--border-light)',
+            borderBottom: '1px solid var(--border-light)',
+            padding: '28px 6%',
+          }}
+        >
+          <div
+            style={{
+              maxWidth: '1240px',
+              margin: '0 auto',
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(165px, 1fr))',
+              gap: '18px 16px',
+              textAlign: 'center',
+            }}
+          >
+            {formulationStandards.map((item, idx) => (
+              <div
+                key={idx}
+                style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '8px',
+                  padding: '6px 8px',
+                }}
+              >
+                <i
+                  className={`ph ${item.icon || 'ph-check-circle'}`}
+                  style={{ fontSize: '1.55rem', color: 'var(--accent-gold)' }}
+                  aria-hidden="true"
+                />
+                <span
+                  style={{
+                    fontSize: '0.75rem',
+                    color: 'var(--color-navy)',
+                    fontWeight: 500,
+                    lineHeight: 1.35,
+                  }}
+                >
+                  {item.label}
+                </span>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* ITS PLACE IN YOUR RITUAL (FROM MYSQL COMBO_RITUALS) */}
       {ritual && ritualSteps.length > 0 && (
