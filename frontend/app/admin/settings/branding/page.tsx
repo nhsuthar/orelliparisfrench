@@ -15,7 +15,7 @@ import {
   MapPin,
   Megaphone,
 } from 'lucide-react';
-import { BrandingSettings } from '@/lib/types';
+import { BrandingSettings, PdpCopySettings } from '@/lib/types';
 import MediaUploader from '@/components/admin/MediaUploader';
 import AdminConfirmModal, { ConfirmDialogConfig } from '@/components/admin/AdminConfirmModal';
 
@@ -33,6 +33,7 @@ const FAVICON_PRESETS = [
 
 export default function AdminBrandingSettingsPage() {
   const [settings, setSettings] = useState<BrandingSettings | null>(null);
+  const [pdpCopy, setPdpCopy] = useState<PdpCopySettings | null>(null);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [dbWarning, setDbWarning] = useState<string | null>(null);
@@ -50,12 +51,19 @@ export default function AdminBrandingSettingsPage() {
     try {
       setLoading(true);
       setLoadError(null);
-      const res = await fetch('/api/admin/settings?type=branding');
+      const [res, pdpRes] = await Promise.all([
+        fetch('/api/admin/settings?type=branding'),
+        fetch('/api/admin/settings?type=pdp_copy'),
+      ]);
       const data = await res.json();
+      const pdpData = await pdpRes.json();
       if (!res.ok || !data.success) {
         throw new Error(data.error || 'Failed to load brand identity controls.');
       }
       setSettings(data.settings);
+      if (pdpRes.ok && pdpData.success && pdpData.settings) {
+        setPdpCopy(pdpData.settings);
+      }
       setDbWarning(data.dbConnected === false ? (data.warning || 'MySQL database is not connected. Showing default settings; saving requires DATABASE_URL.') : null);
     } catch (err: any) {
       console.error('Error fetching branding settings:', err);
@@ -84,7 +92,20 @@ export default function AdminBrandingSettingsPage() {
         throw new Error(data.error || 'Failed to update branding settings.');
       }
 
-      setFeedback({ type: 'success', message: 'Maison brand identity, logo, and favicon updated successfully.' });
+      if (pdpCopy) {
+        const pdpRes = await fetch('/api/admin/settings', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ type: 'pdp_copy', ...pdpCopy }),
+        });
+        const pdpData = await pdpRes.json();
+        if (!pdpRes.ok || !pdpData.success) {
+          throw new Error(pdpData.error || 'Failed to update PDP shared copy settings.');
+        }
+        setPdpCopy(pdpData.settings);
+      }
+
+      setFeedback({ type: 'success', message: 'Maison brand identity, logo, favicon, and PDP shared copy updated successfully.' });
       setSettings(data.settings);
       setConfirmConfig(null);
     } catch (err: any) {
@@ -410,6 +431,143 @@ export default function AdminBrandingSettingsPage() {
             </div>
           </div>
         </div>
+
+        {/* Section 5: Product Detail Page Shared Copy */}
+        {pdpCopy && (
+          <div className="bg-white border border-[#000731]/10 rounded-sm shadow-sm p-6 space-y-4">
+            <h2 className="font-serif text-lg font-bold text-[#000731] border-b border-[#000731]/10 pb-2 flex items-center gap-2">
+              <Sparkles className="w-4 h-4 text-[#B8976C]" />
+              <span>Product Detail Page (PDP) Shared Copy</span>
+            </h2>
+            <p className="text-xs text-[#5A5D6B]">
+              Controls the shared badges, trust seals, assistance links, and fallback Packaging &amp; Delivery copy across every product page.
+            </p>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731] mb-1">
+                  Origin Badge Label
+                </label>
+                <input
+                  type="text"
+                  value={pdpCopy.originBadgeText}
+                  onChange={(e) => setPdpCopy({ ...pdpCopy, originBadgeText: e.target.value })}
+                  className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731] mb-1">
+                  Delivery Perk Title
+                </label>
+                <input
+                  type="text"
+                  value={pdpCopy.deliveryPerkTitle}
+                  onChange={(e) => setPdpCopy({ ...pdpCopy, deliveryPerkTitle: e.target.value })}
+                  className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded"
+                />
+              </div>
+
+              <div className="md:col-span-2">
+                <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731] mb-1">
+                  Delivery Perk Description
+                </label>
+                <input
+                  type="text"
+                  value={pdpCopy.deliveryPerkText}
+                  onChange={(e) => setPdpCopy({ ...pdpCopy, deliveryPerkText: e.target.value })}
+                  className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731] mb-1">
+                  Assistance Perk Title
+                </label>
+                <input
+                  type="text"
+                  value={pdpCopy.assistancePerkTitle}
+                  onChange={(e) => setPdpCopy({ ...pdpCopy, assistancePerkTitle: e.target.value })}
+                  className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731] mb-1">
+                  Assistance Link Label
+                </label>
+                <input
+                  type="text"
+                  value={pdpCopy.assistanceLinkLabel}
+                  onChange={(e) => setPdpCopy({ ...pdpCopy, assistanceLinkLabel: e.target.value })}
+                  className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded"
+                />
+              </div>
+
+              <div className="md:col-span-2">
+                <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731] mb-1">
+                  Assistance Suffix Text
+                </label>
+                <input
+                  type="text"
+                  value={pdpCopy.assistanceSuffixText}
+                  onChange={(e) => setPdpCopy({ ...pdpCopy, assistanceSuffixText: e.target.value })}
+                  className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded"
+                />
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 md:col-span-2">
+                <div>
+                  <label className="block text-[0.68rem] font-semibold uppercase tracking-wider text-[#000731] mb-1">
+                    Trust Seal 1
+                  </label>
+                  <input
+                    type="text"
+                    value={pdpCopy.trustSeal1}
+                    onChange={(e) => setPdpCopy({ ...pdpCopy, trustSeal1: e.target.value })}
+                    className="w-full px-2.5 py-1.5 text-xs border border-[#000731]/15 rounded"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[0.68rem] font-semibold uppercase tracking-wider text-[#000731] mb-1">
+                    Trust Seal 2
+                  </label>
+                  <input
+                    type="text"
+                    value={pdpCopy.trustSeal2}
+                    onChange={(e) => setPdpCopy({ ...pdpCopy, trustSeal2: e.target.value })}
+                    className="w-full px-2.5 py-1.5 text-xs border border-[#000731]/15 rounded"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[0.68rem] font-semibold uppercase tracking-wider text-[#000731] mb-1">
+                    Trust Seal 3
+                  </label>
+                  <input
+                    type="text"
+                    value={pdpCopy.trustSeal3}
+                    onChange={(e) => setPdpCopy({ ...pdpCopy, trustSeal3: e.target.value })}
+                    className="w-full px-2.5 py-1.5 text-xs border border-[#000731]/15 rounded"
+                  />
+                </div>
+              </div>
+
+              <div className="md:col-span-2">
+                <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731] mb-1">
+                  Default Packaging &amp; Delivery Fallback Copy (supports {'{volume}'})
+                </label>
+                <textarea
+                  rows={3}
+                  value={pdpCopy.defaultPackagingDelivery}
+                  onChange={(e) =>
+                    setPdpCopy({ ...pdpCopy, defaultPackagingDelivery: e.target.value })
+                  }
+                  className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded"
+                />
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* Save Button */}
         <div className="flex justify-end">

@@ -272,6 +272,392 @@ router.delete('/cms', requireAdminIfEnabled, async (req, res) => {
   }
 });
 
+router.get('/blogs', async (_req, res) => {
+  try {
+    const posts = await ecommerceStore.getBlogPosts(true);
+    return res.json({ success: true, posts });
+  } catch (error: any) {
+    return res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+router.post('/blogs', requireAdminIfEnabled, async (req, res) => {
+  try {
+    const body = req.body || {};
+    if (!body.title) {
+      return res.status(400).json({ success: false, error: 'Article title is required.' });
+    }
+    const post = await ecommerceStore.saveBlogPost(body);
+    return res.json({ success: true, post });
+  } catch (error: any) {
+    return res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+router.put('/blogs', requireAdminIfEnabled, async (req, res) => {
+  try {
+    const body = req.body || {};
+    if (!body.id && !body.slug) {
+      return res.status(400).json({ success: false, error: 'Article ID or slug is required.' });
+    }
+    const post = await ecommerceStore.saveBlogPost(body);
+    return res.json({ success: true, post });
+  } catch (error: any) {
+    return res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+router.delete('/blogs', requireAdminIfEnabled, async (req, res) => {
+  try {
+    const id = String(req.query.id || '');
+    if (!id) {
+      return res.status(400).json({ success: false, error: 'Article ID is required.' });
+    }
+    const deleted = await ecommerceStore.deleteBlogPost(id);
+    if (!deleted) {
+      return res.status(404).json({ success: false, error: 'Article not found.' });
+    }
+    return res.json({ success: true, message: 'Blog article removed successfully.' });
+  } catch (error: any) {
+    return res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+// ---------------- FAQS ----------------
+router.get('/faqs', async (_req, res) => {
+  try {
+    const faqs = await ecommerceStore.getFaqs();
+    return res.json({ success: true, faqs });
+  } catch (error: any) {
+    return res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+router.post('/faqs', requireAdminIfEnabled, async (req, res) => {
+  try {
+    const body = req.body || {};
+    if (!body.question || !body.answer) {
+      return res.status(400).json({ success: false, error: 'FAQ question and answer are required.' });
+    }
+    const faq = await ecommerceStore.saveFaq(body);
+    return res.json({ success: true, faq });
+  } catch (error: any) {
+    return res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+router.put('/faqs', requireAdminIfEnabled, async (req, res) => {
+  try {
+    const body = req.body || {};
+    if (!body.id) {
+      return res.status(400).json({ success: false, error: 'FAQ ID is required.' });
+    }
+    const faq = await ecommerceStore.saveFaq(body);
+    return res.json({ success: true, faq });
+  } catch (error: any) {
+    return res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+router.delete('/faqs', requireAdminIfEnabled, async (req, res) => {
+  try {
+    const id = String(req.query.id || '');
+    if (!id) {
+      return res.status(400).json({ success: false, error: 'FAQ ID is required.' });
+    }
+    const deleted = await ecommerceStore.deleteFaq(id);
+    if (!deleted) {
+      return res.status(404).json({ success: false, error: 'FAQ not found.' });
+    }
+    return res.json({ success: true, message: 'FAQ deleted successfully.' });
+  } catch (error: any) {
+    return res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+// ---------------- RITUALS ----------------
+router.get('/rituals', async (_req, res) => {
+  try {
+    const [rituals, pageConfig] = await Promise.all([
+      ecommerceStore.getRituals(true),
+      ecommerceStore.getRitualsPageSettings(),
+    ]);
+    return res.json({ success: true, rituals, pageConfig });
+  } catch (error: any) {
+    return res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+router.post('/rituals', requireAdminIfEnabled, async (req, res) => {
+  try {
+    const body = req.body || {};
+    if (!body.name) {
+      return res.status(400).json({ success: false, error: 'Ritual name is required.' });
+    }
+    const ritual = await ecommerceStore.saveRitual(body);
+    return res.json({ success: true, ritual });
+  } catch (error: any) {
+    return res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+router.put('/rituals', requireAdminIfEnabled, async (req, res) => {
+  try {
+    const body = req.body || {};
+    if (!body.id && !body.slug) {
+      return res.status(400).json({ success: false, error: 'Ritual ID or slug is required.' });
+    }
+    const ritual = await ecommerceStore.saveRitual(body);
+    return res.json({ success: true, ritual });
+  } catch (error: any) {
+    return res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+router.delete('/rituals', requireAdminIfEnabled, async (req, res) => {
+  try {
+    const id = String(req.query.id || '');
+    if (!id) {
+      return res.status(400).json({ success: false, error: 'Ritual ID is required.' });
+    }
+    const deleted = await ecommerceStore.deleteRitual(id);
+    if (!deleted) {
+      return res.status(404).json({ success: false, error: 'Ritual not found.' });
+    }
+    return res.json({ success: true, message: 'Ritual removed successfully.' });
+  } catch (error: any) {
+    return res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+// ---------------- INGREDIENTS ----------------
+router.get('/ingredients', async (_req, res) => {
+  try {
+    const [ingredients, pageConfig] = await Promise.all([
+      ecommerceStore.getIngredients(true),
+      ecommerceStore.getIngredientsPageSettings(),
+    ]);
+    return res.json({ success: true, ingredients, pageConfig });
+  } catch (error: any) {
+    return res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+router.post('/ingredients', requireAdminIfEnabled, async (req, res) => {
+  try {
+    const body = req.body || {};
+    if (!body.name) {
+      return res.status(400).json({ success: false, error: 'Ingredient name is required.' });
+    }
+    const ingredient = await ecommerceStore.saveIngredient(body);
+    return res.json({ success: true, ingredient });
+  } catch (error: any) {
+    return res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+router.put('/ingredients', requireAdminIfEnabled, async (req, res) => {
+  try {
+    const body = req.body || {};
+    if (!body.id && !body.slug) {
+      return res.status(400).json({ success: false, error: 'Ingredient ID or slug is required.' });
+    }
+    const ingredient = await ecommerceStore.saveIngredient(body);
+    return res.json({ success: true, ingredient });
+  } catch (error: any) {
+    return res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+router.delete('/ingredients', requireAdminIfEnabled, async (req, res) => {
+  try {
+    const id = String(req.query.id || '');
+    if (!id) {
+      return res.status(400).json({ success: false, error: 'Ingredient ID is required.' });
+    }
+    const deleted = await ecommerceStore.deleteIngredient(id);
+    if (!deleted) {
+      return res.status(404).json({ success: false, error: 'Ingredient not found.' });
+    }
+    return res.json({ success: true, message: 'Ingredient deleted successfully.' });
+  } catch (error: any) {
+    return res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+// ---------------- CONCERNS ----------------
+router.get('/concerns', async (_req, res) => {
+  try {
+    const [concerns, pageConfig, products] = await Promise.all([
+      ecommerceStore.getConcerns(true),
+      ecommerceStore.getConcernsPageSettings(),
+      ecommerceStore.getProducts(),
+    ]);
+    return res.json({ success: true, concerns, pageConfig, products });
+  } catch (error: any) {
+    return res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+router.post('/concerns', requireAdminIfEnabled, async (req, res) => {
+  try {
+    const body = req.body || {};
+    if (!body.title) {
+      return res.status(400).json({ success: false, error: 'Concern title is required.' });
+    }
+    const concern = await ecommerceStore.saveConcern(body);
+    return res.json({ success: true, concern });
+  } catch (error: any) {
+    return res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+router.put('/concerns', requireAdminIfEnabled, async (req, res) => {
+  try {
+    const body = req.body || {};
+    if (!body.id && !body.slug) {
+      return res.status(400).json({ success: false, error: 'Concern ID or slug is required.' });
+    }
+    const concern = await ecommerceStore.saveConcern(body);
+    return res.json({ success: true, concern });
+  } catch (error: any) {
+    return res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+router.delete('/concerns', requireAdminIfEnabled, async (req, res) => {
+  try {
+    const id = String(req.query.id || '');
+    if (!id) {
+      return res.status(400).json({ success: false, error: 'Concern ID is required.' });
+    }
+    const deleted = await ecommerceStore.deleteConcern(id);
+    if (!deleted) {
+      return res.status(404).json({ success: false, error: 'Concern not found.' });
+    }
+    return res.json({ success: true, message: 'Concern deleted successfully.' });
+  } catch (error: any) {
+    return res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+// ---------------- REVIEWS & INQUIRIES ----------------
+router.get('/reviews', requireAdminIfEnabled, async (_req, res) => {
+  try {
+    const reviews = await ecommerceStore.getAllReviews();
+    return res.json({ success: true, reviews });
+  } catch (error: any) {
+    return res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+router.post('/reviews', requireAdminIfEnabled, async (req, res) => {
+  try {
+    const body = req.body || {};
+    if (!body.productId || !body.reviewerName || !body.comment) {
+      return res.status(400).json({
+        success: false,
+        error: 'Product, reviewer name, and comment are required.',
+      });
+    }
+    const review = await ecommerceStore.submitProductReview({
+      productIdOrSlug: String(body.productId),
+      reviewerName: String(body.reviewerName),
+      reviewerEmail: body.reviewerEmail ? String(body.reviewerEmail) : undefined,
+      rating: Number(body.rating || 5),
+      title: body.title ? String(body.title) : undefined,
+      comment: String(body.comment),
+      status: body.status || 'APPROVED',
+    });
+    return res.json({ success: true, review });
+  } catch (error: any) {
+    return res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+router.put('/reviews', requireAdminIfEnabled, async (req, res) => {
+  try {
+    const { id, ...updates } = req.body || {};
+    if (!id) {
+      return res.status(400).json({ success: false, error: 'Review ID is required.' });
+    }
+    const review = await ecommerceStore.updateReview(String(id), updates);
+    if (!review) {
+      return res.status(404).json({ success: false, error: 'Review not found.' });
+    }
+    return res.json({ success: true, review });
+  } catch (error: any) {
+    return res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+router.delete('/reviews', requireAdminIfEnabled, async (req, res) => {
+  try {
+    const id = String(req.query.id || '');
+    if (!id) {
+      return res.status(400).json({ success: false, error: 'Review ID is required.' });
+    }
+    const deleted = await ecommerceStore.deleteReview(id);
+    if (!deleted) {
+      return res.status(404).json({ success: false, error: 'Review not found.' });
+    }
+    return res.json({ success: true, message: 'Review deleted successfully.' });
+  } catch (error: any) {
+    return res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+router.get('/inquiries', requireAdminIfEnabled, async (_req, res) => {
+  try {
+    const inquiries = await ecommerceStore.getContactInquiries();
+    return res.json({ success: true, inquiries });
+  } catch (error: any) {
+    return res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+router.delete('/inquiries', requireAdminIfEnabled, async (req, res) => {
+  try {
+    const id = String(req.query.id || '');
+    if (!id) {
+      return res.status(400).json({ success: false, error: 'Inquiry ID is required.' });
+    }
+    const deleted = await ecommerceStore.deleteContactInquiry(id);
+    if (!deleted) {
+      return res.status(404).json({ success: false, error: 'Inquiry not found.' });
+    }
+    return res.json({ success: true, message: 'Inquiry deleted successfully.' });
+  } catch (error: any) {
+    return res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+// ---------------- NEWSLETTER ----------------
+router.get('/newsletter', requireAdminIfEnabled, async (_req, res) => {
+  try {
+    const subscribers = await ecommerceStore.getNewsletterSubscribers();
+    return res.json({ success: true, subscribers });
+  } catch (error: any) {
+    return res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+router.delete('/newsletter', requireAdminIfEnabled, async (req, res) => {
+  try {
+    const id = String(req.query.id || '');
+    if (!id) {
+      return res.status(400).json({ success: false, error: 'Subscriber ID is required.' });
+    }
+    const deleted = await ecommerceStore.deleteNewsletterSubscriber(id);
+    if (!deleted) {
+      return res.status(404).json({ success: false, error: 'Subscriber not found.' });
+    }
+    return res.json({ success: true, message: 'Subscriber removed successfully.' });
+  } catch (error: any) {
+    return res.status(500).json({ success: false, error: error.message });
+  }
+});
+
 // ---------------- CUSTOMERS ----------------
 router.get('/customers', requireAdminIfEnabled, async (_req, res) => {
   try {
@@ -351,6 +737,24 @@ router.get('/settings', async (req, res) => {
     if (type === 'branding') {
       return res.json({ success: true, dbConnected, warning, settings: await ecommerceStore.getBrandingSettings() });
     }
+    if (type === 'pdp_copy') {
+      return res.json({ success: true, dbConnected, warning, settings: await ecommerceStore.getPdpCopySettings() });
+    }
+    if (type === 'ingredients_page') {
+      return res.json({ success: true, dbConnected, warning, settings: await ecommerceStore.getIngredientsPageSettings() });
+    }
+    if (type === 'rituals_page') {
+      return res.json({ success: true, dbConnected, warning, settings: await ecommerceStore.getRitualsPageSettings() });
+    }
+    if (type === 'concerns_page') {
+      return res.json({ success: true, dbConnected, warning, settings: await ecommerceStore.getConcernsPageSettings() });
+    }
+    if (type === 'shop_page') {
+      return res.json({ success: true, dbConnected, warning, settings: await ecommerceStore.getShopPageSettings() });
+    }
+    if (type === 'home_page') {
+      return res.json({ success: true, dbConnected, warning, settings: await ecommerceStore.getHomePageSettings() });
+    }
     if (type === 'payments') {
       return res.json({ success: true, dbConnected, warning, settings: await ecommerceStore.getPaymentSettings() });
     }
@@ -358,14 +762,15 @@ router.get('/settings', async (req, res) => {
       return res.json({ success: true, dbConnected, warning, settings: await ecommerceStore.getShiprocketSettings() });
     }
 
-    const [payments, shiprocket, navigation, branding] = await Promise.all([
+    const [payments, shiprocket, navigation, branding, pdpCopy] = await Promise.all([
       ecommerceStore.getPaymentSettings(),
       ecommerceStore.getShiprocketSettings(),
       ecommerceStore.getNavigation(),
       ecommerceStore.getBrandingSettings(),
+      ecommerceStore.getPdpCopySettings(),
     ]);
 
-    return res.json({ success: true, dbConnected, warning, payments, shiprocket, navigation, branding });
+    return res.json({ success: true, dbConnected, warning, payments, shiprocket, navigation, branding, pdpCopy });
   } catch (error: any) {
     return res.status(500).json({ success: false, error: error.message });
   }
@@ -385,6 +790,24 @@ router.put('/settings', requireAdminIfEnabled, async (req, res) => {
     }
     if (type === 'branding') {
       return res.json({ success: true, settings: await ecommerceStore.updateBrandingSettings(updates) });
+    }
+    if (type === 'pdp_copy') {
+      return res.json({ success: true, settings: await ecommerceStore.updatePdpCopySettings(updates) });
+    }
+    if (type === 'ingredients_page') {
+      return res.json({ success: true, settings: await ecommerceStore.updateIngredientsPageSettings(updates) });
+    }
+    if (type === 'rituals_page') {
+      return res.json({ success: true, settings: await ecommerceStore.updateRitualsPageSettings(updates) });
+    }
+    if (type === 'concerns_page') {
+      return res.json({ success: true, settings: await ecommerceStore.updateConcernsPageSettings(updates) });
+    }
+    if (type === 'shop_page') {
+      return res.json({ success: true, settings: await ecommerceStore.updateShopPageSettings(updates) });
+    }
+    if (type === 'home_page') {
+      return res.json({ success: true, settings: await ecommerceStore.updateHomePageSettings(updates) });
     }
     return res.status(400).json({ success: false, error: 'Valid settings type required.' });
   } catch (error: any) {

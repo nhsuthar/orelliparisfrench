@@ -1,21 +1,38 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useCartStore } from '@/lib/cart-store';
-import { PDP_PRODUCTS, PDP_TIMELINES_AND_GALENICS, RITUAL_CONFIGS } from '@/lib/pdp-data';
+import type {
+  PdpCopySettings,
+  StoreFaq,
+  StoreProduct,
+  StoreProductReview,
+  StoreRitual,
+} from '@/lib/types';
 
 interface Props {
-  slug: string;
+  product: StoreProduct;
+  ritual: StoreRitual | null;
+  faqs: StoreFaq[];
+  initialReviews?: StoreProductReview[];
+  pdpCopy?: PdpCopySettings | null;
 }
 
-export default function ProductDetailClient({ slug }: Props) {
-  const router = useRouter();
-  const prod = PDP_PRODUCTS[slug] || PDP_PRODUCTS['gold-elixir'];
-  const timelineData = PDP_TIMELINES_AND_GALENICS[slug] || PDP_TIMELINES_AND_GALENICS['gold-elixir'];
-  const rawRitualSteps = RITUAL_CONFIGS[slug] || RITUAL_CONFIGS['gold-elixir'] || [];
+function normalizeAssetUrl(url?: string): string {
+  if (!url) return '/assets/prod-gold-elixir.png';
+  return url.startsWith('http') || url.startsWith('/') ? url : `/${url}`;
+}
 
+export default function ProductDetailClient({
+  product,
+  ritual,
+  faqs,
+  initialReviews = [],
+  pdpCopy = null,
+}: Props) {
+  const router = useRouter();
   const [activeThumb, setActiveThumb] = useState(0);
   const [qty, setQty] = useState(1);
   const [openAccordions, setOpenAccordions] = useState<number[]>([0]);
@@ -25,75 +42,48 @@ export default function ProductDetailClient({ slug }: Props) {
     checked: boolean;
     serviceable: boolean;
     courier?: string;
-    days?: number;
+    days?: string | number;
     message?: string;
   } | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
-  const [liveProduct, setLiveProduct] = useState<any>(null);
+  const [reviews, setReviews] = useState<StoreProductReview[]>(initialReviews);
+  const [showReviewForm, setShowReviewForm] = useState(false);
+  const [submittingReview, setSubmittingReview] = useState(false);
+  const [reviewError, setReviewError] = useState<string | null>(null);
+  const [reviewForm, setReviewForm] = useState({
+    reviewerName: '',
+    reviewerEmail: '',
+    rating: 5,
+    title: '',
+    comment: '',
+  });
 
-  useEffect(() => {
-    fetch('/api/admin/products')
-      .then((res) => res.json())
-      .then((data) => {
-        if (data.success && data.products) {
-          const found = data.products.find((p: any) => p.slug === slug || String(p.id) === slug);
-          if (found) setLiveProduct(found);
-        }
-      })
-      .catch((err) => console.error('Error fetching live product details:', err));
-  }, [slug]);
+  const addItem = useCartStore((state) => state.addItem);
+  const openCart = useCartStore((state) => state.openCart);
 
-  const currentName = liveProduct?.name || prod.name;
-  const currentPrice = typeof liveProduct?.basePrice === 'number' ? liveProduct.basePrice : prod.salePrice;
-  const currentOrigPrice = typeof liveProduct?.comparePrice === 'number' ? liveProduct.comparePrice : prod.origPrice;
-  const currentVolume = liveProduct?.volume || prod.netContents;
-  const currentInci = liveProduct?.fullIngredients || prod.inci;
-  const currentRitual = liveProduct?.howToUse || prod.ritual;
-  const reviewCount = prod.reviews || 0;
-
-  const rawHeroImg = liveProduct?.imageUrl || `/${prod.img}`;
-  const mainHeroImg = rawHeroImg.startsWith('http') || rawHeroImg.startsWith('/') ? rawHeroImg : `/${rawHeroImg}`;
-
+  const mainHeroImg = normalizeAssetUrl(product.imageUrl);
   const galleryList: string[] = [
     mainHeroImg,
-    ...(liveProduct?.gallery && liveProduct.gallery.length
-      ? liveProduct.gallery.slice(0, 3).map((g: string) => {
-          if (!g) return mainHeroImg;
-          return g.startsWith('http') || g.startsWith('/') ? g : `/${g}`;
-        })
-      : [
-          '/assets/story-science-pipette.jpg',
-          '/assets/story-grasse-harvest.jpg',
-          '/assets/story-dermatology.jpg',
-        ]),
+    ...(product.gallery || []).slice(0, 3).map((g) => (g ? normalizeAssetUrl(g) : mainHeroImg)),
   ];
-
   while (galleryList.length < 4) {
     galleryList.push(mainHeroImg);
   }
 
-  const pVideoUrl = liveProduct?.videoUrl || '/assets/hero-video.mp4';
+  const videoUrl = product.videoUrl || '';
+  const keyActives = Array.isArray(product.keyActives) ? product.keyActives : [];
+  const activesSummary = keyActives.length
+    ? keyActives.map((a) => `${a.name}: ${a.benefit}`).join(' · ')
+    : product.fullIngredients || product.subtitle;
 
-  const resolvedRitualSteps = rawRitualSteps.map((step) => {
-    const stepProd = PDP_PRODUCTS[step.productId] || prod;
-    return {
-      ...step,
-      id: stepProd.id,
-      name: stepProd.name,
-      price: stepProd.salePrice,
-      origPrice: stepProd.origPrice,
-      img: stepProd.img,
-      volume: stepProd.netContents,
-      stepTitle: step.stepRole,
-      role: `${step.action} — ${step.synergy}`,
-    };
-  });
+  const ritualSteps = ritual?.items || [];
+  const ritualTotalPrice = ritual
+    ? ritual.bundlePrice
+    : ritualSteps.reduce((acc, s) => acc + s.basePrice, 0);
 
-  const ritualTotalPrice = resolvedRitualSteps.reduce((acc, s) => acc + s.price, 0);
-  const ritualOrigTotal = resolvedRitualSteps.reduce((acc, s) => acc + s.origPrice, 0);
-
-  const addItem = useCartStore((state) => state.addItem);
-  const openCart = useCartStore((state) => state.openCart);
+  const formulaQuestions = faqs
+    .filter((f) => f.category === 'formulas')
+    .slice(0, 2);
 
   const toggleAccordion = (idx: number) => {
     setOpenAccordions((prev) =>
@@ -103,47 +93,47 @@ export default function ProductDetailClient({ slug }: Props) {
 
   const handleAddToCart = () => {
     addItem({
-      id: prod.id,
-      slug: prod.id,
-      name: currentName,
-      price: currentPrice,
-      originalPrice: currentOrigPrice,
+      id: product.slug,
+      slug: product.slug,
+      name: product.name,
+      price: product.basePrice,
+      originalPrice: product.comparePrice,
       image: mainHeroImg,
-      volume: currentVolume,
-      formulaNumber: prod.formula,
+      volume: product.volume,
+      formulaNumber: product.formulaNumber,
       quantity: qty,
     });
 
-    setToastMessage(`Added ${qty} × "${currentName}" to your bag.`);
+    setToastMessage(`Added ${qty} × "${product.name}" to your bag.`);
     setTimeout(() => setToastMessage(null), 3000);
     openCart();
   };
 
   const handleBuyNow = () => {
     addItem({
-      id: prod.id,
-      slug: prod.id,
-      name: currentName,
-      price: currentPrice,
-      originalPrice: currentOrigPrice,
+      id: product.slug,
+      slug: product.slug,
+      name: product.name,
+      price: product.basePrice,
+      originalPrice: product.comparePrice,
       image: mainHeroImg,
-      volume: currentVolume,
-      formulaNumber: prod.formula,
+      volume: product.volume,
+      formulaNumber: product.formulaNumber,
       quantity: qty,
     });
     router.push('/checkout');
   };
 
-  const handleAddRitualStep = (step: (typeof resolvedRitualSteps)[number]) => {
+  const handleAddRitualStep = (step: StoreRitual['items'][number]) => {
     addItem({
-      id: step.id,
-      slug: step.id,
+      id: step.slug,
+      slug: step.slug,
       name: step.name,
-      price: step.price,
-      originalPrice: step.origPrice,
-      image: `/${step.img}`,
+      price: step.basePrice,
+      originalPrice: step.comparePrice,
+      image: normalizeAssetUrl(step.imageUrl),
       volume: step.volume,
-      formulaNumber: step.stepTitle,
+      formulaNumber: step.formulaNumber,
       quantity: 1,
     });
     setToastMessage(`Added "${step.name}" to your bag.`);
@@ -152,21 +142,21 @@ export default function ProductDetailClient({ slug }: Props) {
   };
 
   const handleAddCompleteRitual = () => {
-    if (!resolvedRitualSteps.length) return;
-    resolvedRitualSteps.forEach((step) => {
+    if (!ritualSteps.length) return;
+    ritualSteps.forEach((step) => {
       addItem({
-        id: step.id,
-        slug: step.id,
+        id: step.slug,
+        slug: step.slug,
         name: step.name,
-        price: step.price,
-        originalPrice: step.origPrice,
-        image: `/${step.img}`,
+        price: step.basePrice,
+        originalPrice: step.comparePrice,
+        image: normalizeAssetUrl(step.imageUrl),
         volume: step.volume,
-        formulaNumber: step.stepTitle,
-        quantity: 1,
+        formulaNumber: step.formulaNumber,
+        quantity: step.quantity || 1,
       });
     });
-    setToastMessage('All three ritual formulas added to your bag.');
+    setToastMessage(`Added all ${ritualSteps.length} ritual formulas to your bag.`);
     setTimeout(() => setToastMessage(null), 3000);
     openCart();
   };
@@ -186,12 +176,14 @@ export default function ProductDetailClient({ slug }: Props) {
       const res = await fetch(`/api/shiprocket/pincode?pincode=${pincode}`);
       const data = await res.json();
       if (data.serviceable) {
+        const courierName = data.couriers?.[0]?.name || data.courier || 'Express Air Courier';
+        const eta = data.estimatedDays || '2–3 business days';
         setPincodeResult({
           checked: true,
           serviceable: true,
-          courier: data.courier || 'Express Air Courier',
-          days: data.estimatedDeliveryDays || 3,
-          message: `Delivery available via ${data.courier || 'Express Air Courier'} (Est. ${data.estimatedDeliveryDays || 3} business days). Cash on Delivery available.`,
+          courier: courierName,
+          days: eta,
+          message: `Delivery available via ${courierName} (${eta}). Cash on Delivery available.`,
         });
       } else {
         setPincodeResult({
@@ -203,10 +195,8 @@ export default function ProductDetailClient({ slug }: Props) {
     } catch {
       setPincodeResult({
         checked: true,
-        serviceable: true,
-        courier: 'Express Courier',
-        days: 3,
-        message: 'Serviceable for delivery (est. 2–4 business days).',
+        serviceable: false,
+        message: 'Unable to verify delivery availability right now.',
       });
     } finally {
       setPincodeLoading(false);
@@ -223,20 +213,19 @@ export default function ProductDetailClient({ slug }: Props) {
             <span>/</span>
             <Link href="/shop">The collection</Link>
             <span>/</span>
-            <span id="breadcrumbCategory">{prod.categoryName}</span>
+            <span id="breadcrumbCategory">{product.categoryName}</span>
             <span>/</span>
             <span id="breadcrumbProduct" style={{ color: 'var(--color-navy)', fontWeight: 600 }}>
-              {currentName}
+              {product.name}
             </span>
           </nav>
         </div>
       </div>
 
       {/* MAIN PRODUCT SHOWCASE (2-COLUMN ARCHITECTURE) */}
-      <main className="product-hero-section">
+      <section className="product-hero-section">
         <div className="container">
           <div className="product-layout">
-
             {/* LEFT COLUMN: VISUAL GALLERY */}
             <div className="product-gallery-sticky">
               <div className="main-image-viewport">
@@ -246,12 +235,12 @@ export default function ProductDetailClient({ slug }: Props) {
                     <span className="stripe-w"></span>
                     <span className="stripe-r"></span>
                   </span>
-                  Formulated in France
+                  {pdpCopy?.originBadgeText || 'Formulated in France'}
                 </span>
 
-                {activeThumb === 4 && pVideoUrl ? (
+                {activeThumb === 4 && videoUrl ? (
                   <video
-                    src={pVideoUrl}
+                    src={videoUrl}
                     controls
                     autoPlay
                     playsInline
@@ -262,7 +251,7 @@ export default function ProductDetailClient({ slug }: Props) {
                   <img
                     id="mainPdpImg"
                     src={galleryList[activeThumb] || mainHeroImg}
-                    alt={currentName}
+                    alt={product.name}
                     style={{
                       transition: 'all 0.3s ease',
                       width: '100%',
@@ -273,7 +262,7 @@ export default function ProductDetailClient({ slug }: Props) {
                 )}
               </div>
 
-              {/* Interactive Perspective Thumbnails (All 5 Media in 1 Row: Main Hero + 3 Gallery + 1 Video) */}
+              {/* Interactive Perspective Thumbnails */}
               <div
                 className="thumbnail-gallery-row"
                 style={{
@@ -305,7 +294,7 @@ export default function ProductDetailClient({ slug }: Props) {
                   </button>
                 ))}
 
-                {pVideoUrl && (
+                {videoUrl && (
                   <button
                     type="button"
                     className={`thumb-btn ${activeThumb === 4 ? 'active' : ''}`}
@@ -357,14 +346,26 @@ export default function ProductDetailClient({ slug }: Props) {
                 )}
               </div>
 
-              {/* Four Distinctive Product Badges Beneath Images */}
+              {/* Distinctive Product Badges */}
               <div className="guarantee-pills-row">
-                {prod.distinctiveBadges.map((b, idx) => (
-                  <div key={idx} className="guarantee-pill-item">
-                    <i className={`ph ${b.icon} body-icon`}></i>
-                    <span>{b.text}</span>
+                <div className="guarantee-pill-item">
+                  <i className="ph ph-flag body-icon"></i>
+                  <span>{pdpCopy?.originBadgeText || 'Formulated in France'}</span>
+                </div>
+                <div className="guarantee-pill-item">
+                  <i className="ph ph-drop body-icon"></i>
+                  <span>{product.volume}</span>
+                </div>
+                <div className="guarantee-pill-item">
+                  <i className="ph ph-sparkle body-icon"></i>
+                  <span>{product.categoryName}</span>
+                </div>
+                {product.concern && (
+                  <div className="guarantee-pill-item">
+                    <i className="ph ph-check-circle body-icon"></i>
+                    <span>{product.concern}</span>
                   </div>
-                ))}
+                )}
               </div>
             </div>
 
@@ -376,113 +377,74 @@ export default function ProductDetailClient({ slug }: Props) {
                   <span className="stripe-w"></span>
                   <span className="stripe-r"></span>
                 </span>
-                <span id="pdpFormulaHeader">{prod.formula}</span>
+                <span id="pdpFormulaHeader">{product.formulaNumber}</span>
               </div>
 
-              <h1 className="pdp-title" id="pdpTitle">{currentName}</h1>
+              <h1 className="pdp-title" id="pdpTitle">{product.name}</h1>
               <p className="pdp-french-subtitle" id="pdpFrenchSubtitle">
-                {prod.frenchSubtitle}
+                {product.subtitle}
               </p>
-
-              {/* Genuine Review Count Row */}
-              <div className="pdp-reviews-row">
-                {reviewCount > 0 ? (
-                  <>
-                    <div className="star-icons-group">
-                      <i className="ph-fill ph-star"></i>
-                      <i className="ph-fill ph-star"></i>
-                      <i className="ph-fill ph-star"></i>
-                      <i className="ph-fill ph-star"></i>
-                      <i className="ph-fill ph-star"></i>
-                    </div>
-                    <span className="pdp-review-text">
-                      <strong id="pdpRatingNum">{prod.rating}</strong> / 5.0 ·{' '}
-                      <span id="pdpReviewCount">{reviewCount}</span> Verified Client Reviews
-                    </span>
-                  </>
-                ) : (
-                  <span className="pdp-review-text" id="pdpReviewCount">
-                    <a href="#reviewsSection" style={{ color: 'inherit', textDecoration: 'underline', textUnderlineOffset: '3px' }}>
-                      Client reviews (0)
-                    </a>{' '}
-                    · Be the first to review this formula
-                  </span>
-                )}
-              </div>
 
               {/* Pricing Block */}
               <div className="pdp-price-box">
                 <div>
                   <div className="price-digits-row">
                     <span className="pdp-current-price" id="pdpPrice">
-                      ₹{currentPrice.toLocaleString('en-IN')}.00
+                      ₹{product.basePrice.toLocaleString('en-IN')}.00
                     </span>
                   </div>
                   <p className="tax-note">
-                    Inclusive of all taxes · Net contents: {currentVolume}
+                    Inclusive of all taxes · Net contents: {product.volume}
                   </p>
                 </div>
               </div>
 
-              {/* Customer-Service Lines Below Price */}
+              {/* Customer-Service Lines */}
               <div className="perks-box">
                 <div>
                   <i className="ph ph-map-pin body-icon"></i>
                   <span>
-                    <strong>Delivery to your address</strong> — Enter your PIN code to view delivery options.
+                    <strong>{pdpCopy?.deliveryPerkTitle || 'Delivery to your address'}</strong> —{' '}
+                    {pdpCopy?.deliveryPerkText || 'Enter your PIN code to view delivery options.'}
                   </span>
                 </div>
                 <div>
                   <i className="ph ph-chat-circle-text body-icon"></i>
                   <span>
-                    <strong>Personal assistance</strong> —{' '}
+                    <strong>{pdpCopy?.assistancePerkTitle || 'Personal assistance'}</strong> —{' '}
                     <Link href="/contact" style={{ color: 'var(--color-navy)', textDecoration: 'underline' }}>
-                      Contact Orelli Paris
+                      {pdpCopy?.assistanceLinkLabel || 'Contact Orelli Paris'}
                     </Link>{' '}
-                    for help choosing your formula.
+                    {pdpCopy?.assistanceSuffixText || 'for help choosing your formula.'}
                   </span>
                 </div>
               </div>
 
               {/* Short Summary */}
               <p className="pdp-description" id="pdpDescription">
-                {prod.description}
+                {product.description}
               </p>
 
-              {/* What It Does */}
-              <div className="efficacy-metrics-card">
-                <div className="efficacy-metrics-top">
-                  <h3 className="efficacy-metrics-title">
-                    <i className="ph ph-sparkle body-icon"></i>
-                    What it does
-                  </h3>
-                </div>
-                <p style={{ fontSize: '0.9rem', lineHeight: 1.75, color: 'var(--text-subtle)', margin: 0, fontWeight: 300 }}>
-                  {prod.whatItDoes}
-                </p>
-              </div>
-
-              {/* The Texture */}
-              {timelineData?.galenic && (
-                <div className="pdp-galenic-card" id="pdpGalenicCard">
-                  <div className="pdp-galenic-header">
-                    <div>
-                      <div className="pdp-galenic-eyebrow">The texture</div>
-                      <h3 className="pdp-galenic-title" id="pdpGalenicTitle">{timelineData.galenic.title}</h3>
-                    </div>
+              {/* Key Actives Highlights */}
+              {keyActives.length > 0 && (
+                <div className="efficacy-metrics-card">
+                  <div className="efficacy-metrics-top">
+                    <h3 className="efficacy-metrics-title">
+                      <i className="ph ph-sparkle body-icon"></i>
+                      Key active profile
+                    </h3>
                   </div>
-                  <p className="pdp-galenic-behavior" id="pdpGalenicBehavior">
-                    {timelineData.galenic.behavior}
-                  </p>
-                  <div className="pdp-galenic-tags" id="pdpGalenicTags" style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap', marginTop: '1rem' }}>
-                    {timelineData.galenic.tags?.map((tag: string, i: number) => (
-                      <span key={i} className="active-pill" style={{ background: '#FAF8F5' }}>{tag}</span>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
+                    {keyActives.map((act, idx) => (
+                      <div key={idx} style={{ fontSize: '0.88rem', lineHeight: 1.6, color: 'var(--text-subtle)' }}>
+                        <strong style={{ color: 'var(--color-navy)' }}>{act.name}</strong> — {act.benefit}
+                      </div>
                     ))}
                   </div>
                 </div>
               )}
 
-              {/* Pincode Serviceability & Delivery Estimator */}
+              {/* Pincode Serviceability */}
               <div className="pincode-card" style={{ background: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '4px', padding: '1.25rem', marginTop: '1.5rem', marginBottom: '1.5rem' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.75rem' }}>
                   <i className="ph ph-map-pin" style={{ color: 'var(--accent-gold)', fontSize: '1.2rem' }}></i>
@@ -531,7 +493,7 @@ export default function ProductDetailClient({ slug }: Props) {
                 )}
               </div>
 
-              {/* Quantity & Product-Detail Buttons */}
+              {/* Quantity & Purchase Buttons */}
               <div className="purchase-controls-row" id="mainPdpControls">
                 <div className="quantity-picker">
                   <button
@@ -562,7 +524,6 @@ export default function ProductDetailClient({ slug }: Props) {
                 </button>
               </div>
 
-              {/* Buy Now Button */}
               <button
                 type="button"
                 className="btn btn-outline buy-now-btn"
@@ -572,17 +533,14 @@ export default function ProductDetailClient({ slug }: Props) {
                 <i className="ph ph-lightning"></i> Buy now
               </button>
 
-              {/* Trust Seals */}
               <div className="trust-seals-row">
-                <span><i className="ph ph-lock-key body-icon"></i> 256-Bit SSL Encrypted</span>
-                <span><i className="ph ph-truck body-icon"></i> Tracked Delivery</span>
-                <span><i className="ph ph-shield-check body-icon"></i> Authentic Orelli Paris</span>
+                <span><i className="ph ph-lock-key body-icon"></i> {pdpCopy?.trustSeal1 || '256-Bit SSL Encrypted'}</span>
+                <span><i className="ph ph-truck body-icon"></i> {pdpCopy?.trustSeal2 || 'Tracked Delivery'}</span>
+                <span><i className="ph ph-shield-check body-icon"></i> {pdpCopy?.trustSeal3 || 'Authentic Orelli Paris'}</span>
               </div>
 
               {/* ACCORDION DETAILS */}
               <div className="pdp-accordions">
-
-                {/* Accordion 1: Inside the formula */}
                 <div className={`accordion-item ${openAccordions.includes(0) ? 'active' : ''}`}>
                   <button type="button" className="accordion-header" onClick={() => toggleAccordion(0)}>
                     <span>Inside the formula</span>
@@ -601,12 +559,11 @@ export default function ProductDetailClient({ slug }: Props) {
                         borderTop: '1px solid rgba(0, 7, 49, 0.06)',
                       }}
                     >
-                      {prod.actives}
+                      {activesSummary}
                     </div>
                   )}
                 </div>
 
-                {/* Accordion 2: The ritual */}
                 <div className={`accordion-item ${openAccordions.includes(1) ? 'active' : ''}`}>
                   <button type="button" className="accordion-header" onClick={() => toggleAccordion(1)}>
                     <span>The ritual</span>
@@ -625,12 +582,11 @@ export default function ProductDetailClient({ slug }: Props) {
                         borderTop: '1px solid rgba(0, 7, 49, 0.06)',
                       }}
                     >
-                      {currentRitual}
+                      {product.howToUse}
                     </div>
                   )}
                 </div>
 
-                {/* Accordion 3: Full ingredients */}
                 <div className={`accordion-item ${openAccordions.includes(2) ? 'active' : ''}`}>
                   <button type="button" className="accordion-header" onClick={() => toggleAccordion(2)}>
                     <span>Full ingredients</span>
@@ -649,12 +605,11 @@ export default function ProductDetailClient({ slug }: Props) {
                         borderTop: '1px solid rgba(0, 7, 49, 0.06)',
                       }}
                     >
-                      {currentInci}
+                      {product.fullIngredients}
                     </div>
                   )}
                 </div>
 
-                {/* Accordion 4: Packaging & delivery */}
                 <div className={`accordion-item ${openAccordions.includes(3) ? 'active' : ''}`}>
                   <button type="button" className="accordion-header" onClick={() => toggleAccordion(3)}>
                     <span>Packaging &amp; delivery</span>
@@ -663,6 +618,7 @@ export default function ProductDetailClient({ slug }: Props) {
                   {openAccordions.includes(3) && (
                     <div
                       className="accordion-body"
+                      id="accordionPackagingBody"
                       style={{
                         display: 'block',
                         padding: '1.25rem 1.5rem',
@@ -672,7 +628,11 @@ export default function ProductDetailClient({ slug }: Props) {
                         borderTop: '1px solid rgba(0, 7, 49, 0.06)',
                       }}
                     >
-                      This product’s net contents ({currentVolume}), ingredient list, and packaging details appear on its pack. Enter your delivery PIN code above to see the options available for your address. For hygiene reasons, opened, used, or partially used skincare products are not eligible for returns or refunds. For dispatch times and assistance with an order, visit{' '}
+                      {(
+                        product.packagingDelivery ||
+                        pdpCopy?.defaultPackagingDelivery ||
+                        `This product’s net contents (${product.volume}), ingredient list, and packaging details appear on its pack.`
+                      ).replaceAll('{volume}', product.volume)}{' '}
                       <Link href="/shipping-returns" style={{ color: 'var(--color-navy)', textDecoration: 'underline' }}>
                         Shipping &amp; returns
                       </Link>
@@ -680,16 +640,14 @@ export default function ProductDetailClient({ slug }: Props) {
                     </div>
                   )}
                 </div>
-
               </div>
             </div>
-
           </div>
         </div>
-      </main>
+      </section>
 
-      {/* ITS PLACE IN YOUR RITUAL */}
-      {resolvedRitualSteps.length > 0 && (
+      {/* ITS PLACE IN YOUR RITUAL (FROM MYSQL COMBO_RITUALS) */}
+      {ritual && ritualSteps.length > 0 && (
         <section className="ritual-pairings-section" id="frenchRitualSection">
           <div className="container">
             <div className="ritual-header">
@@ -699,51 +657,29 @@ export default function ProductDetailClient({ slug }: Props) {
                   <span className="stripe-w"></span>
                   <span className="stripe-r"></span>
                 </span>
-                <span>The Orelli Ritual · Paired Care</span>
+                <span>The Orelli Ritual · {ritual.name}</span>
               </div>
               <h2 className="ritual-title">
                 Its place in your <em>ritual</em>
               </h2>
               <p className="ritual-desc">
-                {prod.ritualIntro}
-                {prod.ritualLinkText && prod.ritualLinkHref && (
-                  <>
-                    {' '}
-                    <Link
-                      href={prod.ritualLinkHref}
-                      style={{ color: 'var(--color-navy)', textDecoration: 'underline', textUnderlineOffset: '3px', fontWeight: 500 }}
-                    >
-                      {prod.ritualLinkText}
-                    </Link>
-                  </>
-                )}
+                {ritual.description}{' '}
+                <Link
+                  href="/rituals"
+                  style={{ color: 'var(--color-navy)', textDecoration: 'underline', textUnderlineOffset: '3px', fontWeight: 500 }}
+                >
+                  Explore full ritual sets
+                </Link>
               </p>
             </div>
 
-            <div className="ritual-steps-indicator">
-              <div className="step-indicator-item active">
-                <span className="step-indicator-num">I</span>
-                <span>Step 1: Prepare &amp; Target</span>
-              </div>
-              <i className="ph ph-arrow-right step-indicator-arrow"></i>
-              <div className="step-indicator-item active">
-                <span className="step-indicator-num">II</span>
-                <span>Step 2: Serum &amp; Treatment</span>
-              </div>
-              <i className="ph ph-arrow-right step-indicator-arrow"></i>
-              <div className="step-indicator-item active">
-                <span className="step-indicator-num">III</span>
-                <span>Step 3: Moisturise &amp; Care</span>
-              </div>
-            </div>
-
             <div className="pairings-grid" id="ritualCardsContainer">
-              {resolvedRitualSteps.map((step, idx) => {
-                const isCurrent = step.id === prod.id;
+              {ritualSteps.map((step, idx) => {
+                const isCurrent = step.slug === product.slug;
                 return (
-                  <article key={idx} className={`ritual-step-card ${isCurrent ? 'is-current' : ''}`}>
+                  <article key={step.productId} className={`ritual-step-card ${isCurrent ? 'is-current' : ''}`}>
                     <div className="step-top-badge">
-                      <span className="step-num-pill">Step {step.stepNum}</span>
+                      <span className="step-num-pill">Step {idx + 1}</span>
                       {isCurrent && (
                         <span className="current-product-tag">
                           <i className="ph ph-check"></i> Current Formula
@@ -751,19 +687,16 @@ export default function ProductDetailClient({ slug }: Props) {
                       )}
                     </div>
                     <div className="pairing-img-wrap">
-                      <Link href={`/products/${step.id}`}>
-                        <img src={`/${step.img}`} alt={step.name} />
+                      <Link href={`/products/${step.slug}`}>
+                        <img src={normalizeAssetUrl(step.imageUrl)} alt={step.name} />
                       </Link>
                     </div>
-                    <div className="step-role-eyebrow">{step.action}</div>
+                    <div className="step-role-eyebrow">{step.formulaNumber}</div>
                     <h3 className="step-card-title">
-                      <Link href={`/products/${step.id}`}>{step.name}</Link>
+                      <Link href={`/products/${step.slug}`}>{step.name}</Link>
                     </h3>
                     <div className="step-card-price-row">
-                      <span className="step-price">₹{step.price.toLocaleString('en-IN')}.00</span>
-                    </div>
-                    <div className="step-synergy-note">
-                      <strong>In your routine:</strong> {step.synergy}
+                      <span className="step-price">₹{step.basePrice.toLocaleString('en-IN')}.00</span>
                     </div>
                     <div className="step-selection-bar">
                       <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
@@ -785,15 +718,15 @@ export default function ProductDetailClient({ slug }: Props) {
 
             <div className="ritual-bundle-box" id="ritualBundleBox">
               <span className="bundle-badge">
-                <i className="ph ph-sparkle"></i> Paired Trio
+                <i className="ph ph-sparkle"></i> {ritual.name}
               </span>
 
               <div className="bundle-info-panel">
                 <div className="bundle-visual-row" id="bundleVisualRow">
-                  {resolvedRitualSteps.map((s, idx) => (
-                    <div key={idx} style={{ display: 'inline-flex', alignItems: 'center' }}>
+                  {ritualSteps.map((s, idx) => (
+                    <div key={s.productId} style={{ display: 'inline-flex', alignItems: 'center' }}>
                       <img
-                        src={`/${s.img}`}
+                        src={normalizeAssetUrl(s.imageUrl)}
                         alt={s.name}
                         style={{
                           width: '52px',
@@ -805,16 +738,14 @@ export default function ProductDetailClient({ slug }: Props) {
                           border: '1px solid #E2E8F0',
                         }}
                       />
-                      {idx < resolvedRitualSteps.length - 1 && (
+                      {idx < ritualSteps.length - 1 && (
                         <span style={{ margin: '0 8px', color: 'var(--accent-gold)', fontWeight: 600 }}>+</span>
                       )}
                     </div>
                   ))}
                 </div>
-                <h3 className="bundle-info-title">Add all three ritual formulas</h3>
-                <p className="bundle-info-subtitle">
-                  Bring together all three companion steps from this routine at their combined collection price.
-                </p>
+                <h3 className="bundle-info-title">Add complete ritual ({ritualSteps.length} formulas)</h3>
+                <p className="bundle-info-subtitle">{ritual.tagline}</p>
               </div>
 
               <div className="bundle-action-panel">
@@ -829,7 +760,7 @@ export default function ProductDetailClient({ slug }: Props) {
                   id="bundleAddBtn"
                   onClick={handleAddCompleteRitual}
                 >
-                  <i className="ph ph-handbag"></i> Add all three to bag
+                  <i className="ph ph-handbag"></i> Add all {ritualSteps.length} to bag
                 </button>
               </div>
             </div>
@@ -837,8 +768,8 @@ export default function ProductDetailClient({ slug }: Props) {
         </section>
       )}
 
-      {/* TWO QUESTIONS */}
-      {prod.twoQuestions && prod.twoQuestions.length > 0 && (
+      {/* FORMULA QUESTIONS (FROM MYSQL FAQS) */}
+      {formulaQuestions.length > 0 && (
         <section
           id="twoQuestionsSection"
           style={{
@@ -873,9 +804,9 @@ export default function ProductDetailClient({ slug }: Props) {
                 gap: '1.75rem',
               }}
             >
-              {prod.twoQuestions.map((item, idx) => (
+              {formulaQuestions.map((item, idx) => (
                 <div
-                  key={idx}
+                  key={item.id}
                   style={{
                     background: '#FFFFFF',
                     border: '1px solid var(--border-light)',
@@ -906,7 +837,7 @@ export default function ProductDetailClient({ slug }: Props) {
                       marginBottom: '0.75rem',
                     }}
                   >
-                    {item.q}
+                    {item.question}
                   </h3>
                   <p
                     style={{
@@ -917,26 +848,8 @@ export default function ProductDetailClient({ slug }: Props) {
                       fontWeight: 300,
                     }}
                   >
-                    {item.a}
+                    {item.answer}
                   </p>
-                  {item.linkHref && item.linkText && (
-                    <div style={{ marginTop: '1rem' }}>
-                      <Link
-                        href={item.linkHref}
-                        style={{
-                          fontSize: '0.78rem',
-                          letterSpacing: '0.1em',
-                          textTransform: 'uppercase',
-                          fontWeight: 600,
-                          color: 'var(--color-navy)',
-                          borderBottom: '1px solid var(--color-navy)',
-                          paddingBottom: '2px',
-                        }}
-                      >
-                        {item.linkText} ↗
-                      </Link>
-                    </div>
-                  )}
                 </div>
               ))}
             </div>
@@ -944,7 +857,7 @@ export default function ProductDetailClient({ slug }: Props) {
         </section>
       )}
 
-      {/* CLIENT REVIEWS */}
+      {/* CLIENT REVIEWS (FROM MYSQL PRODUCT_REVIEWS) */}
       <section className="reviews-section" id="reviewsSection">
         <div className="container">
           <div className="reviews-header">
@@ -959,42 +872,259 @@ export default function ProductDetailClient({ slug }: Props) {
             <h2 className="reviews-title">Client <em>reviews</em></h2>
           </div>
 
-          <div
-            style={{
-              maxWidth: '720px',
-              margin: '0 auto',
-              background: '#FFFFFF',
-              border: '1px solid var(--border-light)',
-              borderRadius: '2px',
-              padding: '2.5rem 2rem',
-              textAlign: 'center',
-            }}
-          >
-            <p
+          <div style={{ maxWidth: '880px', margin: '0 auto' }}>
+            {/* Review Summary & Trigger Bar */}
+            <div
               style={{
-                fontFamily: 'var(--font-serif)',
-                fontSize: '1.5rem',
-                color: 'var(--color-navy)',
-                marginBottom: '0.6rem',
+                background: '#FFFFFF',
+                border: '1px solid var(--border-light)',
+                borderRadius: '2px',
+                padding: '2rem',
+                display: 'flex',
+                flexWrap: 'wrap',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: '1.25rem',
+                marginBottom: '1.75rem',
               }}
             >
-              No client reviews yet ({reviewCount})
-            </p>
-            <p
-              style={{
-                fontSize: '0.9rem',
-                color: 'var(--text-subtle)',
-                lineHeight: 1.7,
-                maxWidth: '520px',
-                margin: '0 auto 1.5rem',
-                fontWeight: 300,
-              }}
-            >
-              Verified reviews from customers who have purchased {currentName} will appear here. Have questions before choosing your formula?
-            </p>
-            <Link href="/contact" className="btn btn-outline" style={{ fontSize: '0.78rem' }}>
-              Contact Orelli Paris
-            </Link>
+              <div>
+                <p
+                  id="pdpReviewsCountHeading"
+                  style={{
+                    fontFamily: 'var(--font-serif)',
+                    fontSize: '1.5rem',
+                    color: 'var(--color-navy)',
+                    marginBottom: '0.35rem',
+                  }}
+                >
+                  Client reviews ({reviews.length})
+                </p>
+                {reviews.length > 0 ? (
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.88rem', color: 'var(--text-subtle)' }}>
+                    <span style={{ color: 'var(--accent-gold)', letterSpacing: '2px' }}>
+                      {'★'.repeat(
+                        Math.round(
+                          reviews.reduce((sum, r) => sum + Number(r.rating || 5), 0) / reviews.length
+                        )
+                      )}
+                    </span>
+                    <span>
+                      {(
+                        reviews.reduce((sum, r) => sum + Number(r.rating || 5), 0) / reviews.length
+                      ).toFixed(1)}{' '}
+                      average rating for {product.name}
+                    </span>
+                  </div>
+                ) : (
+                  <p style={{ fontSize: '0.88rem', color: 'var(--text-subtle)', margin: 0, fontWeight: 300 }}>
+                    Be the first to share your experience with {product.name}.
+                  </p>
+                )}
+              </div>
+
+              <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+                <button
+                  type="button"
+                  id="toggleWriteReviewBtn"
+                  onClick={() => setShowReviewForm((prev) => !prev)}
+                  className="btn btn-primary"
+                  style={{ fontSize: '0.78rem', padding: '0.7rem 1.4rem', minHeight: 'unset' }}
+                >
+                  {showReviewForm ? 'Close Review Form' : 'Write a Review'}
+                </button>
+                <Link href="/contact" className="btn btn-outline" style={{ fontSize: '0.78rem', padding: '0.7rem 1.2rem', minHeight: 'unset' }}>
+                  {pdpCopy?.assistanceLinkLabel || 'Contact Orelli Paris'}
+                </Link>
+              </div>
+            </div>
+
+            {/* Client Review Submission Form */}
+            {showReviewForm && (
+              <form
+                id="pdpReviewForm"
+                onSubmit={async (e) => {
+                  e.preventDefault();
+                  if (!reviewForm.reviewerName.trim() || !reviewForm.comment.trim()) return;
+                  setSubmittingReview(true);
+                  setReviewError(null);
+                  try {
+                    const res = await fetch(`/api/storefront/products/${encodeURIComponent(product.slug)}/reviews`, {
+                      method: 'POST',
+                      headers: { 'Content-Type': 'application/json' },
+                      body: JSON.stringify(reviewForm),
+                    });
+                    const data = await res.json();
+                    if (!res.ok || !data.success || !data.review) {
+                      throw new Error(data.error || 'Could not submit your review.');
+                    }
+                    setReviews((prev) => [data.review, ...prev]);
+                    setReviewForm({
+                      reviewerName: '',
+                      reviewerEmail: '',
+                      rating: 5,
+                      title: '',
+                      comment: '',
+                    });
+                    setShowReviewForm(false);
+                    setToastMessage('Merci! Your review has been saved.');
+                    setTimeout(() => setToastMessage(null), 3500);
+                  } catch (err: any) {
+                    setReviewError(err?.message || 'Unable to submit review.');
+                  } finally {
+                    setSubmittingReview(false);
+                  }
+                }}
+                style={{
+                  background: '#FFFFFF',
+                  border: '1px solid var(--accent-gold)',
+                  borderRadius: '2px',
+                  padding: '2rem',
+                  marginBottom: '2rem',
+                }}
+              >
+                <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.35rem', color: 'var(--color-navy)', marginBottom: '1rem' }}>
+                  Share your review of {product.name}
+                </h3>
+                {reviewError && (
+                  <p style={{ color: '#991B1B', background: '#FEF2F2', border: '1px solid #FECACA', padding: '0.6rem 0.9rem', fontSize: '0.82rem', marginBottom: '1rem' }}>
+                    {reviewError}
+                  </p>
+                )}
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem', marginBottom: '1rem' }}>
+                  <div>
+                    <label style={{ display: 'block', fontSize: '0.72rem', textTransform: 'uppercase', letterSpacing: '0.08em', fontWeight: 600, color: 'var(--color-navy)', marginBottom: '0.35rem' }}>
+                      Your Name *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      id="reviewNameInput"
+                      value={reviewForm.reviewerName}
+                      onChange={(e) => setReviewForm({ ...reviewForm, reviewerName: e.target.value })}
+                      placeholder="Full name"
+                      style={{ width: '100%', padding: '0.65rem 0.85rem', border: '1px solid #CBD5E1', fontSize: '0.85rem', borderRadius: '2px' }}
+                    />
+                  </div>
+                  <div>
+                    <label style={{ display: 'block', fontSize: '0.72rem', textTransform: 'uppercase', letterSpacing: '0.08em', fontWeight: 600, color: 'var(--color-navy)', marginBottom: '0.35rem' }}>
+                      Email (Optional)
+                    </label>
+                    <input
+                      type="email"
+                      id="reviewEmailInput"
+                      value={reviewForm.reviewerEmail}
+                      onChange={(e) => setReviewForm({ ...reviewForm, reviewerEmail: e.target.value })}
+                      placeholder="name@example.com"
+                      style={{ width: '100%', padding: '0.65rem 0.85rem', border: '1px solid #CBD5E1', fontSize: '0.85rem', borderRadius: '2px' }}
+                    />
+                  </div>
+                  <div>
+                    <label style={{ display: 'block', fontSize: '0.72rem', textTransform: 'uppercase', letterSpacing: '0.08em', fontWeight: 600, color: 'var(--color-navy)', marginBottom: '0.35rem' }}>
+                      Rating *
+                    </label>
+                    <div style={{ display: 'flex', gap: '6px', paddingTop: '4px' }}>
+                      {[1, 2, 3, 4, 5].map((star) => (
+                        <button
+                          key={star}
+                          type="button"
+                          onClick={() => setReviewForm({ ...reviewForm, rating: star })}
+                          aria-label={`Rate ${star} stars`}
+                          style={{
+                            fontSize: '1.35rem',
+                            color: star <= reviewForm.rating ? '#B8976C' : '#CBD5E1',
+                            cursor: 'pointer',
+                            background: 'none',
+                            border: 'none',
+                            padding: '0 2px',
+                          }}
+                        >
+                          ★
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+                <div style={{ marginBottom: '1rem' }}>
+                  <label style={{ display: 'block', fontSize: '0.72rem', textTransform: 'uppercase', letterSpacing: '0.08em', fontWeight: 600, color: 'var(--color-navy)', marginBottom: '0.35rem' }}>
+                    Headline (Optional)
+                  </label>
+                  <input
+                    type="text"
+                    id="reviewTitleInput"
+                    value={reviewForm.title}
+                    onChange={(e) => setReviewForm({ ...reviewForm, title: e.target.value })}
+                    placeholder="Summary of your experience"
+                    style={{ width: '100%', padding: '0.65rem 0.85rem', border: '1px solid #CBD5E1', fontSize: '0.85rem', borderRadius: '2px' }}
+                  />
+                </div>
+                <div style={{ marginBottom: '1.25rem' }}>
+                  <label style={{ display: 'block', fontSize: '0.72rem', textTransform: 'uppercase', letterSpacing: '0.08em', fontWeight: 600, color: 'var(--color-navy)', marginBottom: '0.35rem' }}>
+                    Your Review *
+                  </label>
+                  <textarea
+                    required
+                    rows={3}
+                    id="reviewCommentInput"
+                    value={reviewForm.comment}
+                    onChange={(e) => setReviewForm({ ...reviewForm, comment: e.target.value })}
+                    placeholder="Describe texture, finish, and how it fits into your routine..."
+                    style={{ width: '100%', padding: '0.65rem 0.85rem', border: '1px solid #CBD5E1', fontSize: '0.85rem', borderRadius: '2px' }}
+                  />
+                </div>
+                <button
+                  type="submit"
+                  id="submitReviewBtn"
+                  disabled={submittingReview}
+                  className="btn btn-primary"
+                  style={{ fontSize: '0.78rem', padding: '0.75rem 1.75rem', minHeight: 'unset' }}
+                >
+                  {submittingReview ? 'Submitting...' : 'Submit Review'}
+                </button>
+              </form>
+            )}
+
+            {/* Published Reviews Grid */}
+            {reviews.length > 0 && (
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1.25rem' }}>
+                {reviews.map((rev) => (
+                  <article
+                    key={rev.id}
+                    style={{
+                      background: '#FFFFFF',
+                      border: '1px solid var(--border-light)',
+                      borderRadius: '2px',
+                      padding: '1.5rem',
+                    }}
+                  >
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
+                      <span style={{ color: '#B8976C', fontSize: '0.95rem', letterSpacing: '1.5px' }}>
+                        {'★'.repeat(rev.rating)}
+                        <span style={{ color: '#E2E8F0' }}>{'★'.repeat(Math.max(0, 5 - rev.rating))}</span>
+                      </span>
+                      <span style={{ fontSize: '0.72rem', color: '#8E909A' }}>
+                        {new Date(rev.createdAt).toLocaleDateString('en-GB', {
+                          day: '2-digit',
+                          month: 'short',
+                          year: 'numeric',
+                        })}
+                      </span>
+                    </div>
+                    {rev.title && (
+                      <h4 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.1rem', color: 'var(--color-navy)', marginBottom: '0.4rem' }}>
+                        {rev.title}
+                      </h4>
+                    )}
+                    <p style={{ fontSize: '0.86rem', lineHeight: 1.65, color: 'var(--text-subtle)', marginBottom: '0.85rem' }}>
+                      {rev.comment}
+                    </p>
+                    <div style={{ fontSize: '0.74rem', fontWeight: 600, color: 'var(--color-navy)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+                      {rev.reviewerName}
+                    </div>
+                  </article>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       </section>

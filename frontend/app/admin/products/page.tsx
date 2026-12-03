@@ -20,7 +20,13 @@ import {
   Layers,
   Archive,
 } from 'lucide-react';
-import { StoreProduct, StoreCategory } from '@/lib/types';
+import {
+  ShopPageConfig,
+  StoreCategory,
+  StoreConcern,
+  StoreIngredient,
+  StoreProduct,
+} from '@/lib/types';
 import MediaUploader from '@/components/admin/MediaUploader';
 import AdminConfirmModal, { ConfirmDialogConfig } from '@/components/admin/AdminConfirmModal';
 import { Film, Video } from 'lucide-react';
@@ -37,6 +43,9 @@ const IMAGE_PRESETS = [
 export default function AdminProductsPage() {
   const [products, setProducts] = useState<StoreProduct[]>([]);
   const [categories, setCategories] = useState<StoreCategory[]>([]);
+  const [concerns, setConcerns] = useState<StoreConcern[]>([]);
+  const [ingredients, setIngredients] = useState<StoreIngredient[]>([]);
+  const [shopConfig, setShopConfig] = useState<ShopPageConfig | null>(null);
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState<'ALL' | 'ACTIVE' | 'DRAFT' | 'LOW_STOCK'>('ALL');
   const [selectedCategory, setSelectedCategory] = useState<string>('ALL');
@@ -65,13 +74,21 @@ export default function AdminProductsPage() {
   const loadData = async () => {
     try {
       setLoading(true);
-      const [resProd, resCat] = await Promise.all([
-        fetch('/api/admin/products'),
-        fetch('/api/admin/categories'),
+      const [resProd, resCat, resConcerns, resIng, resShop] = await Promise.all([
+        fetch('/api/admin/products', { cache: 'no-store' }),
+        fetch('/api/admin/categories', { cache: 'no-store' }),
+        fetch('/api/admin/concerns', { cache: 'no-store' }),
+        fetch('/api/admin/ingredients', { cache: 'no-store' }),
+        fetch('/api/admin/settings?type=shop_page', { cache: 'no-store' }),
       ]);
 
-      const dataProd = await resProd.json();
-      const dataCat = await resCat.json();
+      const [dataProd, dataCat, dataConcerns, dataIng, dataShop] = await Promise.all([
+        resProd.json(),
+        resCat.json(),
+        resConcerns.json(),
+        resIng.json(),
+        resShop.json(),
+      ]);
 
       if (resProd.ok && dataProd.success) {
         setProducts(dataProd.products);
@@ -80,6 +97,15 @@ export default function AdminProductsPage() {
       }
       if (resCat.ok && dataCat.success) {
         setCategories(dataCat.categories);
+      }
+      if (resConcerns.ok && dataConcerns.success) {
+        setConcerns(dataConcerns.concerns || []);
+      }
+      if (resIng.ok && dataIng.success) {
+        setIngredients(dataIng.ingredients || []);
+      }
+      if (resShop.ok && dataShop.success && dataShop.settings) {
+        setShopConfig(dataShop.settings);
       }
     } catch (err: any) {
       console.error('Error loading product data:', err);
@@ -134,6 +160,8 @@ export default function AdminProductsPage() {
       categorySlug: categories[0]?.slug || 'serum',
       categoryName: categories[0]?.name || 'Cellular Serums',
       concern: 'Anti-Ageing & Firming',
+      concernSlugs: [],
+      ingredientSlugs: [],
       volume: '50 ml',
       imageUrl: '/assets/prod-gold-elixir.png',
       gallery: [
@@ -145,6 +173,8 @@ export default function AdminProductsPage() {
       description: '',
       howToUse: '',
       fullIngredients: '',
+      packagingDelivery: '',
+      keyActives: [],
     });
   };
 
@@ -158,6 +188,8 @@ export default function AdminProductsPage() {
       ...prod,
       gallery: existingGallery,
       videoUrl: prod.videoUrl || '',
+      packagingDelivery: prod.packagingDelivery || '',
+      keyActives: Array.isArray(prod.keyActives) ? prod.keyActives : [],
     });
   };
 
@@ -596,6 +628,228 @@ export default function AdminProductsPage() {
         </div>
       </div>
 
+      {/* Storefront /shop Page Copy & Filter Sidebar Settings */}
+      {shopConfig && (
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            setConfirmConfig({
+              title: 'Save /shop Page & Filter Settings',
+              message: 'Confirm updating /shop hero copy and filter sidebar controls in MySQL?',
+              confirmLabel: 'Save /shop Settings',
+              onConfirm: async () => {
+                setSaving(true);
+                setConfirmBusy(true);
+                try {
+                  const res = await fetch('/api/admin/settings', {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ type: 'shop_page', ...shopConfig }),
+                  });
+                  const data = await res.json();
+                  if (!res.ok || !data.success) throw new Error(data.error || 'Failed to save /shop settings.');
+                  setShopConfig(data.settings);
+                  setFeedback({ type: 'success', message: '/shop page & filter sidebar settings saved to MySQL.' });
+                } catch (err: any) {
+                  setFeedback({ type: 'error', message: err?.message || 'Save failed.' });
+                } finally {
+                  setSaving(false);
+                  setConfirmBusy(false);
+                  setConfirmConfig(null);
+                }
+              },
+            });
+          }}
+          className="bg-white border border-[#000731]/10 rounded-sm shadow-sm p-6 space-y-4"
+        >
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#000731]/10 pb-3">
+            <div>
+              <h2 className="font-serif text-xl font-bold text-[#000731]">
+                /shop Page Hero &amp; Filter Sidebar Controls
+              </h2>
+              <p className="text-xs text-[#5A5D6B] mt-0.5">
+                Concern &amp; Ingredient options populate automatically from active Concerns and Ingredients; toggle groups or edit labels below.
+              </p>
+            </div>
+            <button
+              type="submit"
+              disabled={saving}
+              className="bg-[#000731] hover:bg-[#B8976C] text-white px-4 py-2 text-xs uppercase font-bold tracking-wider rounded-sm transition-colors"
+            >
+              Save /shop Settings
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div>
+              <label className="block text-xs font-semibold uppercase text-[#000731] mb-1">
+                Hero Eyebrow
+              </label>
+              <input
+                type="text"
+                value={shopConfig.heroEyebrow}
+                onChange={(e) => setShopConfig({ ...shopConfig, heroEyebrow: e.target.value })}
+                className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded-sm"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold uppercase text-[#000731] mb-1">
+                Hero Heading
+              </label>
+              <input
+                type="text"
+                value={shopConfig.heroHeading}
+                onChange={(e) => setShopConfig({ ...shopConfig, heroHeading: e.target.value })}
+                className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded-sm"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold uppercase text-[#000731] mb-1">
+                Sidebar Title
+              </label>
+              <input
+                type="text"
+                value={shopConfig.sidebarTitle}
+                onChange={(e) => setShopConfig({ ...shopConfig, sidebarTitle: e.target.value })}
+                className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded-sm"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold uppercase text-[#000731] mb-1">
+                Clear Filters Label
+              </label>
+              <input
+                type="text"
+                value={shopConfig.clearFiltersLabel}
+                onChange={(e) => setShopConfig({ ...shopConfig, clearFiltersLabel: e.target.value })}
+                className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded-sm"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label className="block text-xs font-semibold uppercase text-[#000731] mb-1">
+              Hero Subtitle
+            </label>
+            <textarea
+              rows={2}
+              value={shopConfig.heroSubtitle}
+              onChange={(e) => setShopConfig({ ...shopConfig, heroSubtitle: e.target.value })}
+              className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded-sm"
+            />
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 bg-[#FAF8F5] p-4 rounded border border-[#000731]/10">
+            <div className="space-y-2">
+              <label className="flex items-center gap-2 text-xs font-semibold text-[#000731] cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={shopConfig.showCategoryFilter}
+                  onChange={(e) =>
+                    setShopConfig({ ...shopConfig, showCategoryFilter: e.target.checked })
+                  }
+                  className="accent-[#000731]"
+                />
+                <span>Show Formula Type Filter</span>
+              </label>
+              <input
+                type="text"
+                value={shopConfig.categoryFilterTitle}
+                onChange={(e) =>
+                  setShopConfig({ ...shopConfig, categoryFilterTitle: e.target.value })
+                }
+                placeholder="Formula Type heading"
+                className="w-full px-2.5 py-1.5 text-xs border border-[#000731]/15 rounded-sm bg-white"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <label className="flex items-center gap-2 text-xs font-semibold text-[#000731] cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={shopConfig.showConcernFilter}
+                  onChange={(e) =>
+                    setShopConfig({ ...shopConfig, showConcernFilter: e.target.checked })
+                  }
+                  className="accent-[#000731]"
+                />
+                <span>Show Skin Concern Filter</span>
+              </label>
+              <input
+                type="text"
+                value={shopConfig.concernFilterTitle}
+                onChange={(e) =>
+                  setShopConfig({ ...shopConfig, concernFilterTitle: e.target.value })
+                }
+                placeholder="Skin Concern heading"
+                className="w-full px-2.5 py-1.5 text-xs border border-[#000731]/15 rounded-sm bg-white"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <label className="flex items-center gap-2 text-xs font-semibold text-[#000731] cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={shopConfig.showIngredientFilter}
+                  onChange={(e) =>
+                    setShopConfig({ ...shopConfig, showIngredientFilter: e.target.checked })
+                  }
+                  className="accent-[#000731]"
+                />
+                <span>Show Featured Ingredients Filter</span>
+              </label>
+              <input
+                type="text"
+                value={shopConfig.ingredientFilterTitle}
+                onChange={(e) =>
+                  setShopConfig({ ...shopConfig, ingredientFilterTitle: e.target.value })
+                }
+                placeholder="Featured ingredients heading"
+                className="w-full px-2.5 py-1.5 text-xs border border-[#000731]/15 rounded-sm bg-white"
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label className="block text-xs font-semibold uppercase text-[#000731] mb-1">
+                Collection Count Prefix
+              </label>
+              <input
+                type="text"
+                value={shopConfig.collectionCountLabel}
+                onChange={(e) =>
+                  setShopConfig({ ...shopConfig, collectionCountLabel: e.target.value })
+                }
+                className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded-sm"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold uppercase text-[#000731] mb-1">
+                Empty Results Heading
+              </label>
+              <input
+                type="text"
+                value={shopConfig.emptyHeading}
+                onChange={(e) => setShopConfig({ ...shopConfig, emptyHeading: e.target.value })}
+                className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded-sm"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold uppercase text-[#000731] mb-1">
+                Empty Results Message
+              </label>
+              <input
+                type="text"
+                value={shopConfig.emptyBody}
+                onChange={(e) => setShopConfig({ ...shopConfig, emptyBody: e.target.value })}
+                className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded-sm"
+              />
+            </div>
+          </div>
+        </form>
+      )}
+
       {/* Add / Edit Formulation Modal (Full-Viewport Workspace) */}
       {editingProduct && (
         <div className="!mt-0 fixed inset-0 bg-white z-[9999] flex flex-col">
@@ -752,6 +1006,84 @@ export default function AdminProductsPage() {
                     </div>
                   </div>
 
+                  {/* Storefront /shop Filter Tags (MySQL Concerns & Ingredients) */}
+                  <div className="bg-[#FAF8F5] p-4 rounded border border-[#000731]/10 space-y-3">
+                    <span className="text-[0.68rem] uppercase font-bold text-[#B8976C] tracking-wider block">
+                      /shop Filter Assignments (Skin Concerns &amp; Featured Ingredients)
+                    </span>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-[0.68rem] font-semibold uppercase text-[#000731] mb-1.5">
+                          Skin Concerns
+                        </label>
+                        <div className="flex flex-wrap gap-2">
+                          {concerns.map((c) => {
+                            const selected = (editingProduct.concernSlugs || []).includes(c.slug);
+                            return (
+                              <label
+                                key={c.id}
+                                className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-sm border text-xs cursor-pointer ${
+                                  selected
+                                    ? 'bg-[#000731] text-white border-[#000731]'
+                                    : 'bg-white text-[#000731] border-[#000731]/15'
+                                }`}
+                              >
+                                <input
+                                  type="checkbox"
+                                  checked={selected}
+                                  onChange={() => {
+                                    const current = editingProduct.concernSlugs || [];
+                                    const next = selected
+                                      ? current.filter((s) => s !== c.slug)
+                                      : [...current, c.slug];
+                                    setEditingProduct({ ...editingProduct, concernSlugs: next });
+                                  }}
+                                  className="sr-only"
+                                />
+                                <span>{c.title}</span>
+                              </label>
+                            );
+                          })}
+                        </div>
+                      </div>
+
+                      <div>
+                        <label className="block text-[0.68rem] font-semibold uppercase text-[#000731] mb-1.5">
+                          Featured Ingredients
+                        </label>
+                        <div className="flex flex-wrap gap-2">
+                          {ingredients.map((ing) => {
+                            const selected = (editingProduct.ingredientSlugs || []).includes(ing.slug);
+                            return (
+                              <label
+                                key={ing.id}
+                                className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-sm border text-xs cursor-pointer ${
+                                  selected
+                                    ? 'bg-[#000731] text-white border-[#000731]'
+                                    : 'bg-white text-[#000731] border-[#000731]/15'
+                                }`}
+                              >
+                                <input
+                                  type="checkbox"
+                                  checked={selected}
+                                  onChange={() => {
+                                    const current = editingProduct.ingredientSlugs || [];
+                                    const next = selected
+                                      ? current.filter((s) => s !== ing.slug)
+                                      : [...current, ing.slug];
+                                    setEditingProduct({ ...editingProduct, ingredientSlugs: next });
+                                  }}
+                                  className="sr-only"
+                                />
+                                <span>{ing.name}</span>
+                              </label>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
                   {/* Pricing & Stock Management */}
                   <div className="bg-[#FAF8F5] p-4 rounded border border-[#000731]/10 space-y-3">
                     <span className="text-[0.68rem] uppercase font-bold text-[#B8976C] tracking-wider block">
@@ -855,7 +1187,7 @@ export default function AdminProductsPage() {
                   {/* Full Ingredients */}
                   <div>
                     <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731] mb-1">
-                      Full Ingredients (INCI List)
+                      Full Ingredients (INCI List — Accordion 3)
                     </label>
                     <textarea
                       rows={3}
@@ -864,6 +1196,97 @@ export default function AdminProductsPage() {
                       placeholder="Aqua (Water), 24K Colloidal Gold, Niacinamide, Sodium Hyaluronate..."
                       className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded-sm focus:outline-none focus:border-[#B8976C]"
                     />
+                  </div>
+
+                  {/* How To Use / The Ritual (Accordion 2) */}
+                  <div>
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731] mb-1">
+                      The Ritual / Application Directions (Accordion 2)
+                    </label>
+                    <textarea
+                      rows={3}
+                      value={editingProduct.howToUse || ''}
+                      onChange={(e) => setEditingProduct({ ...editingProduct, howToUse: e.target.value })}
+                      placeholder="Smooth over clean skin before moisturiser, using the amount indicated on your pack."
+                      className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded-sm focus:outline-none focus:border-[#B8976C]"
+                    />
+                  </div>
+
+                  {/* Packaging & Delivery (Accordion 4) */}
+                  <div>
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731] mb-1">
+                      Packaging &amp; Delivery Details (Accordion 4)
+                    </label>
+                    <textarea
+                      rows={3}
+                      value={editingProduct.packagingDelivery || ''}
+                      onChange={(e) => setEditingProduct({ ...editingProduct, packagingDelivery: e.target.value })}
+                      placeholder="Net contents, packaging materials, dispatch timing, and return eligibility details..."
+                      className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded-sm focus:outline-none focus:border-[#B8976C]"
+                    />
+                  </div>
+
+                  {/* Key Actives Editor (Profile Box + Accordion 1 + Ingredients Page) */}
+                  <div className="bg-[#FAF8F5] p-3.5 rounded-sm border border-[#000731]/10 space-y-2.5">
+                    <div className="flex items-center justify-between">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731]">
+                        Key Active Profile (Accordion 1 &amp; Ingredients Page)
+                      </label>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const list = Array.isArray(editingProduct.keyActives) ? [...editingProduct.keyActives] : [];
+                          list.push({ name: '', benefit: '' });
+                          setEditingProduct({ ...editingProduct, keyActives: list });
+                        }}
+                        className="text-[0.68rem] uppercase font-bold text-[#000731] hover:text-[#B8976C] border border-[#000731]/20 px-2.5 py-1 rounded bg-white"
+                      >
+                        + Add Active
+                      </button>
+                    </div>
+                    {(editingProduct.keyActives || []).length === 0 ? (
+                      <p className="text-[0.7rem] text-[#8E909A]">No actives added yet.</p>
+                    ) : (
+                      <div className="space-y-2">
+                        {(editingProduct.keyActives || []).map((act, idx) => (
+                          <div key={idx} className="grid grid-cols-12 gap-2 items-center">
+                            <input
+                              type="text"
+                              value={act.name}
+                              onChange={(e) => {
+                                const list = [...(editingProduct.keyActives || [])];
+                                list[idx] = { ...list[idx], name: e.target.value };
+                                setEditingProduct({ ...editingProduct, keyActives: list });
+                              }}
+                              placeholder="Active name (e.g. 24K Gold)"
+                              className="col-span-4 px-2.5 py-1.5 text-xs border border-[#000731]/15 rounded bg-white"
+                            />
+                            <input
+                              type="text"
+                              value={act.benefit}
+                              onChange={(e) => {
+                                const list = [...(editingProduct.keyActives || [])];
+                                list[idx] = { ...list[idx], benefit: e.target.value };
+                                setEditingProduct({ ...editingProduct, keyActives: list });
+                              }}
+                              placeholder="Clinical benefit..."
+                              className="col-span-7 px-2.5 py-1.5 text-xs border border-[#000731]/15 rounded bg-white"
+                            />
+                            <button
+                              type="button"
+                              onClick={() => {
+                                const list = (editingProduct.keyActives || []).filter((_, i) => i !== idx);
+                                setEditingProduct({ ...editingProduct, keyActives: list });
+                              }}
+                              className="col-span-1 text-rose-600 hover:text-rose-800 flex justify-center"
+                              title="Remove active"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 </div>
 

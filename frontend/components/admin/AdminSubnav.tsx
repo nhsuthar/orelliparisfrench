@@ -13,19 +13,29 @@ import {
   Truck,
   Menu,
   Palette,
+  Sparkles,
+  MessageSquare,
+  FlaskConical,
+  Target,
+  Home,
 } from 'lucide-react';
 
 const navItems = [
   { href: '/admin', label: 'Dashboard', icon: BarChart3, exact: true },
+  { href: '/admin/home', label: 'Homepage', icon: Home },
   { href: '/admin/products', label: 'Products & Stock', icon: Package },
   { href: '/admin/categories', label: 'Categories', icon: Tags },
+  { href: '/admin/concerns', label: 'Concerns', icon: Target },
+  { href: '/admin/rituals', label: 'Rituals & Combos', icon: Sparkles },
+  { href: '/admin/ingredients', label: 'Ingredients', icon: FlaskConical },
   { href: '/admin/orders', label: 'Orders & AWBs', icon: ShoppingCart },
   { href: '/admin/customers', label: 'Customers', icon: Users },
-  { href: '/admin/cms', label: 'CMS Pages', icon: FileText },
+  { href: '/admin/reviews', label: 'Reviews & Inquiries', icon: MessageSquare },
+  { href: '/admin/cms', label: 'CMS, Blogs & FAQs', icon: FileText },
   { href: '/admin/settings/payments', label: 'Payment Gateway', icon: CreditCard },
   { href: '/admin/settings/shiprocket', label: 'Shiprocket Logistics', icon: Truck },
   { href: '/admin/settings/menus', label: 'Navigation Menus', icon: Menu },
-  { href: '/admin/settings/branding', label: 'Branding & Logo', icon: Palette },
+  { href: '/admin/settings/branding', label: 'Branding & PDP Copy', icon: Palette },
 ];
 
 export default function AdminSubnav() {

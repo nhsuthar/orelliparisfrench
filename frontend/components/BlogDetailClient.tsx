@@ -2,14 +2,25 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { BlogPost, ORELLI_BLOGS } from '@/lib/blogs-data';
+import type { StoreBlogPost, StoreProduct } from '@/lib/types';
 import { useCartStore } from '@/lib/cart-store';
 
 interface Props {
-  article: BlogPost;
+  article: StoreBlogPost;
+  relatedArticles: StoreBlogPost[];
+  recommendedProducts?: StoreProduct[];
 }
 
-export default function BlogDetailClient({ article }: Props) {
+function normalizeAssetUrl(url?: string): string {
+  if (!url) return '/assets/blog-retinol-vs-antiageing.png';
+  return url.startsWith('http') || url.startsWith('/') ? url : `/${url}`;
+}
+
+export default function BlogDetailClient({
+  article,
+  relatedArticles,
+  recommendedProducts = [],
+}: Props) {
   const [toastMsg, setToastMsg] = useState<string | null>(null);
 
   const addItem = useCartStore((state) => state.addItem);
@@ -51,27 +62,22 @@ export default function BlogDetailClient({ article }: Props) {
     }
   };
 
-  const handleAddRecommendedToBag = (prod: any) => {
-    const rawPrice = parseInt(prod.price.replace(/[^\d]/g, ''), 10) || 1699;
-    const slug = prod.link.includes('id=') ? prod.link.split('id=')[1] : 'gold-elixir';
-
+  const handleAddRecommendedToBag = (prod: StoreProduct) => {
     addItem({
-      id: slug,
-      slug: slug,
+      id: prod.id,
+      slug: prod.slug,
       name: prod.name,
-      price: rawPrice,
-      originalPrice: Math.round(rawPrice * 2.2),
-      image: `/${prod.img}`,
-      volume: '50 ml / Full Size',
-      formulaNumber: prod.formula || 'Atelier Formulation',
-      quantity: 1
+      price: prod.basePrice,
+      originalPrice: prod.comparePrice || Math.round(prod.basePrice * 1.4),
+      image: normalizeAssetUrl(prod.imageUrl),
+      volume: prod.volume || '50 ml',
+      formulaNumber: prod.formulaNumber || 'Atelier Formulation',
+      quantity: 1,
     });
 
     triggerToast(`Added "${prod.name}" to your shopping bag.`);
     openCart();
   };
-
-  const relatedArticles = ORELLI_BLOGS.filter((b) => b.id !== article.id).slice(0, 3);
 
   return (
     <main>
@@ -82,19 +88,29 @@ export default function BlogDetailClient({ article }: Props) {
           <span>/</span>
           <Link href="/blogs">Blogs</Link>
           <span>/</span>
-          <span className="current" id="breadcrumbTitle">{article.title}</span>
+          <span className="current" id="breadcrumbTitle">
+            {article.title}
+          </span>
         </nav>
 
         <div className="article-meta">
-          <span className="article-cat-badge" id="articleCategory">{article.category}</span>
-          <span className="article-read-time" id="articleReadTime">{article.readTime}</span>
+          <span className="article-cat-badge" id="articleCategory">
+            {article.category}
+          </span>
+          <span className="article-read-time" id="articleReadTime">
+            {article.readTime}
+          </span>
         </div>
 
         <h1 id="articleTitle">{article.title}</h1>
-        <p className="article-lead" id="articleLead">{article.excerpt}</p>
+        <p className="article-lead" id="articleLead">
+          {article.excerpt}
+        </p>
 
         <div className="article-author-date">
-          <span>By <strong className="author-name">ORELLI Paris Formulation Lab</strong></span>
+          <span>
+            By <strong className="author-name">ORELLI Paris Formulation Lab</strong>
+          </span>
           <span>&bull;</span>
           <span id="articleDate">{article.date}</span>
           <span>&bull;</span>
@@ -105,7 +121,11 @@ export default function BlogDetailClient({ article }: Props) {
       {/* Featured Image */}
       <div className="article-featured-media">
         <div className="media-frame">
-          <img src={`/${article.img}`} alt={article.title} id="articleFeaturedImg" />
+          <img
+            src={normalizeAssetUrl(article.coverImageUrl)}
+            alt={article.title}
+            id="articleFeaturedImg"
+          />
         </div>
       </div>
 
@@ -113,44 +133,52 @@ export default function BlogDetailClient({ article }: Props) {
       <article
         className="article-body-wrap"
         id="articleBody"
-        dangerouslySetInnerHTML={{ __html: article.content }}
+        dangerouslySetInnerHTML={{ __html: article.contentHtml }}
       />
 
       {/* Recommended Products Section */}
-      {article.recommendedProducts && article.recommendedProducts.length > 0 && (
+      {recommendedProducts.length > 0 && (
         <section className="recommended-section" id="recommendedBox">
           <div className="recommended-header">
             <div className="eyebrow">Targeted Solutions</div>
             <h2>Recommended Formulations in this Ritual</h2>
           </div>
           <div className="recommended-grid" id="recommendedGrid">
-            {article.recommendedProducts.map((prod: any, idx: number) => {
-              const productSlug = prod.link.includes('id=') ? prod.link.split('id=')[1] : 'gold-elixir';
-              return (
-                <div key={idx} className="rec-card">
-                  <div className="rec-img-wrap">
-                    <img src={`/${prod.img}`} alt={prod.name} />
+            {recommendedProducts.map((prod) => (
+              <div key={prod.id} className="rec-card">
+                <div className="rec-img-wrap">
+                  <img src={normalizeAssetUrl(prod.imageUrl)} alt={prod.name} />
+                </div>
+                <div className="rec-details">
+                  <div className="rec-formula">
+                    {prod.formulaNumber || 'Atelier Formulation'}
                   </div>
-                  <div className="rec-details">
-                    <div className="rec-formula">{prod.formula || 'Atelier Formulation'}</div>
-                    <h4 className="rec-title">{prod.name}</h4>
-                    <div className="rec-price">{prod.price}</div>
-                    <div style={{ display: 'flex', gap: '14px', alignItems: 'center', flexWrap: 'wrap' }}>
-                      <Link href={`/products/${productSlug}`} className="rec-btn">
-                        View Formula ↗
-                      </Link>
-                      <button
-                        type="button"
-                        className="rec-btn"
-                        onClick={() => handleAddRecommendedToBag(prod)}
-                      >
-                        <i className="ph ph-handbag"></i> Add to Bag
-                      </button>
-                    </div>
+                  <h4 className="rec-title">{prod.name}</h4>
+                  <div className="rec-price">
+                    ₹{prod.basePrice.toLocaleString('en-IN')}.00
+                  </div>
+                  <div
+                    style={{
+                      display: 'flex',
+                      gap: '14px',
+                      alignItems: 'center',
+                      flexWrap: 'wrap',
+                    }}
+                  >
+                    <Link href={`/products/${prod.slug}`} className="rec-btn">
+                      View Formula ↗
+                    </Link>
+                    <button
+                      type="button"
+                      className="rec-btn"
+                      onClick={() => handleAddRecommendedToBag(prod)}
+                    >
+                      <i className="ph ph-handbag"></i> Add to Bag
+                    </button>
                   </div>
                 </div>
-              );
-            })}
+              </div>
+            ))}
           </div>
         </section>
       )}
@@ -193,44 +221,61 @@ export default function BlogDetailClient({ article }: Props) {
       </div>
 
       {/* Related Articles */}
-      <section className="related-wrap">
-        <div className="related-inner">
-          <div className="related-header">
-            <div className="eyebrow">Further Reading</div>
-            <h2>Related Formulation Dossiers</h2>
-          </div>
-          <div className="related-grid" id="relatedGrid">
-            {relatedArticles.map((rel) => (
-              <article key={rel.id} className="blog-card">
-                <Link href={`/blogs/${rel.id}`} className="blog-img-wrap" aria-label={rel.title}>
-                  <img src={`/${rel.img}`} alt={rel.title} loading="lazy" />
-                </Link>
-                <div className="blog-card-body">
-                  <div className="blog-category-tag">
-                    <span>{rel.category}</span>
-                    <span className="time">{rel.readTime}</span>
+      {relatedArticles.length > 0 && (
+        <section className="related-wrap">
+          <div className="related-inner">
+            <div className="related-header">
+              <div className="eyebrow">Further Reading</div>
+              <h2>Related Formulation Dossiers</h2>
+            </div>
+            <div className="related-grid" id="relatedGrid">
+              {relatedArticles.map((rel) => (
+                <article key={rel.id} className="blog-card">
+                  <Link
+                    href={`/blogs/${rel.slug}`}
+                    className="blog-img-wrap"
+                    aria-label={rel.title}
+                  >
+                    <img
+                      src={normalizeAssetUrl(rel.coverImageUrl)}
+                      alt={rel.title}
+                      loading="lazy"
+                    />
+                  </Link>
+                  <div className="blog-card-body">
+                    <div className="blog-category-tag">
+                      <span>{rel.category}</span>
+                      <span className="time">{rel.readTime}</span>
+                    </div>
+                    <h3 className="blog-card-title">
+                      <Link href={`/blogs/${rel.slug}`}>{rel.title}</Link>
+                    </h3>
+                    <p className="blog-card-excerpt">{rel.excerpt}</p>
+                    <div className="blog-card-footer">
+                      <span className="blog-date">{rel.date}</span>
+                      <Link
+                        href={`/blogs/${rel.slug}`}
+                        className="read-more-link"
+                        style={{ fontSize: '0.75rem' }}
+                      >
+                        Read Article <span>→</span>
+                      </Link>
+                    </div>
                   </div>
-                  <h3 className="blog-card-title">
-                    <Link href={`/blogs/${rel.id}`}>{rel.title}</Link>
-                  </h3>
-                  <p className="blog-card-excerpt">{rel.excerpt}</p>
-                  <div className="blog-card-footer">
-                    <span className="blog-date">{rel.date}</span>
-                    <Link href={`/blogs/${rel.id}`} className="read-more-link" style={{ fontSize: '0.75rem' }}>
-                      Read Article <span>→</span>
-                    </Link>
-                  </div>
-                </div>
-              </article>
-            ))}
+                </article>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* Toast Notification */}
       {toastMsg && (
         <div className="toast-box active" id="toastBox" style={{ display: 'flex' }}>
-          <i className="ph ph-check-circle" style={{ color: 'var(--accent-gold)', fontSize: '1.3rem' }}></i>
+          <i
+            className="ph ph-check-circle"
+            style={{ color: 'var(--accent-gold)', fontSize: '1.3rem' }}
+          ></i>
           <span>{toastMsg}</span>
         </div>
       )}

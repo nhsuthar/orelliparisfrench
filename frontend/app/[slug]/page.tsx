@@ -1,0 +1,61 @@
+import { Metadata } from 'next';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { fetchStorefrontCmsPage } from '@/lib/storefront-api';
+
+export const dynamic = 'force-dynamic';
+
+interface Props {
+  params: Promise<{ slug: string }>;
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const page = await fetchStorefrontCmsPage(slug);
+  if (!page) {
+    return {
+      title: 'Page Not Found | ORELLI PARIS',
+    };
+  }
+  return {
+    title: page.metaTitle || `${page.title} | ORELLI PARIS`,
+    description: page.metaDescription || undefined,
+  };
+}
+
+export default async function DynamicCmsPage({ params }: Props) {
+  const { slug } = await params;
+  const page = await fetchStorefrontCmsPage(slug);
+
+  if (!page) {
+    notFound();
+  }
+
+  return (
+    <main>
+      <section className="faq-hero">
+        <div className="hero-inner">
+          <div className="eyebrow">Orelli Paris · Atelier</div>
+          <h1>{page.title}</h1>
+          {page.metaDescription && <p className="hero-sub">{page.metaDescription}</p>}
+        </div>
+      </section>
+
+      <div className="faq-container" style={{ maxWidth: '860px', margin: '0 auto', padding: '3rem 1.5rem 5rem' }}>
+        <div
+          className="article-body-wrap"
+          dangerouslySetInnerHTML={{ __html: page.contentHtml }}
+        />
+
+        <div style={{ marginTop: '3rem', paddingTop: '2rem', borderTop: '1px solid rgba(0,7,49,0.1)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
+          <Link href="/shop" className="btn btn-dark">
+            Explore the collection →
+          </Link>
+          <Link href="/" style={{ fontSize: '0.85rem', color: '#000731', textDecoration: 'underline' }}>
+            Return to Home
+          </Link>
+        </div>
+      </div>
+    </main>
+  );
+}

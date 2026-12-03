@@ -1,0 +1,597 @@
+'use client';
+
+import { useState, useMemo, useEffect } from 'react';
+import Link from 'next/link';
+import { useCartStore } from '@/lib/cart-store';
+import type {
+  ShopPageConfig,
+  StoreCategory,
+  StoreConcern,
+  StoreIngredient,
+  StoreProduct,
+} from '@/lib/types';
+
+interface ShopClientProps {
+  products: StoreProduct[];
+  categories?: StoreCategory[];
+  concerns?: StoreConcern[];
+  ingredients?: StoreIngredient[];
+  pageConfig?: ShopPageConfig | null;
+}
+
+const CONCERN_ALIAS_GROUPS: Record<string, string[]> = {
+  radiance: ['radiance', 'dullness', 'dull', 'glow'],
+  dullness: ['dullness', 'radiance', 'dull', 'glow'],
+  aging: ['aging', 'anti-ageing', 'ageing', 'line', 'wrinkle', 'elastic'],
+  'anti-ageing': ['anti-ageing', 'aging', 'ageing', 'line', 'wrinkle', 'elastic'],
+  'dark-spots': ['dark-spots', 'dark', 'spot', 'pigment', 'tone'],
+  hydration: ['hydration', 'hydrat', 'dehydrat', 'barrier', 'dry'],
+};
+
+const INGREDIENT_ALIAS_GROUPS: Record<string, string[]> = {
+  '377': ['377', 'symwhite', 'resorcinol'],
+  symwhite: ['symwhite', '377', 'resorcinol'],
+  vitc: ['vitc', 'vitc-niacinamide', 'vitamin c', 'ascorbic'],
+  'vitc-niacinamide': ['vitc-niacinamide', 'vitc', 'vitamin c', 'ascorbic', 'niacinamide'],
+  pdrn: ['pdrn', 'sodium dna'],
+  retinol: ['retinol', 'bakuchiol'],
+  gold: ['gold', '24k'],
+  'hyaluronic-panthenol': ['hyaluronic-panthenol', 'hyaluronic', 'panthenol', 'ceramide'],
+};
+
+function normalizeText(p: StoreProduct): string {
+  const actives = Array.isArray(p.keyActives)
+    ? p.keyActives.map((a) => `${a.name} ${a.benefit}`).join(' ')
+    : '';
+  return `${p.name} ${p.subtitle} ${p.description} ${p.concern} ${p.fullIngredients} ${actives}`.toLowerCase();
+}
+
+function normalizeFilterSlug(raw: string, validSlugs: string[]): string {
+  const lower = raw.toLowerCase();
+  if (validSlugs.includes(lower)) return lower;
+  for (const slug of validSlugs) {
+    const aliases = CONCERN_ALIAS_GROUPS[slug] || INGREDIENT_ALIAS_GROUPS[slug];
+    if (aliases && aliases.includes(lower)) return slug;
+  }
+  return lower;
+}
+
+function matchesConcernKey(p: StoreProduct, key: string): boolean {
+  const lower = key.toLowerCase();
+  const aliases = CONCERN_ALIAS_GROUPS[lower] || [lower, lower.replace(/-/g, ' ')];
+  const explicit = Array.isArray(p.concernSlugs) ? p.concernSlugs.map((s) => s.toLowerCase()) : [];
+  if (explicit.some((s) => aliases.includes(s) || s === lower)) {
+    return true;
+  }
+  const c = (p.concern || '').toLowerCase();
+  const hay = normalizeText(p);
+  return aliases.some((term) => c.includes(term) || hay.includes(term));
+}
+
+function matchesIngredientKey(p: StoreProduct, key: string): boolean {
+  const lower = key.toLowerCase();
+  const aliases = INGREDIENT_ALIAS_GROUPS[lower] || [lower, lower.replace(/-/g, ' ')];
+  const explicit = Array.isArray(p.ingredientSlugs)
+    ? p.ingredientSlugs.map((s) => s.toLowerCase())
+    : [];
+  if (explicit.some((s) => aliases.includes(s) || s === lower)) {
+    return true;
+  }
+  const hay = normalizeText(p);
+  return aliases.some((term) => hay.includes(term));
+}
+
+export default function ShopClient({
+  products,
+  categories = [],
+  concerns = [],
+  ingredients = [],
+  pageConfig = null,
+}: ShopClientProps) {
+  const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
+  const [selectedConcerns, setSelectedConcerns] = useState<string[]>([]);
+  const [selectedIngredients, setSelectedIngredients] = useState<string[]>([]);
+  const [sortBy, setSortBy] = useState('featured');
+  const [quickViewProduct, setQuickViewProduct] = useState<StoreProduct | null>(null);
+  const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
+
+  const addItem = useCartStore((state) => state.addItem);
+  const openCart = useCartStore((state) => state.openCart);
+
+  const categoryOptions = useMemo(
+    () =>
+      categories
+        .filter((c) => c.type === 'PRODUCT_TYPE' && c.isActive !== false)
+        .map((c) => ({ value: c.slug, label: c.name })),
+    [categories]
+  );
+
+  const concernOptions = useMemo(() => {
+    const activeConcerns = concerns.filter((c) => c.isActive !== false && c.showInShopFilter !== false);
+    if (activeConcerns.length > 0) {
+      return activeConcerns.map((c) => ({ value: c.slug, label: c.title }));
+    }
+    return categories
+      .filter((c) => c.type === 'CONCERN' && c.isActive !== false)
+      .map((c) => ({ value: c.slug, label: c.name }));
+  }, [concerns, categories]);
+
+  const ingredientOptions = useMemo(
+    () =>
+      ingredients
+        .filter((i) => i.isActive !== false && i.showInShopFilter !== false)
+        .map((i) => ({ value: i.slug, label: i.name })),
+    [ingredients]
+  );
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search);
+      const catParam = params.get('category');
+      if (catParam && catParam !== 'all') {
+        setSelectedCategories([catParam]);
+      }
+      const concernParam = params.get('concern');
+      if (concernParam && concernParam !== 'all') {
+        setSelectedConcerns([
+          normalizeFilterSlug(
+            concernParam,
+            concernOptions.map((o) => o.value)
+          ),
+        ]);
+      }
+      const ingredientParam = params.get('ingredient');
+      if (ingredientParam && ingredientParam !== 'all') {
+        setSelectedIngredients([
+          normalizeFilterSlug(
+            ingredientParam,
+            ingredientOptions.map((o) => o.value)
+          ),
+        ]);
+      }
+    }
+  }, [concernOptions, ingredientOptions]);
+
+  const toggleCategory = (val: string) => {
+    setSelectedCategories((prev) =>
+      prev.includes(val) ? prev.filter((c) => c !== val) : [...prev, val]
+    );
+  };
+
+  const toggleConcern = (val: string) => {
+    setSelectedConcerns((prev) =>
+      prev.includes(val) ? prev.filter((c) => c !== val) : [...prev, val]
+    );
+  };
+
+  const toggleIngredient = (val: string) => {
+    setSelectedIngredients((prev) =>
+      prev.includes(val) ? prev.filter((i) => i !== val) : [...prev, val]
+    );
+  };
+
+  const clearAllFilters = () => {
+    setSelectedCategories([]);
+    setSelectedConcerns([]);
+    setSelectedIngredients([]);
+    setSortBy('featured');
+  };
+
+  const filteredProducts = useMemo(() => {
+    const result = products.filter((prod) => {
+      if (
+        selectedCategories.length > 0 &&
+        !selectedCategories.includes(prod.categorySlug)
+      ) {
+        return false;
+      }
+      if (
+        selectedConcerns.length > 0 &&
+        !selectedConcerns.some((c) => matchesConcernKey(prod, c))
+      ) {
+        return false;
+      }
+      if (
+        selectedIngredients.length > 0 &&
+        !selectedIngredients.some((ing) => matchesIngredientKey(prod, ing))
+      ) {
+        return false;
+      }
+      return true;
+    });
+
+    if (sortBy === 'price-asc') {
+      result.sort((a, b) => a.basePrice - b.basePrice);
+    } else if (sortBy === 'price-desc') {
+      result.sort((a, b) => b.basePrice - a.basePrice);
+    } else if (sortBy === 'name-asc') {
+      result.sort((a, b) => a.name.localeCompare(b.name));
+    }
+
+    return result;
+  }, [products, selectedConcerns, selectedIngredients, sortBy]);
+
+  const handleAddToCart = (product: StoreProduct) => {
+    addItem({
+      id: product.slug,
+      slug: product.slug,
+      name: product.name,
+      price: product.basePrice,
+      originalPrice: product.comparePrice,
+      image: product.imageUrl,
+      volume: product.volume,
+      formulaNumber: product.formulaNumber,
+      quantity: 1,
+    });
+
+    setToastMessage('Added to your bag.');
+    setTimeout(() => {
+      setToastMessage(null);
+    }, 3000);
+
+    openCart();
+  };
+
+  return (
+    <>
+      {/* SHOP HEADER & BREADCRUMBS */}
+      <header className="shop-header">
+        <div className="container">
+          <nav className="breadcrumbs" aria-label="Breadcrumbs">
+            <Link href="/">{pageConfig?.breadcrumbHomeLabel || 'Home'}</Link>
+            <span>/</span>
+            <span style={{ color: 'var(--color-navy)', fontWeight: 600 }}>
+              {pageConfig?.breadcrumbCurrentLabel || 'The collection'}
+            </span>
+          </nav>
+          <div className="eyebrow" style={{ marginBottom: '10px' }}>
+            {pageConfig?.heroEyebrow || 'ORELLI PARIS SKINCARE'}
+          </div>
+          <h1 className="shop-title">{pageConfig?.heroHeading || 'The Paris Collection'}</h1>
+          <p className="shop-subtitle">
+            {pageConfig?.heroSubtitle ||
+              'A gold-flecked elixir. A cool PDRN jelly. A cream for the dark mark that lingers. Formulated in France and shaped by Korean skin science, the first Orelli collection brings six distinct expressions of care to the dressing table.'}
+          </p>
+        </div>
+      </header>
+
+      {/* MAIN SHOPPING SECTION */}
+      <main className="shop-main-section">
+        <div className="container">
+          <div className="shop-layout">
+            {/* SIDEBAR FILTERS (DESKTOP & MOBILE DRAWER) */}
+            <aside className={`filter-sidebar ${mobileFilterOpen ? 'active' : ''}`} id="filterSidebar">
+              <div className="filter-sidebar-header">
+                <h2 className="filter-sidebar-title">
+                  <i className="ph ph-sliders body-icon"></i>{' '}
+                  {pageConfig?.sidebarTitle || 'Find your formula'}
+                </h2>
+                <button className="clear-filters-btn" id="clearAllFiltersBtn" onClick={clearAllFilters}>
+                  {pageConfig?.clearFiltersLabel || 'Clear filters'}
+                </button>
+              </div>
+
+              {/* Formula Type / Category Filter (Optional, toggleable in Admin) */}
+              {pageConfig?.showCategoryFilter && categoryOptions.length > 0 && (
+                <div className="filter-group">
+                  <h3 className="filter-group-title">
+                    {pageConfig?.categoryFilterTitle || 'Formula Type'}
+                  </h3>
+                  <ul className="filter-options-list">
+                    {categoryOptions.map((opt) => {
+                      const count = products.filter((p) => p.categorySlug === opt.value).length;
+                      return (
+                        <li key={opt.value}>
+                          <label className="filter-option-label">
+                            <div className="filter-checkbox-wrap">
+                              <input
+                                type="checkbox"
+                                name="category"
+                                value={opt.value}
+                                checked={selectedCategories.includes(opt.value)}
+                                onChange={() => toggleCategory(opt.value)}
+                              />
+                              <span className="custom-checkbox"></span>
+                              <span>{opt.label}</span>
+                            </div>
+                            <span className="filter-count">{count}</span>
+                          </label>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              )}
+
+              {/* Skin Concern Filter */}
+              {(pageConfig?.showConcernFilter ?? true) && concernOptions.length > 0 && (
+                <div className="filter-group">
+                  <h3 className="filter-group-title">
+                    {pageConfig?.concernFilterTitle || 'Skin Concern'}
+                  </h3>
+                  <ul className="filter-options-list">
+                    {concernOptions.map((opt) => {
+                      const count = products.filter((p) => matchesConcernKey(p, opt.value)).length;
+                      return (
+                        <li key={opt.value}>
+                          <label className="filter-option-label">
+                            <div className="filter-checkbox-wrap">
+                              <input
+                                type="checkbox"
+                                name="concern"
+                                value={opt.value}
+                                checked={selectedConcerns.includes(opt.value)}
+                                onChange={() => toggleConcern(opt.value)}
+                              />
+                              <span className="custom-checkbox"></span>
+                              <span>{opt.label}</span>
+                            </div>
+                            <span className="filter-count">{count}</span>
+                          </label>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              )}
+
+              {/* Featured Ingredients Filter */}
+              {(pageConfig?.showIngredientFilter ?? true) && ingredientOptions.length > 0 && (
+                <div className="filter-group">
+                  <h3 className="filter-group-title">
+                    {pageConfig?.ingredientFilterTitle || 'Featured ingredients'}
+                  </h3>
+                  <ul className="filter-options-list">
+                    {ingredientOptions.map((opt) => {
+                      const count = products.filter((p) => matchesIngredientKey(p, opt.value)).length;
+                      return (
+                        <li key={opt.value}>
+                          <label className="filter-option-label">
+                            <div className="filter-checkbox-wrap">
+                              <input
+                                type="checkbox"
+                                name="ingredient"
+                                value={opt.value}
+                                checked={selectedIngredients.includes(opt.value)}
+                                onChange={() => toggleIngredient(opt.value)}
+                              />
+                              <span className="custom-checkbox"></span>
+                              <span>{opt.label}</span>
+                            </div>
+                            <span className="filter-count">{count}</span>
+                          </label>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              )}
+
+              {/* Close Mobile Filter Drawer button */}
+              <button
+                className="btn btn-primary"
+                id="applyMobileFilterBtn"
+                style={{ width: '100%', display: mobileFilterOpen ? 'block' : 'none', marginTop: '1.5rem' }}
+                onClick={() => setMobileFilterOpen(false)}
+              >
+                Apply Filters
+              </button>
+            </aside>
+
+            {/* PRODUCTS CONTENT AREA */}
+            <section className="shop-content-area">
+              <div className="shop-toolbar">
+                <div className="toolbar-info">
+                  {pageConfig?.collectionCountLabel || 'The collection'} &middot;{' '}
+                  <strong id="displayedCount">{filteredProducts.length}</strong>{' '}
+                  {filteredProducts.length === 1 ? 'formula' : 'formulas'}
+                </div>
+
+                <div className="toolbar-actions">
+                  <button
+                    className="mobile-filter-trigger"
+                    id="openMobileFilterBtn"
+                    aria-label="Open Filter Options"
+                    onClick={() => setMobileFilterOpen(true)}
+                  >
+                    <i className="ph ph-sliders"></i> Filters
+                  </button>
+
+                  <div className="sort-select-wrap">
+                    <label htmlFor="sortDropdown">Sort:</label>
+                    <select
+                      id="sortDropdown"
+                      className="sort-select"
+                      value={sortBy}
+                      onChange={(e) => setSortBy(e.target.value)}
+                    >
+                      <option value="featured">Featured</option>
+                      <option value="price-asc">Price: Low to High</option>
+                      <option value="price-desc">Price: High to Low</option>
+                      <option value="name-asc">Name: A to Z</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              {(selectedCategories.length > 0 ||
+                selectedConcerns.length > 0 ||
+                selectedIngredients.length > 0) && (
+                <div className="active-tags-row" id="activeTagsContainer">
+                  {selectedCategories.map((cat) => {
+                    const label = categoryOptions.find((o) => o.value === cat)?.label || cat;
+                    return (
+                      <span key={cat} className="active-tag-pill">
+                        Type: {label} <i className="ph ph-x" onClick={() => toggleCategory(cat)}></i>
+                      </span>
+                    );
+                  })}
+                  {selectedConcerns.map((c) => {
+                    const label = concernOptions.find((o) => o.value === c)?.label || c;
+                    return (
+                      <span key={c} className="active-tag-pill">
+                        Concern: {label} <i className="ph ph-x" onClick={() => toggleConcern(c)}></i>
+                      </span>
+                    );
+                  })}
+                  {selectedIngredients.map((i) => {
+                    const label = ingredientOptions.find((o) => o.value === i)?.label || i;
+                    return (
+                      <span key={i} className="active-tag-pill">
+                        Active: {label} <i className="ph ph-x" onClick={() => toggleIngredient(i)}></i>
+                      </span>
+                    );
+                  })}
+                </div>
+              )}
+
+              <div className="shop-grid" id="productsGridContainer">
+                {filteredProducts.length === 0 ? (
+                  <div className="empty-results" style={{ gridColumn: '1 / -1', padding: '4rem 1rem', textAlign: 'center' }}>
+                    <i className="ph ph-magnifying-glass body-icon" style={{ fontSize: '2.5rem', color: 'var(--text-subtle)' }}></i>
+                    <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.5rem', margin: '1rem 0 0.5rem' }}>
+                      {pageConfig?.emptyHeading || 'No Formulations Found'}
+                    </h3>
+                    <p style={{ color: 'var(--text-subtle)', marginBottom: '1.5rem' }}>
+                      {pageConfig?.emptyBody || 'There are no treatments matching your exact filter selection.'}
+                    </p>
+                    <button className="btn btn-outline" onClick={clearAllFilters}>
+                      {pageConfig?.clearFiltersLabel || 'Clear filters'}
+                    </button>
+                  </div>
+                ) : (
+                  filteredProducts.map((prod) => {
+                    const activePills = Array.isArray(prod.keyActives)
+                      ? prod.keyActives.map((a) => a.name).slice(0, 4)
+                      : [];
+
+                    return (
+                      <article key={prod.id} className="product-card" data-id={prod.slug}>
+                        <span className="product-badge-flag">
+                          <span className="french-flag-badge">
+                            <span className="stripe-b"></span>
+                            <span className="stripe-w"></span>
+                            <span className="stripe-r"></span>
+                          </span>
+                          {prod.concern || prod.categoryName}
+                        </span>
+
+                        <div className="card-img-wrap">
+                          <Link href={`/products/${prod.slug}`} aria-label={`View ${prod.name}`}>
+                            <img src={prod.imageUrl} alt={prod.name} />
+                          </Link>
+                          <div className="card-overlay-actions">
+                            <button
+                              type="button"
+                              className="card-action-btn"
+                              onClick={() => setQuickViewProduct(prod)}
+                            >
+                              <i className="ph ph-eye"></i> At a glance
+                            </button>
+                            <button
+                              type="button"
+                              className="card-action-btn"
+                              onClick={() => handleAddToCart(prod)}
+                            >
+                              <i className="ph ph-handbag"></i> Add to bag
+                            </button>
+                          </div>
+                        </div>
+
+                        <div className="card-content">
+                          <span className="formula-num">{prod.formulaNumber}</span>
+                          <h3 className="card-title">
+                            <Link href={`/products/${prod.slug}`}>{prod.name}</Link>
+                          </h3>
+                          <p className="product-subtitle">{prod.subtitle}</p>
+
+                          <div className="key-actives-row">
+                            {activePills.map((pill) => (
+                              <span key={pill} className="active-pill">{pill}</span>
+                            ))}
+                          </div>
+
+                          <p className="product-card-desc">{prod.description}</p>
+
+                          <div className="card-bottom">
+                            <div className="card-price-group">
+                              <span className="card-price">₹{prod.basePrice.toLocaleString('en-IN')}.00</span>
+                            </div>
+                          </div>
+                        </div>
+                      </article>
+                    );
+                  })
+                )}
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+
+      {/* QUICK VIEW MODAL DIALOG */}
+      {quickViewProduct && (
+        <div
+          className="modal-overlay active"
+          id="quickViewOverlay"
+          style={{ display: 'flex' }}
+          onClick={() => setQuickViewProduct(null)}
+        >
+          <div className="quickview-modal" id="quickViewModal" onClick={(e) => e.stopPropagation()}>
+            <button
+              className="modal-close-btn"
+              onClick={() => setQuickViewProduct(null)}
+              aria-label="Close Preview"
+            >
+              <i className="ph ph-x"></i>
+            </button>
+            <div className="modal-img-col">
+              <img id="modalImg" src={quickViewProduct.imageUrl} alt={quickViewProduct.name} />
+            </div>
+            <div className="modal-info-col">
+              <span className="modal-formula" id="modalFormula">{quickViewProduct.formulaNumber}</span>
+              <h3 className="modal-title" id="modalTitle">{quickViewProduct.name}</h3>
+              <div className="modal-price-row">
+                <span className="modal-price" id="modalPrice">₹{quickViewProduct.basePrice.toLocaleString('en-IN')}.00</span>
+              </div>
+              <p className="modal-desc" id="modalDesc">
+                {quickViewProduct.description}
+              </p>
+              <div className="modal-actions-row">
+                <button
+                  type="button"
+                  className="btn btn-primary"
+                  id="modalAddBtn"
+                  style={{ flex: 1 }}
+                  onClick={() => {
+                    handleAddToCart(quickViewProduct);
+                    setQuickViewProduct(null);
+                  }}
+                >
+                  <i className="ph ph-handbag"></i> Add to bag
+                </button>
+                <Link
+                  href={`/products/${quickViewProduct.slug}`}
+                  className="btn btn-outline"
+                  id="modalDetailLink"
+                  style={{ padding: '0.95rem 1.4rem' }}
+                >
+                  Discover the formula
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* TOAST NOTIFICATION */}
+      {toastMessage && (
+        <div className="toast-box active" id="toastBox" style={{ display: 'flex' }}>
+          <i className="ph ph-check-circle" style={{ color: 'var(--accent-gold)', fontSize: '1.3rem' }}></i>
+          <span id="toastText">{toastMessage}</span>
+        </div>
+      )}
+    </>
+  );
+}

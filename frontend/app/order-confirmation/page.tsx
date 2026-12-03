@@ -13,14 +13,24 @@ function OrderConfirmationContent() {
 
   const [order, setOrder] = useState<OrderRecord | null>(null);
   const [loading, setLoading] = useState(Boolean(orderNumber));
+  const [supportEmail, setSupportEmail] = useState('');
 
   useEffect(() => {
+    fetch('/api/storefront/settings', { cache: 'no-store' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data?.success && data.branding?.supportEmail) {
+          setSupportEmail(data.branding.supportEmail);
+        }
+      })
+      .catch(() => {});
+
     if (!orderNumber) {
       setLoading(false);
       return;
     }
 
-    fetch(`/api/orders/${orderNumber}`)
+    fetch(`/api/orders/${orderNumber}`, { cache: 'no-store' })
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (data?.order) {
@@ -263,14 +273,14 @@ function OrderConfirmationContent() {
             style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', marginTop: '1.5rem' }}
           >
             <Link
-              href="/account/orders"
+              href={orderNumber ? `/account/orders?query=${encodeURIComponent(orderNumber)}` : '/account/orders'}
               className="btn-secondary-paris"
               style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '6px' }}
             >
               <i className="ph ph-receipt"></i> View order
             </Link>
             <Link
-              href="/account/orders"
+              href={orderNumber ? `/account/orders?query=${encodeURIComponent(orderNumber)}` : '/account/orders'}
               className="btn-secondary-paris"
               style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '6px' }}
             >
@@ -357,9 +367,11 @@ function OrderConfirmationContent() {
             <p>
               For questions about an order or delivery, include your order number so our team can assist you.
             </p>
-            <a href="mailto:contact@orelliparis.com" className="concierge-link">
-              <i className="ph ph-envelope-simple"></i> contact@orelliparis.com
-            </a>
+            {supportEmail && (
+              <a href={`mailto:${supportEmail}`} className="concierge-link">
+                <i className="ph ph-envelope-simple"></i> {supportEmail}
+              </a>
+            )}
           </div>
         </div>
       </div>

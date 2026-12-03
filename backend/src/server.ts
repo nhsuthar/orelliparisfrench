@@ -7,6 +7,7 @@ import adminRoutes from './routes/admin.js';
 import checkoutRoutes from './routes/checkout.js';
 import ordersRoutes from './routes/orders.js';
 import shiprocketRoutes from './routes/shiprocket.js';
+import storefrontRoutes from './routes/storefront.js';
 import webhookRoutes from './routes/webhooks.js';
 import { getPool } from './lib/db/index.js';
 
@@ -61,6 +62,7 @@ app.get('/health', async (_req, res) => {
 
 // API Routes
 app.use('/api/admin', adminRoutes);
+app.use('/api/storefront', storefrontRoutes);
 app.use('/api/checkout', checkoutRoutes);
 app.use('/api/shiprocket', shiprocketRoutes);
 app.use('/api/webhooks', webhookRoutes);

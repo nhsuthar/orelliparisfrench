@@ -1,37 +1,42 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { PDP_PRODUCTS } from '@/lib/pdp-data';
 import ProductDetailClient from '@/components/ProductDetailClient';
+import {
+  fetchStorefrontFaqs,
+  fetchStorefrontProduct,
+  fetchStorefrontSettings,
+} from '@/lib/storefront-api';
+
+export const dynamic = 'force-dynamic';
 
 interface Props {
   params: Promise<{ slug: string }>;
 }
 
-export async function generateStaticParams() {
-  return Object.keys(PDP_PRODUCTS).map((slug) => ({
-    slug,
-  }));
-}
-
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const product = PDP_PRODUCTS[slug];
+  const data = await fetchStorefrontProduct(slug);
 
-  if (!product) {
+  if (!data?.product) {
     return {
       title: 'Product Not Found | ORELLI PARIS',
     };
   }
 
+  const product = data.product;
+  const imgUrl = product.imageUrl.startsWith('http')
+    ? product.imageUrl
+    : `https://orelli-paris.com${product.imageUrl}`;
+
   return {
-    title: `${product.name} | ${product.formula} | ORELLI PARIS`,
-    description: product.description,
+    title: product.metaTitle || `${product.name} | ${product.formulaNumber} | ORELLI PARIS`,
+    description: product.metaDescription || product.description,
     openGraph: {
       title: `${product.name} | ORELLI PARIS`,
       description: product.description,
       images: [
         {
-          url: `https://orelli-paris.com/${product.img}`,
+          url: imgUrl,
           width: 800,
           height: 800,
           alt: product.name,
@@ -39,52 +44,49 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       ],
     },
     alternates: {
-      canonical: `https://orelli-paris.com/products/${product.id}`,
+      canonical: `https://orelli-paris.com/products/${product.slug}`,
     },
   };
 }
 
 export default async function ProductDetailPage({ params }: Props) {
   const { slug } = await params;
-  const product = PDP_PRODUCTS[slug];
+  const [data, faqs, { pdpCopy }] = await Promise.all([
+    fetchStorefrontProduct(slug),
+    fetchStorefrontFaqs(),
+    fetchStorefrontSettings(),
+  ]);
 
-  if (!product) {
+  if (!data?.product) {
     notFound();
   }
+
+  const product = data.product;
+  const imgUrl = product.imageUrl.startsWith('http')
+    ? product.imageUrl
+    : `https://orelli-paris.com${product.imageUrl}`;
 
   const productJsonLd = {
     '@context': 'https://schema.org/',
     '@type': 'Product',
     name: product.name,
-    image: [`https://orelli-paris.com/${product.img}`],
+    image: [imgUrl],
     description: product.description,
-    sku: product.id,
+    sku: product.sku,
     brand: {
       '@type': 'Brand',
       name: 'ORELLI PARIS',
     },
     offers: {
       '@type': 'Offer',
-      url: `https://orelli-paris.com/products/${product.id}`,
+      url: `https://orelli-paris.com/products/${product.slug}`,
       priceCurrency: 'INR',
-      price: product.salePrice,
-      priceValidUntil: '2027-12-31',
-      itemCondition: 'https://schema.org/NewCondition',
-      availability: 'https://schema.org/InStock',
-      seller: {
-        '@type': 'Organization',
-        name: 'ORELLI PARIS',
-      },
+      price: product.basePrice,
+      availability:
+        product.stockQuantity > 0
+          ? 'https://schema.org/InStock'
+          : 'https://schema.org/OutOfStock',
     },
-    ...(product.reviews > 0
-      ? {
-          aggregateRating: {
-            '@type': 'AggregateRating',
-            ratingValue: product.rating.toString(),
-            reviewCount: product.reviews.toString(),
-          },
-        }
-      : {}),
   };
 
   return (
@@ -93,7 +95,13 @@ export default async function ProductDetailPage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
       />
-      <ProductDetailClient slug={slug} />
+      <ProductDetailClient
+        product={product}
+        ritual={data.ritual}
+        faqs={faqs}
+        initialReviews={data.reviews}
+        pdpCopy={pdpCopy}
+      />
     </>
   );
 }

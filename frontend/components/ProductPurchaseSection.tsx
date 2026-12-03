@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Product } from '@/lib/catalog';
+import { StoreProduct as Product } from '@/lib/types';
 import { useCartStore } from '@/lib/cart-store';
 import { ShoppingBag, Zap, Check, MapPin, Truck, ChevronDown } from 'lucide-react';
 

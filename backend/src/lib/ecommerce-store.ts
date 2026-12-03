@@ -12,6 +12,21 @@ import type {
   NavigationSettings,
   BrandingSettings,
   AdminCredentials,
+  StoreRitual,
+  StoreRitualItem,
+  StoreBlogPost,
+  StoreFaq,
+  PdpCopySettings,
+  StoreProductReview,
+  StoreContactInquiry,
+  StoreIngredient,
+  IngredientsPageConfig,
+  RitualsPageConfig,
+  StoreConcern,
+  ConcernsPageConfig,
+  ShopPageConfig,
+  HomePageConfig,
+  NewsletterSubscriber,
 } from './types.js';
 
 export type {
@@ -26,6 +41,21 @@ export type {
   NavigationSettings,
   BrandingSettings,
   AdminCredentials,
+  StoreRitual,
+  StoreRitualItem,
+  StoreBlogPost,
+  StoreFaq,
+  PdpCopySettings,
+  StoreProductReview,
+  StoreContactInquiry,
+  StoreIngredient,
+  IngredientsPageConfig,
+  RitualsPageConfig,
+  StoreConcern,
+  ConcernsPageConfig,
+  ShopPageConfig,
+  HomePageConfig,
+  NewsletterSubscriber,
 };
 
 function parseJson<T>(val: unknown, fallback: T): T {
@@ -107,7 +137,439 @@ const DEFAULT_SHIPROCKET_SETTINGS: ShiprocketSettings = {
   standardShippingFee: 150,
 };
 
+const DEFAULT_PDP_COPY: PdpCopySettings = {
+  originBadgeText: 'Formulated in France',
+  deliveryPerkTitle: 'Delivery to your address',
+  deliveryPerkText: 'Enter your PIN code to view delivery options.',
+  assistancePerkTitle: 'Personal assistance',
+  assistanceLinkLabel: 'Contact Orelli Paris',
+  assistanceSuffixText: 'for help choosing your formula.',
+  trustSeal1: '256-Bit SSL Encrypted',
+  trustSeal2: 'Tracked Delivery',
+  trustSeal3: 'Authentic Orelli Paris',
+  defaultPackagingDelivery:
+    'This product’s net contents ({volume}), ingredient list, and packaging details appear on its pack. Enter your delivery PIN code above to see the options available for your address. For hygiene reasons, opened, used, or partially used skincare products are not eligible for returns or refunds.',
+};
+
+const DEFAULT_HOME_PAGE: HomePageConfig = {
+  heroVideoUrl: '/assets/hero-video.mp4',
+  heroPosterUrl: '/assets/hero-cosmetic-elixir.jpg',
+  heroHeading: 'We Glow The French Way',
+  heroSubtitle: 'Skincare formulated in France, shaped by Next Gen Korean Skin Science.',
+  heroCtaLabel: 'Discover the collection',
+  heroCtaHref: '#shop',
+  concernsEyebrow: 'Shop by Skin Concern',
+  concernsHeading: 'What do you notice first?',
+  concernsSubtitle:
+    'A mark that lingers on one cheek. Fine lines that catch the afternoon light. Skin that feels tight long before the day is over. A good skincare ritual begins with an observation that is entirely your own.',
+  collectionEyebrow: 'The first collection',
+  collectionHeading: 'Six formulas, up close.',
+  collectionSubtitle:
+    'Turn the Elixir bottle and fine gold drifts through the serum. Lift the Jelly Cream and its cool surface gives way. Discover our formulations, each with a texture to remember and a reason to reach for it.',
+  collectionAllTabLabel: 'All skincare',
+  collectionAddToBagLabel: 'Add to bag',
+  storyImageUrl: '/assets/story-science-pipette.jpg',
+  storyEyebrow: 'Maison Orelli Paris',
+  storyHeading: 'The jar you reach for.',
+  storyParagraph1:
+    'There is a particular distinction a skincare house can earn. Its jar is the one you reach for half-awake. You know how the cream will feel before you lift the lid. When it is almost empty, you begin to think about the next.',
+  storyParagraph2:
+    'Orelli Paris was formulated in France with that place on the dressing table in mind. Our formulas draw on Korean skin science and a French appreciation for the pleasure of daily care.',
+  storyCtaLabel: 'Discover the house',
+  storyCtaHref: '/about',
+  ingredientsImageUrl: '/assets/story-grasse-harvest.jpg',
+  ingredientsEyebrow: 'The Ingredients Edit',
+  ingredientsHeading: 'Inside the formula.',
+  ingredientsSubtitle:
+    'A closer look at four ingredients that give the Orelli collection its character.',
+  ingredientsCtaLabel: 'Explore the ingredients',
+  ingredientsCtaHref: '/ingredients',
+  ritualVideoUrl: '/assets/hero-video.mp4',
+  ritualPosterUrl: '/assets/hero-cosmetic-elixir.jpg',
+  ritualBadgeText: 'The Orelli ritual',
+  ritualEyebrow: 'The Orelli ritual',
+  ritualHeading: 'A few drops before you dress.',
+  ritualBody:
+    'Bare skin. Morning light. A few drops of Elixir smoothed over the face before cream. A small gesture with a place of its own in the day.',
+  ritualCtaLabel: 'Discover the rituals',
+  ritualCtaHref: '/rituals',
+  journalEyebrow: 'Notes on beauty',
+  journalHeading: 'The Orelli Journal',
+  journalSubtitle:
+    'Notes on ingredients, textures, and the small decisions that make skincare personal.',
+  journalCardEyebrowPrefix: 'The Orelli Journal',
+  journalReadMoreLabel: 'Read Article',
+  journalCtaLabel: 'View All Journal Notes',
+  journalCtaHref: '/blogs',
+  policyEyebrow: 'Client care · Return & refund policy',
+  policyHeading: 'Opened products are not eligible for returns or refunds.',
+  policyBody:
+    'For hygiene reasons, opened, used, or partially used skincare products cannot be returned, exchanged, or refunded. If a parcel arrives damaged, leaking, incorrect, or missing an item, write to {email} within 24 hours of delivery.',
+  policyCtaLabel: 'Shipping & returns policy',
+  policyCtaHref: '/shipping-returns',
+  newsletterEyebrow: 'A note from the house',
+  newsletterHeading: 'Letters from Orelli Paris',
+  newsletterSubtitle:
+    'New creations, notes from the house, and invitations to discover the collection.',
+  newsletterPlaceholder: 'Your email address',
+  newsletterButtonLabel: 'Subscribe',
+  newsletterSuccessMessage:
+    'Bienvenue. Thank you for subscribing to Letters from Orelli Paris.',
+};
+
 class MySqlStoreRepository {
+  private schemaReadyPromise: Promise<void> | null = null;
+
+  private async ensureSchemaExtensions(): Promise<void> {
+    if (this.schemaReadyPromise) return this.schemaReadyPromise;
+    this.schemaReadyPromise = (async () => {
+      const pool = requirePool();
+      const [cols] = await pool.query<RowDataPacket[]>(
+        `SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS
+         WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'products' AND COLUMN_NAME = 'packaging_delivery'`
+      );
+      if (cols.length === 0) {
+        await pool.query(
+          `ALTER TABLE products ADD COLUMN packaging_delivery TEXT NULL AFTER full_ingredients`
+        );
+      }
+
+      const [filterCols] = await pool.query<RowDataPacket[]>(
+        `SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS
+         WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'products' AND COLUMN_NAME IN ('concern_slugs', 'ingredient_slugs')`
+      );
+      const existingProdCols = new Set(filterCols.map((c) => String(c.COLUMN_NAME)));
+      if (!existingProdCols.has('concern_slugs')) {
+        await pool.query(
+          `ALTER TABLE products ADD COLUMN concern_slugs JSON NULL AFTER concern`
+        );
+      }
+      if (!existingProdCols.has('ingredient_slugs')) {
+        await pool.query(
+          `ALTER TABLE products ADD COLUMN ingredient_slugs JSON NULL AFTER concern_slugs`
+        );
+      }
+
+      // Backfill initial filter tags on products when NULL so /shop filters match immediately
+      const defaultTagMap: Record<string, { concerns: string[]; ingredients: string[] }> = {
+        'gold-elixir': { concerns: ['radiance', 'dullness'], ingredients: ['gold', 'vitc-niacinamide'] },
+        'spot-corrector': { concerns: ['dark-spots'], ingredients: ['377'] },
+        'collagen-mask': { concerns: ['anti-ageing', 'hydration'], ingredients: ['pdrn'] },
+        'jelly-cream': { concerns: ['hydration'], ingredients: ['pdrn', 'hyaluronic-panthenol'] },
+        'retinol-collagen': { concerns: ['anti-ageing'], ingredients: ['retinol'] },
+        'vitc-cream': { concerns: ['radiance', 'dullness'], ingredients: ['vitc-niacinamide'] },
+      };
+      const [nullTagProducts] = await pool.query<RowDataPacket[]>(
+        `SELECT id, slug FROM products WHERE concern_slugs IS NULL OR ingredient_slugs IS NULL`
+      );
+      for (const row of nullTagProducts) {
+        const mapped = defaultTagMap[String(row.slug)] || { concerns: [], ingredients: [] };
+        await pool.query(
+          `UPDATE products
+           SET concern_slugs = COALESCE(concern_slugs, ?),
+               ingredient_slugs = COALESCE(ingredient_slugs, ?)
+           WHERE id = ?`,
+          [JSON.stringify(mapped.concerns), JSON.stringify(mapped.ingredients), row.id]
+        );
+      }
+      await pool.query(
+        `UPDATE products
+         SET packaging_delivery = CONCAT(
+           'This product’s net contents (', COALESCE(volume, '50 ml'),
+           '), ingredient list, and packaging details appear on its pack. Enter your delivery PIN code above to see the options available for your address. For hygiene reasons, opened, used, or partially used skincare products are not eligible for returns or refunds.'
+         )
+         WHERE packaging_delivery IS NULL OR TRIM(packaging_delivery) = ''`
+      );
+      await pool.query(`
+        CREATE TABLE IF NOT EXISTS product_reviews (
+          id INT NOT NULL AUTO_INCREMENT,
+          product_id BIGINT NOT NULL,
+          reviewer_name VARCHAR(120) NOT NULL,
+          reviewer_email VARCHAR(160) DEFAULT NULL,
+          rating TINYINT NOT NULL DEFAULT 5,
+          title VARCHAR(160) DEFAULT NULL,
+          comment TEXT NOT NULL,
+          status ENUM('APPROVED','PENDING','REJECTED') NOT NULL DEFAULT 'APPROVED',
+          created_at TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
+          PRIMARY KEY (id),
+          KEY idx_reviews_product (product_id, status),
+          CONSTRAINT fk_reviews_product FOREIGN KEY (product_id) REFERENCES products (id) ON DELETE CASCADE
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+      `);
+      await pool.query(`
+        CREATE TABLE IF NOT EXISTS contact_inquiries (
+          id INT NOT NULL AUTO_INCREMENT,
+          full_name VARCHAR(160) NOT NULL,
+          email VARCHAR(160) NOT NULL,
+          order_number VARCHAR(64) DEFAULT NULL,
+          subject VARCHAR(200) NOT NULL,
+          message TEXT NOT NULL,
+          created_at TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
+          PRIMARY KEY (id)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+      `);
+      await pool.query(
+        `INSERT IGNORE INTO store_settings (setting_key, setting_value) VALUES ('pdp_copy', ?)`,
+        [JSON.stringify(DEFAULT_PDP_COPY)]
+      );
+
+      await pool.query(`
+        CREATE TABLE IF NOT EXISTS ingredients (
+          id INT NOT NULL AUTO_INCREMENT,
+          slug VARCHAR(150) NOT NULL,
+          name VARCHAR(200) NOT NULL,
+          category VARCHAR(100) NOT NULL DEFAULT 'radiance',
+          category_label VARCHAR(120) NOT NULL DEFAULT 'Radiance & Glow',
+          badge VARCHAR(200) NOT NULL DEFAULT '',
+          inci VARCHAR(255) NOT NULL DEFAULT '',
+          description TEXT NOT NULL,
+          place_in_formula TEXT NOT NULL,
+          formulation VARCHAR(255) NOT NULL DEFAULT '',
+          cta_label VARCHAR(160) NOT NULL DEFAULT 'Discover the formula',
+          cta_href VARCHAR(255) NOT NULL DEFAULT '/shop',
+          sort_order INT NOT NULL DEFAULT 0,
+          is_active TINYINT(1) NOT NULL DEFAULT 1,
+          created_at TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
+          updated_at TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+          PRIMARY KEY (id),
+          UNIQUE KEY ingredients_slug_unique (slug)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+      `);
+
+      const [ingCountRows] = await pool.query<RowDataPacket[]>(
+        `SELECT COUNT(*) AS cnt FROM ingredients`
+      );
+      if (Number(ingCountRows[0]?.cnt || 0) === 0) {
+        const defaultIngredients = [
+          ['gold', '24K gold', 'radiance', 'Radiance & Glow', 'Suspended Gold Flakes · Serum Step', 'Gold (24K Flakes in Suspension)', 'Fine gold flakes give the Elixir a presence you can recognise across a dressing table. Watch them move through the serum as the bottle turns.', 'Suspended inside the multi-active hydration base to give the 24K Gold Elixir its unmistakable visual character alongside vitamin C, niacinamide, peptides, and hyaluronic acid.', '15-in-1 24K Gold Elixir Serum', 'Discover the Gold Elixir', '/products/gold-elixir', 1],
+          ['377', '377', 'brightening', 'Focused Tone', 'Focused Tone Care · Spot Corrector', 'Phenylethyl Resorcinol (377)', 'The signature active in our Tone & Dark Spot Corrector. Find it in a formula for the appearance of individual marks and areas of uneven tone.', 'Featured alongside tranexamic acid, arbutin, and niacinamide in targeted care for lingering post-blemish marks and localised dark spots.', '377 Tone & Dark Spot Corrector', 'Discover the 377 Corrector', '/products/spot-corrector', 2],
+          ['pdrn', 'PDRN', 'hydration', 'Hydration & PDRN', 'Daily Jelly & Evening Mask', 'Sodium DNA (Polydeoxyribonucleotide)', 'PDRN is short for polydeoxyribonucleotide. Orelli explores it through two finished formulas: the cool texture of a daily jelly cream and the more deliberate ritual of a mask.', 'Allows you to choose how PDRN fits your day—either as a cool, light daily moisturiser in Jelly Cream or as an occasional hydration mask in Pink-Vita.', 'PDRN Collagen Jelly Cream & Pink-Vita Mask', 'Explore the PDRN collection', '/shop?ingredient=pdrn', 3],
+          ['retinol', 'Encapsulated retinol & collagen', 'texture', 'Texture Care', 'Gradual Surface Care · Silky Cream', 'Encapsulated Retinol & Hydrolyzed Collagen', 'Encapsulated retinol and hydrolysed collagen feature in the house cream for fine lines and uneven-looking texture. Read the directions for the finished cream before introducing it.', 'Paired with hyaluronic acid inside a silky cream base to address the look of fine lines and less smooth skin texture over continued use.', 'Retinol Collagen Advanced Repair Day & Night Cream', 'Discover Retinol Collagen', '/products/retinol-collagen', 4],
+          ['hyaluronic-panthenol', 'Hyaluronic acid & panthenol', 'hydration', 'Hydration & PDRN', 'Fresh Hydration · Daily Moisturiser', 'Sodium Hyaluronate & Panthenol', 'Both appear in the Jelly Cream’s moisturising formula. Its light texture makes it a natural starting point for someone who wants hydration with a fresh finish.', 'Works alongside PDRN and peptides to quench skin that feels tight without the weight of a richer cream.', 'PDRN Collagen Jelly Cream', 'Discover Jelly Cream', '/products/jelly-cream', 5],
+          ['vitc-niacinamide', 'Vitamin C & niacinamide', 'radiance', 'Radiance & Glow', 'Two Rituals · Cream or Serum', '3-O-Ethyl Ascorbic Acid & Niacinamide', 'This pairing appears in two different rituals. The Radiance Cream brings it into a daily moisturising step. The Elixir offers a serum for those who enjoy a few drops before cream.', 'Offers two textures for all-over radiance care—either a lightweight morning cream with arbutin or a silky serum beneath moisturiser.', 'Vitamin C Niacinamide Radiance Cream & 24K Gold Elixir', 'Explore radiance care', '/shop?concern=radiance', 6],
+        ];
+        for (const row of defaultIngredients) {
+          await pool.query(
+            `INSERT IGNORE INTO ingredients (slug, name, category, category_label, badge, inci, description, place_in_formula, formulation, cta_label, cta_href, sort_order, is_active)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1)`,
+            row
+          );
+        }
+      }
+
+      const defaultIngredientsPage: IngredientsPageConfig = {
+        eyebrow: 'Orelli Paris · Featured Ingredients',
+        heading: 'Inside the',
+        headingEmphasis: 'formula',
+        subtitle:
+          'An ingredient can explain how a product feels, what gives it its appearance, or why you might choose it. Discover six ingredient stories and the Orelli formulas to which they belong.',
+        allTabLabel: 'All ingredients',
+        filterTabs: [
+          { slug: 'radiance', label: 'Radiance & Glow', isActive: true },
+          { slug: 'brightening', label: 'Focused Tone', isActive: true },
+          { slug: 'hydration', label: 'Hydration & PDRN', isActive: true },
+          { slug: 'texture', label: 'Texture Care', isActive: true },
+        ],
+        closingEyebrow: 'Label & Pack Guidance',
+        closingHeading: 'Reading a formula',
+        closingBody:
+          'Featured ingredients introduce the product. The full ingredient list describes the formula you will use. Consult the ingredients, directions, and precautions on the pack for your chosen creation.',
+        closingCtaLabel: 'Explore the collection',
+        closingCtaHref: '/shop',
+      };
+      await pool.query(
+        `INSERT IGNORE INTO store_settings (setting_key, setting_value) VALUES ('ingredients_page', ?)`,
+        [JSON.stringify(defaultIngredientsPage)]
+      );
+
+      const [ingCols] = await pool.query<RowDataPacket[]>(
+        `SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS
+         WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'ingredients' AND COLUMN_NAME = 'show_in_shop_filter'`
+      );
+      if (ingCols.length === 0) {
+        await pool.query(
+          `ALTER TABLE ingredients ADD COLUMN show_in_shop_filter TINYINT(1) NOT NULL DEFAULT 1 AFTER cta_href`
+        );
+      }
+
+      const defaultRitualsPage: RitualsPageConfig = {
+        heroEyebrow: 'Paired skincare',
+        heroHeading: 'Curated routines from the Paris collection.',
+        heroSubtitle:
+          'Discover how Orelli Paris formulas sit together across morning hydration, targeted tone care, and evening texture renewal. Explore each individual product or bring the full routine into your bag.',
+        allTabLabel: 'All Rituals',
+        filterTabs: [
+          { value: 'Texture & Renewal', label: 'Texture & Renewal', isActive: true },
+          { value: 'Complete Day & Night', label: 'Complete Day & Night', isActive: true },
+          { value: 'Hydration Care', label: 'Hydration Care', isActive: true },
+          { value: 'Radiance & Tone', label: 'Radiance & Tone', isActive: true },
+        ],
+        insideTitleLabel: 'Inside the ritual',
+        exploreLabel: 'Explore each formula',
+        addToBagLabel: 'Add ritual to bag',
+        buyNowLabel: 'Buy now',
+        guidanceEyebrow: 'Routine Guidance',
+        guidanceHeading: 'Choosing your ritual',
+        guidanceBody:
+          'Start with the concern you notice most. Each product can be explored individually, so you can see what it brings to the set and decide which steps belong in your routine.',
+        guidanceCtaLabel: 'Shop by concern',
+        guidanceCtaHref: '/concerns',
+      };
+      await pool.query(
+        `INSERT IGNORE INTO store_settings (setting_key, setting_value) VALUES ('rituals_page', ?)`,
+        [JSON.stringify(defaultRitualsPage)]
+      );
+
+      await pool.query(`
+        CREATE TABLE IF NOT EXISTS concerns (
+          id INT NOT NULL AUTO_INCREMENT,
+          slug VARCHAR(150) NOT NULL,
+          tag VARCHAR(160) NOT NULL DEFAULT '',
+          title VARCHAR(200) NOT NULL,
+          description TEXT NOT NULL,
+          image_url VARCHAR(500) NOT NULL DEFAULT '',
+          lead_product_slug VARCHAR(150) DEFAULT '',
+          lead_product_name VARCHAR(200) DEFAULT '',
+          cta_label VARCHAR(160) NOT NULL DEFAULT 'Discover formula',
+          cta_href VARCHAR(255) NOT NULL DEFAULT '/shop',
+          show_in_shop_filter TINYINT(1) NOT NULL DEFAULT 1,
+          sort_order INT NOT NULL DEFAULT 0,
+          is_active TINYINT(1) NOT NULL DEFAULT 1,
+          created_at TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
+          updated_at TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+          PRIMARY KEY (id),
+          UNIQUE KEY concerns_slug_unique (slug)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+      `);
+
+      const [concernCountRows] = await pool.query<RowDataPacket[]>(
+        `SELECT COUNT(*) AS cnt FROM concerns`
+      );
+      if (Number(concernCountRows[0]?.cnt || 0) === 0) {
+        const defaultConcerns = [
+          [
+            'dark-spots',
+            'Melanin Regulation',
+            'Dark spots & uneven tone',
+            'For the visible trace a blemish leaves behind and particular areas that appear darker than the skin around them.',
+            '/assets/prod-spot-corrector.png',
+            'spot-corrector',
+            '377 Tone & Dark Spot Corrector',
+            'Discover the 377 Corrector',
+            '/products/spot-corrector',
+            1,
+            1,
+          ],
+          [
+            'radiance',
+            'Optical Luminosity',
+            'Dullness & radiance',
+            'When the whole complexion looks a little flat, choose between the silk of a serum and the familiar gesture of a daily cream.',
+            '/assets/prod-gold-elixir.png',
+            'gold-elixir',
+            '15-in-1 24K Gold Elixir Serum',
+            'Explore radiance care',
+            '/shop?concern=radiance',
+            1,
+            2,
+          ],
+          [
+            'anti-ageing',
+            'Structural Longevity',
+            'Fine lines & texture',
+            'For fine lines that catch the light and a skin surface that has begun to look less smooth.',
+            '/assets/prod-retinol-collagen.png',
+            'retinol-collagen',
+            'Retinol Collagen Advanced Repair Day & Night Cream',
+            'Discover Retinol Collagen',
+            '/products/retinol-collagen',
+            1,
+            3,
+          ],
+          [
+            'hydration',
+            'Barrier Defense',
+            'Dryness & hydration',
+            'The cool touch of a jelly cream for daily moisture. A mask for the evenings you have a little longer.',
+            '/assets/prod-jelly-cream.png',
+            'jelly-cream',
+            'PDRN Collagen Jelly Cream',
+            'Explore hydration care',
+            '/shop?concern=hydration',
+            1,
+            4,
+          ],
+        ];
+        for (const row of defaultConcerns) {
+          await pool.query(
+            `INSERT IGNORE INTO concerns
+               (slug, tag, title, description, image_url, lead_product_slug, lead_product_name, cta_label, cta_href, show_in_shop_filter, sort_order, is_active)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1)`,
+            row
+          );
+        }
+      }
+
+      const defaultConcernsPage: ConcernsPageConfig = {
+        breadcrumbHomeLabel: 'Home',
+        breadcrumbCurrentLabel: 'Shop by concern',
+        heroEyebrow: 'Shop by concern',
+        heroHeading: 'Find your formula',
+        heroSubtitle:
+          'Begin with what you see in the mirror or feel on your skin. A single observation can guide you to the right place in the collection.',
+        leadFormulaLabel: 'Lead formula:',
+        bottomCtaLabel: 'Explore the full collection',
+        bottomCtaHref: '/shop',
+      };
+      await pool.query(
+        `INSERT IGNORE INTO store_settings (setting_key, setting_value) VALUES ('concerns_page', ?)`,
+        [JSON.stringify(defaultConcernsPage)]
+      );
+
+      const defaultShopPage: ShopPageConfig = {
+        breadcrumbHomeLabel: 'Home',
+        breadcrumbCurrentLabel: 'The collection',
+        heroEyebrow: 'ORELLI PARIS SKINCARE',
+        heroHeading: 'The Paris Collection',
+        heroSubtitle:
+          'A gold-flecked elixir. A cool PDRN jelly. A cream for the dark mark that lingers. Formulated in France and shaped by Korean skin science, the first Orelli collection brings six distinct expressions of care to the dressing table.',
+        sidebarTitle: 'Find your formula',
+        clearFiltersLabel: 'Clear filters',
+        showCategoryFilter: false,
+        categoryFilterTitle: 'Formula Type',
+        showConcernFilter: true,
+        concernFilterTitle: 'Skin Concern',
+        showIngredientFilter: true,
+        ingredientFilterTitle: 'Featured ingredients',
+        collectionCountLabel: 'The collection',
+        emptyHeading: 'No Formulations Found',
+        emptyBody: 'There are no treatments matching your exact filter selection.',
+      };
+      await pool.query(
+        `INSERT IGNORE INTO store_settings (setting_key, setting_value) VALUES ('shop_page', ?)`,
+        [JSON.stringify(defaultShopPage)]
+      );
+
+      await pool.query(
+        `INSERT IGNORE INTO store_settings (setting_key, setting_value) VALUES ('home_page', ?)`,
+        [JSON.stringify(DEFAULT_HOME_PAGE)]
+      );
+
+      await pool.query(`
+        CREATE TABLE IF NOT EXISTS newsletter_subscribers (
+          id INT NOT NULL AUTO_INCREMENT,
+          email VARCHAR(200) NOT NULL,
+          created_at TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
+          PRIMARY KEY (id),
+          UNIQUE KEY newsletter_email_unique (email)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+      `);
+    })().catch((err) => {
+      this.schemaReadyPromise = null;
+      throw err;
+    });
+    return this.schemaReadyPromise;
+  }
   // ---------------- CATEGORIES ----------------
   async getCategories(): Promise<StoreCategory[]> {
     const pool = requirePool();
@@ -242,6 +704,7 @@ class MySqlStoreRepository {
       description: r.description || '',
       howToUse: r.how_to_use || '',
       fullIngredients: r.full_ingredients || '',
+      packagingDelivery: r.packaging_delivery || '',
       keyActives: parseJson<Array<{ name: string; benefit: string; percentage?: string }>>(
         r.key_actives,
         []
@@ -256,6 +719,8 @@ class MySqlStoreRepository {
       categorySlug: r.category_slug || 'serum',
       categoryName: r.category_name || 'Serums',
       concern: r.concern || '',
+      concernSlugs: parseJson<string[]>(r.concern_slugs, []),
+      ingredientSlugs: parseJson<string[]>(r.ingredient_slugs, []),
       imageUrl: primary?.image_url || '/assets/prod-gold-elixir.png',
       gallery,
       videoUrl: r.video_url || undefined,
@@ -268,6 +733,7 @@ class MySqlStoreRepository {
   }
 
   async getProducts(): Promise<StoreProduct[]> {
+    await this.ensureSchemaExtensions();
     const pool = requirePool();
     const [prodRows] = await pool.query<RowDataPacket[]>(
       `SELECT * FROM products ORDER BY id ASC`
@@ -288,6 +754,7 @@ class MySqlStoreRepository {
   }
 
   async getProductBySlug(slug: string): Promise<StoreProduct | undefined> {
+    await this.ensureSchemaExtensions();
     const pool = requirePool();
     const [prodRows] = await pool.query<RowDataPacket[]>(
       `SELECT * FROM products WHERE slug = ? LIMIT 1`,
@@ -303,6 +770,7 @@ class MySqlStoreRepository {
   }
 
   async saveProduct(prod: Partial<StoreProduct>): Promise<StoreProduct> {
+    await this.ensureSchemaExtensions();
     const pool = requirePool();
     const conn = await pool.getConnection();
     try {
@@ -340,6 +808,7 @@ class MySqlStoreRepository {
                description = COALESCE(?, description),
                how_to_use = COALESCE(?, how_to_use),
                full_ingredients = COALESCE(?, full_ingredients),
+               packaging_delivery = COALESCE(?, packaging_delivery),
                key_actives = COALESCE(?, key_actives),
                volume = COALESCE(?, volume),
                base_price = COALESCE(?, base_price),
@@ -351,6 +820,8 @@ class MySqlStoreRepository {
                category_slug = COALESCE(?, category_slug),
                category_name = COALESCE(?, category_name),
                concern = COALESCE(?, concern),
+               concern_slugs = IF(? = 1, ?, concern_slugs),
+               ingredient_slugs = IF(? = 1, ?, ingredient_slugs),
                video_url = IF(? = 1, ?, video_url),
                is_featured = COALESCE(?, is_featured),
                meta_title = COALESCE(?, meta_title),
@@ -364,6 +835,7 @@ class MySqlStoreRepository {
             prod.description ?? null,
             prod.howToUse ?? null,
             prod.fullIngredients ?? null,
+            prod.packagingDelivery ?? null,
             prod.keyActives ? JSON.stringify(prod.keyActives) : null,
             prod.volume ?? null,
             prod.basePrice !== undefined ? Number(prod.basePrice) : null,
@@ -376,6 +848,10 @@ class MySqlStoreRepository {
             prod.categorySlug ?? null,
             prod.categoryName ?? null,
             prod.concern ?? null,
+            Object.prototype.hasOwnProperty.call(prod, 'concernSlugs') ? 1 : 0,
+            JSON.stringify(Array.isArray(prod.concernSlugs) ? prod.concernSlugs : []),
+            Object.prototype.hasOwnProperty.call(prod, 'ingredientSlugs') ? 1 : 0,
+            JSON.stringify(Array.isArray(prod.ingredientSlugs) ? prod.ingredientSlugs : []),
             hasFullPayload || Object.prototype.hasOwnProperty.call(prod, 'videoUrl') ? 1 : 0,
             prod.videoUrl ?? null,
             prod.isFeatured === undefined ? null : prod.isFeatured ? 1 : 0,
@@ -387,10 +863,10 @@ class MySqlStoreRepository {
       } else {
         const [ins] = await conn.query<ResultSetHeader>(
           `INSERT INTO products
-             (name, slug, formula_number, subtitle, description, how_to_use, full_ingredients, key_actives,
+             (name, slug, formula_number, subtitle, description, how_to_use, full_ingredients, packaging_delivery, key_actives,
               volume, base_price, compare_price, sku, stock_quantity, low_stock_threshold, weight_grams, status,
-              category_slug, category_name, concern, video_url, is_featured, meta_title, meta_description)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 150, ?, ?, ?, ?, ?, ?, ?, ?)`,
+              category_slug, category_name, concern, concern_slugs, ingredient_slugs, video_url, is_featured, meta_title, meta_description)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 150, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
           [
             prod.name || 'New Formula',
             slug,
@@ -399,6 +875,8 @@ class MySqlStoreRepository {
             prod.description || '',
             prod.howToUse || '',
             prod.fullIngredients || '',
+            prod.packagingDelivery ||
+              `This product’s net contents (${prod.volume || '50 ml'}), ingredient list, and packaging details appear on its pack. Enter your delivery PIN code above to see the options available for your address. For hygiene reasons, opened, used, or partially used skincare products are not eligible for returns or refunds.`,
             JSON.stringify(prod.keyActives || []),
             prod.volume || '50 ml',
             Number(prod.basePrice || 0),
@@ -410,6 +888,8 @@ class MySqlStoreRepository {
             prod.categorySlug || 'serum',
             prod.categoryName || 'Serums',
             prod.concern || '',
+            JSON.stringify(Array.isArray(prod.concernSlugs) ? prod.concernSlugs : []),
+            JSON.stringify(Array.isArray(prod.ingredientSlugs) ? prod.ingredientSlugs : []),
             prod.videoUrl || null,
             prod.isFeatured ? 1 : 0,
             prod.metaTitle || prod.name || 'New Formula',
@@ -590,6 +1070,1042 @@ class MySqlStoreRepository {
     const [result] = await pool.query<ResultSetHeader>(
       `DELETE FROM content_pages WHERE id = ? OR slug = ?`,
       [Number(id) || 0, id]
+    );
+    return result.affectedRows > 0;
+  }
+
+  async getPublishedCmsPages(): Promise<StoreCmsPage[]> {
+    const pool = requirePool();
+    const [rows] = await pool.query<RowDataPacket[]>(
+      `SELECT * FROM content_pages WHERE is_published = 1 ORDER BY id ASC`
+    );
+    return rows.map((r) => ({
+      id: String(r.id),
+      slug: r.slug,
+      title: r.title,
+      metaTitle: r.meta_title || '',
+      metaDescription: r.meta_description || '',
+      contentHtml: r.content_html || '',
+      isPublished: Boolean(r.is_published),
+      updatedAt: toIso(r.updated_at),
+    }));
+  }
+
+  async getCmsPageBySlug(slug: string): Promise<StoreCmsPage | undefined> {
+    const pool = requirePool();
+    const [rows] = await pool.query<RowDataPacket[]>(
+      `SELECT * FROM content_pages WHERE slug = ? AND is_published = 1 LIMIT 1`,
+      [slug]
+    );
+    if (rows.length === 0) return undefined;
+    const r = rows[0];
+    return {
+      id: String(r.id),
+      slug: r.slug,
+      title: r.title,
+      metaTitle: r.meta_title || '',
+      metaDescription: r.meta_description || '',
+      contentHtml: r.content_html || '',
+      isPublished: Boolean(r.is_published),
+      updatedAt: toIso(r.updated_at),
+    };
+  }
+
+  // ---------------- STOREFRONT ACTIVE CATALOG, RITUALS, BLOGS & FAQS ----------------
+  async getActiveCategories(): Promise<StoreCategory[]> {
+    const pool = requirePool();
+    const [rows] = await pool.query<RowDataPacket[]>(
+      `SELECT id, name, slug, type, description, banner_image, sort_order, is_active
+       FROM categories
+       WHERE is_active = 1
+       ORDER BY sort_order ASC, id ASC`
+    );
+    return rows.map((r) => ({
+      id: String(r.id),
+      name: r.name,
+      slug: r.slug,
+      type: r.type,
+      description: r.description || '',
+      bannerImage: r.banner_image || '',
+      sortOrder: Number(r.sort_order ?? 0),
+      isActive: Boolean(r.is_active),
+    }));
+  }
+
+  async getActiveProducts(): Promise<StoreProduct[]> {
+    await this.ensureSchemaExtensions();
+    const pool = requirePool();
+    const [prodRows] = await pool.query<RowDataPacket[]>(
+      `SELECT * FROM products WHERE status = 'ACTIVE' ORDER BY id ASC`
+    );
+    if (prodRows.length === 0) return [];
+
+    const [imgRows] = await pool.query<RowDataPacket[]>(
+      `SELECT * FROM product_images ORDER BY sort_order ASC, id ASC`
+    );
+    const imgsByProd = new Map<number, RowDataPacket[]>();
+    for (const img of imgRows) {
+      const pid = Number(img.product_id);
+      if (!imgsByProd.has(pid)) imgsByProd.set(pid, []);
+      imgsByProd.get(pid)!.push(img);
+    }
+
+    return prodRows.map((p) => this.mapProductRow(p, imgsByProd.get(Number(p.id)) || []));
+  }
+
+  async getActiveProductBySlug(slug: string): Promise<StoreProduct | undefined> {
+    await this.ensureSchemaExtensions();
+    const pool = requirePool();
+    const [prodRows] = await pool.query<RowDataPacket[]>(
+      `SELECT * FROM products WHERE slug = ? AND status = 'ACTIVE' LIMIT 1`,
+      [slug]
+    );
+    if (prodRows.length === 0) return undefined;
+    const p = prodRows[0];
+    const [imgRows] = await pool.query<RowDataPacket[]>(
+      `SELECT * FROM product_images WHERE product_id = ? ORDER BY sort_order ASC, id ASC`,
+      [p.id]
+    );
+    return this.mapProductRow(p, imgRows);
+  }
+
+  async getRituals(includeInactive = false): Promise<StoreRitual[]> {
+    const pool = requirePool();
+    const sql = includeInactive
+      ? `SELECT * FROM combo_rituals ORDER BY id ASC`
+      : `SELECT * FROM combo_rituals WHERE is_active = 1 ORDER BY id ASC`;
+    const [ritualRows] = await pool.query<RowDataPacket[]>(sql);
+    if (ritualRows.length === 0) return [];
+
+    const [itemRows] = await pool.query<RowDataPacket[]>(
+      `SELECT cri.ritual_id, cri.quantity,
+              p.id AS product_id, p.slug, p.name, p.formula_number, p.volume, p.base_price, p.compare_price,
+              pi.image_url
+       FROM combo_ritual_items cri
+       INNER JOIN products p ON p.id = cri.product_id
+       LEFT JOIN product_images pi ON pi.product_id = p.id AND pi.is_primary = 1
+       ORDER BY cri.ritual_id ASC, p.id ASC`
+    );
+
+    const itemsByRitual = new Map<number, StoreRitualItem[]>();
+    for (const row of itemRows) {
+      const rid = Number(row.ritual_id);
+      if (!itemsByRitual.has(rid)) itemsByRitual.set(rid, []);
+      itemsByRitual.get(rid)!.push({
+        productId: String(row.product_id),
+        slug: row.slug,
+        name: row.name,
+        formulaNumber: row.formula_number || '',
+        volume: row.volume || '50 ml',
+        basePrice: Number(row.base_price),
+        comparePrice: row.compare_price !== null ? Number(row.compare_price) : undefined,
+        imageUrl: row.image_url || '/assets/prod-gold-elixir.png',
+        quantity: Number(row.quantity ?? 1),
+      });
+    }
+
+    return ritualRows.map((r) => ({
+      id: String(r.id),
+      name: r.name,
+      slug: r.slug,
+      tagline: r.tagline || '',
+      description: r.description || '',
+      imageUrl: r.image_url,
+      bundlePrice: Number(r.bundle_price),
+      originalTotalPrice: Number(r.original_total_price),
+      savingsAmount: Number(r.savings_amount),
+      filterCategory: r.filter_category || '',
+      isActive: Boolean(r.is_active),
+      items: itemsByRitual.get(Number(r.id)) || [],
+    }));
+  }
+
+  async getBlogPosts(includeDrafts = false): Promise<StoreBlogPost[]> {
+    const pool = requirePool();
+    const sql = includeDrafts
+      ? `SELECT * FROM blog_posts ORDER BY id ASC`
+      : `SELECT * FROM blog_posts WHERE is_published = 1 ORDER BY id ASC`;
+    const [rows] = await pool.query<RowDataPacket[]>(sql);
+    return rows.map((r) => ({
+      id: String(r.id),
+      slug: r.slug,
+      title: r.title,
+      category: r.category,
+      readTime: r.read_time || '5 min read',
+      date: r.date || '',
+      coverImageUrl: r.cover_image_url,
+      excerpt: r.excerpt || '',
+      contentHtml: r.content_html || '',
+      isPublished: Boolean(r.is_published),
+      publishedAt: toIso(r.published_at),
+    }));
+  }
+
+  async getBlogPostBySlug(slug: string): Promise<StoreBlogPost | undefined> {
+    const pool = requirePool();
+    const [rows] = await pool.query<RowDataPacket[]>(
+      `SELECT * FROM blog_posts WHERE slug = ? AND is_published = 1 LIMIT 1`,
+      [slug]
+    );
+    if (rows.length === 0) return undefined;
+    const r = rows[0];
+    return {
+      id: String(r.id),
+      slug: r.slug,
+      title: r.title,
+      category: r.category,
+      readTime: r.read_time || '5 min read',
+      date: r.date || '',
+      coverImageUrl: r.cover_image_url,
+      excerpt: r.excerpt || '',
+      contentHtml: r.content_html || '',
+      isPublished: Boolean(r.is_published),
+      publishedAt: toIso(r.published_at),
+    };
+  }
+
+  async getFaqs(): Promise<StoreFaq[]> {
+    const pool = requirePool();
+    const [rows] = await pool.query<RowDataPacket[]>(
+      `SELECT id, category, question, answer, sort_order
+       FROM faqs
+       ORDER BY sort_order ASC, id ASC`
+    );
+    return rows.map((r) => ({
+      id: String(r.id),
+      category: r.category,
+      question: r.question,
+      answer: r.answer,
+      sortOrder: Number(r.sort_order ?? 0),
+    }));
+  }
+
+  async saveRitual(
+    input: Partial<StoreRitual> & { productIds?: Array<string | number> }
+  ): Promise<StoreRitual> {
+    const pool = requirePool();
+    const conn = await pool.getConnection();
+    try {
+      await conn.beginTransaction();
+      const generatedSlug =
+        input.slug ||
+        (input.name
+          ? input.name
+              .toLowerCase()
+              .replace(/[^a-z0-9]+/g, '-')
+              .replace(/(^-|-$)/g, '')
+          : '');
+      const slug = generatedSlug || `ritual-${Date.now().toString().slice(-5)}`;
+      const numericId = input.id && /^\d+$/.test(String(input.id)) ? Number(input.id) : null;
+      let ritualId = numericId;
+
+      if (ritualId) {
+        await conn.query(
+          `UPDATE combo_rituals
+           SET name = COALESCE(?, name),
+               slug = COALESCE(?, slug),
+               tagline = COALESCE(?, tagline),
+               description = COALESCE(?, description),
+               image_url = COALESCE(?, image_url),
+               bundle_price = COALESCE(?, bundle_price),
+               original_total_price = COALESCE(?, original_total_price),
+               savings_amount = COALESCE(?, savings_amount),
+               filter_category = COALESCE(?, filter_category),
+               is_active = COALESCE(?, is_active)
+           WHERE id = ?`,
+          [
+            input.name ?? null,
+            input.slug || (input.name ? generatedSlug : null),
+            input.tagline ?? null,
+            input.description ?? null,
+            input.imageUrl ?? null,
+            input.bundlePrice !== undefined ? Number(input.bundlePrice) : null,
+            input.originalTotalPrice !== undefined ? Number(input.originalTotalPrice) : null,
+            input.savingsAmount !== undefined ? Number(input.savingsAmount) : null,
+            input.filterCategory ?? null,
+            input.isActive === undefined ? null : input.isActive ? 1 : 0,
+            ritualId,
+          ]
+        );
+      } else {
+        const bundlePrice = Number(input.bundlePrice || 0);
+        const origPrice = Number(input.originalTotalPrice || bundlePrice);
+        const savings = input.savingsAmount !== undefined ? Number(input.savingsAmount) : Math.max(0, origPrice - bundlePrice);
+        const [ins] = await conn.query<ResultSetHeader>(
+          `INSERT INTO combo_rituals
+             (name, slug, tagline, description, image_url, bundle_price, original_total_price, savings_amount, filter_category, is_active)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+          [
+            input.name || 'New Ritual',
+            slug,
+            input.tagline || '',
+            input.description || '',
+            input.imageUrl || '/assets/combo-advanced-repair.png',
+            bundlePrice,
+            origPrice,
+            savings,
+            input.filterCategory || 'Curated Rituals',
+            input.isActive !== false ? 1 : 0,
+          ]
+        );
+        ritualId = ins.insertId;
+      }
+
+      const productIds = Array.isArray(input.productIds)
+        ? input.productIds.map((pid) => Number(pid)).filter((pid) => Number.isInteger(pid) && pid > 0)
+        : Array.isArray(input.items)
+          ? input.items.map((it) => Number(it.productId)).filter((pid) => Number.isInteger(pid) && pid > 0)
+          : null;
+
+      if (productIds !== null && ritualId) {
+        await conn.query(`DELETE FROM combo_ritual_items WHERE ritual_id = ?`, [ritualId]);
+        for (const pid of productIds) {
+          await conn.query(
+            `INSERT IGNORE INTO combo_ritual_items (ritual_id, product_id, quantity) VALUES (?, ?, 1)`,
+            [ritualId, pid]
+          );
+        }
+      }
+
+      await conn.commit();
+      const all = await this.getRituals(true);
+      const saved = all.find((r) => r.id === String(ritualId));
+      if (!saved) throw new Error('Saved ritual could not be loaded.');
+      return saved;
+    } catch (err) {
+      await conn.rollback();
+      throw err;
+    } finally {
+      conn.release();
+    }
+  }
+
+  async deleteRitual(id: string): Promise<boolean> {
+    const pool = requirePool();
+    const [result] = await pool.query<ResultSetHeader>(
+      `DELETE FROM combo_rituals WHERE id = ? OR slug = ?`,
+      [Number(id) || 0, id]
+    );
+    return result.affectedRows > 0;
+  }
+
+  async saveBlogPost(post: Partial<StoreBlogPost>): Promise<StoreBlogPost> {
+    const pool = requirePool();
+    const generatedSlug =
+      post.slug ||
+      (post.title
+        ? post.title
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, '-')
+            .replace(/(^-|-$)/g, '')
+        : '');
+    const slug = generatedSlug || `blog-${Date.now().toString().slice(-5)}`;
+    const numericId = post.id && /^\d+$/.test(String(post.id)) ? Number(post.id) : null;
+
+    if (numericId) {
+      await pool.query(
+        `UPDATE blog_posts
+         SET slug = COALESCE(?, slug),
+             title = COALESCE(?, title),
+             category = COALESCE(?, category),
+             read_time = COALESCE(?, read_time),
+             date = COALESCE(?, date),
+             cover_image_url = COALESCE(?, cover_image_url),
+             excerpt = COALESCE(?, excerpt),
+             content_html = COALESCE(?, content_html),
+             is_published = COALESCE(?, is_published)
+         WHERE id = ?`,
+        [
+          post.slug || (post.title ? generatedSlug : null),
+          post.title ?? null,
+          post.category ?? null,
+          post.readTime ?? null,
+          post.date ?? null,
+          post.coverImageUrl ?? null,
+          post.excerpt ?? null,
+          post.contentHtml ?? null,
+          post.isPublished === undefined ? null : post.isPublished ? 1 : 0,
+          numericId,
+        ]
+      );
+      const all = await this.getBlogPosts(true);
+      const updated = all.find((b) => b.id === String(numericId));
+      if (!updated) throw new Error('Updated blog post not found.');
+      return updated;
+    }
+
+    const [ins] = await pool.query<ResultSetHeader>(
+      `INSERT INTO blog_posts
+         (slug, title, category, read_time, date, cover_image_url, excerpt, content_html, is_published)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      [
+        slug,
+        post.title || 'New Journal Entry',
+        post.category || 'Skincare Science',
+        post.readTime || '4 min read',
+        post.date || new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }),
+        post.coverImageUrl || '/assets/blog-retinol-vs-antiageing.png',
+        post.excerpt || '',
+        post.contentHtml || '<p>Journal content...</p>',
+        post.isPublished !== false ? 1 : 0,
+      ]
+    );
+    const all = await this.getBlogPosts(true);
+    const created = all.find((b) => b.id === String(ins.insertId));
+    if (!created) throw new Error('Created blog post not found.');
+    return created;
+  }
+
+  async deleteBlogPost(id: string): Promise<boolean> {
+    const pool = requirePool();
+    const [result] = await pool.query<ResultSetHeader>(
+      `DELETE FROM blog_posts WHERE id = ? OR slug = ?`,
+      [Number(id) || 0, id]
+    );
+    return result.affectedRows > 0;
+  }
+
+  async saveFaq(faq: Partial<StoreFaq>): Promise<StoreFaq> {
+    const pool = requirePool();
+    const numericId = faq.id && /^\d+$/.test(String(faq.id)) ? Number(faq.id) : null;
+    if (numericId) {
+      await pool.query(
+        `UPDATE faqs
+         SET category = COALESCE(?, category),
+             question = COALESCE(?, question),
+             answer = COALESCE(?, answer),
+             sort_order = COALESCE(?, sort_order)
+         WHERE id = ?`,
+        [
+          faq.category ?? null,
+          faq.question ?? null,
+          faq.answer ?? null,
+          faq.sortOrder !== undefined ? Number(faq.sortOrder) : null,
+          numericId,
+        ]
+      );
+      const [rows] = await pool.query<RowDataPacket[]>(`SELECT * FROM faqs WHERE id = ?`, [numericId]);
+      const r = rows[0];
+      return {
+        id: String(r.id),
+        category: r.category,
+        question: r.question,
+        answer: r.answer,
+        sortOrder: Number(r.sort_order ?? 0),
+      };
+    }
+
+    const [ins] = await pool.query<ResultSetHeader>(
+      `INSERT INTO faqs (category, question, answer, sort_order) VALUES (?, ?, ?, ?)`,
+      [faq.category || 'formulas', faq.question || '', faq.answer || '', Number(faq.sortOrder ?? 99)]
+    );
+    const [rows] = await pool.query<RowDataPacket[]>(`SELECT * FROM faqs WHERE id = ?`, [ins.insertId]);
+    const r = rows[0];
+    return {
+      id: String(r.id),
+      category: r.category,
+      question: r.question,
+      answer: r.answer,
+      sortOrder: Number(r.sort_order ?? 0),
+    };
+  }
+
+  async deleteFaq(id: string): Promise<boolean> {
+    const pool = requirePool();
+    const [result] = await pool.query<ResultSetHeader>(`DELETE FROM faqs WHERE id = ?`, [Number(id) || 0]);
+    return result.affectedRows > 0;
+  }
+
+  // ---------------- PRODUCT REVIEWS & INQUIRIES ----------------
+  async getProductReviews(productIdOrSlug: string, includeAll = false): Promise<StoreProductReview[]> {
+    await this.ensureSchemaExtensions();
+    const pool = requirePool();
+    const statusSql = includeAll ? '' : `AND pr.status = 'APPROVED'`;
+    const [rows] = await pool.query<RowDataPacket[]>(
+      `SELECT pr.*, p.slug AS product_slug, p.name AS product_name
+       FROM product_reviews pr
+       INNER JOIN products p ON p.id = pr.product_id
+       WHERE (p.id = ? OR p.slug = ?) ${statusSql}
+       ORDER BY pr.created_at DESC, pr.id DESC`,
+      [Number(productIdOrSlug) || 0, productIdOrSlug]
+    );
+    return rows.map((r) => ({
+      id: String(r.id),
+      productId: String(r.product_id),
+      productSlug: r.product_slug || '',
+      productName: r.product_name || '',
+      reviewerName: r.reviewer_name,
+      reviewerEmail: r.reviewer_email || undefined,
+      rating: Number(r.rating ?? 5),
+      title: r.title || undefined,
+      comment: r.comment,
+      status: (r.status || 'APPROVED') as 'APPROVED' | 'PENDING' | 'REJECTED',
+      createdAt: toIso(r.created_at),
+    }));
+  }
+
+  async submitProductReview(input: {
+    productIdOrSlug: string;
+    reviewerName: string;
+    reviewerEmail?: string;
+    rating: number;
+    title?: string;
+    comment: string;
+    status?: 'APPROVED' | 'PENDING' | 'REJECTED';
+  }): Promise<StoreProductReview> {
+    await this.ensureSchemaExtensions();
+    const pool = requirePool();
+    const [prodRows] = await pool.query<RowDataPacket[]>(
+      `SELECT id, slug, name FROM products WHERE id = ? OR slug = ? LIMIT 1`,
+      [Number(input.productIdOrSlug) || 0, input.productIdOrSlug]
+    );
+    if (prodRows.length === 0) {
+      throw new Error('Product not found.');
+    }
+    const prod = prodRows[0];
+    const cleanRating = Math.min(5, Math.max(1, Math.round(Number(input.rating || 5))));
+    const [ins] = await pool.query<ResultSetHeader>(
+      `INSERT INTO product_reviews (product_id, reviewer_name, reviewer_email, rating, title, comment, status)
+       VALUES (?, ?, ?, ?, ?, ?, ?)`,
+      [
+        Number(prod.id),
+        input.reviewerName.trim(),
+        input.reviewerEmail?.trim() || null,
+        cleanRating,
+        input.title?.trim() || null,
+        input.comment.trim(),
+        input.status || 'APPROVED',
+      ]
+    );
+    const [rows] = await pool.query<RowDataPacket[]>(
+      `SELECT * FROM product_reviews WHERE id = ?`,
+      [ins.insertId]
+    );
+    const r = rows[0];
+    return {
+      id: String(r.id),
+      productId: String(prod.id),
+      productSlug: prod.slug,
+      productName: prod.name,
+      reviewerName: r.reviewer_name,
+      reviewerEmail: r.reviewer_email || undefined,
+      rating: Number(r.rating),
+      title: r.title || undefined,
+      comment: r.comment,
+      status: r.status,
+      createdAt: toIso(r.created_at),
+    };
+  }
+
+  async getAllReviews(): Promise<StoreProductReview[]> {
+    await this.ensureSchemaExtensions();
+    const pool = requirePool();
+    const [rows] = await pool.query<RowDataPacket[]>(
+      `SELECT pr.*, p.slug AS product_slug, p.name AS product_name
+       FROM product_reviews pr
+       INNER JOIN products p ON p.id = pr.product_id
+       ORDER BY pr.created_at DESC, pr.id DESC`
+    );
+    return rows.map((r) => ({
+      id: String(r.id),
+      productId: String(r.product_id),
+      productSlug: r.product_slug || '',
+      productName: r.product_name || '',
+      reviewerName: r.reviewer_name,
+      reviewerEmail: r.reviewer_email || undefined,
+      rating: Number(r.rating ?? 5),
+      title: r.title || undefined,
+      comment: r.comment,
+      status: (r.status || 'APPROVED') as 'APPROVED' | 'PENDING' | 'REJECTED',
+      createdAt: toIso(r.created_at),
+    }));
+  }
+
+  async updateReview(
+    id: string,
+    updates: Partial<Pick<StoreProductReview, 'status' | 'rating' | 'title' | 'comment'>>
+  ): Promise<StoreProductReview | undefined> {
+    await this.ensureSchemaExtensions();
+    const pool = requirePool();
+    const numericId = Number(id) || 0;
+    await pool.query(
+      `UPDATE product_reviews
+       SET status = COALESCE(?, status),
+           rating = COALESCE(?, rating),
+           title = COALESCE(?, title),
+           comment = COALESCE(?, comment)
+       WHERE id = ?`,
+      [
+        updates.status ?? null,
+        updates.rating !== undefined ? Math.min(5, Math.max(1, Number(updates.rating))) : null,
+        updates.title ?? null,
+        updates.comment ?? null,
+        numericId,
+      ]
+    );
+    const all = await this.getAllReviews();
+    return all.find((r) => r.id === String(numericId));
+  }
+
+  async deleteReview(id: string): Promise<boolean> {
+    await this.ensureSchemaExtensions();
+    const pool = requirePool();
+    const [result] = await pool.query<ResultSetHeader>(
+      `DELETE FROM product_reviews WHERE id = ?`,
+      [Number(id) || 0]
+    );
+    return result.affectedRows > 0;
+  }
+
+  async getContactInquiries(): Promise<StoreContactInquiry[]> {
+    await this.ensureSchemaExtensions();
+    const pool = requirePool();
+    const [rows] = await pool.query<RowDataPacket[]>(
+      `SELECT * FROM contact_inquiries ORDER BY created_at DESC, id DESC`
+    );
+    return rows.map((r) => ({
+      id: String(r.id),
+      fullName: r.full_name,
+      email: r.email,
+      orderNumber: r.order_number || undefined,
+      subject: r.subject,
+      message: r.message,
+      createdAt: toIso(r.created_at),
+    }));
+  }
+
+  async deleteContactInquiry(id: string): Promise<boolean> {
+    await this.ensureSchemaExtensions();
+    const pool = requirePool();
+    const [result] = await pool.query<ResultSetHeader>(
+      `DELETE FROM contact_inquiries WHERE id = ?`,
+      [Number(id) || 0]
+    );
+    return result.affectedRows > 0;
+  }
+
+  // ---------------- INGREDIENTS & PAGE CONFIG ----------------
+  async getIngredients(includeInactive = false): Promise<StoreIngredient[]> {
+    await this.ensureSchemaExtensions();
+    const pool = requirePool();
+    const sql = includeInactive
+      ? `SELECT * FROM ingredients ORDER BY sort_order ASC, id ASC`
+      : `SELECT * FROM ingredients WHERE is_active = 1 ORDER BY sort_order ASC, id ASC`;
+    const [rows] = await pool.query<RowDataPacket[]>(sql);
+    return rows.map((r) => ({
+      id: String(r.id),
+      slug: r.slug,
+      name: r.name,
+      category: r.category || 'radiance',
+      categoryLabel: r.category_label || r.category || 'Radiance & Glow',
+      badge: r.badge || '',
+      inci: r.inci || '',
+      description: r.description || '',
+      placeInFormula: r.place_in_formula || '',
+      formulation: r.formulation || '',
+      ctaLabel: r.cta_label || 'Discover the formula',
+      ctaHref: r.cta_href || '/shop',
+      showInShopFilter: r.show_in_shop_filter === undefined ? true : Boolean(r.show_in_shop_filter),
+      sortOrder: Number(r.sort_order ?? 0),
+      isActive: Boolean(r.is_active),
+    }));
+  }
+
+  async saveIngredient(ing: Partial<StoreIngredient>): Promise<StoreIngredient> {
+    await this.ensureSchemaExtensions();
+    const pool = requirePool();
+    const generatedSlug =
+      ing.slug ||
+      (ing.name
+        ? ing.name
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, '-')
+            .replace(/(^-|-$)/g, '')
+        : '');
+    const slug = generatedSlug || `ingredient-${Date.now().toString().slice(-5)}`;
+    const numericId = ing.id && /^\d+$/.test(String(ing.id)) ? Number(ing.id) : null;
+
+    if (numericId) {
+      await pool.query(
+        `UPDATE ingredients
+         SET slug = COALESCE(?, slug),
+             name = COALESCE(?, name),
+             category = COALESCE(?, category),
+             category_label = COALESCE(?, category_label),
+             badge = COALESCE(?, badge),
+             inci = COALESCE(?, inci),
+             description = COALESCE(?, description),
+             place_in_formula = COALESCE(?, place_in_formula),
+             formulation = COALESCE(?, formulation),
+             cta_label = COALESCE(?, cta_label),
+             cta_href = COALESCE(?, cta_href),
+             show_in_shop_filter = COALESCE(?, show_in_shop_filter),
+             sort_order = COALESCE(?, sort_order),
+             is_active = COALESCE(?, is_active)
+         WHERE id = ?`,
+        [
+          ing.slug || (ing.name ? generatedSlug : null),
+          ing.name ?? null,
+          ing.category ?? null,
+          ing.categoryLabel ?? null,
+          ing.badge ?? null,
+          ing.inci ?? null,
+          ing.description ?? null,
+          ing.placeInFormula ?? null,
+          ing.formulation ?? null,
+          ing.ctaLabel ?? null,
+          ing.ctaHref ?? null,
+          ing.showInShopFilter === undefined ? null : ing.showInShopFilter ? 1 : 0,
+          ing.sortOrder !== undefined ? Number(ing.sortOrder) : null,
+          ing.isActive === undefined ? null : ing.isActive ? 1 : 0,
+          numericId,
+        ]
+      );
+      const all = await this.getIngredients(true);
+      const updated = all.find((x) => x.id === String(numericId));
+      if (!updated) throw new Error('Updated ingredient not found.');
+      return updated;
+    }
+
+    const [ins] = await pool.query<ResultSetHeader>(
+      `INSERT INTO ingredients
+         (slug, name, category, category_label, badge, inci, description, place_in_formula, formulation, cta_label, cta_href, show_in_shop_filter, sort_order, is_active)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      [
+        slug,
+        ing.name || 'New Ingredient',
+        ing.category || 'radiance',
+        ing.categoryLabel || 'Radiance & Glow',
+        ing.badge || '',
+        ing.inci || '',
+        ing.description || '',
+        ing.placeInFormula || '',
+        ing.formulation || '',
+        ing.ctaLabel || 'Explore formulation',
+        ing.ctaHref || '/shop',
+        ing.showInShopFilter !== false ? 1 : 0,
+        Number(ing.sortOrder ?? 99),
+        ing.isActive !== false ? 1 : 0,
+      ]
+    );
+    const all = await this.getIngredients(true);
+    const created = all.find((x) => x.id === String(ins.insertId));
+    if (!created) throw new Error('Created ingredient not found.');
+    return created;
+  }
+
+  async deleteIngredient(id: string): Promise<boolean> {
+    await this.ensureSchemaExtensions();
+    const pool = requirePool();
+    const [result] = await pool.query<ResultSetHeader>(
+      `DELETE FROM ingredients WHERE id = ? OR slug = ?`,
+      [Number(id) || 0, id]
+    );
+    return result.affectedRows > 0;
+  }
+
+  async getIngredientsPageSettings(): Promise<IngredientsPageConfig> {
+    await this.ensureSchemaExtensions();
+    const defaults: IngredientsPageConfig = {
+      eyebrow: 'Orelli Paris · Featured Ingredients',
+      heading: 'Inside the',
+      headingEmphasis: 'formula',
+      subtitle:
+        'An ingredient can explain how a product feels, what gives it its appearance, or why you might choose it.',
+      allTabLabel: 'All ingredients',
+      filterTabs: [
+        { slug: 'radiance', label: 'Radiance & Glow', isActive: true },
+        { slug: 'brightening', label: 'Focused Tone', isActive: true },
+        { slug: 'hydration', label: 'Hydration & PDRN', isActive: true },
+        { slug: 'texture', label: 'Texture Care', isActive: true },
+      ],
+      closingEyebrow: 'Label & Pack Guidance',
+      closingHeading: 'Reading a formula',
+      closingBody:
+        'Featured ingredients introduce the product. The full ingredient list describes the formula you will use.',
+      closingCtaLabel: 'Explore the collection',
+      closingCtaHref: '/shop',
+    };
+    const stored = await this.getSetting<Partial<IngredientsPageConfig>>('ingredients_page', defaults);
+    return {
+      ...defaults,
+      ...stored,
+      allTabLabel: stored.allTabLabel || defaults.allTabLabel,
+      filterTabs:
+        Array.isArray(stored.filterTabs) && stored.filterTabs.length > 0
+          ? stored.filterTabs
+          : defaults.filterTabs,
+    };
+  }
+
+  async updateIngredientsPageSettings(
+    updates: Partial<IngredientsPageConfig>
+  ): Promise<IngredientsPageConfig> {
+    await this.ensureSchemaExtensions();
+    const current = await this.getIngredientsPageSettings();
+    return this.upsertSetting('ingredients_page', { ...current, ...updates });
+  }
+
+  async getRitualsPageSettings(): Promise<RitualsPageConfig> {
+    await this.ensureSchemaExtensions();
+    const defaults: RitualsPageConfig = {
+      heroEyebrow: 'Paired skincare',
+      heroHeading: 'Curated routines from the Paris collection.',
+      heroSubtitle:
+        'Discover how Orelli Paris formulas sit together across morning hydration, targeted tone care, and evening texture renewal. Explore each individual product or bring the full routine into your bag.',
+      allTabLabel: 'All Rituals',
+      filterTabs: [
+        { value: 'Texture & Renewal', label: 'Texture & Renewal', isActive: true },
+        { value: 'Complete Day & Night', label: 'Complete Day & Night', isActive: true },
+        { value: 'Hydration Care', label: 'Hydration Care', isActive: true },
+        { value: 'Radiance & Tone', label: 'Radiance & Tone', isActive: true },
+      ],
+      insideTitleLabel: 'Inside the ritual',
+      exploreLabel: 'Explore each formula',
+      addToBagLabel: 'Add ritual to bag',
+      buyNowLabel: 'Buy now',
+      guidanceEyebrow: 'Routine Guidance',
+      guidanceHeading: 'Choosing your ritual',
+      guidanceBody:
+        'Start with the concern you notice most. Each product can be explored individually, so you can see what it brings to the set and decide which steps belong in your routine.',
+      guidanceCtaLabel: 'Shop by concern',
+      guidanceCtaHref: '/concerns',
+    };
+    const stored = await this.getSetting<Partial<RitualsPageConfig>>('rituals_page', defaults);
+    return {
+      ...defaults,
+      ...stored,
+      filterTabs:
+        Array.isArray(stored.filterTabs) && stored.filterTabs.length > 0
+          ? stored.filterTabs
+          : defaults.filterTabs,
+    };
+  }
+
+  async updateRitualsPageSettings(
+    updates: Partial<RitualsPageConfig>
+  ): Promise<RitualsPageConfig> {
+    await this.ensureSchemaExtensions();
+    const current = await this.getRitualsPageSettings();
+    return this.upsertSetting('rituals_page', { ...current, ...updates });
+  }
+
+  // ---------------- CONCERNS ----------------
+  async getConcerns(includeInactive = false): Promise<StoreConcern[]> {
+    await this.ensureSchemaExtensions();
+    const pool = requirePool();
+    const sql = includeInactive
+      ? `SELECT * FROM concerns ORDER BY sort_order ASC, id ASC`
+      : `SELECT * FROM concerns WHERE is_active = 1 ORDER BY sort_order ASC, id ASC`;
+    const [rows] = await pool.query<RowDataPacket[]>(sql);
+    return rows.map((r) => ({
+      id: String(r.id),
+      slug: r.slug,
+      tag: r.tag || '',
+      title: r.title,
+      description: r.description || '',
+      imageUrl: r.image_url || '/assets/prod-gold-elixir.png',
+      leadProductSlug: r.lead_product_slug || '',
+      leadProductName: r.lead_product_name || '',
+      ctaLabel: r.cta_label || 'Explore concern',
+      ctaHref: r.cta_href || `/shop?concern=${encodeURIComponent(r.slug)}`,
+      showInShopFilter: r.show_in_shop_filter === undefined ? true : Boolean(r.show_in_shop_filter),
+      sortOrder: Number(r.sort_order ?? 0),
+      isActive: Boolean(r.is_active),
+    }));
+  }
+
+  async saveConcern(c: Partial<StoreConcern>): Promise<StoreConcern> {
+    await this.ensureSchemaExtensions();
+    const pool = requirePool();
+    const generatedSlug =
+      c.slug ||
+      (c.title
+        ? c.title
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, '-')
+            .replace(/(^-|-$)/g, '')
+        : '');
+    const slug = generatedSlug || `concern-${Date.now().toString().slice(-5)}`;
+    const numericId = c.id && /^\d+$/.test(String(c.id)) ? Number(c.id) : null;
+
+    if (numericId) {
+      await pool.query(
+        `UPDATE concerns
+         SET slug = COALESCE(?, slug),
+             tag = COALESCE(?, tag),
+             title = COALESCE(?, title),
+             description = COALESCE(?, description),
+             image_url = COALESCE(?, image_url),
+             lead_product_slug = COALESCE(?, lead_product_slug),
+             lead_product_name = COALESCE(?, lead_product_name),
+             cta_label = COALESCE(?, cta_label),
+             cta_href = COALESCE(?, cta_href),
+             show_in_shop_filter = COALESCE(?, show_in_shop_filter),
+             sort_order = COALESCE(?, sort_order),
+             is_active = COALESCE(?, is_active)
+         WHERE id = ?`,
+        [
+          c.slug || (c.title ? generatedSlug : null),
+          c.tag ?? null,
+          c.title ?? null,
+          c.description ?? null,
+          c.imageUrl ?? null,
+          c.leadProductSlug ?? null,
+          c.leadProductName ?? null,
+          c.ctaLabel ?? null,
+          c.ctaHref ?? null,
+          c.showInShopFilter === undefined ? null : c.showInShopFilter ? 1 : 0,
+          c.sortOrder !== undefined ? Number(c.sortOrder) : null,
+          c.isActive === undefined ? null : c.isActive ? 1 : 0,
+          numericId,
+        ]
+      );
+      const all = await this.getConcerns(true);
+      const updated = all.find((x) => x.id === String(numericId));
+      if (!updated) throw new Error('Updated concern not found.');
+      return updated;
+    }
+
+    const [ins] = await pool.query<ResultSetHeader>(
+      `INSERT INTO concerns
+         (slug, tag, title, description, image_url, lead_product_slug, lead_product_name, cta_label, cta_href, show_in_shop_filter, sort_order, is_active)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      [
+        slug,
+        c.tag || 'Skin Concern',
+        c.title || 'New Concern',
+        c.description || '',
+        c.imageUrl || '/assets/prod-gold-elixir.png',
+        c.leadProductSlug || '',
+        c.leadProductName || '',
+        c.ctaLabel || 'Explore concern',
+        c.ctaHref || `/shop?concern=${encodeURIComponent(slug)}`,
+        c.showInShopFilter !== false ? 1 : 0,
+        Number(c.sortOrder ?? 99),
+        c.isActive !== false ? 1 : 0,
+      ]
+    );
+    const all = await this.getConcerns(true);
+    const created = all.find((x) => x.id === String(ins.insertId));
+    if (!created) throw new Error('Created concern not found.');
+    return created;
+  }
+
+  async deleteConcern(id: string): Promise<boolean> {
+    await this.ensureSchemaExtensions();
+    const pool = requirePool();
+    const [result] = await pool.query<ResultSetHeader>(
+      `DELETE FROM concerns WHERE id = ? OR slug = ?`,
+      [Number(id) || 0, id]
+    );
+    return result.affectedRows > 0;
+  }
+
+  async getConcernsPageSettings(): Promise<ConcernsPageConfig> {
+    await this.ensureSchemaExtensions();
+    return this.getSetting<ConcernsPageConfig>('concerns_page', {
+      breadcrumbHomeLabel: 'Home',
+      breadcrumbCurrentLabel: 'Shop by concern',
+      heroEyebrow: 'Shop by concern',
+      heroHeading: 'Find your formula',
+      heroSubtitle:
+        'Begin with what you see in the mirror or feel on your skin. A single observation can guide you to the right place in the collection.',
+      leadFormulaLabel: 'Lead formula:',
+      bottomCtaLabel: 'Explore the full collection',
+      bottomCtaHref: '/shop',
+    });
+  }
+
+  async updateConcernsPageSettings(
+    updates: Partial<ConcernsPageConfig>
+  ): Promise<ConcernsPageConfig> {
+    await this.ensureSchemaExtensions();
+    const current = await this.getConcernsPageSettings();
+    return this.upsertSetting('concerns_page', { ...current, ...updates });
+  }
+
+  async getShopPageSettings(): Promise<ShopPageConfig> {
+    await this.ensureSchemaExtensions();
+    return this.getSetting<ShopPageConfig>('shop_page', {
+      breadcrumbHomeLabel: 'Home',
+      breadcrumbCurrentLabel: 'The collection',
+      heroEyebrow: 'ORELLI PARIS SKINCARE',
+      heroHeading: 'The Paris Collection',
+      heroSubtitle:
+        'A gold-flecked elixir. A cool PDRN jelly. A cream for the dark mark that lingers. Formulated in France and shaped by Korean skin science, the first Orelli collection brings six distinct expressions of care to the dressing table.',
+      sidebarTitle: 'Find your formula',
+      clearFiltersLabel: 'Clear filters',
+      showCategoryFilter: false,
+      categoryFilterTitle: 'Formula Type',
+      showConcernFilter: true,
+      concernFilterTitle: 'Skin Concern',
+      showIngredientFilter: true,
+      ingredientFilterTitle: 'Featured ingredients',
+      collectionCountLabel: 'The collection',
+      emptyHeading: 'No Formulations Found',
+      emptyBody: 'There are no treatments matching your exact filter selection.',
+    });
+  }
+
+  async updateShopPageSettings(updates: Partial<ShopPageConfig>): Promise<ShopPageConfig> {
+    await this.ensureSchemaExtensions();
+    const current = await this.getShopPageSettings();
+    return this.upsertSetting('shop_page', { ...current, ...updates });
+  }
+
+  // ---------------- HOME PAGE & NEWSLETTER ----------------
+  async getHomePageSettings(): Promise<HomePageConfig> {
+    await this.ensureSchemaExtensions();
+    const stored = await this.getSetting<Partial<HomePageConfig>>('home_page', DEFAULT_HOME_PAGE);
+    return { ...DEFAULT_HOME_PAGE, ...stored };
+  }
+
+  async updateHomePageSettings(updates: Partial<HomePageConfig>): Promise<HomePageConfig> {
+    await this.ensureSchemaExtensions();
+    const current = await this.getHomePageSettings();
+    return this.upsertSetting('home_page', { ...current, ...updates });
+  }
+
+  async saveNewsletterSubscriber(email: string): Promise<NewsletterSubscriber> {
+    await this.ensureSchemaExtensions();
+    const pool = requirePool();
+    const cleanEmail = email.trim().toLowerCase();
+    await pool.query(
+      `INSERT IGNORE INTO newsletter_subscribers (email) VALUES (?)`,
+      [cleanEmail]
+    );
+    const [rows] = await pool.query<RowDataPacket[]>(
+      `SELECT id, email, created_at FROM newsletter_subscribers WHERE email = ? LIMIT 1`,
+      [cleanEmail]
+    );
+    const r = rows[0];
+    return {
+      id: String(r.id),
+      email: String(r.email),
+      createdAt: toIso(r.created_at),
+    };
+  }
+
+  async getNewsletterSubscribers(): Promise<NewsletterSubscriber[]> {
+    await this.ensureSchemaExtensions();
+    const pool = requirePool();
+    const [rows] = await pool.query<RowDataPacket[]>(
+      `SELECT id, email, created_at FROM newsletter_subscribers ORDER BY created_at DESC, id DESC`
+    );
+    return rows.map((r) => ({
+      id: String(r.id),
+      email: String(r.email),
+      createdAt: toIso(r.created_at),
+    }));
+  }
+
+  async deleteNewsletterSubscriber(id: string): Promise<boolean> {
+    await this.ensureSchemaExtensions();
+    const pool = requirePool();
+    const [result] = await pool.query<ResultSetHeader>(
+      `DELETE FROM newsletter_subscribers WHERE id = ?`,
+      [Number(id) || 0]
     );
     return result.affectedRows > 0;
   }
@@ -842,6 +2358,125 @@ class MySqlStoreRepository {
     }
   }
 
+  async getCustomerAccountLookup(rawQuery: string): Promise<{
+    customer: StoreCustomer | null;
+    addresses: Array<{
+      id: string;
+      addressType: string;
+      recipientName: string;
+      phone: string;
+      line1: string;
+      line2?: string;
+      city: string;
+      state: string;
+      pincode: string;
+      isDefault: boolean;
+    }>;
+    orders: StoreOrder[];
+  }> {
+    const pool = requirePool();
+    const query = String(rawQuery || '').trim();
+    if (!query) {
+      return { customer: null, addresses: [], orders: [] };
+    }
+
+    const isEmail = query.includes('@');
+    let email = isEmail ? query.toLowerCase() : '';
+    let orders: StoreOrder[] = [];
+
+    if (isEmail) {
+      const [orderRows] = await pool.query<RowDataPacket[]>(
+        `SELECT order_number FROM orders WHERE LOWER(customer_email) = LOWER(?) ORDER BY created_at DESC, id DESC`,
+        [email]
+      );
+      for (const r of orderRows) {
+        const ord = await this.getOrderByNumber(String(r.order_number));
+        if (ord) orders.push(ord);
+      }
+    } else {
+      const ord = await this.getOrderByNumber(query);
+      if (ord) {
+        orders = [ord];
+        email = (ord.customerEmail || '').toLowerCase();
+      }
+    }
+
+    let customer: StoreCustomer | null = null;
+    const addresses: Array<{
+      id: string;
+      addressType: string;
+      recipientName: string;
+      phone: string;
+      line1: string;
+      line2?: string;
+      city: string;
+      state: string;
+      pincode: string;
+      isDefault: boolean;
+    }> = [];
+
+    if (email) {
+      const allCustomers = await this.getCustomers();
+      customer = allCustomers.find((c) => c.email.toLowerCase() === email) || null;
+      if (customer) {
+        const [addrRows] = await pool.query<RowDataPacket[]>(
+          `SELECT * FROM user_addresses WHERE user_id = ? ORDER BY is_default DESC, id ASC`,
+          [Number(customer.id)]
+        );
+        for (const a of addrRows) {
+          addresses.push({
+            id: String(a.id),
+            addressType: a.address_type || 'HOME',
+            recipientName: a.recipient_name || customer.fullName,
+            phone: a.phone || customer.phone,
+            line1: a.address_line1 || '',
+            line2: a.address_line2 || undefined,
+            city: a.city || '',
+            state: a.state || '',
+            pincode: a.pincode || '',
+            isDefault: Boolean(a.is_default),
+          });
+        }
+      }
+    }
+
+    return { customer, addresses, orders };
+  }
+
+  async saveContactInquiry(input: {
+    fullName: string;
+    email: string;
+    orderNumber?: string;
+    subject: string;
+    message: string;
+  }): Promise<{ id: number; createdAt: string }> {
+    const pool = requirePool();
+    await pool.query(`
+      CREATE TABLE IF NOT EXISTS contact_inquiries (
+        id INT NOT NULL AUTO_INCREMENT,
+        full_name VARCHAR(160) NOT NULL,
+        email VARCHAR(160) NOT NULL,
+        order_number VARCHAR(64) DEFAULT NULL,
+        subject VARCHAR(200) NOT NULL,
+        message TEXT NOT NULL,
+        created_at TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
+        PRIMARY KEY (id)
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+    `);
+    const [res] = await pool.query<ResultSetHeader>(
+      `INSERT INTO contact_inquiries (full_name, email, order_number, subject, message)
+       VALUES (?, ?, ?, ?, ?)`,
+      [
+        input.fullName.trim(),
+        input.email.trim(),
+        input.orderNumber?.trim() || null,
+        input.subject.trim(),
+        input.message.trim(),
+      ]
+    );
+    return { id: Number(res.insertId), createdAt: new Date().toISOString() };
+  }
+
   // ---------------- SETTINGS ----------------
   isDatabaseConfigured(): boolean {
     return getPool() !== null;
@@ -857,11 +2492,6 @@ class MySqlStoreRepository {
     return parseJson<T>(rows[0].setting_value, fallback);
   }
 
-  private async getSettingOrFallback<T>(key: string, fallback: T): Promise<T> {
-    if (!getPool()) return fallback;
-    return this.getSetting(key, fallback);
-  }
-
   private async upsertSetting<T>(key: string, value: T): Promise<T> {
     const pool = requirePool();
     await pool.query(
@@ -874,7 +2504,7 @@ class MySqlStoreRepository {
   }
 
   async getPaymentSettings(): Promise<PaymentGatewaySettings> {
-    return this.getSettingOrFallback('payments', DEFAULT_PAYMENT_SETTINGS);
+    return this.getSetting('payments', DEFAULT_PAYMENT_SETTINGS);
   }
 
   async updatePaymentSettings(
@@ -885,7 +2515,7 @@ class MySqlStoreRepository {
   }
 
   async getShiprocketSettings(): Promise<ShiprocketSettings> {
-    return this.getSettingOrFallback('shiprocket', DEFAULT_SHIPROCKET_SETTINGS);
+    return this.getSetting('shiprocket', DEFAULT_SHIPROCKET_SETTINGS);
   }
 
   async updateShiprocketSettings(
@@ -896,7 +2526,7 @@ class MySqlStoreRepository {
   }
 
   async getNavigation(): Promise<NavigationSettings> {
-    return this.getSettingOrFallback('navigation', DEFAULT_NAVIGATION);
+    return this.getSetting('navigation', DEFAULT_NAVIGATION);
   }
 
   async updateNavigation(updates: Partial<NavigationSettings>): Promise<NavigationSettings> {
@@ -905,7 +2535,7 @@ class MySqlStoreRepository {
   }
 
   async getBrandingSettings(): Promise<BrandingSettings> {
-    return this.getSettingOrFallback('branding', DEFAULT_BRANDING);
+    return this.getSetting('branding', DEFAULT_BRANDING);
   }
 
   async updateBrandingSettings(
@@ -913,6 +2543,19 @@ class MySqlStoreRepository {
   ): Promise<BrandingSettings> {
     const current = await this.getBrandingSettings();
     return this.upsertSetting('branding', { ...current, ...updates });
+  }
+
+  async getPdpCopySettings(): Promise<PdpCopySettings> {
+    await this.ensureSchemaExtensions();
+    return this.getSetting('pdp_copy', DEFAULT_PDP_COPY);
+  }
+
+  async updatePdpCopySettings(
+    updates: Partial<PdpCopySettings>
+  ): Promise<PdpCopySettings> {
+    await this.ensureSchemaExtensions();
+    const current = await this.getPdpCopySettings();
+    return this.upsertSetting('pdp_copy', { ...current, ...updates });
   }
 
   // ---------------- AUTH ----------------

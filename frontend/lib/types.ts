@@ -18,6 +18,7 @@ export interface StoreProduct {
   description: string;
   howToUse: string;
   fullIngredients: string;
+  packagingDelivery?: string;
   keyActives: Array<{ name: string; benefit: string; percentage?: string }>;
   volume: string;
   basePrice: number;
@@ -29,6 +30,8 @@ export interface StoreProduct {
   categorySlug: string;
   categoryName: string;
   concern: string;
+  concernSlugs?: string[];
+  ingredientSlugs?: string[];
   imageUrl: string;
   gallery?: string[];
   videoUrl?: string;
@@ -203,4 +206,247 @@ export interface BrandingSettings {
 export interface AdminCredentials {
   email: string;
   passwordHashOrPlain: string;
+}
+
+export interface StoreRitualItem {
+  productId: string;
+  slug: string;
+  name: string;
+  formulaNumber: string;
+  volume: string;
+  basePrice: number;
+  comparePrice?: number;
+  imageUrl: string;
+  quantity: number;
+}
+
+export interface StoreRitual {
+  id: string;
+  name: string;
+  slug: string;
+  tagline: string;
+  description: string;
+  imageUrl: string;
+  bundlePrice: number;
+  originalTotalPrice: number;
+  savingsAmount: number;
+  filterCategory: string;
+  isActive: boolean;
+  items: StoreRitualItem[];
+}
+
+export interface StoreBlogPost {
+  id: string;
+  slug: string;
+  title: string;
+  category: string;
+  readTime: string;
+  date: string;
+  coverImageUrl: string;
+  excerpt: string;
+  contentHtml: string;
+  isPublished: boolean;
+  publishedAt: string;
+}
+
+export interface StoreFaq {
+  id: string;
+  category: string;
+  question: string;
+  answer: string;
+  sortOrder: number;
+}
+
+export interface PdpCopySettings {
+  originBadgeText: string;
+  deliveryPerkTitle: string;
+  deliveryPerkText: string;
+  assistancePerkTitle: string;
+  assistanceLinkLabel: string;
+  assistanceSuffixText: string;
+  trustSeal1: string;
+  trustSeal2: string;
+  trustSeal3: string;
+  defaultPackagingDelivery: string;
+}
+
+export interface StoreProductReview {
+  id: string;
+  productId: string;
+  productSlug?: string;
+  productName?: string;
+  reviewerName: string;
+  reviewerEmail?: string;
+  rating: number;
+  title?: string;
+  comment: string;
+  status: 'APPROVED' | 'PENDING' | 'REJECTED';
+  createdAt: string;
+}
+
+export interface StoreContactInquiry {
+  id: string;
+  fullName: string;
+  email: string;
+  orderNumber?: string;
+  subject: string;
+  message: string;
+  createdAt: string;
+}
+
+export interface StoreIngredient {
+  id: string;
+  slug: string;
+  name: string;
+  category: string;
+  categoryLabel: string;
+  badge: string;
+  inci: string;
+  description: string;
+  placeInFormula: string;
+  formulation: string;
+  ctaLabel: string;
+  ctaHref: string;
+  showInShopFilter?: boolean;
+  sortOrder: number;
+  isActive: boolean;
+}
+
+export interface IngredientsPageConfig {
+  eyebrow: string;
+  heading: string;
+  headingEmphasis: string;
+  subtitle: string;
+  allTabLabel?: string;
+  filterTabs?: Array<{ slug: string; label: string; isActive?: boolean }>;
+  closingEyebrow: string;
+  closingHeading: string;
+  closingBody: string;
+  closingCtaLabel: string;
+  closingCtaHref: string;
+}
+
+export interface RitualsPageConfig {
+  heroEyebrow: string;
+  heroHeading: string;
+  heroSubtitle: string;
+  allTabLabel: string;
+  filterTabs?: Array<{ value: string; label: string; isActive?: boolean }>;
+  insideTitleLabel: string;
+  exploreLabel: string;
+  addToBagLabel: string;
+  buyNowLabel: string;
+  guidanceEyebrow: string;
+  guidanceHeading: string;
+  guidanceBody: string;
+  guidanceCtaLabel: string;
+  guidanceCtaHref: string;
+}
+
+export interface StoreConcern {
+  id: string;
+  slug: string;
+  tag: string;
+  title: string;
+  description: string;
+  imageUrl: string;
+  leadProductSlug: string;
+  leadProductName: string;
+  ctaLabel: string;
+  ctaHref: string;
+  showInShopFilter: boolean;
+  sortOrder: number;
+  isActive: boolean;
+}
+
+export interface ConcernsPageConfig {
+  breadcrumbHomeLabel: string;
+  breadcrumbCurrentLabel: string;
+  heroEyebrow: string;
+  heroHeading: string;
+  heroSubtitle: string;
+  leadFormulaLabel: string;
+  bottomCtaLabel: string;
+  bottomCtaHref: string;
+}
+
+export interface ShopPageConfig {
+  breadcrumbHomeLabel: string;
+  breadcrumbCurrentLabel: string;
+  heroEyebrow: string;
+  heroHeading: string;
+  heroSubtitle: string;
+  sidebarTitle: string;
+  clearFiltersLabel: string;
+  showCategoryFilter: boolean;
+  categoryFilterTitle: string;
+  showConcernFilter: boolean;
+  concernFilterTitle: string;
+  showIngredientFilter: boolean;
+  ingredientFilterTitle: string;
+  collectionCountLabel: string;
+  emptyHeading: string;
+  emptyBody: string;
+}
+
+export interface HomePageConfig {
+  heroVideoUrl: string;
+  heroPosterUrl: string;
+  heroHeading: string;
+  heroSubtitle: string;
+  heroCtaLabel: string;
+  heroCtaHref: string;
+  concernsEyebrow: string;
+  concernsHeading: string;
+  concernsSubtitle: string;
+  collectionEyebrow: string;
+  collectionHeading: string;
+  collectionSubtitle: string;
+  collectionAllTabLabel: string;
+  collectionAddToBagLabel: string;
+  storyImageUrl: string;
+  storyEyebrow: string;
+  storyHeading: string;
+  storyParagraph1: string;
+  storyParagraph2: string;
+  storyCtaLabel: string;
+  storyCtaHref: string;
+  ingredientsImageUrl: string;
+  ingredientsEyebrow: string;
+  ingredientsHeading: string;
+  ingredientsSubtitle: string;
+  ingredientsCtaLabel: string;
+  ingredientsCtaHref: string;
+  ritualVideoUrl: string;
+  ritualPosterUrl: string;
+  ritualBadgeText: string;
+  ritualEyebrow: string;
+  ritualHeading: string;
+  ritualBody: string;
+  ritualCtaLabel: string;
+  ritualCtaHref: string;
+  journalEyebrow: string;
+  journalHeading: string;
+  journalSubtitle: string;
+  journalCardEyebrowPrefix: string;
+  journalReadMoreLabel: string;
+  journalCtaLabel: string;
+  journalCtaHref: string;
+  policyEyebrow: string;
+  policyHeading: string;
+  policyBody: string;
+  policyCtaLabel: string;
+  policyCtaHref: string;
+  newsletterEyebrow: string;
+  newsletterHeading: string;
+  newsletterSubtitle: string;
+  newsletterPlaceholder: string;
+  newsletterButtonLabel: string;
+  newsletterSuccessMessage: string;
+}
+
+export interface NewsletterSubscriber {
+  id: string;
+  email: string;
+  createdAt: string;
 }

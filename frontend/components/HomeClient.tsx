@@ -1,0 +1,583 @@
+'use client';
+
+import { useState, useEffect } from 'react';
+import Link from 'next/link';
+import { useCartStore } from '@/lib/cart-store';
+import type {
+  BrandingSettings,
+  HomePageConfig,
+  StoreBlogPost,
+  StoreCategory,
+  StoreConcern,
+  StoreIngredient,
+  StoreProduct,
+} from '@/lib/types';
+
+interface HomeClientProps {
+  products: StoreProduct[];
+  categories: StoreCategory[];
+  concerns?: StoreConcern[];
+  ingredients?: StoreIngredient[];
+  journalPosts: StoreBlogPost[];
+  branding?: BrandingSettings | null;
+  pageConfig?: HomePageConfig | null;
+}
+
+export default function HomeClient({
+  products,
+  categories,
+  concerns = [],
+  ingredients = [],
+  journalPosts,
+  branding = null,
+  pageConfig = null,
+}: HomeClientProps) {
+  const [activeFilter, setActiveFilter] = useState<string>('all');
+  const [showFinalHeroFrame, setShowFinalHeroFrame] = useState(false);
+  const [newsletterMsg, setNewsletterMsg] = useState<string | null>(null);
+  const [newsletterSubmitting, setNewsletterSubmitting] = useState(false);
+  const addItem = useCartStore((state) => state.addItem);
+  const openCart = useCartStore((state) => state.openCart);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setShowFinalHeroFrame(true);
+    }, 2800);
+    return () => clearTimeout(timer);
+  }, []);
+
+  const handleQuickAdd = (p: StoreProduct) => {
+    addItem({
+      id: p.slug,
+      slug: p.slug,
+      name: p.name,
+      price: p.basePrice,
+      originalPrice: p.comparePrice,
+      imageUrl: p.imageUrl,
+      formula: p.formulaNumber,
+      volume: p.volume,
+      quantity: 1,
+    });
+    openCart();
+  };
+
+  const productTypeTabs = categories
+    .filter((c) => c.type === 'PRODUCT_TYPE' && products.some((p) => p.categorySlug === c.slug))
+    .slice(0, 6);
+
+  const filteredProducts =
+    activeFilter === 'all'
+      ? products
+      : products.filter((p) => p.categorySlug === activeFilter);
+
+  const spotProduct = products.find((p) => p.slug === 'spot-corrector');
+  const elixirProduct = products.find((p) => p.slug === 'gold-elixir');
+  const retinolProduct = products.find((p) => p.slug === 'retinol-collagen');
+  const jellyProduct = products.find((p) => p.slug === 'jelly-cream');
+
+  return (
+    <>
+      {/* SECTION: HERO VIDEO */}
+      <section className="hero" id="hero">
+        <div className="hero-video-wrap">
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            poster={pageConfig?.heroPosterUrl || '/assets/hero-cosmetic-elixir.jpg'}
+          >
+            <source src={pageConfig?.heroVideoUrl || '/assets/hero-video.mp4'} type="video/mp4" />
+          </video>
+        </div>
+
+        <div className="hero-overlay">
+          {showFinalHeroFrame && (
+            <div className="hero-frame hero-final-signature" style={{ opacity: 1 }}>
+              <h1>{pageConfig?.heroHeading || 'We Glow The French Way'}</h1>
+              <p>
+                {pageConfig?.heroSubtitle ||
+                  'Skincare formulated in France, shaped by Next Gen Korean Skin Science.'}
+              </p>
+              <a className="button button-light" href={pageConfig?.heroCtaHref || '#shop'}>
+                {pageConfig?.heroCtaLabel || 'Discover the collection'} <span>↗</span>
+              </a>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* SECTION: CONCERNS */}
+      <section className="section concerns-section" id="concerns">
+        <div className="section-heading">
+          <div className="eyebrow">{pageConfig?.concernsEyebrow || 'Shop by Skin Concern'}</div>
+          <h2>{pageConfig?.concernsHeading || 'What do you notice first?'}</h2>
+          <p>
+            {pageConfig?.concernsSubtitle ||
+              'A mark that lingers on one cheek. Fine lines that catch the afternoon light. Skin that feels tight long before the day is over. A good skincare ritual begins with an observation that is entirely your own.'}
+          </p>
+        </div>
+        <div className="concerns-grid">
+          {concerns.length > 0 ? (
+            concerns.slice(0, 4).map((c) => (
+              <div key={c.id} className="concern-card">
+                <div className="concern-thumb">
+                  <img
+                    src={c.imageUrl || '/assets/prod-gold-elixir.png'}
+                    alt={c.leadProductName || c.title}
+                  />
+                </div>
+                <span className="concern-tag">{c.tag}</span>
+                <h3>{c.title}</h3>
+                <p>{c.description}</p>
+                <Link
+                  className="concern-link"
+                  href={c.ctaHref || `/shop?concern=${encodeURIComponent(c.slug)}`}
+                >
+                  {c.ctaLabel} <span>↗</span>
+                </Link>
+              </div>
+            ))
+          ) : (
+            <>
+              <div className="concern-card">
+                <div className="concern-thumb">
+                  <img
+                    src={spotProduct?.imageUrl || '/assets/prod-spot-corrector.png'}
+                    alt={spotProduct?.name || '377 Tone & Dark Spot Corrector'}
+                  />
+                </div>
+                <span className="concern-tag">Melanin Regulation</span>
+                <h3>Dark spots &amp; uneven tone</h3>
+                <p>For the visible trace a blemish leaves behind and particular areas that appear darker than the skin around them.</p>
+                <Link className="concern-link" href={`/products/${spotProduct?.slug || 'spot-corrector'}`}>
+                  Discover the 377 Corrector <span>↗</span>
+                </Link>
+              </div>
+
+              <div className="concern-card">
+                <div className="concern-thumb">
+                  <img
+                    src={elixirProduct?.imageUrl || '/assets/prod-gold-elixir.png'}
+                    alt={elixirProduct?.name || '15-in-1 24K Gold Elixir Serum'}
+                  />
+                </div>
+                <span className="concern-tag">Optical Luminosity</span>
+                <h3>Dullness &amp; radiance</h3>
+                <p>When the whole complexion looks a little flat, choose between the silk of a serum and the familiar gesture of a daily cream.</p>
+                <Link className="concern-link" href="/shop?concern=radiance">
+                  Explore radiance care <span>↗</span>
+                </Link>
+              </div>
+
+              <div className="concern-card">
+                <div className="concern-thumb">
+                  <img
+                    src={retinolProduct?.imageUrl || '/assets/prod-retinol-collagen.png'}
+                    alt={retinolProduct?.name || 'Retinol Collagen Firming Cream'}
+                  />
+                </div>
+                <span className="concern-tag">Structural Longevity</span>
+                <h3>Fine lines &amp; texture</h3>
+                <p>For fine lines that catch the light and a skin surface that has begun to look less smooth.</p>
+                <Link className="concern-link" href={`/products/${retinolProduct?.slug || 'retinol-collagen'}`}>
+                  Discover Retinol Collagen <span>↗</span>
+                </Link>
+              </div>
+
+              <div className="concern-card">
+                <div className="concern-thumb">
+                  <img
+                    src={jellyProduct?.imageUrl || '/assets/prod-jelly-cream.png'}
+                    alt={jellyProduct?.name || 'PDRN Collagen Jelly Cream'}
+                  />
+                </div>
+                <span className="concern-tag">Barrier Defense</span>
+                <h3>Dryness &amp; hydration</h3>
+                <p>The cool touch of a jelly cream for daily moisture. A mask for the evenings you have a little longer.</p>
+                <Link className="concern-link" href="/shop?concern=hydration">
+                  Explore hydration care <span>↗</span>
+                </Link>
+              </div>
+            </>
+          )}
+        </div>
+      </section>
+
+      {/* SECTION: THE FIRST COLLECTION */}
+      <section className="section bestsellers" id="shop">
+        <div className="catalog-header">
+          <div>
+            <div className="eyebrow">{pageConfig?.collectionEyebrow || 'The first collection'}</div>
+            <h2>{pageConfig?.collectionHeading || 'Six formulas, up close.'}</h2>
+            <p>
+              {pageConfig?.collectionSubtitle ||
+                'Turn the Elixir bottle and fine gold drifts through the serum. Lift the Jelly Cream and its cool surface gives way. Discover our formulations, each with a texture to remember and a reason to reach for it.'}
+            </p>
+          </div>
+          <ul className="filter-tabs">
+            <li>
+              <button
+                className={`filter-btn ${activeFilter === 'all' ? 'active' : ''}`}
+                onClick={() => setActiveFilter('all')}
+              >
+                {pageConfig?.collectionAllTabLabel || 'All skincare'}
+              </button>
+            </li>
+            {productTypeTabs.map((cat) => (
+              <li key={cat.id}>
+                <button
+                  className={`filter-btn ${activeFilter === cat.slug ? 'active' : ''}`}
+                  onClick={() => setActiveFilter(cat.slug)}
+                >
+                  {cat.name}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="products-grid">
+          {filteredProducts.map((p) => {
+            const activePills = Array.isArray(p.keyActives)
+              ? p.keyActives.map((a) => a.name).slice(0, 4)
+              : [];
+
+            return (
+              <article key={p.id} className="product-card" data-category={p.categorySlug}>
+                <span className="product-badge-flag">
+                  <span className="french-flag-badge">
+                    <span className="stripe-b" />
+                    <span className="stripe-w" />
+                    <span className="stripe-r" />
+                  </span>
+                  {p.concern || p.categoryName}
+                </span>
+                <div className="card-img-wrap">
+                  <Link
+                    href={`/products/${p.slug}`}
+                    style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '100%', height: '100%' }}
+                  >
+                    <img src={p.imageUrl} alt={`ORELLI PARIS ${p.name}`} />
+                  </Link>
+                  <button
+                    className="quick-bag-btn"
+                    onClick={() => handleQuickAdd(p)}
+                  >
+                    <i className="ph ph-handbag" /> {pageConfig?.collectionAddToBagLabel || 'Add to bag'}
+                  </button>
+                </div>
+                <div className="card-content">
+                  <span className="formula-num">{p.formulaNumber}</span>
+                  <h3 className="card-title">
+                    <Link href={`/products/${p.slug}`} style={{ color: 'inherit', textDecoration: 'none' }}>
+                      {p.name}
+                    </Link>
+                  </h3>
+                  <p className="product-subtitle">{p.subtitle}</p>
+                  <div className="key-actives-row">
+                    {activePills.map((pill) => (
+                      <span key={pill} className="active-pill">
+                        {pill}
+                      </span>
+                    ))}
+                  </div>
+                  <p className="product-card-desc">{p.description}</p>
+                  <div className="card-bottom">
+                    <div className="card-price-group">
+                      <span className="card-price">₹{p.basePrice.toLocaleString('en-IN')}.00</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* SECTION: BRAND INTRODUCTION */}
+      <section className="story-section" id="about-us">
+        <div className="story">
+          <div className="story-image">
+            <img
+              src={pageConfig?.storyImageUrl || '/assets/story-science-pipette.jpg'}
+              alt={pageConfig?.storyHeading || 'Maison Orelli Paris Skincare Formulation'}
+            />
+          </div>
+          <div className="story-copy">
+            <div className="eyebrow">{pageConfig?.storyEyebrow || 'Maison Orelli Paris'}</div>
+            <h2>{pageConfig?.storyHeading || 'The jar you reach for.'}</h2>
+            <p>
+              {pageConfig?.storyParagraph1 ||
+                'There is a particular distinction a skincare house can earn. Its jar is the one you reach for half-awake. You know how the cream will feel before you lift the lid. When it is almost empty, you begin to think about the next.'}
+            </p>
+            <p>
+              {pageConfig?.storyParagraph2 ||
+                'Orelli Paris was formulated in France with that place on the dressing table in mind. Our formulas draw on Korean skin science and a French appreciation for the pleasure of daily care.'}
+            </p>
+            <Link className="button button-dark" href={pageConfig?.storyCtaHref || '/about'}>
+              {pageConfig?.storyCtaLabel || 'Discover the house'} <span>↗</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION: INGREDIENTS */}
+      <section className="section" id="ingredients">
+        <div className="ingredients">
+          <div className="ingredient-photo">
+            <img
+              src={pageConfig?.ingredientsImageUrl || '/assets/story-grasse-harvest.jpg'}
+              alt={pageConfig?.ingredientsHeading || 'Inside the Orelli Paris Formula'}
+            />
+          </div>
+          <div className="ingredient-copy">
+            <div className="eyebrow">{pageConfig?.ingredientsEyebrow || 'The Ingredients Edit'}</div>
+            <h2>{pageConfig?.ingredientsHeading || 'Inside the formula.'}</h2>
+            <p>
+              {pageConfig?.ingredientsSubtitle ||
+                'A closer look at four ingredients that give the Orelli collection its character.'}
+            </p>
+            <div className="ingredient-list">
+              {ingredients.length > 0
+                ? ingredients.slice(0, 4).map((ing) => (
+                    <div key={ing.id}>
+                      {ing.name}
+                      <span>
+                        {ing.inci || ing.badge} — Featured in {ing.formulation}.
+                      </span>
+                    </div>
+                  ))
+                : products.slice(0, 4).map((prod) => {
+                    const leadActive = Array.isArray(prod.keyActives) ? prod.keyActives[0] : undefined;
+                    return (
+                      <div key={prod.id}>
+                        {leadActive?.name || prod.name}
+                        <span>
+                          {leadActive?.benefit || prod.subtitle} — Featured in {prod.name}.
+                        </span>
+                      </div>
+                    );
+                  })}
+            </div>
+            <Link className="button button-dark" href={pageConfig?.ingredientsCtaHref || '/ingredients'}>
+              {pageConfig?.ingredientsCtaLabel || 'Explore the ingredients'} <span>↗</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION: THE ORELLI RITUAL */}
+      <section className="ritual" id="rituals">
+        <div className="ritual-inner">
+          <div className="ritual-media">
+            <div className="ritual-video-wrap" id="ritualVideoContainer">
+              <video
+                className="ritual-video"
+                id="ritualVideo"
+                autoPlay
+                loop
+                muted
+                playsInline
+                poster={pageConfig?.ritualPosterUrl || '/assets/hero-cosmetic-elixir.jpg'}
+              >
+                <source src={pageConfig?.ritualVideoUrl || '/assets/hero-video.mp4'} type="video/mp4" />
+              </video>
+              <div className="ritual-video-badge">
+                <span className="ritual-pulse-dot" />
+                <span>{pageConfig?.ritualBadgeText || 'The Orelli ritual'}</span>
+              </div>
+            </div>
+          </div>
+          <div className="ritual-content">
+            <div className="eyebrow">{pageConfig?.ritualEyebrow || 'The Orelli ritual'}</div>
+            <h2>{pageConfig?.ritualHeading || 'A few drops before you dress.'}</h2>
+            <p>
+              {pageConfig?.ritualBody ||
+                'Bare skin. Morning light. A few drops of Elixir smoothed over the face before cream. A small gesture with a place of its own in the day.'}
+            </p>
+            <Link className="button button-light" href={pageConfig?.ritualCtaHref || '/rituals'}>
+              {pageConfig?.ritualCtaLabel || 'Discover the rituals'} <span>↗</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION: THE ORELLI JOURNAL (LIVE FROM DB) */}
+      <section className="section" id="blogs">
+        <div className="section-heading">
+          <div className="eyebrow">{pageConfig?.journalEyebrow || 'Notes on beauty'}</div>
+          <h2>{pageConfig?.journalHeading || 'The Orelli Journal'}</h2>
+          <p>
+            {pageConfig?.journalSubtitle ||
+              'Notes on ingredients, textures, and the small decisions that make skincare personal.'}
+          </p>
+        </div>
+        <div className="journal-grid">
+          {journalPosts.slice(0, 3).map((post) => (
+            <article key={post.id} className="journal-card">
+              <Link href={`/blogs/${post.slug}`} className="journal-card-img-wrap" aria-label={post.title}>
+                <img src={post.coverImageUrl} alt={post.title} />
+              </Link>
+              <div className="eyebrow">
+                {pageConfig?.journalCardEyebrowPrefix || 'The Orelli Journal'} · {post.readTime}
+              </div>
+              <h3>
+                <Link href={`/blogs/${post.slug}`} style={{ color: 'inherit', textDecoration: 'none' }}>
+                  {post.title}
+                </Link>
+              </h3>
+              <p>{post.excerpt}</p>
+              <div style={{ marginTop: 'auto', paddingTop: '14px' }}>
+                <Link
+                  href={`/blogs/${post.slug}`}
+                  className="read-more-link"
+                  style={{
+                    fontSize: '0.78rem',
+                    letterSpacing: '0.12em',
+                    textTransform: 'uppercase',
+                    fontWeight: 600,
+                    color: 'var(--color-navy)',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '6px',
+                    borderBottom: '1px solid var(--color-navy)',
+                    paddingBottom: '2px',
+                  }}
+                >
+                  {pageConfig?.journalReadMoreLabel || 'Read Article'} <span>↗</span>
+                </Link>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <div style={{ textAlign: 'center', marginTop: '48px' }}>
+          <Link
+            className="button button-dark"
+            href={pageConfig?.journalCtaHref || '/blogs'}
+            id="viewAllBlogsBottomBtn"
+            style={{ padding: '16px 36px', fontSize: '0.82rem', letterSpacing: '0.16em' }}
+          >
+            {pageConfig?.journalCtaLabel || 'View All Journal Notes'} <span>↗</span>
+          </Link>
+        </div>
+      </section>
+
+      {/* SECTION: RETURN & REFUND POLICY */}
+      <section
+        id="return-policy"
+        style={{
+          backgroundColor: 'var(--bg-stone)',
+          borderTop: '1px solid var(--border-light)',
+          borderBottom: '1px solid var(--border-light)',
+          padding: '44px 7%',
+        }}
+      >
+        <div
+          style={{
+            maxWidth: '960px',
+            margin: '0 auto',
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: '20px',
+          }}
+        >
+          <div style={{ flex: '1 1 540px' }}>
+            <div className="eyebrow" style={{ color: 'var(--accent-gold)', marginBottom: '6px' }}>
+              {pageConfig?.policyEyebrow || 'Client care · Return & refund policy'}
+            </div>
+            <h2
+              style={{
+                fontFamily: 'var(--font-serif)',
+                fontSize: 'clamp(1.5rem, 2.2vw, 1.95rem)',
+                fontWeight: 400,
+                color: 'var(--color-navy)',
+                margin: '0 0 8px',
+              }}
+            >
+              {pageConfig?.policyHeading || 'Opened products are not eligible for returns or refunds.'}
+            </h2>
+            <p
+              style={{
+                color: 'var(--text-subtle)',
+                fontSize: '0.9rem',
+                lineHeight: 1.65,
+                margin: 0,
+              }}
+            >
+              {(
+                pageConfig?.policyBody ||
+                'For hygiene reasons, opened, used, or partially used skincare products cannot be returned, exchanged, or refunded. If a parcel arrives damaged, leaking, incorrect, or missing an item, write to {email} within 24 hours of delivery.'
+              ).replace('{email}', branding?.supportEmail || 'contact@orelliparis.com')}
+            </p>
+          </div>
+          <Link className="button button-dark" href={pageConfig?.policyCtaHref || '/shipping-returns'}>
+            {pageConfig?.policyCtaLabel || 'Shipping & returns policy'} <span>↗</span>
+          </Link>
+        </div>
+      </section>
+
+      {/* SECTION: NEWSLETTER */}
+      <section className="newsletter">
+        <div className="eyebrow">{pageConfig?.newsletterEyebrow || 'A note from the house'}</div>
+        <h2>{pageConfig?.newsletterHeading || 'Letters from Orelli Paris'}</h2>
+        <p>
+          {pageConfig?.newsletterSubtitle ||
+            'New creations, notes from the house, and invitations to discover the collection.'}
+        </p>
+        <form
+          className="newsletter-form"
+          id="newsletterForm"
+          onSubmit={async (e) => {
+            e.preventDefault();
+            const form = e.currentTarget;
+            const input = form.querySelector('input[type="email"]') as HTMLInputElement | null;
+            const email = input?.value?.trim() || '';
+            if (!email) return;
+            setNewsletterSubmitting(true);
+            try {
+              const res = await fetch('/api/storefront/newsletter', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email }),
+              });
+              const data = await res.json();
+              if (!res.ok || !data.success) {
+                setNewsletterMsg(data.error || 'Could not subscribe at the moment.');
+              } else {
+                setNewsletterMsg(
+                  pageConfig?.newsletterSuccessMessage ||
+                    'Bienvenue. Thank you for subscribing to Letters from Orelli Paris.'
+                );
+                form.reset();
+              }
+            } catch {
+              setNewsletterMsg('Network error. Please try again.');
+            } finally {
+              setNewsletterSubmitting(false);
+              setTimeout(() => setNewsletterMsg(null), 4000);
+            }
+          }}
+        >
+          <input
+            type="email"
+            placeholder={pageConfig?.newsletterPlaceholder || 'Your email address'}
+            aria-label={pageConfig?.newsletterPlaceholder || 'Your email address'}
+            required
+          />
+          <button type="submit" disabled={newsletterSubmitting}>
+            {newsletterSubmitting ? 'Sending...' : `${pageConfig?.newsletterButtonLabel || 'Subscribe'} ↗`}
+          </button>
+        </form>
+        {newsletterMsg && (
+          <p style={{ marginTop: '12px', fontSize: '0.85rem', color: 'var(--accent-gold)', fontWeight: 500 }}>
+            {newsletterMsg}
+          </p>
+        )}
+      </section>
+    </>
+  );
+}

@@ -1,12 +1,24 @@
 import { MetadataRoute } from 'next';
-import { PRODUCTS, COMBO_RITUALS } from '@/lib/catalog';
-import { BLOGS } from '@/lib/blogs';
+import {
+  fetchStorefrontBlogs,
+  fetchStorefrontCmsPages,
+  fetchStorefrontProducts,
+  fetchStorefrontRituals,
+} from '@/lib/storefront-api';
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const dynamic = 'force-dynamic';
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://orelli-paris.com';
   const currentDate = new Date();
 
-  // Core static pages
+  const [products, rituals, blogs, cmsPages] = await Promise.all([
+    fetchStorefrontProducts(),
+    fetchStorefrontRituals(),
+    fetchStorefrontBlogs(),
+    fetchStorefrontCmsPages(),
+  ]);
+
   const staticRoutes: MetadataRoute.Sitemap = [
     {
       url: `${baseUrl}`,
@@ -39,58 +51,46 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
-      url: `${baseUrl}/about`,
-      lastModified: currentDate,
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
       url: `${baseUrl}/faqs`,
       lastModified: currentDate,
       changeFrequency: 'weekly',
       priority: 0.7,
     },
-    {
-      url: `${baseUrl}/contact`,
-      lastModified: currentDate,
-      changeFrequency: 'monthly',
-      priority: 0.6,
-    },
-    {
-      url: `${baseUrl}/shipping-returns`,
-      lastModified: currentDate,
-      changeFrequency: 'monthly',
-      priority: 0.5,
-    },
-    {
-      url: `${baseUrl}/privacy-policy`,
-      lastModified: currentDate,
-      changeFrequency: 'yearly',
-      priority: 0.3,
-    },
-    {
-      url: `${baseUrl}/terms`,
-      lastModified: currentDate,
-      changeFrequency: 'yearly',
-      priority: 0.3,
-    },
   ];
 
-  // Dynamic Product pages
-  const productRoutes: MetadataRoute.Sitemap = PRODUCTS.map((product) => ({
+  const productRoutes: MetadataRoute.Sitemap = products.map((product) => ({
     url: `${baseUrl}/products/${product.slug}`,
     lastModified: currentDate,
     changeFrequency: 'weekly',
     priority: 0.95,
   }));
 
-  // Dynamic Blog pages
-  const blogRoutes: MetadataRoute.Sitemap = BLOGS.map((blog) => ({
+  const ritualRoutes: MetadataRoute.Sitemap = rituals.map((ritual) => ({
+    url: `${baseUrl}/rituals#${ritual.slug}`,
+    lastModified: currentDate,
+    changeFrequency: 'weekly',
+    priority: 0.85,
+  }));
+
+  const blogRoutes: MetadataRoute.Sitemap = blogs.map((blog) => ({
     url: `${baseUrl}/blogs/${blog.slug}`,
     lastModified: currentDate,
     changeFrequency: 'monthly',
     priority: 0.8,
   }));
 
-  return [...staticRoutes, ...productRoutes, ...blogRoutes];
+  const cmsRoutes: MetadataRoute.Sitemap = cmsPages.map((page) => ({
+    url: `${baseUrl}/${page.slug}`,
+    lastModified: page.updatedAt ? new Date(page.updatedAt) : currentDate,
+    changeFrequency: 'monthly',
+    priority: 0.6,
+  }));
+
+  return [
+    ...staticRoutes,
+    ...productRoutes,
+    ...ritualRoutes,
+    ...blogRoutes,
+    ...cmsRoutes,
+  ];
 }

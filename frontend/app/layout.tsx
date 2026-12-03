@@ -5,6 +5,12 @@ import AnnouncementBar from '@/components/AnnouncementBar';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import CartDrawer from '@/components/CartDrawer';
+import {
+  fetchStorefrontProducts,
+  fetchStorefrontSettings,
+} from '@/lib/storefront-api';
+
+export const dynamic = 'force-dynamic';
 
 const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
@@ -70,24 +76,40 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const [{ branding, navigation }, products] = await Promise.all([
+    fetchStorefrontSettings(),
+    fetchStorefrontProducts(),
+  ]);
+
+  const storeName = branding?.storeName || 'ORELLI PARIS';
+  const supportEmail = branding?.supportEmail || 'contact@orelliparis.com';
+  const logoUrl = branding?.logoUrl || '/assets/orelli-paris-logo.png';
+  const sameAs = [
+    branding?.socialInstagram,
+    branding?.socialFacebook,
+    branding?.socialLinkedin,
+  ].filter(Boolean) as string[];
+
   const jsonLdOrg = {
-    '@context': 'https://schema.org',
+    '@context': 'https://schema.org/',
     '@type': 'Organization',
-    name: 'Orelli Paris',
+    name: storeName,
     url: 'https://orelliparis.com',
-    logo: 'https://orelliparis.com/assets/orelli-paris-logo.png',
+    logo: logoUrl.startsWith('http')
+      ? logoUrl
+      : `https://orelliparis.com${logoUrl.startsWith('/') ? logoUrl : `/${logoUrl}`}`,
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'customer service',
-      email: 'contact@orelliparis.com',
+      email: supportEmail,
       availableLanguage: ['English'],
     },
-    sameAs: ['https://instagram.com/orelliparis'],
+    sameAs,
   };
 
   return (
@@ -101,11 +123,15 @@ export default function RootLayout({
         />
       </head>
       <body>
-        <AnnouncementBar />
-        <Header />
+        <AnnouncementBar initialBranding={branding} />
+        <Header
+          initialBranding={branding}
+          initialNavigation={navigation}
+          initialProducts={products}
+        />
         <CartDrawer />
         <main>{children}</main>
-        <Footer />
+        <Footer initialBranding={branding} initialNavigation={navigation} />
       </body>
     </html>
   );

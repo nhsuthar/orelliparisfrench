@@ -32,14 +32,49 @@ export default function CheckoutPage() {
   const [couponMessage, setCouponMessage] = useState<{ text: string; error?: boolean } | null>(null);
   const [checkoutError, setCheckoutError] = useState<string | null>(null);
   const [isProcessing, setIsProcessing] = useState(false);
+  const [freeShippingThreshold, setFreeShippingThreshold] = useState<number>(2500);
+  const [standardShippingFee, setStandardShippingFee] = useState<number>(150);
+  const [codEnabled, setCodEnabled] = useState<boolean>(true);
+  const [razorpayEnabled, setRazorpayEnabled] = useState<boolean>(true);
+  const [razorpayKeyId, setRazorpayKeyId] = useState<string>('');
+  const [storeName, setStoreName] = useState<string>('ORELLI PARIS');
+  const [storeLogo, setStoreLogo] = useState<string>('/assets/orelli-paris-logo.png');
 
   useEffect(() => {
     setMounted(true);
+    fetch('/api/storefront/settings', { cache: 'no-store' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!data?.success) return;
+        if (data.checkoutConfig) {
+          if (typeof data.checkoutConfig.freeShippingThreshold === 'number') {
+            setFreeShippingThreshold(data.checkoutConfig.freeShippingThreshold);
+          }
+          if (typeof data.checkoutConfig.standardShippingFee === 'number') {
+            setStandardShippingFee(data.checkoutConfig.standardShippingFee);
+          }
+          if (typeof data.checkoutConfig.codEnabled === 'boolean') {
+            setCodEnabled(data.checkoutConfig.codEnabled);
+          }
+          if (typeof data.checkoutConfig.razorpayEnabled === 'boolean') {
+            setRazorpayEnabled(data.checkoutConfig.razorpayEnabled);
+          }
+          if (data.checkoutConfig.razorpayKeyId) {
+            setRazorpayKeyId(data.checkoutConfig.razorpayKeyId);
+          }
+        }
+        if (data.branding) {
+          if (data.branding.storeName) setStoreName(data.branding.storeName);
+          if (data.branding.logoUrl) setStoreLogo(data.branding.logoUrl);
+        }
+      })
+      .catch(() => {});
   }, []);
 
   const subtotal = items.reduce((acc, item) => acc + item.price * item.quantity, 0);
   const discountAmount = Math.round(subtotal * (appliedDiscount / 100));
-  const finalTotal = Math.max(0, subtotal - discountAmount);
+  const shippingFee = subtotal === 0 || subtotal >= freeShippingThreshold ? 0 : standardShippingFee;
+  const finalTotal = Math.max(0, subtotal - discountAmount + shippingFee);
 
   const applyCoupon = () => {
     if (couponCode.trim().toUpperCase() === 'PARIS10') {
@@ -133,12 +168,12 @@ export default function CheckoutPage() {
       }
 
       const options = {
-        key: initData.keyId || process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || 'rzp_test_placeholder',
+        key: initData.keyId || razorpayKeyId || process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || '',
         amount: initData.amount,
         currency: 'INR',
-        name: 'Orelli Paris',
-        description: 'Orelli Paris Order',
-        image: '/assets/orelli-paris-logo.png',
+        name: storeName,
+        description: `${storeName} Order`,
+        image: storeLogo,
         order_id: initData.orderId,
         prefill: {
           name: `${firstName} ${lastName}`,
@@ -212,8 +247,8 @@ export default function CheckoutPage() {
           <Link href="/shop" className="back-to-store">
             <i className="ph ph-arrow-left"></i> Back to The collection
           </Link>
-          <Link href="/" className="checkout-logo-wrap" aria-label="Orelli Paris home">
-            <img src="/assets/orelli-paris-logo.png" alt="Orelli Paris" className="checkout-logo" />
+          <Link href="/" className="checkout-logo-wrap" aria-label={`${storeName} home`}>
+            <img src={storeLogo} alt={storeName} className="checkout-logo" />
           </Link>
           <div className="ssl-badge">
             <i className="ph ph-shield-check"></i>
@@ -416,59 +451,65 @@ export default function CheckoutPage() {
             </div>
 
             <div className="payment-options-list">
-              <label
-                className={`payment-option-card ${paymentMethod === 'UPI' ? 'selected' : ''}`}
-                id="cardUPI"
-                onClick={() => setPaymentMethod('UPI')}
-              >
-                <div className="payment-option-label">
-                  <input
-                    type="radio"
-                    name="paymentMethod"
-                    value="UPI"
-                    checked={paymentMethod === 'UPI'}
-                    onChange={() => setPaymentMethod('UPI')}
-                  />
-                  <span>UPI (Google Pay, PhonePe, Paytm, BHIM)</span>
-                </div>
-                <div className="payment-icons"><i className="ph ph-qr-code"></i></div>
-              </label>
+              {razorpayEnabled && (
+                <>
+                  <label
+                    className={`payment-option-card ${paymentMethod === 'UPI' ? 'selected' : ''}`}
+                    id="cardUPI"
+                    onClick={() => setPaymentMethod('UPI')}
+                  >
+                    <div className="payment-option-label">
+                      <input
+                        type="radio"
+                        name="paymentMethod"
+                        value="UPI"
+                        checked={paymentMethod === 'UPI'}
+                        onChange={() => setPaymentMethod('UPI')}
+                      />
+                      <span>UPI (Google Pay, PhonePe, Paytm, BHIM)</span>
+                    </div>
+                    <div className="payment-icons"><i className="ph ph-qr-code"></i></div>
+                  </label>
 
-              <label
-                className={`payment-option-card ${paymentMethod === 'Card' ? 'selected' : ''}`}
-                id="cardCard"
-                onClick={() => setPaymentMethod('Card')}
-              >
-                <div className="payment-option-label">
-                  <input
-                    type="radio"
-                    name="paymentMethod"
-                    value="Card"
-                    checked={paymentMethod === 'Card'}
-                    onChange={() => setPaymentMethod('Card')}
-                  />
-                  <span>Card (Visa, MasterCard, Amex, RuPay)</span>
-                </div>
-                <div className="payment-icons"><i className="ph ph-credit-card"></i></div>
-              </label>
+                  <label
+                    className={`payment-option-card ${paymentMethod === 'Card' ? 'selected' : ''}`}
+                    id="cardCard"
+                    onClick={() => setPaymentMethod('Card')}
+                  >
+                    <div className="payment-option-label">
+                      <input
+                        type="radio"
+                        name="paymentMethod"
+                        value="Card"
+                        checked={paymentMethod === 'Card'}
+                        onChange={() => setPaymentMethod('Card')}
+                      />
+                      <span>Card (Visa, MasterCard, Amex, RuPay)</span>
+                    </div>
+                    <div className="payment-icons"><i className="ph ph-credit-card"></i></div>
+                  </label>
+                </>
+              )}
 
-              <label
-                className={`payment-option-card ${paymentMethod === 'COD' ? 'selected' : ''}`}
-                id="cardCOD"
-                onClick={() => setPaymentMethod('COD')}
-              >
-                <div className="payment-option-label">
-                  <input
-                    type="radio"
-                    name="paymentMethod"
-                    value="COD"
-                    checked={paymentMethod === 'COD'}
-                    onChange={() => setPaymentMethod('COD')}
-                  />
-                  <span>Cash on delivery</span>
-                </div>
-                <div className="payment-icons"><i className="ph ph-hand-coins"></i></div>
-              </label>
+              {codEnabled && (
+                <label
+                  className={`payment-option-card ${paymentMethod === 'COD' ? 'selected' : ''}`}
+                  id="cardCOD"
+                  onClick={() => setPaymentMethod('COD')}
+                >
+                  <div className="payment-option-label">
+                    <input
+                      type="radio"
+                      name="paymentMethod"
+                      value="COD"
+                      checked={paymentMethod === 'COD'}
+                      onChange={() => setPaymentMethod('COD')}
+                    />
+                    <span>Cash on delivery</span>
+                  </div>
+                  <div className="payment-icons"><i className="ph ph-hand-coins"></i></div>
+                </label>
+              )}
             </div>
 
             <button
@@ -559,7 +600,11 @@ export default function CheckoutPage() {
           )}
           <div className="cost-row">
             <span>Delivery</span>
-            <span>{subtotal >= 2500 ? 'Complimentary' : 'Calculated by order'}</span>
+            <span>
+              {shippingFee === 0
+                ? 'Complimentary'
+                : `₹${shippingFee.toLocaleString('en-IN')}.00`}
+            </span>
           </div>
           <div className="cost-row">
             <span>Taxes</span>

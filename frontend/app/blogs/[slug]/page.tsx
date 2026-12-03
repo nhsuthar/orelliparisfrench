@@ -1,27 +1,34 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { ORELLI_BLOGS } from '@/lib/blogs-data';
 import BlogDetailClient from '@/components/BlogDetailClient';
+import {
+  fetchStorefrontBlog,
+  fetchStorefrontProducts,
+} from '@/lib/storefront-api';
+
+export const dynamic = 'force-dynamic';
 
 interface Props {
   params: Promise<{ slug: string }>;
 }
 
-export async function generateStaticParams() {
-  return ORELLI_BLOGS.map((blog) => ({
-    slug: blog.id,
-  }));
+function normalizeAbsoluteUrl(url?: string): string {
+  if (!url) return 'https://orelli-paris.com/assets/blog-retinol-vs-antiageing.png';
+  if (url.startsWith('http')) return url;
+  return `https://orelli-paris.com${url.startsWith('/') ? url : `/${url}`}`;
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const article = ORELLI_BLOGS.find((b) => b.id === slug);
+  const result = await fetchStorefrontBlog(slug);
 
-  if (!article) {
+  if (!result) {
     return {
       title: 'Article Not Found | ORELLI PARIS',
     };
   }
+
+  const { post: article } = result;
 
   return {
     title: `${article.title} — ORELLI PARIS Blogs`,
@@ -31,7 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: article.excerpt,
       images: [
         {
-          url: `https://orelli-paris.com/${article.img}`,
+          url: normalizeAbsoluteUrl(article.coverImageUrl),
           width: 1200,
           height: 630,
           alt: article.title,
@@ -39,24 +46,40 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       ],
     },
     alternates: {
-      canonical: `https://orelli-paris.com/blogs/${article.id}`,
+      canonical: `https://orelli-paris.com/blogs/${article.slug}`,
     },
   };
 }
 
 export default async function BlogDetailPage({ params }: Props) {
   const { slug } = await params;
-  const article = ORELLI_BLOGS.find((b) => b.id === slug);
+  const [result, products] = await Promise.all([
+    fetchStorefrontBlog(slug),
+    fetchStorefrontProducts(),
+  ]);
 
-  if (!article) {
+  if (!result) {
     notFound();
   }
+
+  const { post: article, relatedPosts } = result;
+
+  // Match recommended products dynamically from MySQL catalog based on article content/title
+  const searchBlob = `${article.title} ${article.excerpt} ${article.category}`.toLowerCase();
+  const matchedProducts = products
+    .filter((p) => {
+      const tokens = `${p.name} ${p.slug} ${p.concern}`.toLowerCase().split(/[\s-]+/);
+      return tokens.some((tok) => tok.length > 3 && searchBlob.includes(tok));
+    })
+    .slice(0, 2);
+  const recommendedProducts =
+    matchedProducts.length > 0 ? matchedProducts : products.slice(0, 2);
 
   const blogJsonLd = {
     '@context': 'https://schema.org/',
     '@type': 'Article',
     headline: article.title,
-    image: [`https://orelli-paris.com/${article.img}`],
+    image: [normalizeAbsoluteUrl(article.coverImageUrl)],
     datePublished: article.date,
     author: {
       '@type': 'Organization',
@@ -79,7 +102,11 @@ export default async function BlogDetailPage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(blogJsonLd) }}
       />
-      <BlogDetailClient article={article} />
+      <BlogDetailClient
+        article={article}
+        relatedArticles={relatedPosts}
+        recommendedProducts={recommendedProducts}
+      />
     </>
   );
 }

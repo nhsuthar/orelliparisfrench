@@ -3,51 +3,53 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import type { BrandingSettings, MenuItem, NavigationSettings } from '@/lib/types';
 
-export default function Footer() {
+interface Props {
+  initialBranding?: BrandingSettings | null;
+  initialNavigation?: NavigationSettings | null;
+}
+
+export default function Footer({
+  initialBranding = null,
+  initialNavigation = null,
+}: Props) {
   const pathname = usePathname();
-  const [supportEmail, setSupportEmail] = useState('contact@orelliparis.com');
-  const [discoverLinks, setDiscoverLinks] = useState([
-    { id: '1', label: 'The collection', url: '/shop' },
-    { id: '2', label: 'Shop by concern', url: '/concerns' },
-    { id: '3', label: 'Ingredients', url: '/ingredients' },
-    { id: '4', label: 'Rituals', url: '/rituals' },
-    { id: '5', label: 'The Orelli Journal', url: '/blogs' },
-  ]);
-  const [assistanceLinks, setAssistanceLinks] = useState([
-    { id: '7', label: 'FAQ', url: '/faqs' },
-    { id: '9', label: 'Care guide', url: '/care-guide' },
-    { id: '10', label: 'Shipping & returns', url: '/shipping-returns' },
-    { id: '11', label: 'Track an order', url: '/account/orders' },
-  ]);
+  const [supportEmail, setSupportEmail] = useState(initialBranding?.supportEmail || '');
+  const [discoverLinks, setDiscoverLinks] = useState<MenuItem[]>(
+    initialNavigation?.footerDiscoverMenu || []
+  );
+  const [assistanceLinks, setAssistanceLinks] = useState<MenuItem[]>(
+    initialNavigation?.footerAssistanceMenu || []
+  );
   const [socials, setSocials] = useState({
-    instagram: 'https://instagram.com/orelliparis',
-    facebook: 'https://facebook.com/orelliparis',
-    linkedin: 'https://linkedin.com/company/orelli-paris',
+    instagram: initialBranding?.socialInstagram || '',
+    facebook: initialBranding?.socialFacebook || '',
+    linkedin: initialBranding?.socialLinkedin || '',
   });
 
   useEffect(() => {
     if (pathname.startsWith('/admin')) return;
-    fetch('/api/admin/settings?type=branding')
+    fetch('/api/storefront/settings', { cache: 'no-store' })
       .then((res) => res.json())
       .then((data) => {
-        if (data.success && data.settings) {
-          if (data.settings.supportEmail) setSupportEmail(data.settings.supportEmail);
-          setSocials((prev) => ({
-            instagram: data.settings.socialInstagram || prev.instagram,
-            facebook: data.settings.socialFacebook || prev.facebook,
-            linkedin: data.settings.socialLinkedin || prev.linkedin,
-          }));
-        }
-      })
-      .catch(() => {});
-
-    fetch('/api/admin/settings?type=navigation')
-      .then((res) => res.json())
-      .then((data) => {
-        if (data.success && data.settings) {
-          if (data.settings.footerDiscoverMenu?.length) setDiscoverLinks(data.settings.footerDiscoverMenu);
-          if (data.settings.footerAssistanceMenu?.length) setAssistanceLinks(data.settings.footerAssistanceMenu);
+        if (data.success) {
+          if (data.branding) {
+            setSupportEmail(data.branding.supportEmail || '');
+            setSocials({
+              instagram: data.branding.socialInstagram || '',
+              facebook: data.branding.socialFacebook || '',
+              linkedin: data.branding.socialLinkedin || '',
+            });
+          }
+          if (data.navigation) {
+            if (Array.isArray(data.navigation.footerDiscoverMenu)) {
+              setDiscoverLinks(data.navigation.footerDiscoverMenu);
+            }
+            if (Array.isArray(data.navigation.footerAssistanceMenu)) {
+              setAssistanceLinks(data.navigation.footerAssistanceMenu);
+            }
+          }
         }
       })
       .catch(() => {});
@@ -80,44 +82,52 @@ export default function Footer() {
               {link.label}
             </Link>
           ))}
-          <a href={`mailto:${supportEmail}`} className="footer-email" style={{ marginTop: '14px' }}>
-            {supportEmail}
-          </a>
+          {supportEmail && (
+            <a href={`mailto:${supportEmail}`} className="footer-email" style={{ marginTop: '14px' }}>
+              {supportEmail}
+            </a>
+          )}
         </div>
 
         <div className="footer-col">
           <h4>Follow Orelli Paris</h4>
           <div className="social-links-list">
-            <a
-              href={socials.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="social-link social-icon-btn"
-              aria-label="Follow Orelli Paris on Instagram"
-              title="Instagram"
-            >
-              <i className="ph ph-instagram-logo" />
-            </a>
-            <a
-              href={socials.facebook}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="social-link social-icon-btn"
-              aria-label="Follow Orelli Paris on Facebook"
-              title="Facebook"
-            >
-              <i className="ph ph-facebook-logo" />
-            </a>
-            <a
-              href={socials.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="social-link social-icon-btn"
-              aria-label="Follow Orelli Paris on LinkedIn"
-              title="LinkedIn"
-            >
-              <i className="ph ph-linkedin-logo" />
-            </a>
+            {socials.instagram && (
+              <a
+                href={socials.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="social-link social-icon-btn"
+                aria-label="Follow Orelli Paris on Instagram"
+                title="Instagram"
+              >
+                <i className="ph ph-instagram-logo" />
+              </a>
+            )}
+            {socials.facebook && (
+              <a
+                href={socials.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="social-link social-icon-btn"
+                aria-label="Follow Orelli Paris on Facebook"
+                title="Facebook"
+              >
+                <i className="ph ph-facebook-logo" />
+              </a>
+            )}
+            {socials.linkedin && (
+              <a
+                href={socials.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="social-link social-icon-btn"
+                aria-label="Follow Orelli Paris on LinkedIn"
+                title="LinkedIn"
+              >
+                <i className="ph ph-linkedin-logo" />
+              </a>
+            )}
           </div>
         </div>
       </div>

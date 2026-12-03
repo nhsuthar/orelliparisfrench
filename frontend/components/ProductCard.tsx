@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { Product } from '@/lib/catalog';
+import { StoreProduct as Product } from '@/lib/types';
 import { useCartStore } from '@/lib/cart-store';
 import { ShoppingBag, Star, Check } from 'lucide-react';
 import { useState } from 'react';
@@ -36,9 +36,10 @@ export default function ProductCard({ product }: ProductCardProps) {
     openCart();
   };
 
-  const discountPercent = Math.round(
-    ((product.comparePrice - product.basePrice) / product.comparePrice) * 100
-  );
+  const discountPercent =
+    product.comparePrice && product.comparePrice > product.basePrice
+      ? Math.round(((product.comparePrice - product.basePrice) / product.comparePrice) * 100)
+      : 0;
 
   return (
     <div className="group relative flex flex-col bg-white border border-[#000731]/10 rounded-sm overflow-hidden hover:shadow-xl transition-all duration-300">

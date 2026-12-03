@@ -4,22 +4,37 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useCartStore } from '@/lib/cart-store';
-import { PRODUCTS } from '@/lib/catalog';
+import type {
+  BrandingSettings,
+  MenuItem,
+  NavigationSettings,
+  StoreProduct,
+} from '@/lib/types';
 
-export default function Header() {
+interface Props {
+  initialBranding?: BrandingSettings | null;
+  initialNavigation?: NavigationSettings | null;
+  initialProducts?: StoreProduct[];
+}
+
+export default function Header({
+  initialBranding = null,
+  initialNavigation = null,
+  initialProducts = [],
+}: Props) {
   const [mounted, setMounted] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [aboutDropdownOpen, setAboutDropdownOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
-  const [logoUrl, setLogoUrl] = useState('/assets/orelli-paris-logo.png');
-  const [menuItems, setMenuItems] = useState<Array<{ id: string; label: string; url: string }>>([
-    { id: '1', label: 'Shop', url: '/shop' },
-    { id: '2', label: 'Concerns', url: '/concerns' },
-    { id: '3', label: 'Ingredients', url: '/ingredients' },
-    { id: '4', label: 'Rituals', url: '/rituals' },
-    { id: '6', label: 'About us', url: '/about' },
-  ]);
+  const [logoUrl, setLogoUrl] = useState(
+    initialBranding?.logoUrl || '/assets/orelli-paris-logo.png'
+  );
+  const [storeName, setStoreName] = useState(initialBranding?.storeName || 'ORELLI PARIS');
+  const [menuItems, setMenuItems] = useState<MenuItem[]>(
+    initialNavigation?.headerMenu || []
+  );
+  const [products, setProducts] = useState<StoreProduct[]>(initialProducts);
   const pathname = usePathname();
 
   const openCart = useCartStore((state) => state.openCart);
@@ -28,20 +43,25 @@ export default function Header() {
   useEffect(() => {
     setMounted(true);
     if (pathname === '/checkout' || pathname.startsWith('/admin')) return;
-    fetch('/api/admin/settings?type=branding')
+
+    fetch('/api/storefront/settings', { cache: 'no-store' })
       .then((res) => res.json())
       .then((data) => {
-        if (data.success && data.settings?.logoUrl) {
-          setLogoUrl(data.settings.logoUrl);
+        if (data.success) {
+          if (data.branding?.logoUrl) setLogoUrl(data.branding.logoUrl);
+          if (data.branding?.storeName) setStoreName(data.branding.storeName);
+          if (Array.isArray(data.navigation?.headerMenu)) {
+            setMenuItems(data.navigation.headerMenu);
+          }
         }
       })
       .catch(() => {});
 
-    fetch('/api/admin/settings?type=navigation')
+    fetch('/api/storefront/products', { cache: 'no-store' })
       .then((res) => res.json())
       .then((data) => {
-        if (data.success && data.settings?.headerMenu?.length > 0) {
-          setMenuItems(data.settings.headerMenu);
+        if (data.success && Array.isArray(data.products)) {
+          setProducts(data.products);
         }
       })
       .catch(() => {});
@@ -51,12 +71,14 @@ export default function Header() {
 
   if (pathname === '/checkout' || pathname.startsWith('/admin')) return null;
 
-  const searchResults = searchQuery.trim()
-    ? PRODUCTS.filter(
+  const q = searchQuery.trim().toLowerCase();
+  const searchResults = q
+    ? products.filter(
         (p) =>
-          p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          p.concern.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          p.formulaNumber.toLowerCase().includes(searchQuery.toLowerCase())
+          p.name.toLowerCase().includes(q) ||
+          (p.concern || '').toLowerCase().includes(q) ||
+          (p.formulaNumber || '').toLowerCase().includes(q) ||
+          (p.subtitle || '').toLowerCase().includes(q)
       )
     : [];
 
@@ -135,8 +157,8 @@ export default function Header() {
           })}
         </nav>
 
-        <Link className="brand-logo-link" href="/" aria-label="ORELLI PARIS home">
-          <img className="site-logo" src={logoUrl} alt="ORELLI PARIS" />
+        <Link className="brand-logo-link" href="/" aria-label={`${storeName} home`}>
+          <img className="site-logo" src={logoUrl} alt={storeName} />
         </Link>
 
         <div className="nav-actions">
