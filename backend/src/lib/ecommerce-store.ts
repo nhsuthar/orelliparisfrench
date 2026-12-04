@@ -1,3 +1,4 @@
+import crypto from 'crypto';
 import { RowDataPacket, ResultSetHeader } from 'mysql2/promise';
 import { getPool, requirePool } from './db/index.js';
 import type {
@@ -612,6 +613,19 @@ class MySqlStoreRepository {
           created_at TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
           PRIMARY KEY (id),
           UNIQUE KEY newsletter_email_unique (email)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+      `);
+
+      await pool.query(`
+        CREATE TABLE IF NOT EXISTS customer_otps (
+          id INT NOT NULL AUTO_INCREMENT,
+          email VARCHAR(160) NOT NULL,
+          otp_hash VARCHAR(128) NOT NULL,
+          attempts INT NOT NULL DEFAULT 0,
+          expires_at DATETIME NOT NULL,
+          created_at TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
+          PRIMARY KEY (id),
+          KEY idx_customer_otps_email (email)
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
       `);
     })().catch((err) => {
@@ -2500,6 +2514,105 @@ class MySqlStoreRepository {
     }
 
     return { customer, addresses, orders };
+  }
+
+  async createCustomerOtp(rawEmail: string): Promise<{ code: string }> {
+    await this.ensureSchemaExtensions();
+    const pool = requirePool();
+    const email = rawEmail.trim().toLowerCase();
+
+    // Simple 30-second cooldown per email to prevent spam
+    const [recent] = await pool.query<RowDataPacket[]>(
+      `SELECT id FROM customer_otps
+       WHERE email = ? AND created_at > DATE_SUB(NOW(), INTERVAL 30 SECOND)
+       LIMIT 1`,
+      [email]
+    );
+    if (recent.length > 0) {
+      throw new Error('Please wait 30 seconds before requesting another verification code.');
+    }
+
+    const code = String(crypto.randomInt(100000, 1000000));
+    const otpHash = crypto.createHash('sha256').update(`${email}:${code}`).digest('hex');
+
+    await pool.query(`DELETE FROM customer_otps WHERE email = ?`, [email]);
+    await pool.query(
+      `INSERT INTO customer_otps (email, otp_hash, attempts, expires_at)
+       VALUES (?, ?, 0, DATE_ADD(NOW(), INTERVAL 10 MINUTE))`,
+      [email, otpHash]
+    );
+
+    return { code };
+  }
+
+  async verifyCustomerOtp(rawEmail: string, rawCode: string): Promise<boolean> {
+    await this.ensureSchemaExtensions();
+    const pool = requirePool();
+    const email = rawEmail.trim().toLowerCase();
+    const code = rawCode.trim();
+
+    const [rows] = await pool.query<RowDataPacket[]>(
+      `SELECT id, otp_hash, attempts FROM customer_otps
+       WHERE email = ? AND expires_at > NOW()
+       ORDER BY id DESC LIMIT 1`,
+      [email]
+    );
+    if (rows.length === 0) {
+      throw new Error('Verification code expired or not found. Please request a new code.');
+    }
+
+    const row = rows[0];
+    if (Number(row.attempts) >= 5) {
+      await pool.query(`DELETE FROM customer_otps WHERE email = ?`, [email]);
+      throw new Error('Too many incorrect attempts. Please request a new verification code.');
+    }
+
+    const expectedHash = crypto.createHash('sha256').update(`${email}:${code}`).digest('hex');
+    const a = Buffer.from(String(row.otp_hash), 'utf8');
+    const b = Buffer.from(expectedHash, 'utf8');
+    const matches = a.length === b.length && crypto.timingSafeEqual(a, b);
+
+    if (!matches) {
+      await pool.query(`UPDATE customer_otps SET attempts = attempts + 1 WHERE id = ?`, [row.id]);
+      throw new Error('Incorrect verification code. Please try again.');
+    }
+
+    await pool.query(`DELETE FROM customer_otps WHERE email = ?`, [email]);
+    return true;
+  }
+
+  async updateCustomerProfile(
+    rawEmail: string,
+    updates: { fullName: string; phone: string; skinConcern?: string }
+  ): Promise<StoreCustomer> {
+    await this.ensureSchemaExtensions();
+    const email = rawEmail.trim().toLowerCase();
+    return this.saveCustomer({
+      email,
+      fullName: updates.fullName.trim(),
+      phone: updates.phone.trim(),
+      skinConcern: updates.skinConcern?.trim() || '',
+    });
+  }
+
+  async trackGuestOrder(
+    rawOrderNumber: string,
+    rawContact: string
+  ): Promise<StoreOrder | null> {
+    const orderNumber = rawOrderNumber.trim();
+    const contact = rawContact.trim().toLowerCase();
+    if (!orderNumber || !contact) return null;
+
+    const ord = await this.getOrderByNumber(orderNumber);
+    if (!ord) return null;
+
+    const emailMatch = (ord.customerEmail || '').toLowerCase() === contact;
+    const phoneClean = (ord.customerPhone || '').replace(/\D/g, '').slice(-10);
+    const contactPhoneClean = contact.replace(/\D/g, '').slice(-10);
+    const phoneMatch = Boolean(phoneClean && contactPhoneClean && phoneClean === contactPhoneClean);
+
+    if (!emailMatch && !phoneMatch) return null;
+    return ord;
   }
 
   async saveContactInquiry(input: {

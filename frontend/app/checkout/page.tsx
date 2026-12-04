@@ -39,6 +39,7 @@ export default function CheckoutPage() {
   const [razorpayKeyId, setRazorpayKeyId] = useState<string>('');
   const [storeName, setStoreName] = useState<string>('ORELLI PARIS');
   const [storeLogo, setStoreLogo] = useState<string>('/assets/orelli-paris-logo.png');
+  const [signedInEmail, setSignedInEmail] = useState<string | null>(null);
 
   useEffect(() => {
     setMounted(true);
@@ -66,6 +67,31 @@ export default function CheckoutPage() {
         if (data.branding) {
           if (data.branding.storeName) setStoreName(data.branding.storeName);
           if (data.branding.logoUrl) setStoreLogo(data.branding.logoUrl);
+        }
+      })
+      .catch(() => {});
+
+    fetch('/api/storefront/auth/me', { cache: 'no-store', credentials: 'include' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!data?.success || !data.authenticated) return;
+        setSignedInEmail(data.email || null);
+        if (data.email) setEmail((prev) => prev || data.email);
+        if (data.customer?.phone) setPhone((prev) => prev || data.customer.phone);
+        if (data.customer?.fullName) {
+          const parts = String(data.customer.fullName).trim().split(/\s+/);
+          setFirstName((prev) => prev || parts[0] || '');
+          setLastName((prev) => prev || parts.slice(1).join(' ') || '');
+        }
+        const defaultAddr = Array.isArray(data.addresses)
+          ? data.addresses.find((a: any) => a.isDefault) || data.addresses[0]
+          : null;
+        if (defaultAddr) {
+          if (defaultAddr.line1) setAddress1((prev) => prev || defaultAddr.line1);
+          if (defaultAddr.city) setCity((prev) => prev || defaultAddr.city);
+          if (defaultAddr.state) setState((prev) => prev || defaultAddr.state);
+          if (defaultAddr.pincode) setPincode((prev) => prev || defaultAddr.pincode);
+          if (defaultAddr.phone) setPhone((prev) => prev || defaultAddr.phone);
         }
       })
       .catch(() => {});
@@ -297,7 +323,24 @@ export default function CheckoutPage() {
             </div>
 
             <p style={{ fontSize: '0.84rem', color: 'var(--text-subtle)', marginBottom: '16px' }}>
-              We’ll use these details for order updates.
+              We’ll use these details for order updates.{' '}
+              {signedInEmail ? (
+                <span style={{ color: 'var(--color-navy)', fontWeight: 500 }}>
+                  Signed in as <strong>{signedInEmail}</strong> (
+                  <Link href="/account" style={{ color: 'var(--accent-gold)', textDecoration: 'underline' }}>
+                    Manage account
+                  </Link>
+                  ).
+                </span>
+              ) : (
+                <span>
+                  Returning client?{' '}
+                  <Link href="/account" style={{ color: 'var(--accent-gold)', textDecoration: 'underline' }}>
+                    Sign in with Email OTP
+                  </Link>{' '}
+                  or continue as guest.
+                </span>
+              )}
             </p>
 
             <div className="form-group">

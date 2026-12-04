@@ -1,5 +1,12 @@
 import { Router } from 'express';
 import { ecommerceStore } from '../lib/ecommerce-store.js';
+import { sendCustomerOtpEmail } from '../lib/email.js';
+import {
+  createCustomerToken,
+  CUSTOMER_COOKIE_NAME,
+  extractCustomerToken,
+  verifyCustomerToken,
+} from '../middleware/customerAuth.js';
 
 const router = Router();
 
@@ -258,14 +265,156 @@ router.get('/settings', async (_req, res) => {
   }
 });
 
+router.post('/auth/request-otp', async (req, res) => {
+  try {
+    const email = String(req.body?.email || '').trim().toLowerCase();
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return res.status(400).json({ success: false, error: 'Please enter a valid email address.' });
+    }
+    const { code } = await ecommerceStore.createCustomerOtp(email);
+    const emailRes = await sendCustomerOtpEmail(email, code);
+    if (!emailRes.success && process.env.NODE_ENV === 'production') {
+      return res.status(500).json({
+        success: false,
+        error: 'Unable to send verification email right now. Please try again.',
+      });
+    }
+    const isDevSimulated = !process.env.RESEND_API_KEY && process.env.NODE_ENV !== 'production';
+    return res.json({
+      success: true,
+      message: 'A 6-digit verification code has been sent to your email.',
+      ...(isDevSimulated ? { devCode: code } : {}),
+    });
+  } catch (error: any) {
+    return res.status(400).json({ success: false, error: error.message });
+  }
+});
+
+router.post('/auth/verify-otp', async (req, res) => {
+  try {
+    const email = String(req.body?.email || '').trim().toLowerCase();
+    const code = String(req.body?.code || '').trim();
+    if (!email || !code) {
+      return res.status(400).json({ success: false, error: 'Email and 6-digit code are required.' });
+    }
+
+    await ecommerceStore.verifyCustomerOtp(email, code);
+    const token = createCustomerToken(email);
+    const isHttps = req.secure || req.header('x-forwarded-proto') === 'https';
+
+    res.cookie(CUSTOMER_COOKIE_NAME, token, {
+      path: '/',
+      httpOnly: true,
+      secure: isHttps,
+      sameSite: process.env.CROSS_SITE_COOKIES === 'true' ? 'none' : 'lax',
+      maxAge: 1000 * 60 * 60 * 24 * 30,
+    });
+
+    const account = await ecommerceStore.getCustomerAccountLookup(email);
+    return res.json({
+      success: true,
+      authenticated: true,
+      email,
+      ...account,
+    });
+  } catch (error: any) {
+    return res.status(401).json({ success: false, error: error.message });
+  }
+});
+
+router.post('/auth/logout', (_req, res) => {
+  res.clearCookie(CUSTOMER_COOKIE_NAME, { path: '/' });
+  return res.json({ success: true });
+});
+
+router.get('/auth/me', async (req, res) => {
+  try {
+    const token = extractCustomerToken(req);
+    const verified = verifyCustomerToken(token);
+    if (!verified) {
+      return res.json({ success: true, authenticated: false, email: null, customer: null, addresses: [], orders: [] });
+    }
+    const account = await ecommerceStore.getCustomerAccountLookup(verified.email);
+    return res.json({
+      success: true,
+      authenticated: true,
+      email: verified.email,
+      ...account,
+    });
+  } catch (error: any) {
+    return res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+router.put('/account/profile', async (req, res) => {
+  try {
+    const token = extractCustomerToken(req);
+    const verified = verifyCustomerToken(token);
+    if (!verified) {
+      return res.status(401).json({ success: false, error: 'Please sign in to update your profile.' });
+    }
+    const { fullName, phone, skinConcern } = req.body || {};
+    if (!fullName || !phone) {
+      return res.status(400).json({ success: false, error: 'Full name and phone number are required.' });
+    }
+    const customer = await ecommerceStore.updateCustomerProfile(verified.email, {
+      fullName: String(fullName),
+      phone: String(phone),
+      skinConcern: skinConcern ? String(skinConcern) : '',
+    });
+    return res.json({ success: true, customer });
+  } catch (error: any) {
+    return res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+router.get('/track-order', async (req, res) => {
+  try {
+    const orderNumber = String(req.query.orderNumber || '').trim();
+    const contact = String(req.query.contact || '').trim();
+    if (!orderNumber || !contact) {
+      return res.status(400).json({
+        success: false,
+        error: 'Both Order Number and Email or Phone are required to track an order.',
+      });
+    }
+    const order = await ecommerceStore.trackGuestOrder(orderNumber, contact);
+    if (!order) {
+      return res.status(404).json({
+        success: false,
+        error: 'No matching order found for that Order Number and Email/Phone.',
+      });
+    }
+    return res.json({ success: true, order });
+  } catch (error: any) {
+    return res.status(500).json({ success: false, error: error.message });
+  }
+});
+
 router.get('/account', async (req, res) => {
   try {
-    const query = String(req.query.query || '').trim();
-    if (!query) {
-      return res.json({ success: true, customer: null, addresses: [], orders: [] });
+    const token = extractCustomerToken(req);
+    const verified = verifyCustomerToken(token);
+    if (verified) {
+      const result = await ecommerceStore.getCustomerAccountLookup(verified.email);
+      return res.json({ success: true, authenticated: true, email: verified.email, ...result });
     }
-    const result = await ecommerceStore.getCustomerAccountLookup(query);
-    return res.json({ success: true, ...result });
+    const orderNumber = String(req.query.orderNumber || '').trim();
+    const contact = String(req.query.contact || '').trim();
+    if (orderNumber && contact) {
+      const order = await ecommerceStore.trackGuestOrder(orderNumber, contact);
+      return res.json({
+        success: true,
+        authenticated: false,
+        customer: null,
+        addresses: [],
+        orders: order ? [order] : [],
+      });
+    }
+    return res.status(401).json({
+      success: false,
+      error: 'Please sign in with your email verification code to view your account.',
+    });
   } catch (error: any) {
     return res.status(500).json({ success: false, error: error.message });
   }
