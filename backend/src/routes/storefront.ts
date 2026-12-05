@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { ecommerceStore } from '../lib/ecommerce-store.js';
-import { sendCustomerOtpEmail } from '../lib/email.js';
+import { sendCustomerOtpEmail, sendAdminInquiryEmail } from '../lib/email.js';
 import {
   createCustomerToken,
   CUSTOMER_COOKIE_NAME,
@@ -436,6 +436,17 @@ router.post('/contact', async (req, res) => {
       subject: String(subject || 'General enquiry'),
       message: String(message),
     });
+    try {
+      await sendAdminInquiryEmail({
+        fullName: String(fullName),
+        email: String(email),
+        orderNumber: orderNumber ? String(orderNumber) : undefined,
+        subject: String(subject || 'General enquiry'),
+        message: String(message),
+      });
+    } catch (emailErr: any) {
+      console.warn('Admin inquiry email warning:', emailErr.message);
+    }
     return res.json({ success: true, inquiry: saved });
   } catch (error: any) {
     return res.status(500).json({ success: false, error: error.message });

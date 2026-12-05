@@ -53,7 +53,7 @@ export default function AdminLoginPage() {
   };
 
   const autofillDemo = () => {
-    setEmail('admin@orelli-paris.com');
+    setEmail('admin@orelliparis.com');
     setPassword('Admin@Orelli2026!');
     setError(null);
     setNotice('Demo admin credentials populated. Click "Enter Operations Hub" to sign in.');
@@ -113,7 +113,7 @@ export default function AdminLoginPage() {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="admin@orelli-paris.com"
+                placeholder="admin@orelliparis.com"
                 className="w-full pl-10 pr-4 py-2.5 bg-white border border-[#000731]/15 text-xs text-[#000731] rounded-sm focus:outline-none focus:border-[#B8976C] focus:ring-1 focus:ring-[#B8976C] transition-all"
               />
             </div>

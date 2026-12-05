@@ -2749,7 +2749,7 @@ class MySqlStoreRepository {
     }
 
     const defaultCreds: AdminCredentials = {
-      email: 'admin@orelli-paris.com',
+      email: 'admin@orelliparis.com',
       passwordHashOrPlain: 'Admin@Orelli2026!',
     };
 

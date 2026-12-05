@@ -4,8 +4,7 @@ import crypto from 'crypto';
 import { normalizeAndPriceCheckout } from '../lib/checkout-helpers.js';
 import { ecommerceStore } from '../lib/ecommerce-store.js';
 import { ordersRepository } from '../lib/orders-repository.js';
-import { generateInvoicePdfBuffer } from '../lib/invoiceGenerator.js';
-import { sendOrderConfirmationEmail } from '../lib/email.js';
+import { sendPostOrderNotifications } from '../lib/order-notifications.js';
 import { createShiprocketOrder } from '../lib/shiprocket.js';
 
 const router = Router();
@@ -136,6 +135,11 @@ router.post('/verify', async (req, res) => {
         console.warn('Shiprocket COD sync warning:', srErr.message);
       }
 
+      await sendPostOrderNotifications({
+        order: createdOrder,
+        paymentLabel: 'Cash on Delivery (COD)',
+      });
+
       return res.json({
         success: true,
         orderNumber: createdOrder.orderNumber,
@@ -205,44 +209,11 @@ router.post('/verify', async (req, res) => {
       return res.status(500).json({ error: 'Failed to update order' });
     }
 
-    try {
-      const pdfBuffer = await generateInvoicePdfBuffer({
-        invoiceNumber: updatedOrder.invoiceNumber,
-        orderNumber: updatedOrder.orderNumber,
-        orderDate: new Date(updatedOrder.createdAt).toLocaleDateString('en-IN', {
-          day: '2-digit',
-          month: 'short',
-          year: 'numeric',
-        }),
-        customerName: updatedOrder.customerName,
-        customerEmail: updatedOrder.customerEmail,
-        customerPhone: updatedOrder.customerPhone,
-        shippingAddress: updatedOrder.shippingAddress,
-        items: updatedOrder.items.map((i) => ({
-          name: i.name,
-          quantity: i.quantity,
-          unitPrice: i.unitPrice,
-          total: i.total,
-        })),
-        subtotal: updatedOrder.subtotal,
-        taxAmount: updatedOrder.taxAmount,
-        shippingFee: updatedOrder.shippingFee,
-        grandTotal: updatedOrder.grandTotal,
-        paymentMethod: 'Prepaid (Razorpay)',
-        paymentId: razorpayPaymentId,
-      });
-
-      await sendOrderConfirmationEmail({
-        toEmail: updatedOrder.customerEmail,
-        customerName: updatedOrder.customerName,
-        orderNumber: updatedOrder.orderNumber,
-        grandTotal: updatedOrder.grandTotal,
-        pdfBuffer,
-        invoiceNumber: updatedOrder.invoiceNumber,
-      });
-    } catch (invErr: any) {
-      console.warn('Invoice generation / email warning:', invErr.message);
-    }
+    await sendPostOrderNotifications({
+      order: updatedOrder,
+      paymentLabel: 'Prepaid (Razorpay)',
+      paymentId: razorpayPaymentId,
+    });
 
     try {
       const srResult = await createShiprocketOrder({

@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const product = data.product;
   const imgUrl = product.imageUrl.startsWith('http')
     ? product.imageUrl
-    : `https://orelli-paris.com${product.imageUrl}`;
+    : `https://orelliparis.com${product.imageUrl}`;
 
   return {
     title: product.metaTitle || `${product.name} | ${product.formulaNumber} | ORELLI PARIS`,
@@ -44,7 +44,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       ],
     },
     alternates: {
-      canonical: `https://orelli-paris.com/products/${product.slug}`,
+      canonical: `https://orelliparis.com/products/${product.slug}`,
     },
   };
 }
@@ -64,7 +64,7 @@ export default async function ProductDetailPage({ params }: Props) {
   const product = data.product;
   const imgUrl = product.imageUrl.startsWith('http')
     ? product.imageUrl
-    : `https://orelli-paris.com${product.imageUrl}`;
+    : `https://orelliparis.com${product.imageUrl}`;
 
   const productJsonLd = {
     '@context': 'https://schema.org/',
@@ -79,7 +79,7 @@ export default async function ProductDetailPage({ params }: Props) {
     },
     offers: {
       '@type': 'Offer',
-      url: `https://orelli-paris.com/products/${product.slug}`,
+      url: `https://orelliparis.com/products/${product.slug}`,
       priceCurrency: 'INR',
       price: product.basePrice,
       availability:

@@ -287,7 +287,7 @@ export function InvoiceDocument({ data }: { data: InvoiceData }) {
         <View style={styles.footer}>
           <Text>
             This is a computer-generated GST tax invoice. No physical signature required.{'\n'}
-            Formulated in Paris, France &middot; Customer Concierge: concierge@orelli-paris.com
+            Formulated in Paris, France &middot; Customer Concierge: contact@orelliparis.com
           </Text>
           <Text style={styles.sealNotice}>
             ORELLI PARIS OFFICIAL TAX SEAL

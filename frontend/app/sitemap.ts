@@ -9,7 +9,7 @@ import {
 export const dynamic = 'force-dynamic';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://orelli-paris.com';
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://orelliparis.com';
   const currentDate = new Date();
 
   const [products, rituals, blogs, cmsPages] = await Promise.all([

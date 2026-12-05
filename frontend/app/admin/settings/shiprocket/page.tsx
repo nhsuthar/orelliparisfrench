@@ -227,7 +227,7 @@ export default function AdminShiprocketSettingsPage() {
                   required
                   value={settings.email}
                   onChange={(e) => setSettings({ ...settings, email: e.target.value })}
-                  placeholder="logistics@orelli-paris.com"
+                  placeholder="logistics@orelliparis.com"
                   className="w-full pl-9 pr-3 py-2 text-xs border border-[#000731]/15 rounded focus:outline-none focus:border-[#B8976C]"
                 />
               </div>

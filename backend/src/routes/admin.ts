@@ -3,6 +3,7 @@ import multer from 'multer';
 import path from 'path';
 import fs from 'fs';
 import { ecommerceStore } from '../lib/ecommerce-store.js';
+import { sendOrderStatusEmail } from '../lib/email.js';
 import {
   COOKIE_NAME,
   createAdminToken,
@@ -713,10 +714,41 @@ router.put('/orders', requireAdminIfEnabled, async (req, res) => {
     if (!orderNumber) {
       return res.status(400).json({ success: false, error: 'Order reference is required.' });
     }
+    const existing = await ecommerceStore.getOrderByNumber(orderNumber);
+    if (!existing) {
+      return res.status(404).json({ success: false, error: 'Order not found.' });
+    }
     const updated = await ecommerceStore.updateOrderStatus(orderNumber, updates);
     if (!updated) {
       return res.status(404).json({ success: false, error: 'Order not found.' });
     }
+
+    const nextStatus = updated.orderStatus;
+    const isRefunded = updates.paymentStatus === 'REFUNDED' && existing.paymentStatus !== 'REFUNDED';
+    const statusToNotify = isRefunded
+      ? 'REFUNDED'
+      : updates.orderStatus &&
+          nextStatus !== existing.orderStatus &&
+          (nextStatus === 'SHIPPED' || nextStatus === 'DELIVERED' || nextStatus === 'CANCELLED')
+        ? nextStatus
+        : null;
+
+    if (statusToNotify) {
+      try {
+        await sendOrderStatusEmail({
+          toEmail: updated.customerEmail,
+          customerName: updated.customerName,
+          orderNumber: updated.orderNumber,
+          status: statusToNotify,
+          awbCode: updated.shiprocketAwb,
+          courierName: updated.shiprocketCourier,
+          trackingStatus: updated.trackingStatus,
+        });
+      } catch (emailErr: any) {
+        console.warn('Admin order status email warning:', emailErr.message);
+      }
+    }
+
     return res.json({ success: true, order: updated });
   } catch (error: any) {
     return res.status(500).json({ success: false, error: error.message });

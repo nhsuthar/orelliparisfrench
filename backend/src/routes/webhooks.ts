@@ -1,8 +1,8 @@
 import { Router } from 'express';
 import { verifyWebhookSignature } from '../lib/razorpay.js';
 import { ordersRepository } from '../lib/orders-repository.js';
-import { generateInvoicePdfBuffer } from '../lib/invoiceGenerator.js';
-import { sendOrderConfirmationEmail } from '../lib/email.js';
+import { sendPostOrderNotifications } from '../lib/order-notifications.js';
+import { sendOrderStatusEmail } from '../lib/email.js';
 import { createShiprocketOrder } from '../lib/shiprocket.js';
 
 const router = Router();
@@ -35,39 +35,10 @@ router.post('/razorpay', async (req, res) => {
 
           if (updatedOrder) {
             try {
-              const pdfBuffer = await generateInvoicePdfBuffer({
-                invoiceNumber: updatedOrder.invoiceNumber,
-                orderNumber: updatedOrder.orderNumber,
-                orderDate: new Date(updatedOrder.createdAt).toLocaleDateString('en-IN', {
-                  day: '2-digit',
-                  month: 'short',
-                  year: 'numeric',
-                }),
-                customerName: updatedOrder.customerName,
-                customerEmail: updatedOrder.customerEmail,
-                customerPhone: updatedOrder.customerPhone,
-                shippingAddress: updatedOrder.shippingAddress,
-                items: updatedOrder.items.map((i) => ({
-                  name: i.name,
-                  quantity: i.quantity,
-                  unitPrice: i.unitPrice,
-                  total: i.total,
-                })),
-                subtotal: updatedOrder.subtotal,
-                taxAmount: updatedOrder.taxAmount,
-                shippingFee: updatedOrder.shippingFee,
-                grandTotal: updatedOrder.grandTotal,
-                paymentMethod: 'Prepaid (Razorpay Webhook Verified)',
+              await sendPostOrderNotifications({
+                order: updatedOrder,
+                paymentLabel: 'Prepaid (Razorpay Webhook Verified)',
                 paymentId: razorpayPaymentId,
-              });
-
-              await sendOrderConfirmationEmail({
-                toEmail: updatedOrder.customerEmail,
-                customerName: updatedOrder.customerName,
-                orderNumber: updatedOrder.orderNumber,
-                grandTotal: updatedOrder.grandTotal,
-                pdfBuffer,
-                invoiceNumber: updatedOrder.invoiceNumber,
               });
 
               await createShiprocketOrder({
@@ -122,6 +93,25 @@ router.post('/shiprocket', async (req, res) => {
         shiprocketCourier: courier_name || order.shiprocketCourier,
         trackingStatus: current_status,
       });
+
+      if (
+        fulfillmentStatus !== order.fulfillmentStatus &&
+        (fulfillmentStatus === 'SHIPPED' || fulfillmentStatus === 'DELIVERED')
+      ) {
+        try {
+          await sendOrderStatusEmail({
+            toEmail: order.customerEmail,
+            customerName: order.customerName,
+            orderNumber: order.orderNumber,
+            status: fulfillmentStatus,
+            awbCode: awb || order.shiprocketAwb,
+            courierName: courier_name || order.shiprocketCourier,
+            trackingStatus: current_status,
+          });
+        } catch (emailErr: any) {
+          console.warn('Shiprocket status email warning:', emailErr.message);
+        }
+      }
     }
 
     return res.json({ success: true, processed: true });

@@ -13,9 +13,9 @@ interface Props {
 }
 
 function normalizeAbsoluteUrl(url?: string): string {
-  if (!url) return 'https://orelli-paris.com/assets/blog-retinol-vs-antiageing.png';
+  if (!url) return 'https://orelliparis.com/assets/blog-retinol-vs-antiageing.png';
   if (url.startsWith('http')) return url;
-  return `https://orelli-paris.com${url.startsWith('/') ? url : `/${url}`}`;
+  return `https://orelliparis.com${url.startsWith('/') ? url : `/${url}`}`;
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -46,7 +46,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       ],
     },
     alternates: {
-      canonical: `https://orelli-paris.com/blogs/${article.slug}`,
+      canonical: `https://orelliparis.com/blogs/${article.slug}`,
     },
   };
 }
@@ -90,7 +90,7 @@ export default async function BlogDetailPage({ params }: Props) {
       name: 'ORELLI PARIS',
       logo: {
         '@type': 'ImageObject',
-        url: 'https://orelli-paris.com/assets/orelli-paris-logo.png',
+        url: 'https://orelliparis.com/assets/orelli-paris-logo.png',
       },
     },
     description: article.excerpt,
