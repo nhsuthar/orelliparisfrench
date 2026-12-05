@@ -230,7 +230,11 @@ export default function RitualsClient({ rituals, pageConfig = null }: Props) {
                       className="btn-add-combo"
                       onClick={() => handleAddComboToBag(combo)}
                     >
-                      <i className="ph ph-handbag"></i> {pageConfig?.addToBagLabel || 'Add ritual to bag'}
+                      <i className="ph ph-handbag"></i>{' '}
+                      {pageConfig?.addToBagLabel &&
+                      pageConfig.addToBagLabel.toLowerCase() !== 'add ritual to bag'
+                        ? pageConfig.addToBagLabel
+                        : 'Add to bag'}
                     </button>
                     <button
                       type="button"

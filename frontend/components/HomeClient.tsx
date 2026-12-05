@@ -134,7 +134,7 @@ export default function HomeClient({
               'A mark that lingers on one cheek. Fine lines that catch the afternoon light. Skin that feels tight long before the day is over. A good skincare ritual begins with an observation that is entirely your own.'}
           </p>
         </div>
-        <div className="concerns-grid">
+        <div className="concerns-grid home-concerns-grid">
           {concerns.length > 0 ? (
             concerns.slice(0, 4).map((c) => (
               <div key={c.id} className="concern-card">
@@ -343,6 +343,7 @@ export default function HomeClient({
       {activeStandards.length > 0 && (
         <section
           aria-label="Formulation Standards"
+          className="home-standards-bar"
           style={{
             background: '#FFFFFF',
             borderTop: '1px solid var(--border-light)',
@@ -351,6 +352,7 @@ export default function HomeClient({
           }}
         >
           <div
+            className="home-standards-grid"
             style={{
               maxWidth: '1250px',
               margin: '0 auto',
@@ -363,6 +365,7 @@ export default function HomeClient({
             {activeStandards.map((item, idx) => (
               <div
                 key={idx}
+                className="home-standard-item"
                 style={{
                   display: 'flex',
                   flexDirection: 'column',

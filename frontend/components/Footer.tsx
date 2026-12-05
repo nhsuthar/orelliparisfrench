@@ -27,6 +27,11 @@ export default function Footer({
     facebook: initialBranding?.socialFacebook || '',
     linkedin: initialBranding?.socialLinkedin || '',
   });
+  const [openSections, setOpenSections] = useState<Record<string, boolean>>({});
+
+  const toggleSection = (key: string) => {
+    setOpenSections((prev) => ({ ...prev, [key]: !prev[key] }));
+  };
 
   useEffect(() => {
     if (pathname.startsWith('/admin')) return;
@@ -60,37 +65,73 @@ export default function Footer({
   return (
     <footer>
       <div className="footer-main">
-        <div className="footer-col">
-          <h4>Discover</h4>
-          {discoverLinks.map((link) => (
-            <Link key={link.id} href={link.url}>
-              {link.label}
-            </Link>
-          ))}
+        <div className={`footer-col footer-accordion-col ${openSections.discover ? 'is-open' : ''}`}>
+          <button
+            type="button"
+            className="footer-accordion-trigger"
+            onClick={() => toggleSection('discover')}
+            aria-expanded={Boolean(openSections.discover)}
+          >
+            <h4>Discover</h4>
+            <span className="footer-accordion-icon" aria-hidden="true">
+              {openSections.discover ? '−' : '+'}
+            </span>
+          </button>
+          <div className="footer-accordion-links">
+            {discoverLinks.map((link) => (
+              <Link key={link.id} href={link.url}>
+                {link.label}
+              </Link>
+            ))}
+          </div>
         </div>
 
-        <div className="footer-col">
-          <h4>The house</h4>
-          <Link href="/about">The House of Orelli Paris</Link>
-          <Link href="/heritage">Heritage &amp; Responsibility</Link>
-          <Link href="/affiliate">Affiliate Program</Link>
+        <div className={`footer-col footer-accordion-col ${openSections.house ? 'is-open' : ''}`}>
+          <button
+            type="button"
+            className="footer-accordion-trigger"
+            onClick={() => toggleSection('house')}
+            aria-expanded={Boolean(openSections.house)}
+          >
+            <h4>The house</h4>
+            <span className="footer-accordion-icon" aria-hidden="true">
+              {openSections.house ? '−' : '+'}
+            </span>
+          </button>
+          <div className="footer-accordion-links">
+            <Link href="/about">The House of Orelli Paris</Link>
+            <Link href="/heritage">Heritage &amp; Responsibility</Link>
+            <Link href="/affiliate">Affiliate Program</Link>
+          </div>
         </div>
 
-        <div className="footer-col">
-          <h4>Customer care</h4>
-          {assistanceLinks.map((link) => (
-            <Link key={link.id} href={link.url}>
-              {link.label}
-            </Link>
-          ))}
-          {supportEmail && (
-            <a href={`mailto:${supportEmail}`} className="footer-email" style={{ marginTop: '14px' }}>
-              {supportEmail}
-            </a>
-          )}
+        <div className={`footer-col footer-accordion-col ${openSections.care ? 'is-open' : ''}`}>
+          <button
+            type="button"
+            className="footer-accordion-trigger"
+            onClick={() => toggleSection('care')}
+            aria-expanded={Boolean(openSections.care)}
+          >
+            <h4>Customer care</h4>
+            <span className="footer-accordion-icon" aria-hidden="true">
+              {openSections.care ? '−' : '+'}
+            </span>
+          </button>
+          <div className="footer-accordion-links">
+            {assistanceLinks.map((link) => (
+              <Link key={link.id} href={link.url}>
+                {link.label}
+              </Link>
+            ))}
+            {supportEmail && (
+              <a href={`mailto:${supportEmail}`} className="footer-email" style={{ marginTop: '14px' }}>
+                {supportEmail}
+              </a>
+            )}
+          </div>
         </div>
 
-        <div className="footer-col">
+        <div className="footer-col footer-social-col">
           <h4>Follow Orelli Paris</h4>
           <div className="social-links-list">
             {socials.instagram && (
@@ -137,10 +178,10 @@ export default function Footer({
         <span>&copy; 2026 Orelli Paris. All rights reserved.</span>
         <div className="footer-bottom-links">
           <Link href="/privacy-policy">Privacy policy</Link>
-          <span aria-hidden="true">&middot;</span>
+          <span className="footer-dot-sep" aria-hidden="true">&middot;</span>
           <Link href="/terms">Terms &amp; conditions</Link>
-          <span aria-hidden="true">&middot;</span>
-          <span>India &middot; INR</span>
+          <span className="footer-dot-sep" aria-hidden="true">&middot;</span>
+          <span>India INR</span>
         </div>
       </div>
     </footer>

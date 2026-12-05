@@ -811,19 +811,23 @@ export default function ProductDetailClient({
               </span>
 
               <div className="bundle-info-panel">
-                <div className="bundle-visual-row" id="bundleVisualRow">
+                <div
+                  className="bundle-visual-row"
+                  id="bundleVisualRow"
+                  style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', flexWrap: 'wrap', width: '100%' }}
+                >
                   {ritualSteps.map((s, idx) => (
                     <div key={s.productId} style={{ display: 'inline-flex', alignItems: 'center' }}>
                       <img
                         src={normalizeAssetUrl(s.imageUrl)}
                         alt={s.name}
                         style={{
-                          width: '52px',
-                          height: '52px',
+                          width: '56px',
+                          height: '56px',
                           objectFit: 'contain',
-                          background: '#FAF8F5',
+                          background: '#FFFFFF',
                           borderRadius: '4px',
-                          padding: '4px',
+                          padding: '0',
                           border: '1px solid #E2E8F0',
                         }}
                       />
@@ -861,6 +865,7 @@ export default function ProductDetailClient({
       {formulaQuestions.length > 0 && (
         <section
           id="twoQuestionsSection"
+          className="pdp-questions-section"
           style={{
             padding: '72px 0',
             background: 'var(--bg-stone)',
@@ -887,6 +892,7 @@ export default function ProductDetailClient({
             </div>
 
             <div
+              className="pdp-questions-grid"
               style={{
                 display: 'grid',
                 gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
@@ -896,6 +902,7 @@ export default function ProductDetailClient({
               {formulaQuestions.map((item, idx) => (
                 <div
                   key={item.id}
+                  className="pdp-question-card"
                   style={{
                     background: '#FFFFFF',
                     border: '1px solid var(--border-light)',
@@ -964,6 +971,7 @@ export default function ProductDetailClient({
           <div style={{ maxWidth: '880px', margin: '0 auto' }}>
             {/* Review Summary & Trigger Bar */}
             <div
+              className="pdp-reviews-summary-card"
               style={{
                 background: '#FFFFFF',
                 border: '1px solid var(--border-light)',
@@ -1012,7 +1020,7 @@ export default function ProductDetailClient({
                 )}
               </div>
 
-              <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+              <div className="pdp-reviews-actions" style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
                 <button
                   type="button"
                   id="toggleWriteReviewBtn"
@@ -1175,10 +1183,14 @@ export default function ProductDetailClient({
 
             {/* Published Reviews Grid */}
             {reviews.length > 0 && (
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1.25rem' }}>
+              <div
+                className="pdp-reviews-grid"
+                style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1.25rem' }}
+              >
                 {reviews.map((rev) => (
                   <article
                     key={rev.id}
+                    className="pdp-review-card"
                     style={{
                       background: '#FFFFFF',
                       border: '1px solid var(--border-light)',
