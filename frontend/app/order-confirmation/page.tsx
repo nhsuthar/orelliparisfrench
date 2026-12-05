@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { Suspense, useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
@@ -139,7 +139,7 @@ function OrderConfirmationContent() {
               </div>
             )}
             <p className="hero-desc">
-              Weâ€™re checking your payment. Please check your order status before trying again.
+              We’re checking your payment. Please check your order status before trying again.
             </p>
           </>
         ) : (
@@ -168,7 +168,7 @@ function OrderConfirmationContent() {
               <i className="ph ph-truck"></i>{' '}
               {order?.shiprocketAwb
                 ? `Tracking: ${order.shiprocketAwb}`
-                : 'Estimated delivery: 3â€“7 business days after dispatch'}
+                : 'Estimated delivery: 3–7 business days after dispatch'}
             </span>
           </div>
 
@@ -200,7 +200,7 @@ function OrderConfirmationContent() {
             }}
           >
             {order?.shiprocketAwb
-              ? `Dispatched via ${order.shiprocketCourier || 'courier partner'} Â· Tracking ID: ${order.shiprocketAwb}`
+              ? `Dispatched via ${order.shiprocketCourier || 'courier partner'} · Tracking ID: ${order.shiprocketAwb}`
               : 'Tracking details will be available once your parcel has been dispatched.'}
           </p>
         </div>
@@ -230,11 +230,11 @@ function OrderConfirmationContent() {
                     <h3 className="receipt-title">{item.title}</h3>
                     <p className="receipt-meta">
                       Qty: {item.quantity}
-                      {item.volume ? ` Â· ${item.volume}` : ''}
+                      {item.volume ? ` · ${item.volume}` : ''}
                     </p>
                   </div>
                   <div className="receipt-price">
-                    â‚¹{(item.price * item.quantity).toLocaleString('en-IN')}.00
+                    ₹{(item.price * item.quantity).toLocaleString('en-IN')}.00
                   </div>
                 </div>
               ))
@@ -244,11 +244,11 @@ function OrderConfirmationContent() {
           <div className="receipt-breakdown">
             <div className="breakdown-row">
               <span>Subtotal</span>
-              <span id="receiptSubtotal">â‚¹{subtotalAmount.toLocaleString('en-IN')}.00</span>
+              <span id="receiptSubtotal">₹{subtotalAmount.toLocaleString('en-IN')}.00</span>
             </div>
             <div className="breakdown-row">
               <span>Delivery</span>
-              <span>{shippingFee > 0 ? `â‚¹${shippingFee.toLocaleString('en-IN')}.00` : 'Complimentary'}</span>
+              <span>{shippingFee > 0 ? `₹${shippingFee.toLocaleString('en-IN')}.00` : 'Complimentary'}</span>
             </div>
             <div className="breakdown-row">
               <span>Taxes</span>
@@ -263,7 +263,7 @@ function OrderConfirmationContent() {
                     : 'Order total'}
               </span>
               <span className="amount" id="receiptTotal">
-                â‚¹{totalAmount.toLocaleString('en-IN')}.00
+                ₹{totalAmount.toLocaleString('en-IN')}.00
               </span>
             </div>
           </div>
@@ -323,7 +323,7 @@ function OrderConfirmationContent() {
                   <strong>City &amp; PIN:</strong>{' '}
                   <span id="clientCityPin">
                     {order.shippingAddress
-                      ? `${order.shippingAddress.city}${order.shippingAddress.state ? `, ${order.shippingAddress.state}` : ''} â€” ${order.shippingAddress.pincode}`
+                      ? `${order.shippingAddress.city}${order.shippingAddress.state ? `, ${order.shippingAddress.state}` : ''} — ${order.shippingAddress.pincode}`
                       : ''}
                   </span>
                 </>

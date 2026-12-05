@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useState, useEffect } from 'react';
 import {
@@ -293,7 +293,7 @@ export default function AdminPaymentSettingsPage() {
                   required
                   value={settings.razorpayKeySecret}
                   onChange={(e) => setSettings({ ...settings, razorpayKeySecret: e.target.value })}
-                  placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
+                  placeholder="••••••••••••••••••••••••"
                   className="w-full pl-9 pr-10 py-2 text-xs font-mono border border-[#000731]/15 rounded focus:outline-none focus:border-[#B8976C]"
                 />
                 <button
@@ -330,8 +330,8 @@ export default function AdminPaymentSettingsPage() {
                 onChange={(e) => setSettings({ ...settings, currency: e.target.value })}
                 className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded bg-white focus:outline-none focus:border-[#B8976C]"
               >
-                <option value="INR">INR (â‚¹ - Indian Rupee)</option>
-                <option value="EUR">EUR (â‚¬ - Euro)</option>
+                <option value="INR">INR (₹ - Indian Rupee)</option>
+                <option value="EUR">EUR (€ - Euro)</option>
                 <option value="USD">USD ($ - US Dollar)</option>
               </select>
             </div>

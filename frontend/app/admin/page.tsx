@@ -1,4 +1,4 @@
-﻿import Link from 'next/link';
+import Link from 'next/link';
 import { cookies } from 'next/headers';
 import type {
   StoreOrder,
@@ -127,7 +127,7 @@ export default async function AdminDashboardPage() {
             <DollarSign className="w-4 h-4 text-[#B8976C]" />
           </div>
           <div className="text-2xl font-serif font-bold text-[#000731]">
-            â‚¹{totalRevenue.toLocaleString('en-IN')}.00
+            ₹{totalRevenue.toLocaleString('en-IN')}.00
           </div>
           <div className="flex items-center gap-1 text-xs text-emerald-700 mt-2 font-medium">
             <ArrowUpRight className="w-3.5 h-3.5" />
@@ -272,7 +272,7 @@ export default async function AdminDashboardPage() {
                   <td className="py-3 px-3 text-[#000731] font-medium">{ord.customerName}</td>
                   <td className="py-3 px-3 text-[#5A5D6B]">{ord.items?.length || 0} formulation(s)</td>
                   <td className="py-3 px-3 font-bold text-[#000731]">
-                    â‚¹{ord.grandTotal?.toLocaleString('en-IN')}.00
+                    ₹{ord.grandTotal?.toLocaleString('en-IN')}.00
                   </td>
                   <td className="py-3 px-3">
                     <span

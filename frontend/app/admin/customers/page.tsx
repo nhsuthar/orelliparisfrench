@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useState, useEffect, useMemo } from 'react';
 import {
@@ -225,14 +225,14 @@ export default function AdminCustomersPage() {
             Total Patronage (LTV)
           </span>
           <div className="text-2xl font-serif font-bold text-[#000731]">
-            â‚¹{totalLTV.toLocaleString('en-IN')}.00
+            ₹{totalLTV.toLocaleString('en-IN')}.00
           </div>
           <span className="text-[0.7rem] text-emerald-600 mt-1 block">Cumulative gross purchases</span>
         </div>
 
         <div className="bg-white p-4 sm:p-5 rounded-sm border border-[#000731]/10 shadow-sm">
           <span className="text-[0.68rem] uppercase tracking-wider text-[#8E909A] font-semibold block mb-1">
-            Maison VIPs (&ge; â‚¹4,000)
+            Maison VIPs (&ge; ₹4,000)
           </span>
           <div className="text-2xl font-serif font-bold text-[#B8976C]">{vipClients}</div>
           <span className="text-[0.7rem] text-[#5A5D6B] mt-1 block">High-affinity patrons</span>
@@ -322,7 +322,7 @@ export default function AdminCustomersPage() {
                         <div className="text-[0.68rem] text-[#8E909A]">{c.phone}</div>
                       </td>
                       <td className="py-3.5 px-4 text-[#5A5D6B]">
-                        {c.address?.city ? `${c.address.city}, ${c.address.state}` : 'â€”'}
+                        {c.address?.city ? `${c.address.city}, ${c.address.state}` : '—'}
                       </td>
                       <td className="py-3.5 px-4">
                         <span className="px-2 py-0.5 rounded text-[0.65rem] font-semibold bg-[#FAF8F5] border border-[#000731]/10 text-[#000731]">
@@ -333,7 +333,7 @@ export default function AdminCustomersPage() {
                         {c.totalOrders || 0} order{(c.totalOrders || 0) !== 1 ? 's' : ''}
                       </td>
                       <td className="py-3.5 px-4 font-bold text-[#000731]">
-                        â‚¹{(c.totalSpent || 0).toLocaleString('en-IN')}.00
+                        ₹{(c.totalSpent || 0).toLocaleString('en-IN')}.00
                       </td>
                       <td className="py-3.5 px-4 text-right">
                         <div className="flex items-center justify-end gap-1.5">
@@ -394,14 +394,14 @@ export default function AdminCustomersPage() {
                 <span className="text-[0.68rem] text-[#8E909A] uppercase font-bold block mb-0.5">
                   Skin Concern
                 </span>
-                <span className="font-bold text-[#000731]">{selectedCustomer.skinConcern || 'â€”'}</span>
+                <span className="font-bold text-[#000731]">{selectedCustomer.skinConcern || '—'}</span>
               </div>
               <div>
                 <span className="text-[0.68rem] text-[#8E909A] uppercase font-bold block mb-0.5">
                   Lifetime Value
                 </span>
                 <span className="font-bold text-[#B8976C]">
-                  â‚¹{(selectedCustomer.totalSpent || 0).toLocaleString('en-IN')}.00
+                  ₹{(selectedCustomer.totalSpent || 0).toLocaleString('en-IN')}.00
                 </span>
               </div>
               <div>
@@ -409,7 +409,7 @@ export default function AdminCustomersPage() {
                   Delivery City
                 </span>
                 <span className="font-bold text-[#000731]">
-                  {selectedCustomer.address?.city || 'â€”'}
+                  {selectedCustomer.address?.city || '—'}
                 </span>
               </div>
             </div>
@@ -452,7 +452,7 @@ export default function AdminCustomersPage() {
                       </div>
                       <div className="text-right">
                         <div className="font-bold text-[#000731]">
-                          â‚¹{ord.grandTotal?.toLocaleString('en-IN')}.00
+                          ₹{ord.grandTotal?.toLocaleString('en-IN')}.00
                         </div>
                         <span className="text-[0.65rem] font-bold uppercase text-emerald-700">
                           {ord.orderStatus}

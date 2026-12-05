@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
@@ -444,7 +444,7 @@ export default function AdminCmsPage() {
                       </button>
                     </td>
                     <td className="py-3.5 px-4 text-[#8E909A] text-[0.7rem]">
-                      {p.updatedAt ? new Date(p.updatedAt).toLocaleDateString('en-GB') : 'â€”'}
+                      {p.updatedAt ? new Date(p.updatedAt).toLocaleDateString('en-GB') : '—'}
                     </td>
                     <td className="py-3.5 px-4 text-right">
                       <div className="flex items-center justify-end gap-1.5">
@@ -756,7 +756,7 @@ export default function AdminCmsPage() {
                         setUploadedImgUrl('');
                         setFeedback({
                           type: 'success',
-                          message: 'Inserted <img> tag into page content â€” save page to publish.',
+                          message: 'Inserted <img> tag into page content — save page to publish.',
                         });
                       }}
                       className="bg-[#000731] hover:bg-[#B8976C] text-white text-[0.65rem] uppercase font-bold tracking-wider px-3 py-1 rounded transition-colors"

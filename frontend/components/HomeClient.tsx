@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
@@ -117,7 +117,7 @@ export default function HomeClient({
                   'Skincare formulated in France, shaped by Next Gen Korean Skin Science.'}
               </p>
               <a className="button button-light" href={pageConfig?.heroCtaHref || '#shop'}>
-                {pageConfig?.heroCtaLabel || 'Discover the collection'} <span>â†—</span>
+                {pageConfig?.heroCtaLabel || 'Discover the collection'} <span>↗</span>
               </a>
             </div>
           )}
@@ -151,7 +151,7 @@ export default function HomeClient({
                   className="concern-link"
                   href={c.ctaHref || `/shop?concern=${encodeURIComponent(c.slug)}`}
                 >
-                  {c.ctaLabel} <span>â†—</span>
+                  {c.ctaLabel} <span>↗</span>
                 </Link>
               </div>
             ))
@@ -168,7 +168,7 @@ export default function HomeClient({
                 <h3>Dark spots &amp; uneven tone</h3>
                 <p>For the visible trace a blemish leaves behind and particular areas that appear darker than the skin around them.</p>
                 <Link className="concern-link" href={`/products/${spotProduct?.slug || 'spot-corrector'}`}>
-                  Discover the 377 Corrector <span>â†—</span>
+                  Discover the 377 Corrector <span>↗</span>
                 </Link>
               </div>
 
@@ -183,7 +183,7 @@ export default function HomeClient({
                 <h3>Dullness &amp; radiance</h3>
                 <p>When the whole complexion looks a little flat, choose between the silk of a serum and the familiar gesture of a daily cream.</p>
                 <Link className="concern-link" href="/shop?concern=radiance">
-                  Explore radiance care <span>â†—</span>
+                  Explore radiance care <span>↗</span>
                 </Link>
               </div>
 
@@ -198,7 +198,7 @@ export default function HomeClient({
                 <h3>Fine lines &amp; texture</h3>
                 <p>For fine lines that catch the light and a skin surface that has begun to look less smooth.</p>
                 <Link className="concern-link" href={`/products/${retinolProduct?.slug || 'retinol-collagen'}`}>
-                  Discover Retinol Collagen <span>â†—</span>
+                  Discover Retinol Collagen <span>↗</span>
                 </Link>
               </div>
 
@@ -213,7 +213,7 @@ export default function HomeClient({
                 <h3>Dryness &amp; hydration</h3>
                 <p>The cool touch of a jelly cream for daily moisture. A mask for the evenings you have a little longer.</p>
                 <Link className="concern-link" href="/shop?concern=hydration">
-                  Explore hydration care <span>â†—</span>
+                  Explore hydration care <span>↗</span>
                 </Link>
               </div>
             </>
@@ -302,7 +302,7 @@ export default function HomeClient({
                   <p className="product-card-desc">{p.description}</p>
                   <div className="card-bottom">
                     <div className="card-price-group">
-                      <span className="card-price">â‚¹{p.basePrice.toLocaleString('en-IN')}.00</span>
+                      <span className="card-price">₹{p.basePrice.toLocaleString('en-IN')}.00</span>
                     </div>
                   </div>
                 </div>
@@ -333,7 +333,7 @@ export default function HomeClient({
                 'Orelli Paris was formulated in France with that place on the dressing table in mind. Our formulas draw on Korean skin science and a French appreciation for the pleasure of daily care.'}
             </p>
             <Link className="button button-dark" href={pageConfig?.storyCtaHref || '/about'}>
-              {pageConfig?.storyCtaLabel || 'Discover the house'} <span>â†—</span>
+              {pageConfig?.storyCtaLabel || 'Discover the house'} <span>↗</span>
             </Link>
           </div>
         </div>
@@ -416,7 +416,7 @@ export default function HomeClient({
                     <div key={ing.id}>
                       {ing.name}
                       <span>
-                        {ing.inci || ing.badge} â€” Featured in {ing.formulation}.
+                        {ing.inci || ing.badge} — Featured in {ing.formulation}.
                       </span>
                     </div>
                   ))
@@ -426,14 +426,14 @@ export default function HomeClient({
                       <div key={prod.id}>
                         {leadActive?.name || prod.name}
                         <span>
-                          {leadActive?.benefit || prod.subtitle} â€” Featured in {prod.name}.
+                          {leadActive?.benefit || prod.subtitle} — Featured in {prod.name}.
                         </span>
                       </div>
                     );
                   })}
             </div>
             <Link className="button button-dark" href={pageConfig?.ingredientsCtaHref || '/ingredients'}>
-              {pageConfig?.ingredientsCtaLabel || 'Explore the ingredients'} <span>â†—</span>
+              {pageConfig?.ingredientsCtaLabel || 'Explore the ingredients'} <span>↗</span>
             </Link>
           </div>
         </div>
@@ -469,7 +469,7 @@ export default function HomeClient({
                 'Bare skin. Morning light. A few drops of Elixir smoothed over the face before cream. A small gesture with a place of its own in the day.'}
             </p>
             <Link className="button button-light" href={pageConfig?.ritualCtaHref || '/rituals'}>
-              {pageConfig?.ritualCtaLabel || 'Discover the rituals'} <span>â†—</span>
+              {pageConfig?.ritualCtaLabel || 'Discover the rituals'} <span>↗</span>
             </Link>
           </div>
         </div>
@@ -492,7 +492,7 @@ export default function HomeClient({
                 <img src={post.coverImageUrl} alt={post.title} />
               </Link>
               <div className="eyebrow">
-                {pageConfig?.journalCardEyebrowPrefix || 'The Orelli Journal'} Â· {post.readTime}
+                {pageConfig?.journalCardEyebrowPrefix || 'The Orelli Journal'} · {post.readTime}
               </div>
               <h3>
                 <Link href={`/blogs/${post.slug}`} style={{ color: 'inherit', textDecoration: 'none' }}>
@@ -517,7 +517,7 @@ export default function HomeClient({
                     paddingBottom: '2px',
                   }}
                 >
-                  {pageConfig?.journalReadMoreLabel || 'Read Article'} <span>â†—</span>
+                  {pageConfig?.journalReadMoreLabel || 'Read Article'} <span>↗</span>
                 </Link>
               </div>
             </article>
@@ -531,7 +531,7 @@ export default function HomeClient({
             id="viewAllBlogsBottomBtn"
             style={{ padding: '16px 36px', fontSize: '0.82rem', letterSpacing: '0.16em' }}
           >
-            {pageConfig?.journalCtaLabel || 'View All Journal Notes'} <span>â†—</span>
+            {pageConfig?.journalCtaLabel || 'View All Journal Notes'} <span>↗</span>
           </Link>
         </div>
       </section>
@@ -559,7 +559,7 @@ export default function HomeClient({
         >
           <div style={{ flex: '1 1 540px' }}>
             <div className="eyebrow" style={{ color: 'var(--accent-gold)', marginBottom: '6px' }}>
-              {pageConfig?.policyEyebrow || 'Customer care Â· Return & refund policy'}
+              {pageConfig?.policyEyebrow || 'Customer care · Return & refund policy'}
             </div>
             <h2
               style={{
@@ -587,7 +587,7 @@ export default function HomeClient({
             </p>
           </div>
           <Link className="button button-dark" href={pageConfig?.policyCtaHref || '/shipping-returns'}>
-            {pageConfig?.policyCtaLabel || 'Shipping & returns policy'} <span>â†—</span>
+            {pageConfig?.policyCtaLabel || 'Shipping & returns policy'} <span>↗</span>
           </Link>
         </div>
       </section>
@@ -641,7 +641,7 @@ export default function HomeClient({
             required
           />
           <button type="submit" disabled={newsletterSubmitting}>
-            {newsletterSubmitting ? 'Sending...' : `${pageConfig?.newsletterButtonLabel || 'Subscribe'} â†—`}
+            {newsletterSubmitting ? 'Sending...' : `${pageConfig?.newsletterButtonLabel || 'Subscribe'} ↗`}
           </button>
         </form>
         {newsletterMsg && (

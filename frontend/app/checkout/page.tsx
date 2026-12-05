@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
@@ -368,7 +368,7 @@ export default function CheckoutPage() {
             </div>
 
             <p style={{ fontSize: '0.84rem', color: 'var(--text-subtle)', marginBottom: '16px' }}>
-              Weâ€™ll use these details for order updates.{' '}
+              We’ll use these details for order updates.{' '}
               {signedInEmail ? (
                 <span style={{ color: 'var(--color-navy)', fontWeight: 500 }}>
                   Signed in as <strong>{signedInEmail}</strong> (
@@ -592,7 +592,7 @@ export default function CheckoutPage() {
               <div className="shipping-method-box">
                 <div className="shipping-details">
                   <strong>Standard India delivery</strong>
-                  <span>Estimated delivery in 3â€“7 business days after dispatch (7â€“10 business days for remote locations).</span>
+                  <span>Estimated delivery in 3–7 business days after dispatch (7–10 business days for remote locations).</span>
                 </div>
                 <span className="shipping-price">Shown at summary</span>
               </div>
@@ -680,7 +680,7 @@ export default function CheckoutPage() {
                 ? 'Processing...'
                 : paymentMethod === 'COD'
                   ? 'Place order'
-                  : `Pay â‚¹${finalTotal.toLocaleString('en-IN')}.00`}
+                  : `Pay ₹${finalTotal.toLocaleString('en-IN')}.00`}
             </button>
           </section>
         </div>
@@ -710,7 +710,7 @@ export default function CheckoutPage() {
                     <span>{item.volume || 'Orelli Paris Formula'}</span>
                   </div>
                   <div className="order-item-price">
-                    â‚¹{(item.price * item.quantity).toLocaleString('en-IN')}.00
+                    ₹{(item.price * item.quantity).toLocaleString('en-IN')}.00
                   </div>
                 </div>
               ))
@@ -746,12 +746,12 @@ export default function CheckoutPage() {
 
           <div className="cost-row">
             <span>Subtotal</span>
-            <span id="subtotalPrice">â‚¹{subtotal.toLocaleString('en-IN')}.00</span>
+            <span id="subtotalPrice">₹{subtotal.toLocaleString('en-IN')}.00</span>
           </div>
           {appliedDiscount > 0 && (
             <div className="cost-row discount-row" id="discountRow" style={{ display: 'flex' }}>
               <span>Discount</span>
-              <span id="discountPrice">-â‚¹{discountAmount.toLocaleString('en-IN')}.00</span>
+              <span id="discountPrice">-₹{discountAmount.toLocaleString('en-IN')}.00</span>
             </div>
           )}
           <div className="cost-row">
@@ -759,7 +759,7 @@ export default function CheckoutPage() {
             <span>
               {shippingFee === 0
                 ? 'Complimentary'
-                : `â‚¹${shippingFee.toLocaleString('en-IN')}.00`}
+                : `₹${shippingFee.toLocaleString('en-IN')}.00`}
             </span>
           </div>
           <div className="cost-row">
@@ -770,7 +770,7 @@ export default function CheckoutPage() {
           <div className="total-row">
             <span className="total-label">Total</span>
             <span className="total-price" id="totalPrice">
-              â‚¹{finalTotal.toLocaleString('en-IN')}.00
+              ₹{finalTotal.toLocaleString('en-IN')}.00
             </span>
           </div>
           <div className="tax-note">All applicable taxes included.</div>
@@ -782,7 +782,7 @@ export default function CheckoutPage() {
             </div>
             <div className="guarantee-item">
               <i className="ph ph-package"></i>
-              <span>24â€“72 Hour Processing</span>
+              <span>24–72 Hour Processing</span>
             </div>
             <div className="guarantee-item">
               <i className="ph ph-truck"></i>

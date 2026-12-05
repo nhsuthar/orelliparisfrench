@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
@@ -249,7 +249,7 @@ export default function AccountClient({ initialQuery = '' }: Props) {
           </span>
           <span className="font-serif text-lg font-bold text-[#000731]">#{ord.orderNumber}</span>
           <span className="text-xs text-[#8E909A] ml-2">
-            Â· {new Date(ord.createdAt).toLocaleDateString('en-IN')}
+            · {new Date(ord.createdAt).toLocaleDateString('en-IN')}
           </span>
         </div>
 
@@ -258,7 +258,7 @@ export default function AccountClient({ initialQuery = '' }: Props) {
             {ord.orderStatus}
           </span>
           <span className="text-sm font-bold text-[#000731]">
-            â‚¹{Number(ord.grandTotal).toLocaleString('en-IN')}.00
+            ₹{Number(ord.grandTotal).toLocaleString('en-IN')}.00
           </span>
           <a
             href={`/api/orders/${ord.orderNumber}/invoice`}
@@ -298,7 +298,7 @@ export default function AccountClient({ initialQuery = '' }: Props) {
         <ul className="space-y-1">
           {ord.items.map((item, idx) => (
             <li key={idx} className="text-xs text-[#000731] font-medium">
-              &bull; {item.quantity}Ã— {item.name} â€” â‚¹
+              &bull; {item.quantity}× {item.name} — ₹
               {Number(item.total || item.unitPrice * item.quantity).toLocaleString('en-IN')}.00
             </li>
           ))}
@@ -315,7 +315,7 @@ export default function AccountClient({ initialQuery = '' }: Props) {
           <div>
             <div className="inline-flex items-center gap-2 px-2.5 py-0.5 bg-white/10 rounded-full text-[0.65rem] uppercase tracking-widest text-[#B8976C] font-semibold mb-2">
               <Sparkles className="w-3 h-3" />
-              <span>Orelli Paris Â· Customer Account</span>
+              <span>Orelli Paris · Customer Account</span>
             </div>
             <h1 className="font-serif text-2xl lg:text-3xl font-medium">
               {authenticated
@@ -326,7 +326,7 @@ export default function AccountClient({ initialQuery = '' }: Props) {
             </h1>
             <p className="text-xs text-[#CBD5E1] mt-1 font-light">
               {authenticated
-                ? `${sessionEmail}${patronPhone ? ` Â· ${patronPhone}` : ''}`
+                ? `${sessionEmail}${patronPhone ? ` · ${patronPhone}` : ''}`
                 : 'Sign in passwordlessly with a 6-digit email code, or track any order with your Order Number and Email/Phone.'}
             </p>
           </div>

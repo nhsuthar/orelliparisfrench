@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useState, useEffect } from 'react';
 import {
@@ -243,7 +243,7 @@ export default function AdminShiprocketSettingsPage() {
                   type="password"
                   value={settings.password}
                   onChange={(e) => setSettings({ ...settings, password: e.target.value })}
-                  placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
+                  placeholder="••••••••••••"
                   className="w-full pl-9 pr-3 py-2 text-xs font-mono border border-[#000731]/15 rounded focus:outline-none focus:border-[#B8976C]"
                 />
               </div>
@@ -351,7 +351,7 @@ export default function AdminShiprocketSettingsPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731] mb-1">
-                Complimentary Shipping Threshold (â‚¹)
+                Complimentary Shipping Threshold (₹)
               </label>
               <input
                 type="number"
@@ -368,7 +368,7 @@ export default function AdminShiprocketSettingsPage() {
 
             <div>
               <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731] mb-1">
-                Standard Shipping Fee Below Threshold (â‚¹)
+                Standard Shipping Fee Below Threshold (₹)
               </label>
               <input
                 type="number"

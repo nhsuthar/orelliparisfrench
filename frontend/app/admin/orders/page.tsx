@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useState, useMemo, useEffect } from 'react';
 import Link from 'next/link';
@@ -124,7 +124,7 @@ export default function AdminOrdersPage() {
             modalOrderStatus === 'SHIPPED'
               ? `In Transit via ${modalCourier} (AWB: ${modalAwb})`
               : modalOrderStatus === 'DELIVERED'
-              ? 'Delivered â€” Signature on delivery confirmed'
+              ? 'Delivered — Signature on delivery confirmed'
               : selectedOrder.trackingStatus,
         }),
       });
@@ -247,7 +247,7 @@ export default function AdminOrdersPage() {
             Reconciled Gross Volume
           </span>
           <div className="text-2xl font-serif font-bold text-[#000731]">
-            â‚¹{totalRevenue.toLocaleString('en-IN')}.00
+            ₹{totalRevenue.toLocaleString('en-IN')}.00
           </div>
           <span className="text-[0.7rem] text-emerald-600 mt-1 block">Live settlement tally</span>
         </div>
@@ -359,7 +359,7 @@ export default function AdminOrdersPage() {
                       {ord.items?.length || 0} formulation{(ord.items?.length || 0) > 1 ? 's' : ''}
                     </td>
                     <td className="py-3.5 px-4 font-bold text-[#000731]">
-                      â‚¹{ord.grandTotal?.toLocaleString('en-IN')}.00
+                      ₹{ord.grandTotal?.toLocaleString('en-IN')}.00
                     </td>
                     <td className="py-3.5 px-4">
                       <span
@@ -515,14 +515,14 @@ export default function AdminOrdersPage() {
                       <span className="text-[#8E909A] ml-2">&times; {it.quantity}</span>
                     </div>
                     <span className="font-bold text-[#000731]">
-                      â‚¹{(it.unitPrice * it.quantity).toLocaleString('en-IN')}.00
+                      ₹{(it.unitPrice * it.quantity).toLocaleString('en-IN')}.00
                     </span>
                   </div>
                 ))}
                 <div className="p-3 bg-[#FAF8F5] flex justify-between items-center text-xs font-bold text-[#000731]">
                   <span>Grand Total (Incl. GST &amp; Shipping)</span>
                   <span className="text-sm text-[#B8976C]">
-                    â‚¹{selectedOrder.grandTotal?.toLocaleString('en-IN')}.00
+                    ₹{selectedOrder.grandTotal?.toLocaleString('en-IN')}.00
                   </span>
                 </div>
               </div>
@@ -587,7 +587,7 @@ export default function AdminOrdersPage() {
                       onClick={() => {
                         const nextAwb = `AWB_${Date.now().toString().slice(-8)}`;
                         setModalAwb(nextAwb);
-                        setModalNotice(`Generated AWB ${nextAwb} â€” click Apply Status Update to save.`);
+                        setModalNotice(`Generated AWB ${nextAwb} — click Apply Status Update to save.`);
                       }}
                       className="px-2.5 py-1 text-[0.68rem] bg-gray-100 hover:bg-gray-200 text-[#000731] rounded font-semibold"
                     >

@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useState, useEffect } from 'react';
 import {
@@ -295,7 +295,7 @@ export default function AdminReviewsPage() {
                         <Star className="w-3.5 h-3.5 fill-current" />
                         <span>{rev.rating}/5</span>
                         {rev.title && (
-                          <span className="text-[#000731] ml-1">â€” {rev.title}</span>
+                          <span className="text-[#000731] ml-1">— {rev.title}</span>
                         )}
                       </div>
                       <p className="text-[#5A5D6B]">{rev.comment}</p>
