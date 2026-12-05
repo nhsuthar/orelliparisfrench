@@ -4778,7 +4778,9 @@ footer { background-color: var(--color-navy); color: #E2E8F0; padding: 6.5rem 7%
             transform: rotate(180deg);
         }
 
-        .accordion-
+        .ritual-pairings-section {
+            padding: 6rem 0;
+        }
 
         .ritual-header {
             text-align: center;
@@ -11817,6 +11819,28 @@ img[src*="combo-"] {
 
 .footer-bottom-links a:hover {
   color: #FFFFFF;
+}
+
+.header-inner {
+  height: auto !important;
+  min-height: 92px !important;
+}
+
+.site-logo {
+  height: 75px !important;
+  width: auto !important;
+  max-width: 280px !important;
+  object-fit: contain !important;
+}
+
+@media (max-width: 768px) {
+  .header-inner {
+    min-height: 84px !important;
+  }
+  .site-logo {
+    height: 60px !important;
+    max-width: 220px !important;
+  }
 }
 
 
