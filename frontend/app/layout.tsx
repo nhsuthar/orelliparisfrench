@@ -4,6 +4,7 @@ import './globals.css';
 import AnnouncementBar from '@/components/AnnouncementBar';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import AffiliateTracker from '@/components/AffiliateTracker';
 import CartDrawer from '@/components/CartDrawer';
 import {
   fetchStorefrontProducts,
@@ -124,6 +125,7 @@ export default async function RootLayout({
       </head>
       <body>
         <AnnouncementBar initialBranding={branding} />
+        <AffiliateTracker />
         <Header
           initialBranding={branding}
           initialNavigation={navigation}

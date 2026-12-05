@@ -4,6 +4,7 @@ import cors from 'cors';
 import cookieParser from 'cookie-parser';
 import path from 'path';
 import adminRoutes from './routes/admin.js';
+import affiliateRoutes from './routes/affiliate.js';
 import checkoutRoutes from './routes/checkout.js';
 import ordersRoutes from './routes/orders.js';
 import shiprocketRoutes from './routes/shiprocket.js';
@@ -62,6 +63,7 @@ app.get('/health', async (_req, res) => {
 
 // API Routes
 app.use('/api/admin', adminRoutes);
+app.use('/api/affiliate', affiliateRoutes);
 app.use('/api/storefront', storefrontRoutes);
 app.use('/api/checkout', checkoutRoutes);
 app.use('/api/shiprocket', shiprocketRoutes);

@@ -1,6 +1,7 @@
 import { RowDataPacket } from 'mysql2/promise';
 import { requirePool } from './db/index.js';
 import { ecommerceStore } from './ecommerce-store.js';
+import { affiliateRepository } from './affiliate-repository.js';
 
 export interface NormalizedCheckoutPayload {
   customerName: string;
@@ -29,6 +30,8 @@ export interface NormalizedCheckoutPayload {
   taxAmount: number;
   grandTotal: number;
   paymentMethod: string;
+  affiliateId?: number;
+  affiliateCode?: string;
 }
 
 export async function normalizeAndPriceCheckout(body: any): Promise<NormalizedCheckoutPayload> {
@@ -107,7 +110,26 @@ export async function normalizeAndPriceCheckout(body: any): Promise<NormalizedCh
   });
 
   const couponCode = String(details?.couponCode || '').trim().toUpperCase();
-  const discount = couponCode === 'PARIS10' ? Math.round(subtotal * 0.1) : 0;
+  const rawAffCode = String(details?.affiliateCode || body?.affiliateCode || '').trim().toUpperCase();
+  let discount = couponCode === 'PARIS10' ? Math.round(subtotal * 0.1) : 0;
+
+  let affiliateId: number | undefined;
+  let affiliateCode: string | undefined;
+  const candidateAffCode = rawAffCode || (couponCode && couponCode !== 'PARIS10' ? couponCode : '');
+  if (candidateAffCode) {
+    try {
+      const aff = await affiliateRepository.getActiveByCode(candidateAffCode);
+      if (aff && aff.email.toLowerCase() !== String(customerEmail).toLowerCase().trim()) {
+        affiliateId = aff.id;
+        affiliateCode = aff.code;
+        if (discount === 0 && aff.customerDiscountRate > 0) {
+          discount = Math.round((subtotal * aff.customerDiscountRate) / 100);
+        }
+      }
+    } catch {
+      // Non-blocking affiliate lookup
+    }
+  }
 
   let shippingFee = 0;
   try {
@@ -140,5 +162,7 @@ export async function normalizeAndPriceCheckout(body: any): Promise<NormalizedCh
     taxAmount,
     grandTotal,
     paymentMethod: String(details?.paymentMethod || 'RAZORPAY'),
+    affiliateId,
+    affiliateCode,
   };
 }

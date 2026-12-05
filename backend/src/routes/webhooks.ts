@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { verifyWebhookSignature } from '../lib/razorpay.js';
 import { ordersRepository } from '../lib/orders-repository.js';
+import { affiliateRepository } from '../lib/affiliate-repository.js';
 import { sendPostOrderNotifications } from '../lib/order-notifications.js';
 import { sendOrderStatusEmail } from '../lib/email.js';
 import { createShiprocketOrder } from '../lib/shiprocket.js';
@@ -98,6 +99,13 @@ router.post('/shiprocket', async (req, res) => {
         fulfillmentStatus !== order.fulfillmentStatus &&
         (fulfillmentStatus === 'SHIPPED' || fulfillmentStatus === 'DELIVERED')
       ) {
+        if (fulfillmentStatus === 'DELIVERED') {
+          try {
+            await affiliateRepository.syncCommissionStatusForOrder(order.orderNumber, 'APPROVED');
+          } catch (affErr: any) {
+            console.warn('Affiliate commission approval sync warning:', affErr.message);
+          }
+        }
         try {
           await sendOrderStatusEmail({
             toEmail: order.customerEmail,

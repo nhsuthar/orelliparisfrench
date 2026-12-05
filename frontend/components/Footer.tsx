@@ -73,6 +73,7 @@ export default function Footer({
           <h4>The house</h4>
           <Link href="/about">The House of Orelli Paris</Link>
           <Link href="/heritage">Heritage &amp; Responsibility</Link>
+          <Link href="/affiliate">Affiliate Program</Link>
         </div>
 
         <div className="footer-col">

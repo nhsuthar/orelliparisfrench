@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import Script from 'next/script';
 import { useCartStore } from '@/lib/cart-store';
+import { getStoredAffiliateRef } from '@/components/AffiliateTracker';
 
 declare global {
   interface Window {
@@ -28,6 +29,7 @@ export default function CheckoutPage() {
   const [pincode, setPincode] = useState('');
   const [paymentMethod, setPaymentMethod] = useState<'UPI' | 'Card' | 'COD'>('UPI');
   const [couponCode, setCouponCode] = useState('');
+  const [affiliateRefCode, setAffiliateRefCode] = useState<string | null>(null);
   const [appliedDiscount, setAppliedDiscount] = useState<number>(0);
   const [couponMessage, setCouponMessage] = useState<{ text: string; error?: boolean } | null>(null);
   const [checkoutError, setCheckoutError] = useState<string | null>(null);
@@ -43,6 +45,22 @@ export default function CheckoutPage() {
 
   useEffect(() => {
     setMounted(true);
+    const storedRef = getStoredAffiliateRef();
+    if (storedRef) {
+      setAffiliateRefCode(storedRef);
+      fetch(`/api/affiliate/validate/${encodeURIComponent(storedRef)}`)
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => {
+          if (d?.success && Number(d.customerDiscountRate || 0) > 0) {
+            setCouponCode(d.code);
+            setAppliedDiscount(Number(d.customerDiscountRate));
+            setCouponMessage({
+              text: `Partner referral ${d.code} applied: ${d.customerDiscountRate}% discount.`,
+            });
+          }
+        })
+        .catch(() => {});
+    }
     fetch('/api/storefront/settings', { cache: 'no-store' })
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
@@ -102,13 +120,33 @@ export default function CheckoutPage() {
   const shippingFee = subtotal === 0 || subtotal >= freeShippingThreshold ? 0 : standardShippingFee;
   const finalTotal = Math.max(0, subtotal - discountAmount + shippingFee);
 
-  const applyCoupon = () => {
-    if (couponCode.trim().toUpperCase() === 'PARIS10') {
+  const applyCoupon = async () => {
+    const code = couponCode.trim().toUpperCase();
+    if (!code) return;
+    if (code === 'PARIS10') {
       setAppliedDiscount(10);
       setCouponMessage({ text: 'Offer code applied: 10% discount.' });
-    } else {
-      setCouponMessage({ text: 'Invalid or expired offer code.', error: true });
+      return;
     }
+    try {
+      const res = await fetch(`/api/affiliate/validate/${encodeURIComponent(code)}`);
+      const data = await res.json();
+      if (res.ok && data.success) {
+        setAffiliateRefCode(data.code);
+        const disc = Number(data.customerDiscountRate || 0);
+        setAppliedDiscount(disc);
+        setCouponMessage({
+          text:
+            disc > 0
+              ? `Partner code ${data.code} applied: ${disc}% discount.`
+              : `Partner referral code ${data.code} applied.`,
+        });
+        return;
+      }
+    } catch {
+      // fall through
+    }
+    setCouponMessage({ text: 'Invalid or expired offer code.', error: true });
   };
 
   const processOrder = async () => {
@@ -149,6 +187,7 @@ export default function CheckoutPage() {
         })),
         paymentMethod,
         couponCode: appliedDiscount > 0 ? couponCode.trim().toUpperCase() : '',
+        affiliateCode: affiliateRefCode || undefined,
       };
 
       if (paymentMethod === 'COD') {

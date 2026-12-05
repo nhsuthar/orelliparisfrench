@@ -18,6 +18,7 @@ import {
   FlaskConical,
   Target,
   Home,
+  Share2,
 } from 'lucide-react';
 
 const navItems = [
@@ -30,6 +31,7 @@ const navItems = [
   { href: '/admin/ingredients', label: 'Ingredients', icon: FlaskConical },
   { href: '/admin/orders', label: 'Orders & AWBs', icon: ShoppingCart },
   { href: '/admin/customers', label: 'Customers', icon: Users },
+  { href: '/admin/affiliates', label: 'Affiliates', icon: Share2 },
   { href: '/admin/reviews', label: 'Reviews & Inquiries', icon: MessageSquare },
   { href: '/admin/cms', label: 'CMS, Blogs & FAQs', icon: FileText },
   { href: '/admin/settings/payments', label: 'Payment Gateway', icon: CreditCard },

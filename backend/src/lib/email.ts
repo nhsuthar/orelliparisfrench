@@ -481,3 +481,194 @@ export async function sendCustomerOtpEmail(toEmail: string, code: string) {
     logLabel: 'CustomerOTP',
   });
 }
+
+export async function sendAffiliateOtpEmail(toEmail: string, code: string) {
+  const brand = await getEmailBranding();
+  const bodyHtml = `
+    <div style="text-align: center;">
+      <h2 style="font-family: Georgia, serif; font-size: 20px; color: #000731; margin-top: 0;">Affiliate Portal Verification Code</h2>
+      <p style="font-size: 14px; line-height: 1.6; color: #5A5D6B;">
+        Use the one-time code below to verify your email or sign in to the ${brand.storeName} Affiliate Portal. This code expires in 10 minutes.
+      </p>
+      <div style="background-color: #FAF8F5; border: 1px solid #B8976C; border-radius: 4px; padding: 18px 24px; margin: 22px auto; display: inline-block;">
+        <span style="font-family: 'Courier New', monospace; font-size: 30px; font-weight: 700; letter-spacing: 8px; color: #000731;">${code}</span>
+      </div>
+      <p style="font-size: 12px; color: #8E909A; line-height: 1.5; margin-bottom: 0;">
+        If you did not request this code, you may safely ignore this email.
+      </p>
+    </div>
+  `;
+
+  const html = renderEmailShell({
+    title: `${brand.storeName} - Affiliate Sign-In Code`,
+    bodyHtml,
+    ...brand,
+  });
+
+  if (!resend) {
+    console.log(`[SIMULATED AFFILIATE OTP] Code for ${toEmail}: ${code}`);
+    return { success: true, simulated: true };
+  }
+
+  return dispatchEmail({
+    to: toEmail,
+    subject: `${code} is your ${brand.storeName} Affiliate verification code`,
+    html,
+    logLabel: 'AffiliateOTP',
+  });
+}
+
+export async function sendAdminNewAffiliateEmail(params: {
+  name: string;
+  email: string;
+  phone: string;
+  code: string;
+  channelUrl?: string;
+}) {
+  const brand = await getEmailBranding();
+  const bodyHtml = `
+    <h2 style="font-family: Georgia, serif; font-size: 20px; color: #000731; margin-top: 0;">New Affiliate Application</h2>
+    <p style="font-size: 14px; line-height: 1.6; color: #5A5D6B;">
+      A new partner has applied to join the ${brand.storeName} Affiliate Program and is awaiting review.
+    </p>
+    <div style="background-color: #FAF8F5; border-left: 3px solid #B8976C; padding: 14px 16px; margin: 18px 0; font-size: 13px; color: #000731;">
+      <strong>Name:</strong> ${params.name}<br/>
+      <strong>Email:</strong> ${params.email}<br/>
+      <strong>Phone:</strong> ${params.phone}<br/>
+      <strong>Requested Code:</strong> ${params.code}<br/>
+      ${params.channelUrl ? `<strong>Channel / Website:</strong> ${params.channelUrl}<br/>` : ''}
+    </div>
+    <p style="font-size: 13px; color: #5A5D6B;">
+      Review and approve this application in <a href="${brand.siteUrl}/admin/affiliates" style="color: #B8976C; font-weight: 600;">Admin &rarr; Affiliates</a>.
+    </p>
+  `;
+
+  const html = renderEmailShell({
+    title: `${brand.storeName} - New Affiliate Application`,
+    bodyHtml,
+    ...brand,
+  });
+
+  return dispatchEmail({
+    to: brand.adminNotifyEmail,
+    subject: `[Affiliate Application] ${params.name} (${params.code})`,
+    html,
+    logLabel: 'AdminNewAffiliate',
+  });
+}
+
+export async function sendAffiliateApprovedEmail(params: {
+  toEmail: string;
+  name: string;
+  code: string;
+  commissionRate: number;
+  customerDiscountRate: number;
+}) {
+  const brand = await getEmailBranding();
+  const refUrl = `${brand.siteUrl}/?ref=${encodeURIComponent(params.code)}`;
+  const bodyHtml = `
+    <h2 style="font-family: Georgia, serif; font-size: 21px; color: #000731; margin-top: 0;">Welcome to the ${brand.storeName} Affiliate Program</h2>
+    <p style="font-size: 14px; line-height: 1.6; color: #5A5D6B;">
+      Bonjour ${params.name}, your affiliate partner account is now <strong>active</strong>. Share your link or referral code to earn <strong>${params.commissionRate}% commission</strong> on every delivered order${
+        params.customerDiscountRate > 0
+          ? ` (and your audience receives <strong>${params.customerDiscountRate}% off</strong>)`
+          : ''
+      }.
+    </p>
+    <div style="background-color: #FAF8F5; border: 1px solid #B8976C; padding: 16px 18px; margin: 20px 0; font-size: 13px; color: #000731;">
+      <strong>Your Referral Code:</strong> <span style="font-family: 'Courier New', monospace; font-weight: 700;">${params.code}</span><br/>
+      <strong>Your Referral Link:</strong> <a href="${refUrl}" style="color: #B8976C; word-break: break-all;">${refUrl}</a><br/>
+      <strong>Commission Rate:</strong> ${params.commissionRate}%
+    </div>
+    <p style="text-align: center; margin: 24px 0;">
+      <a href="${brand.siteUrl}/affiliate" style="display: inline-block; background-color: #000731; color: #FAF8F5; padding: 12px 24px; text-decoration: none; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase;">Open Affiliate Dashboard</a>
+    </p>
+  `;
+
+  const html = renderEmailShell({
+    title: `${brand.storeName} - Affiliate Account Approved`,
+    bodyHtml,
+    ...brand,
+  });
+
+  return dispatchEmail({
+    to: params.toEmail,
+    subject: `Welcome to ${brand.storeName} Affiliates — Your Code: ${params.code}`,
+    html,
+    logLabel: 'AffiliateApproved',
+  });
+}
+
+export async function sendAffiliateCommissionEmail(params: {
+  toEmail: string;
+  name: string;
+  orderNumber: string;
+  commissionAmount: number;
+  commissionRate: number;
+}) {
+  const brand = await getEmailBranding();
+  const bodyHtml = `
+    <h2 style="font-family: Georgia, serif; font-size: 20px; color: #000731; margin-top: 0;">New Commission Recorded</h2>
+    <p style="font-size: 14px; line-height: 1.6; color: #5A5D6B;">
+      Bonjour ${params.name}, a customer just placed an order using your referral link!
+    </p>
+    <div style="background-color: #FAF8F5; border-left: 3px solid #B8976C; padding: 14px 16px; margin: 18px 0; font-size: 13px; color: #000731;">
+      <strong>Order Reference:</strong> #${params.orderNumber}<br/>
+      <strong>Commission (${params.commissionRate}%):</strong> ₹${params.commissionAmount.toLocaleString('en-IN')}<br/>
+      <strong>Status:</strong> Pending Delivery (Approved automatically upon delivery)
+    </div>
+    <p style="font-size: 13px; color: #5A5D6B;">
+      Track all clicks, conversions, and payouts anytime in your <a href="${brand.siteUrl}/affiliate" style="color: #B8976C; font-weight: 600;">Affiliate Dashboard</a>.
+    </p>
+  `;
+
+  const html = renderEmailShell({
+    title: `${brand.storeName} - New Commission (#${params.orderNumber})`,
+    bodyHtml,
+    ...brand,
+  });
+
+  return dispatchEmail({
+    to: params.toEmail,
+    subject: `New Referral Sale (#${params.orderNumber}) — ₹${params.commissionAmount.toLocaleString('en-IN')} Commission`,
+    html,
+    logLabel: 'AffiliateCommission',
+  });
+}
+
+export async function sendAffiliatePayoutEmail(params: {
+  toEmail: string;
+  name: string;
+  amount: number;
+  paymentMethod: string;
+  referenceId: string;
+}) {
+  const brand = await getEmailBranding();
+  const bodyHtml = `
+    <h2 style="font-family: Georgia, serif; font-size: 20px; color: #000731; margin-top: 0;">Affiliate Payout Processed</h2>
+    <p style="font-size: 14px; line-height: 1.6; color: #5A5D6B;">
+      Bonjour ${params.name}, your approved affiliate commissions have been settled.
+    </p>
+    <div style="background-color: #FAF8F5; border-left: 3px solid #B8976C; padding: 14px 16px; margin: 18px 0; font-size: 13px; color: #000731;">
+      <strong>Payout Amount:</strong> ₹${params.amount.toLocaleString('en-IN')}<br/>
+      <strong>Payment Method:</strong> ${params.paymentMethod}<br/>
+      <strong>Transaction Reference:</strong> ${params.referenceId}
+    </div>
+    <p style="font-size: 13px; color: #5A5D6B;">
+      Thank you for partnering with ${brand.storeName}. View your payout receipt in your <a href="${brand.siteUrl}/affiliate" style="color: #B8976C; font-weight: 600;">Affiliate Dashboard</a>.
+    </p>
+  `;
+
+  const html = renderEmailShell({
+    title: `${brand.storeName} - Payout Processed`,
+    bodyHtml,
+    ...brand,
+  });
+
+  return dispatchEmail({
+    to: params.toEmail,
+    subject: `Affiliate Payout Sent — ₹${params.amount.toLocaleString('en-IN')} (${params.referenceId})`,
+    html,
+    logLabel: 'AffiliatePayout',
+  });
+}

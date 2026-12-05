@@ -59,6 +59,8 @@ router.post('/razorpay', async (req, res) => {
       razorpayOrderId,
       paymentStatus: priced.paymentMethod === 'COD' ? 'PENDING' : 'AWAITING_PAYMENT',
       fulfillmentStatus: 'UNFULFILLED',
+      affiliateId: priced.affiliateId,
+      affiliateCode: priced.affiliateCode,
       createdAt: new Date().toISOString(),
     });
 
@@ -108,6 +110,8 @@ router.post('/verify', async (req, res) => {
         paymentMethod: 'COD',
         paymentStatus: 'PENDING',
         fulfillmentStatus: 'PROCESSING',
+        affiliateId: priced.affiliateId,
+        affiliateCode: priced.affiliateCode,
         createdAt: new Date().toISOString(),
       });
 

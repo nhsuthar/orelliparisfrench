@@ -3,8 +3,10 @@ import {
   sendOrderConfirmationEmail,
   sendAdminNewOrderEmail,
   sendAdminLowStockEmail,
+  sendAffiliateCommissionEmail,
 } from './email.js';
 import { ecommerceStore } from './ecommerce-store.js';
+import { affiliateRepository } from './affiliate-repository.js';
 import type { OrderRecord } from './types.js';
 
 /**
@@ -108,5 +110,32 @@ export async function sendPostOrderNotifications(params: {
     }
   } catch (stockErr: any) {
     console.warn('Low-stock alert check warning:', stockErr.message);
+  }
+
+  if (order.affiliateId && order.affiliateCode) {
+    try {
+      const affiliate = await affiliateRepository.getById(order.affiliateId);
+      if (affiliate && affiliate.status === 'ACTIVE') {
+        const commissionableAmount = Math.max(0, order.subtotal - (order.discount || 0));
+        const comm = await affiliateRepository.recordOrderCommission({
+          affiliateId: affiliate.id,
+          orderId: Number(order.id),
+          orderNumber: order.orderNumber,
+          orderAmount: commissionableAmount,
+          commissionRate: affiliate.commissionRate,
+        });
+        if (comm) {
+          await sendAffiliateCommissionEmail({
+            toEmail: affiliate.email,
+            name: affiliate.name,
+            orderNumber: order.orderNumber,
+            commissionAmount: comm.commissionAmount,
+            commissionRate: affiliate.commissionRate,
+          });
+        }
+      }
+    } catch (affErr: any) {
+      console.warn('Affiliate commission record warning:', affErr.message);
+    }
   }
 }

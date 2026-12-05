@@ -1,6 +1,7 @@
 import { RowDataPacket, ResultSetHeader } from 'mysql2/promise';
 import { requirePool } from './db/index.js';
 import type { OrderRecord } from './types.js';
+import { ensureAffiliateTables } from './affiliate-repository.js';
 
 export type { OrderRecord };
 
@@ -49,6 +50,7 @@ function mapOrderRow(r: RowDataPacket, items: RowDataPacket[]): OrderRecord {
       imageUrl: it.image_url || undefined,
     })),
     subtotal: Number(r.subtotal),
+    discount: Number(r.discount ?? 0),
     shippingFee: Number(r.shipping_fee ?? 0),
     taxAmount: Number(r.tax_amount ?? 0),
     grandTotal: Number(r.total_amount),
@@ -63,12 +65,15 @@ function mapOrderRow(r: RowDataPacket, items: RowDataPacket[]): OrderRecord {
     shiprocketAwb: r.awb_code || undefined,
     shiprocketCourier: r.courier_name || undefined,
     trackingStatus: r.tracking_status || undefined,
+    affiliateId: r.affiliate_id ? Number(r.affiliate_id) : undefined,
+    affiliateCode: r.affiliate_code || undefined,
     createdAt: toIso(r.created_at),
   };
 }
 
 export const ordersRepository = {
   async createOrder(orderData: Omit<OrderRecord, 'id'> & { discount?: number }): Promise<OrderRecord> {
+    await ensureAffiliateTables();
     const pool = requirePool();
     const conn = await pool.getConnection();
 
@@ -180,8 +185,9 @@ export const ordersRepository = {
            (order_number, customer_name, customer_email, customer_phone, subtotal, discount,
             shipping_fee, tax_amount, total_amount, payment_method, payment_status, order_status,
             razorpay_order_id, razorpay_payment_id, shiprocket_order_id, shiprocket_shipment_id,
-            awb_code, courier_name, tracking_status, shipping_address, invoice_number)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+            awb_code, courier_name, tracking_status, shipping_address, invoice_number,
+            affiliate_id, affiliate_code)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         [
           orderData.orderNumber,
           orderData.customerName,
@@ -204,6 +210,8 @@ export const ordersRepository = {
           orderData.trackingStatus || 'Order received',
           JSON.stringify(orderData.shippingAddress),
           orderData.invoiceNumber,
+          orderData.affiliateId || null,
+          orderData.affiliateCode || null,
         ]
       );
 

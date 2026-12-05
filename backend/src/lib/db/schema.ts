@@ -172,6 +172,8 @@ export const orders = mysqlTable('orders', {
   shippingAddress: json('shipping_address').notNull(),
   invoiceNumber: varchar('invoice_number', { length: 100 }),
   invoicePdfUrl: varchar('invoice_pdf_url', { length: 500 }),
+  affiliateId: bigint('affiliate_id', { mode: 'number' }),
+  affiliateCode: varchar('affiliate_code', { length: 40 }),
   createdAt: timestamp('created_at').defaultNow(),
   updatedAt: timestamp('updated_at').defaultNow().onUpdateNow(),
 });
@@ -246,6 +248,79 @@ export const storeSettings = mysqlTable('store_settings', {
   settingKey: varchar('setting_key', { length: 80 }).primaryKey(),
   settingValue: json('setting_value').notNull(),
   updatedAt: timestamp('updated_at').defaultNow().onUpdateNow(),
+});
+
+// 16. Affiliates
+export const affiliates = mysqlTable('affiliates', {
+  id: bigint('id', { mode: 'number' }).autoincrement().primaryKey(),
+  name: varchar('name', { length: 150 }).notNull(),
+  email: varchar('email', { length: 150 }).notNull().unique(),
+  phone: varchar('phone', { length: 20 }).notNull(),
+  code: varchar('code', { length: 40 }).notNull().unique(),
+  status: mysqlEnum('status', ['PENDING', 'ACTIVE', 'SUSPENDED']).default('PENDING'),
+  commissionRate: decimal('commission_rate', { precision: 5, scale: 2 }).default('10.00'),
+  customerDiscountRate: decimal('customer_discount_rate', { precision: 5, scale: 2 }).default('0.00'),
+  channelUrl: varchar('channel_url', { length: 300 }),
+  upiId: varchar('upi_id', { length: 150 }),
+  bankDetails: text('bank_details'),
+  notes: text('notes'),
+  createdAt: timestamp('created_at').defaultNow(),
+  updatedAt: timestamp('updated_at').defaultNow().onUpdateNow(),
+});
+
+// 17. Affiliate Clicks
+export const affiliateClicks = mysqlTable('affiliate_clicks', {
+  id: bigint('id', { mode: 'number' }).autoincrement().primaryKey(),
+  affiliateId: bigint('affiliate_id', { mode: 'number' })
+    .notNull()
+    .references(() => affiliates.id, { onDelete: 'cascade' }),
+  landingPath: varchar('landing_path', { length: 255 }),
+  referrer: varchar('referrer', { length: 255 }),
+  ipHash: varchar('ip_hash', { length: 64 }),
+  createdAt: timestamp('created_at').defaultNow(),
+});
+
+// 18. Affiliate Payouts
+export const affiliatePayouts = mysqlTable('affiliate_payouts', {
+  id: bigint('id', { mode: 'number' }).autoincrement().primaryKey(),
+  affiliateId: bigint('affiliate_id', { mode: 'number' })
+    .notNull()
+    .references(() => affiliates.id, { onDelete: 'cascade' }),
+  amount: decimal('amount', { precision: 10, scale: 2 }).notNull(),
+  paymentMethod: varchar('payment_method', { length: 40 }).default('UPI'),
+  referenceId: varchar('reference_id', { length: 120 }).notNull(),
+  notes: text('notes'),
+  paidAt: timestamp('paid_at').defaultNow(),
+});
+
+// 19. Affiliate Commissions
+export const affiliateCommissions = mysqlTable('affiliate_commissions', {
+  id: bigint('id', { mode: 'number' }).autoincrement().primaryKey(),
+  affiliateId: bigint('affiliate_id', { mode: 'number' })
+    .notNull()
+    .references(() => affiliates.id, { onDelete: 'cascade' }),
+  orderId: bigint('order_id', { mode: 'number' })
+    .notNull()
+    .references(() => orders.id, { onDelete: 'cascade' }),
+  orderNumber: varchar('order_number', { length: 50 }).notNull().unique(),
+  orderAmount: decimal('order_amount', { precision: 10, scale: 2 }).notNull(),
+  commissionRate: decimal('commission_rate', { precision: 5, scale: 2 }).notNull(),
+  commissionAmount: decimal('commission_amount', { precision: 10, scale: 2 }).notNull(),
+  status: mysqlEnum('status', ['PENDING', 'APPROVED', 'CANCELLED', 'PAID']).default('PENDING'),
+  payoutId: bigint('payout_id', { mode: 'number' }).references(() => affiliatePayouts.id, {
+    onDelete: 'set null',
+  }),
+  createdAt: timestamp('created_at').defaultNow(),
+  approvedAt: timestamp('approved_at'),
+});
+
+// 20. Affiliate OTPs
+export const affiliateOtps = mysqlTable('affiliate_otps', {
+  id: bigint('id', { mode: 'number' }).autoincrement().primaryKey(),
+  email: varchar('email', { length: 150 }).notNull(),
+  otpCode: varchar('otp_code', { length: 10 }).notNull(),
+  expiresAt: timestamp('expires_at').notNull(),
+  createdAt: timestamp('created_at').defaultNow(),
 });
 
 // Relations

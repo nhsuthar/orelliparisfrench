@@ -3,7 +3,12 @@ import multer from 'multer';
 import path from 'path';
 import fs from 'fs';
 import { ecommerceStore } from '../lib/ecommerce-store.js';
-import { sendOrderStatusEmail } from '../lib/email.js';
+import { affiliateRepository } from '../lib/affiliate-repository.js';
+import {
+  sendOrderStatusEmail,
+  sendAffiliateApprovedEmail,
+  sendAffiliatePayoutEmail,
+} from '../lib/email.js';
 import {
   COOKIE_NAME,
   createAdminToken,
@@ -734,6 +739,19 @@ router.put('/orders', requireAdminIfEnabled, async (req, res) => {
         : null;
 
     if (statusToNotify) {
+      if (statusToNotify === 'DELIVERED') {
+        try {
+          await affiliateRepository.syncCommissionStatusForOrder(updated.orderNumber, 'APPROVED');
+        } catch (affErr: any) {
+          console.warn('Affiliate commission approval warning:', affErr.message);
+        }
+      } else if (statusToNotify === 'CANCELLED' || statusToNotify === 'REFUNDED') {
+        try {
+          await affiliateRepository.syncCommissionStatusForOrder(updated.orderNumber, 'CANCELLED');
+        } catch (affErr: any) {
+          console.warn('Affiliate commission cancellation warning:', affErr.message);
+        }
+      }
       try {
         await sendOrderStatusEmail({
           toEmail: updated.customerEmail,
@@ -866,6 +884,117 @@ router.post('/upload', requireAdminIfEnabled, upload.single('file'), (req, res) 
     isVideo,
     mimeType: req.file.mimetype,
   });
+});
+
+// ---------------- AFFILIATES ----------------
+router.get('/affiliates', requireAdminIfEnabled, async (_req, res) => {
+  try {
+    const affiliates = await affiliateRepository.listAdminAffiliates();
+    return res.json({ success: true, affiliates });
+  } catch (error: any) {
+    return res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+router.get('/affiliates/:id', requireAdminIfEnabled, async (req, res) => {
+  try {
+    const id = Number(req.params.id);
+    if (!id) return res.status(400).json({ success: false, error: 'Invalid affiliate ID.' });
+    const detail = await affiliateRepository.getDashboard(id);
+    if (!detail) return res.status(404).json({ success: false, error: 'Affiliate not found.' });
+    return res.json({ success: true, ...detail });
+  } catch (error: any) {
+    return res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+router.post('/affiliates', requireAdminIfEnabled, async (req, res) => {
+  try {
+    const { name, email, phone, code, commissionRate, customerDiscountRate, channelUrl, upiId, notes } =
+      req.body || {};
+    if (!name || !email || !phone) {
+      return res.status(400).json({ success: false, error: 'Name, email, and phone are required.' });
+    }
+    const created = await affiliateRepository.createAffiliate({
+      name: String(name),
+      email: String(email),
+      phone: String(phone),
+      code: code ? String(code) : undefined,
+      status: 'ACTIVE',
+      commissionRate: commissionRate !== undefined ? Number(commissionRate) : 10,
+      customerDiscountRate: customerDiscountRate !== undefined ? Number(customerDiscountRate) : 0,
+      channelUrl: channelUrl ? String(channelUrl) : undefined,
+      upiId: upiId ? String(upiId) : undefined,
+      notes: notes ? String(notes) : undefined,
+    });
+
+    sendAffiliateApprovedEmail({
+      toEmail: created.email,
+      name: created.name,
+      code: created.code,
+      commissionRate: created.commissionRate,
+      customerDiscountRate: created.customerDiscountRate,
+    }).catch((err) => console.warn('Affiliate welcome email warning:', err?.message));
+
+    return res.json({ success: true, affiliate: created });
+  } catch (error: any) {
+    return res.status(400).json({ success: false, error: error.message });
+  }
+});
+
+router.put('/affiliates/:id', requireAdminIfEnabled, async (req, res) => {
+  try {
+    const id = Number(req.params.id);
+    if (!id) return res.status(400).json({ success: false, error: 'Invalid affiliate ID.' });
+    const existing = await affiliateRepository.getById(id);
+    if (!existing) return res.status(404).json({ success: false, error: 'Affiliate not found.' });
+
+    const updated = await affiliateRepository.updateAffiliate(id, req.body || {});
+    if (updated && existing.status !== 'ACTIVE' && updated.status === 'ACTIVE') {
+      sendAffiliateApprovedEmail({
+        toEmail: updated.email,
+        name: updated.name,
+        code: updated.code,
+        commissionRate: updated.commissionRate,
+        customerDiscountRate: updated.customerDiscountRate,
+      }).catch((err) => console.warn('Affiliate approval email warning:', err?.message));
+    }
+
+    return res.json({ success: true, affiliate: updated });
+  } catch (error: any) {
+    return res.status(400).json({ success: false, error: error.message });
+  }
+});
+
+router.post('/affiliates/:id/payout', requireAdminIfEnabled, async (req, res) => {
+  try {
+    const id = Number(req.params.id);
+    const { paymentMethod, referenceId, notes } = req.body || {};
+    if (!id || !referenceId) {
+      return res.status(400).json({
+        success: false,
+        error: 'Affiliate ID and transaction reference ID are required.',
+      });
+    }
+    const result = await affiliateRepository.recordPayout({
+      affiliateId: id,
+      paymentMethod: paymentMethod ? String(paymentMethod) : 'UPI',
+      referenceId: String(referenceId),
+      notes: notes ? String(notes) : undefined,
+    });
+
+    sendAffiliatePayoutEmail({
+      toEmail: result.affiliate.email,
+      name: result.affiliate.name,
+      amount: result.payout.amount,
+      paymentMethod: result.payout.paymentMethod,
+      referenceId: result.payout.referenceId,
+    }).catch((err) => console.warn('Affiliate payout email warning:', err?.message));
+
+    return res.json({ success: true, ...result });
+  } catch (error: any) {
+    return res.status(400).json({ success: false, error: error.message });
+  }
 });
 
 export default router;

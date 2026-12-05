@@ -119,6 +119,7 @@ export interface OrderRecord {
     imageUrl?: string;
   }>;
   subtotal: number;
+  discount?: number;
   shippingFee: number;
   taxAmount: number;
   grandTotal: number;
@@ -132,7 +133,50 @@ export interface OrderRecord {
   shiprocketAwb?: string;
   shiprocketCourier?: string;
   trackingStatus?: string;
+  affiliateId?: number;
+  affiliateCode?: string;
   createdAt: string;
+}
+
+export interface AffiliateRecord {
+  id: number;
+  name: string;
+  email: string;
+  phone: string;
+  code: string;
+  status: 'PENDING' | 'ACTIVE' | 'SUSPENDED';
+  commissionRate: number;
+  customerDiscountRate: number;
+  channelUrl?: string;
+  upiId?: string;
+  bankDetails?: string;
+  notes?: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface AffiliateCommissionRecord {
+  id: number;
+  affiliateId: number;
+  orderId: number;
+  orderNumber: string;
+  orderAmount: number;
+  commissionRate: number;
+  commissionAmount: number;
+  status: 'PENDING' | 'APPROVED' | 'CANCELLED' | 'PAID';
+  payoutId?: number | null;
+  createdAt: string;
+  approvedAt?: string | null;
+}
+
+export interface AffiliatePayoutRecord {
+  id: number;
+  affiliateId: number;
+  amount: number;
+  paymentMethod: string;
+  referenceId: string;
+  notes?: string;
+  paidAt: string;
 }
 
 export interface StoreCustomer {
