@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useState } from 'react';
 import type { BrandingSettings } from '@/lib/types';
@@ -50,7 +50,7 @@ export default function ContactClient({ branding }: Props) {
       {/* Contact Hero */}
       <section className="contact-hero">
         <div className="hero-inner">
-          <div className="eyebrow">Client care</div>
+          <div className="eyebrow">Customer care</div>
           <h1>Contact {branding?.storeName || 'Orelli Paris'}</h1>
           <p className="hero-sub">
             For help choosing a formula, finding an order, or speaking with the house about press and partnerships, write to our team.
@@ -93,7 +93,7 @@ export default function ContactClient({ branding }: Props) {
                   marginBottom: '0.5rem',
                 }}
               >
-                Thank you. We’ve received your message.
+                Thank you. Weâ€™ve received your message.
               </h3>
               <p style={{ color: '#5A5D6B', fontSize: '0.9rem', lineHeight: '1.65' }}>
                 Our team will reply to <strong>{formData.email}</strong> regarding{' '}

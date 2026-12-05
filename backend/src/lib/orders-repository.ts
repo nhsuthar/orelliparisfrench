@@ -263,22 +263,35 @@ export const ordersRepository = {
       }
 
       if (userId && orderData.shippingAddress?.line1) {
-        await conn.query(`DELETE FROM user_addresses WHERE user_id = ? AND is_default = 1`, [userId]);
-        await conn.query(
-          `INSERT INTO user_addresses
-             (user_id, address_type, recipient_name, phone, address_line1, address_line2, city, state, pincode, is_default)
-           VALUES (?, 'HOME', ?, ?, ?, ?, ?, ?, ?, 1)`,
-          [
-            userId,
-            orderData.customerName,
-            orderData.customerPhone,
-            orderData.shippingAddress.line1,
-            orderData.shippingAddress.line2 || null,
-            orderData.shippingAddress.city || '',
-            orderData.shippingAddress.state || '',
-            orderData.shippingAddress.pincode || '',
-          ]
+        const [existingAddrs] = await conn.query<RowDataPacket[]>(
+          `SELECT id, address_line1, pincode, is_default FROM user_addresses WHERE user_id = ?`,
+          [userId]
         );
+        const alreadySaved = existingAddrs.some(
+          (a) =>
+            String(a.address_line1 || '').trim().toLowerCase() ===
+              String(orderData.shippingAddress.line1).trim().toLowerCase() &&
+            String(a.pincode || '').trim() === String(orderData.shippingAddress.pincode || '').trim()
+        );
+        if (!alreadySaved) {
+          const hasDefault = existingAddrs.some((a) => Boolean(a.is_default));
+          await conn.query(
+            `INSERT INTO user_addresses
+               (user_id, address_type, recipient_name, phone, address_line1, address_line2, city, state, pincode, is_default)
+             VALUES (?, 'HOME', ?, ?, ?, ?, ?, ?, ?, ?)`,
+            [
+              userId,
+              orderData.customerName,
+              orderData.customerPhone,
+              orderData.shippingAddress.line1,
+              orderData.shippingAddress.line2 || null,
+              orderData.shippingAddress.city || '',
+              orderData.shippingAddress.state || '',
+              orderData.shippingAddress.pincode || '',
+              hasDefault ? 0 : 1,
+            ]
+          );
+        }
       }
 
       await conn.commit();

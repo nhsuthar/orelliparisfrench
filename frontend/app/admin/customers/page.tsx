@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useState, useEffect, useMemo } from 'react';
 import {
@@ -54,14 +54,14 @@ export default function AdminCustomersPage() {
       if (resCust.ok && dataCust.success) {
         setCustomers(dataCust.customers);
       } else {
-        setFeedback({ type: 'error', message: dataCust.error || 'Failed to load client profiles from database.' });
+        setFeedback({ type: 'error', message: dataCust.error || 'Failed to load customer profiles from database.' });
       }
       if (resOrd.ok && dataOrd.success) {
         setOrders(dataOrd.orders);
       }
     } catch (err: any) {
       console.error('Error loading customer data:', err);
-      setFeedback({ type: 'error', message: err?.message || 'Network error while loading client profiles.' });
+      setFeedback({ type: 'error', message: err?.message || 'Network error while loading customer profiles.' });
     } finally {
       setLoading(false);
     }
@@ -132,16 +132,16 @@ export default function AdminCustomersPage() {
       });
       const data = await res.json();
       if (res.ok && data.success) {
-        setFeedback({ type: 'success', message: `Client "${editingCustomer.fullName}" saved successfully.` });
+        setFeedback({ type: 'success', message: `Customer "${editingCustomer.fullName}" saved successfully.` });
         setEditingCustomer(null);
         setConfirmConfig(null);
         loadData();
       } else {
-        setFeedback({ type: 'error', message: data.error || 'Failed to save client profile.' });
+        setFeedback({ type: 'error', message: data.error || 'Failed to save customer profile.' });
         setConfirmConfig(null);
       }
     } catch (err: any) {
-      setFeedback({ type: 'error', message: err?.message || 'Error saving client profile.' });
+      setFeedback({ type: 'error', message: err?.message || 'Error saving customer profile.' });
       setConfirmConfig(null);
     } finally {
       setSaving(false);
@@ -153,11 +153,11 @@ export default function AdminCustomersPage() {
     e.preventDefault();
     if (!editingCustomer?.fullName || !editingCustomer?.email || !editingCustomer?.phone) return;
     setConfirmConfig({
-      title: isNew ? 'Register New Client' : 'Save Client Profile',
+      title: isNew ? 'Register New Customer' : 'Save Customer Profile',
       message: isNew
-        ? `Confirm registering client "${editingCustomer.fullName}" (${editingCustomer.email})?`
+        ? `Confirm registering customer "${editingCustomer.fullName}" (${editingCustomer.email})?`
         : `Confirm saving profile updates for "${editingCustomer.fullName}"?`,
-      confirmLabel: isNew ? 'Register Client' : 'Save Changes',
+      confirmLabel: isNew ? 'Register Customer' : 'Save Changes',
       onConfirm: performSaveCustomer,
     });
   };
@@ -169,13 +169,13 @@ export default function AdminCustomersPage() {
         <div>
           <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#B8976C] mb-1">
             <Users className="w-4 h-4" />
-            <span>Client Concierge Registry</span>
+            <span>Customer Concierge Registry</span>
           </div>
           <h1 className="font-serif text-2xl font-bold text-[#000731]">
             Customer Directory &amp; Skin Profiles
           </h1>
           <p className="text-xs text-[#5A5D6B] mt-1">
-            View client purchase history, dermal skin concerns, delivery addresses, and lifetime patronage.
+            View customer purchase history, dermal skin concerns, delivery addresses, and lifetime patronage.
           </p>
         </div>
 
@@ -184,7 +184,7 @@ export default function AdminCustomersPage() {
           className="bg-[#000731] hover:bg-[#B8976C] text-white px-5 py-2.5 text-xs uppercase font-bold tracking-wider rounded-sm transition-all flex items-center gap-2 shadow-md w-fit"
         >
           <Plus className="w-4 h-4" />
-          <span>Register New Client</span>
+          <span>Register New Customer</span>
         </button>
       </div>
 
@@ -225,14 +225,14 @@ export default function AdminCustomersPage() {
             Total Patronage (LTV)
           </span>
           <div className="text-2xl font-serif font-bold text-[#000731]">
-            ₹{totalLTV.toLocaleString('en-IN')}.00
+            â‚¹{totalLTV.toLocaleString('en-IN')}.00
           </div>
           <span className="text-[0.7rem] text-emerald-600 mt-1 block">Cumulative gross purchases</span>
         </div>
 
         <div className="bg-white p-4 sm:p-5 rounded-sm border border-[#000731]/10 shadow-sm">
           <span className="text-[0.68rem] uppercase tracking-wider text-[#8E909A] font-semibold block mb-1">
-            Maison VIPs (&ge; ₹4,000)
+            Maison VIPs (&ge; â‚¹4,000)
           </span>
           <div className="text-2xl font-serif font-bold text-[#B8976C]">{vipClients}</div>
           <span className="text-[0.7rem] text-[#5A5D6B] mt-1 block">High-affinity patrons</span>
@@ -250,7 +250,7 @@ export default function AdminCustomersPage() {
       {/* Search Bar */}
       <div className="bg-white p-4 rounded-sm border border-[#000731]/10 flex flex-col sm:flex-row justify-between sm:items-center gap-3 shadow-sm">
         <div className="text-xs font-semibold uppercase tracking-wider text-[#000731]">
-          Showing {filteredCustomers.length} Client Profiles
+          Showing {filteredCustomers.length} Customer Profiles
         </div>
 
         <div className="relative w-full sm:w-80">
@@ -271,7 +271,7 @@ export default function AdminCustomersPage() {
           <table className="w-full text-left text-xs">
             <thead className="bg-[#FAF8F5] border-b border-[#000731]/10 text-[#8E909A] uppercase tracking-wider">
               <tr>
-                <th className="py-3.5 px-4 font-semibold">Client Identity</th>
+                <th className="py-3.5 px-4 font-semibold">Customer Identity</th>
                 <th className="py-3.5 px-4 font-semibold">Contact Details</th>
                 <th className="py-3.5 px-4 font-semibold">Destination City</th>
                 <th className="py-3.5 px-4 font-semibold">Primary Skin Concern</th>
@@ -290,7 +290,7 @@ export default function AdminCustomersPage() {
               ) : filteredCustomers.length === 0 ? (
                 <tr>
                   <td colSpan={7} className="py-10 text-center text-[#8E909A]">
-                    No clients found matching query.
+                    No customers found matching query.
                   </td>
                 </tr>
               ) : (
@@ -322,7 +322,7 @@ export default function AdminCustomersPage() {
                         <div className="text-[0.68rem] text-[#8E909A]">{c.phone}</div>
                       </td>
                       <td className="py-3.5 px-4 text-[#5A5D6B]">
-                        {c.address?.city ? `${c.address.city}, ${c.address.state}` : '—'}
+                        {c.address?.city ? `${c.address.city}, ${c.address.state}` : 'â€”'}
                       </td>
                       <td className="py-3.5 px-4">
                         <span className="px-2 py-0.5 rounded text-[0.65rem] font-semibold bg-[#FAF8F5] border border-[#000731]/10 text-[#000731]">
@@ -333,13 +333,13 @@ export default function AdminCustomersPage() {
                         {c.totalOrders || 0} order{(c.totalOrders || 0) !== 1 ? 's' : ''}
                       </td>
                       <td className="py-3.5 px-4 font-bold text-[#000731]">
-                        ₹{(c.totalSpent || 0).toLocaleString('en-IN')}.00
+                        â‚¹{(c.totalSpent || 0).toLocaleString('en-IN')}.00
                       </td>
                       <td className="py-3.5 px-4 text-right">
                         <div className="flex items-center justify-end gap-1.5">
                           <button
                             onClick={() => setSelectedCustomer(c)}
-                            title="View Client Dossier &amp; Order History"
+                            title="View Customer Dossier &amp; Order History"
                             className="p-1.5 text-[#000731] hover:text-[#B8976C] hover:bg-gray-100 rounded"
                           >
                             <Eye className="w-3.5 h-3.5" />
@@ -362,7 +362,7 @@ export default function AdminCustomersPage() {
         </div>
       </div>
 
-      {/* Client Dossier Modal */}
+      {/* Customer Dossier Modal */}
       {selectedCustomer && (
         <div className="!mt-0 fixed inset-0 bg-[#000731]/75 backdrop-blur-md z-[9999] overflow-y-auto flex items-start sm:items-center justify-center p-4 sm:p-6">
           <div className="bg-white w-full max-w-2xl rounded-sm shadow-2xl p-6 sm:p-8 space-y-6 my-auto max-h-[88vh] overflow-y-auto animate-fadeIn">
@@ -394,14 +394,14 @@ export default function AdminCustomersPage() {
                 <span className="text-[0.68rem] text-[#8E909A] uppercase font-bold block mb-0.5">
                   Skin Concern
                 </span>
-                <span className="font-bold text-[#000731]">{selectedCustomer.skinConcern || '—'}</span>
+                <span className="font-bold text-[#000731]">{selectedCustomer.skinConcern || 'â€”'}</span>
               </div>
               <div>
                 <span className="text-[0.68rem] text-[#8E909A] uppercase font-bold block mb-0.5">
                   Lifetime Value
                 </span>
                 <span className="font-bold text-[#B8976C]">
-                  ₹{(selectedCustomer.totalSpent || 0).toLocaleString('en-IN')}.00
+                  â‚¹{(selectedCustomer.totalSpent || 0).toLocaleString('en-IN')}.00
                 </span>
               </div>
               <div>
@@ -409,7 +409,7 @@ export default function AdminCustomersPage() {
                   Delivery City
                 </span>
                 <span className="font-bold text-[#000731]">
-                  {selectedCustomer.address?.city || '—'}
+                  {selectedCustomer.address?.city || 'â€”'}
                 </span>
               </div>
             </div>
@@ -437,7 +437,7 @@ export default function AdminCustomersPage() {
               </h4>
               {customerOrders.length === 0 ? (
                 <p className="text-xs text-[#8E909A] italic p-4 bg-gray-50 rounded text-center">
-                  No orders registered yet for this client.
+                  No orders registered yet for this customer.
                 </p>
               ) : (
                 <div className="border border-[#000731]/10 divide-y divide-[#000731]/10 rounded-sm">
@@ -452,7 +452,7 @@ export default function AdminCustomersPage() {
                       </div>
                       <div className="text-right">
                         <div className="font-bold text-[#000731]">
-                          ₹{ord.grandTotal?.toLocaleString('en-IN')}.00
+                          â‚¹{ord.grandTotal?.toLocaleString('en-IN')}.00
                         </div>
                         <span className="text-[0.65rem] font-bold uppercase text-emerald-700">
                           {ord.orderStatus}
@@ -487,7 +487,7 @@ export default function AdminCustomersPage() {
                   Concierge Registry
                 </span>
                 <h3 className="font-serif text-xl font-bold text-[#000731]">
-                  {isNew ? 'Register New Client' : `Edit: ${editingCustomer.fullName}`}
+                  {isNew ? 'Register New Customer' : `Edit: ${editingCustomer.fullName}`}
                 </h3>
               </div>
               <button
@@ -501,7 +501,7 @@ export default function AdminCustomersPage() {
             <form onSubmit={handleSaveCustomer} className="space-y-4">
               <div>
                 <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731] mb-1">
-                  Client Full Name *
+                  Customer Full Name *
                 </label>
                 <input
                   type="text"
@@ -651,7 +651,7 @@ export default function AdminCustomersPage() {
                   disabled={saving}
                   className="bg-[#000731] hover:bg-[#B8976C] text-white px-5 py-2 text-xs uppercase font-bold tracking-wider rounded-sm transition-colors disabled:opacity-50"
                 >
-                  {saving ? 'Saving...' : isNew ? 'Register Client' : 'Save Changes'}
+                  {saving ? 'Saving...' : isNew ? 'Register Customer' : 'Save Changes'}
                 </button>
               </div>
             </form>

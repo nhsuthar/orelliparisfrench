@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useState, useEffect } from 'react';
 import {
@@ -41,7 +41,7 @@ export default function AdminReviewsPage() {
   });
 
   useEffect(() => {
-    document.title = 'Client Reviews & Inquiries | ORELLI PARIS Maison Admin';
+    document.title = 'Customer Reviews & Inquiries | ORELLI PARIS Maison Admin';
     loadAll();
   }, []);
 
@@ -102,7 +102,7 @@ export default function AdminReviewsPage() {
 
   const deleteReview = (rev: StoreProductReview) => {
     setConfirmConfig({
-      title: 'Delete Client Review',
+      title: 'Delete Customer Review',
       message: `Permanently delete review by "${rev.reviewerName}"?`,
       confirmLabel: 'Delete Review',
       tone: 'danger',
@@ -196,7 +196,7 @@ export default function AdminReviewsPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#000731]/10 pb-4">
         <div>
           <h1 className="font-serif text-2xl sm:text-3xl font-medium text-[#000731]">
-            Client Reviews &amp; Care Inquiries
+            Customer Reviews &amp; Care Inquiries
           </h1>
           <p className="text-xs text-[#5A5D6B] mt-0.5">
             Moderate product reviews submitted on PDPs and view messages from /contact.
@@ -269,13 +269,13 @@ export default function AdminReviewsPage() {
               {loading ? (
                 <tr>
                   <td colSpan={5} className="py-8 text-center text-[#8E909A]">
-                    Loading client reviews...
+                    Loading customer reviews...
                   </td>
                 </tr>
               ) : reviews.length === 0 ? (
                 <tr>
                   <td colSpan={5} className="py-8 text-center text-[#8E909A]">
-                    No client reviews submitted yet.
+                    No customer reviews submitted yet.
                   </td>
                 </tr>
               ) : (
@@ -295,7 +295,7 @@ export default function AdminReviewsPage() {
                         <Star className="w-3.5 h-3.5 fill-current" />
                         <span>{rev.rating}/5</span>
                         {rev.title && (
-                          <span className="text-[#000731] ml-1">— {rev.title}</span>
+                          <span className="text-[#000731] ml-1">â€” {rev.title}</span>
                         )}
                       </div>
                       <p className="text-[#5A5D6B]">{rev.comment}</p>
@@ -366,7 +366,7 @@ export default function AdminReviewsPage() {
               ) : inquiries.length === 0 ? (
                 <tr>
                   <td colSpan={5} className="py-8 text-center text-[#8E909A]">
-                    No client care inquiries logged yet.
+                    No customer care inquiries logged yet.
                   </td>
                 </tr>
               ) : (
@@ -414,7 +414,7 @@ export default function AdminReviewsPage() {
             <div className="flex items-center justify-between border-b border-[#000731]/10 pb-3">
               <h3 className="font-serif text-lg font-bold text-[#000731] flex items-center gap-2">
                 <MessageSquare className="w-4 h-4 text-[#B8976C]" />
-                <span>Add Verified Client Review</span>
+                <span>Add Verified Customer Review</span>
               </h3>
               <button onClick={() => setCreatingReview(false)} className="text-[#8E909A]">
                 <X className="w-5 h-5" />

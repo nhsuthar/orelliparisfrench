@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
@@ -14,6 +14,9 @@ import {
   KeyRound,
   LogOut,
   CheckCircle,
+  Plus,
+  Edit3,
+  Trash2,
 } from 'lucide-react';
 import type { StoreCustomer, StoreOrder } from '@/lib/types';
 
@@ -47,6 +50,23 @@ export default function AccountClient({ initialQuery = '' }: Props) {
   const [otpLoading, setOtpLoading] = useState(false);
   const [authFeedback, setAuthFeedback] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
   const [devCodeHint, setDevCodeHint] = useState<string | null>(null);
+
+  // Multi-address management state
+  const [showAddrForm, setShowAddrForm] = useState(false);
+  const [editingAddrId, setEditingAddrId] = useState<string | null>(null);
+  const [addrSaving, setAddrSaving] = useState(false);
+  const [addrMsg, setAddrMsg] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
+  const [addrForm, setAddrForm] = useState({
+    addressType: 'HOME' as 'HOME' | 'WORK' | 'OTHER',
+    recipientName: '',
+    phone: '',
+    line1: '',
+    line2: '',
+    city: '',
+    state: '',
+    pincode: '',
+    isDefault: false,
+  });
 
   // Guest Track Order state
   const [trackOrderNumber, setTrackOrderNumber] = useState(
@@ -229,7 +249,7 @@ export default function AccountClient({ initialQuery = '' }: Props) {
           </span>
           <span className="font-serif text-lg font-bold text-[#000731]">#{ord.orderNumber}</span>
           <span className="text-xs text-[#8E909A] ml-2">
-            · {new Date(ord.createdAt).toLocaleDateString('en-IN')}
+            Â· {new Date(ord.createdAt).toLocaleDateString('en-IN')}
           </span>
         </div>
 
@@ -238,7 +258,7 @@ export default function AccountClient({ initialQuery = '' }: Props) {
             {ord.orderStatus}
           </span>
           <span className="text-sm font-bold text-[#000731]">
-            ₹{Number(ord.grandTotal).toLocaleString('en-IN')}.00
+            â‚¹{Number(ord.grandTotal).toLocaleString('en-IN')}.00
           </span>
           <a
             href={`/api/orders/${ord.orderNumber}/invoice`}
@@ -278,7 +298,7 @@ export default function AccountClient({ initialQuery = '' }: Props) {
         <ul className="space-y-1">
           {ord.items.map((item, idx) => (
             <li key={idx} className="text-xs text-[#000731] font-medium">
-              &bull; {item.quantity}× {item.name} — ₹
+              &bull; {item.quantity}Ã— {item.name} â€” â‚¹
               {Number(item.total || item.unitPrice * item.quantity).toLocaleString('en-IN')}.00
             </li>
           ))}
@@ -295,7 +315,7 @@ export default function AccountClient({ initialQuery = '' }: Props) {
           <div>
             <div className="inline-flex items-center gap-2 px-2.5 py-0.5 bg-white/10 rounded-full text-[0.65rem] uppercase tracking-widest text-[#B8976C] font-semibold mb-2">
               <Sparkles className="w-3 h-3" />
-              <span>Orelli Paris · Client Account</span>
+              <span>Orelli Paris Â· Customer Account</span>
             </div>
             <h1 className="font-serif text-2xl lg:text-3xl font-medium">
               {authenticated
@@ -306,7 +326,7 @@ export default function AccountClient({ initialQuery = '' }: Props) {
             </h1>
             <p className="text-xs text-[#CBD5E1] mt-1 font-light">
               {authenticated
-                ? `${sessionEmail}${patronPhone ? ` · ${patronPhone}` : ''}`
+                ? `${sessionEmail}${patronPhone ? ` Â· ${patronPhone}` : ''}`
                 : 'Sign in passwordlessly with a 6-digit email code, or track any order with your Order Number and Email/Phone.'}
             </p>
           </div>
@@ -570,37 +590,290 @@ export default function AccountClient({ initialQuery = '' }: Props) {
 
               {activeTab === 'addresses' && (
                 <div className="bg-white border border-[#000731]/10 rounded-sm p-6 lg:p-8 shadow-sm space-y-6">
-                  <h2 className="font-serif text-xl font-medium text-[#000731] border-b border-[#000731]/10 pb-3">
-                    Registered Delivery Addresses
-                  </h2>
+                  <div className="flex items-center justify-between border-b border-[#000731]/10 pb-3">
+                    <h2 className="font-serif text-xl font-medium text-[#000731]">
+                      Saved Delivery Addresses
+                    </h2>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setEditingAddrId(null);
+                        setAddrForm({
+                          addressType: 'HOME',
+                          recipientName: customer?.fullName || '',
+                          phone: customer?.phone || '',
+                          line1: '',
+                          line2: '',
+                          city: '',
+                          state: '',
+                          pincode: '',
+                          isDefault: addresses.length === 0,
+                        });
+                        setAddrMsg(null);
+                        setShowAddrForm((v) => !v);
+                      }}
+                      className="inline-flex items-center gap-1.5 bg-[#000731] hover:bg-[#B8976C] text-white px-4 py-2 text-xs uppercase font-bold tracking-wider rounded-sm transition-colors cursor-pointer"
+                    >
+                      <Plus className="w-3.5 h-3.5" />
+                      <span>{showAddrForm && !editingAddrId ? 'Cancel' : 'Add Address'}</span>
+                    </button>
+                  </div>
+
+                  {addrMsg && (
+                    <div
+                      className={`p-3 rounded-sm text-xs ${
+                        addrMsg.type === 'success'
+                          ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
+                          : 'bg-rose-50 text-rose-800 border border-rose-200'
+                      }`}
+                    >
+                      {addrMsg.message}
+                    </div>
+                  )}
+
+                  {showAddrForm && (
+                    <form
+                      onSubmit={async (e) => {
+                        e.preventDefault();
+                        setAddrSaving(true);
+                        setAddrMsg(null);
+                        try {
+                          const url = editingAddrId
+                            ? `/api/storefront/account/addresses/${editingAddrId}`
+                            : '/api/storefront/account/addresses';
+                          const res = await fetch(url, {
+                            method: editingAddrId ? 'PUT' : 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            credentials: 'include',
+                            body: JSON.stringify(addrForm),
+                          });
+                          const data = await res.json();
+                          if (!res.ok) throw new Error(data.error || 'Failed to save address.');
+                          setAddresses(Array.isArray(data.addresses) ? data.addresses : []);
+                          setShowAddrForm(false);
+                          setEditingAddrId(null);
+                          setAddrMsg({
+                            type: 'success',
+                            message: editingAddrId ? 'Address updated.' : 'New address added.',
+                          });
+                        } catch (err: any) {
+                          setAddrMsg({ type: 'error', message: err.message });
+                        } finally {
+                          setAddrSaving(false);
+                        }
+                      }}
+                      className="bg-[#FAF8F5] border border-[#000731]/15 p-5 rounded-sm space-y-4 text-xs"
+                    >
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div>
+                          <label className="block font-semibold uppercase tracking-wider mb-1">Type</label>
+                          <select
+                            value={addrForm.addressType}
+                            onChange={(e) =>
+                              setAddrForm({ ...addrForm, addressType: e.target.value as 'HOME' | 'WORK' | 'OTHER' })
+                            }
+                            className="w-full px-3 py-2 bg-white border border-[#000731]/20 rounded-sm"
+                          >
+                            <option value="HOME">Home</option>
+                            <option value="WORK">Work</option>
+                            <option value="OTHER">Other</option>
+                          </select>
+                        </div>
+                        <div>
+                          <label className="block font-semibold uppercase tracking-wider mb-1">Recipient Name *</label>
+                          <input
+                            required
+                            value={addrForm.recipientName}
+                            onChange={(e) => setAddrForm({ ...addrForm, recipientName: e.target.value })}
+                            className="w-full px-3 py-2 bg-white border border-[#000731]/20 rounded-sm"
+                          />
+                        </div>
+                        <div>
+                          <label className="block font-semibold uppercase tracking-wider mb-1">Phone *</label>
+                          <input
+                            required
+                            value={addrForm.phone}
+                            onChange={(e) => setAddrForm({ ...addrForm, phone: e.target.value })}
+                            className="w-full px-3 py-2 bg-white border border-[#000731]/20 rounded-sm"
+                          />
+                        </div>
+                      </div>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                          <label className="block font-semibold uppercase tracking-wider mb-1">Address Line 1 *</label>
+                          <input
+                            required
+                            value={addrForm.line1}
+                            onChange={(e) => setAddrForm({ ...addrForm, line1: e.target.value })}
+                            placeholder="House / Flat / Street"
+                            className="w-full px-3 py-2 bg-white border border-[#000731]/20 rounded-sm"
+                          />
+                        </div>
+                        <div>
+                          <label className="block font-semibold uppercase tracking-wider mb-1">Address Line 2</label>
+                          <input
+                            value={addrForm.line2}
+                            onChange={(e) => setAddrForm({ ...addrForm, line2: e.target.value })}
+                            placeholder="Landmark / Area (Optional)"
+                            className="w-full px-3 py-2 bg-white border border-[#000731]/20 rounded-sm"
+                          />
+                        </div>
+                      </div>
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div>
+                          <label className="block font-semibold uppercase tracking-wider mb-1">City *</label>
+                          <input
+                            required
+                            value={addrForm.city}
+                            onChange={(e) => setAddrForm({ ...addrForm, city: e.target.value })}
+                            className="w-full px-3 py-2 bg-white border border-[#000731]/20 rounded-sm"
+                          />
+                        </div>
+                        <div>
+                          <label className="block font-semibold uppercase tracking-wider mb-1">State *</label>
+                          <input
+                            required
+                            value={addrForm.state}
+                            onChange={(e) => setAddrForm({ ...addrForm, state: e.target.value })}
+                            className="w-full px-3 py-2 bg-white border border-[#000731]/20 rounded-sm"
+                          />
+                        </div>
+                        <div>
+                          <label className="block font-semibold uppercase tracking-wider mb-1">Pincode *</label>
+                          <input
+                            required
+                            value={addrForm.pincode}
+                            onChange={(e) => setAddrForm({ ...addrForm, pincode: e.target.value })}
+                            className="w-full px-3 py-2 bg-white border border-[#000731]/20 rounded-sm"
+                          />
+                        </div>
+                      </div>
+                      <label className="inline-flex items-center gap-2 cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={addrForm.isDefault}
+                          onChange={(e) => setAddrForm({ ...addrForm, isDefault: e.target.checked })}
+                        />
+                        <span>Set as default shipping address</span>
+                      </label>
+                      <div className="flex gap-3">
+                        <button
+                          type="submit"
+                          disabled={addrSaving}
+                          className="bg-[#000731] text-white px-5 py-2 uppercase font-bold tracking-wider rounded-sm cursor-pointer"
+                        >
+                          {addrSaving ? 'Saving...' : editingAddrId ? 'Update Address' : 'Save Address'}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setShowAddrForm(false);
+                            setEditingAddrId(null);
+                          }}
+                          className="border border-[#000731]/20 px-4 py-2 uppercase font-semibold tracking-wider rounded-sm cursor-pointer"
+                        >
+                          Cancel
+                        </button>
+                      </div>
+                    </form>
+                  )}
+
                   {addresses.length === 0 ? (
                     <p className="text-sm text-[#5A5D6B]">
-                      No saved delivery addresses yet. Your shipping address is automatically saved when you place an order.
+                      No saved delivery addresses yet. Add your delivery addresses above for faster checkout.
                     </p>
                   ) : (
-                    addresses.map((addr) => (
-                      <div
-                        key={addr.id}
-                        className="border border-[#B8976C] bg-[#FAF8F5] p-5 rounded-sm relative"
-                      >
-                        {addr.isDefault && (
-                          <span className="inline-block mb-2 bg-[#B8976C] text-[#000731] text-[0.65rem] font-bold px-2 py-0.5 uppercase tracking-wider">
-                            Default Shipping
-                          </span>
-                        )}
-                        <h4 className="font-serif font-bold text-[#000731] text-sm mb-1">
-                          {addr.recipientName} ({addr.addressType})
-                        </h4>
-                        <p className="text-xs text-[#5A5D6B] font-light leading-relaxed">
-                          {addr.line1}
-                          {addr.line2 ? `, ${addr.line2}` : ''}
-                          <br />
-                          {addr.city}, {addr.state} - {addr.pincode}
-                          <br />
-                          Mobile: {addr.phone}
-                        </p>
-                      </div>
-                    ))
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      {addresses.map((addr) => (
+                        <div
+                          key={addr.id}
+                          className={`border p-5 rounded-sm relative flex flex-col justify-between ${
+                            addr.isDefault ? 'border-[#B8976C] bg-[#FAF8F5]' : 'border-[#000731]/15 bg-white'
+                          }`}
+                        >
+                          <div>
+                            <div className="flex items-center justify-between gap-2 mb-2">
+                              <span className="text-[10px] uppercase tracking-wider font-bold text-[#5A5D6B]">
+                                {addr.addressType}
+                              </span>
+                              {addr.isDefault && (
+                                <span className="bg-[#B8976C] text-[#000731] text-[0.65rem] font-bold px-2 py-0.5 uppercase tracking-wider">
+                                  Default Shipping
+                                </span>
+                              )}
+                            </div>
+                            <h4 className="font-serif font-bold text-[#000731] text-sm mb-1">
+                              {addr.recipientName}
+                            </h4>
+                            <p className="text-xs text-[#5A5D6B] font-light leading-relaxed">
+                              {addr.line1}
+                              {addr.line2 ? `, ${addr.line2}` : ''}
+                              <br />
+                              {addr.city}, {addr.state} - {addr.pincode}
+                              <br />
+                              Mobile: {addr.phone}
+                            </p>
+                          </div>
+
+                          <div className="flex flex-wrap items-center gap-3 mt-4 pt-3 border-t border-[#000731]/10 text-[11px]">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setEditingAddrId(addr.id);
+                                setAddrForm({
+                                  addressType: (['HOME', 'WORK', 'OTHER'].includes(addr.addressType)
+                                    ? addr.addressType
+                                    : 'HOME') as 'HOME' | 'WORK' | 'OTHER',
+                                  recipientName: addr.recipientName,
+                                  phone: addr.phone,
+                                  line1: addr.line1,
+                                  line2: addr.line2 || '',
+                                  city: addr.city,
+                                  state: addr.state,
+                                  pincode: addr.pincode,
+                                  isDefault: addr.isDefault,
+                                });
+                                setAddrMsg(null);
+                                setShowAddrForm(true);
+                              }}
+                              className="inline-flex items-center gap-1 text-[#000731] hover:text-[#B8976C] font-semibold cursor-pointer"
+                            >
+                              <Edit3 className="w-3 h-3" /> Edit
+                            </button>
+                            {!addr.isDefault && (
+                              <button
+                                type="button"
+                                onClick={async () => {
+                                  const res = await fetch(
+                                    `/api/storefront/account/addresses/${addr.id}/default`,
+                                    { method: 'PUT', credentials: 'include' }
+                                  );
+                                  const data = await res.json();
+                                  if (res.ok && data.addresses) setAddresses(data.addresses);
+                                }}
+                                className="text-[#000731] hover:text-[#B8976C] font-semibold cursor-pointer"
+                              >
+                                Set Default
+                              </button>
+                            )}
+                            <button
+                              type="button"
+                              onClick={async () => {
+                                const res = await fetch(`/api/storefront/account/addresses/${addr.id}`, {
+                                  method: 'DELETE',
+                                  credentials: 'include',
+                                });
+                                const data = await res.json();
+                                if (res.ok && data.addresses) setAddresses(data.addresses);
+                              }}
+                              className="inline-flex items-center gap-1 text-rose-700 hover:underline ml-auto cursor-pointer"
+                            >
+                              <Trash2 className="w-3 h-3" /> Remove
+                            </button>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
                   )}
                 </div>
               )}

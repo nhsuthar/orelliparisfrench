@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
@@ -77,7 +77,7 @@ export default function Footer({
         </div>
 
         <div className="footer-col">
-          <h4>Client care</h4>
+          <h4>Customer care</h4>
           {assistanceLinks.map((link) => (
             <Link key={link.id} href={link.url}>
               {link.label}

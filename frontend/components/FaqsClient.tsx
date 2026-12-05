@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useState, useMemo } from 'react';
 import Link from 'next/link';
@@ -37,7 +37,7 @@ export default function FaqsClient({ faqs }: Props) {
     <main>
       <section className="faq-hero">
         <div className="hero-inner">
-          <div className="eyebrow">Client care</div>
+          <div className="eyebrow">Customer care</div>
           <h1>Questions about Orelli Paris</h1>
           <p className="hero-sub">
             Guidance on choosing a formula, placing an order, and caring for your Orelli Paris skincare.

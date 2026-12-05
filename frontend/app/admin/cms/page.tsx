@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
@@ -444,7 +444,7 @@ export default function AdminCmsPage() {
                       </button>
                     </td>
                     <td className="py-3.5 px-4 text-[#8E909A] text-[0.7rem]">
-                      {p.updatedAt ? new Date(p.updatedAt).toLocaleDateString('en-GB') : '—'}
+                      {p.updatedAt ? new Date(p.updatedAt).toLocaleDateString('en-GB') : 'â€”'}
                     </td>
                     <td className="py-3.5 px-4 text-right">
                       <div className="flex items-center justify-end gap-1.5">
@@ -568,13 +568,13 @@ export default function AdminCmsPage() {
         </div>
       </div>
 
-      {/* Client Care FAQs Section */}
+      {/* Customer Care FAQs Section */}
       <div className="bg-white border border-[#000731]/10 rounded-sm shadow-sm p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#000731]/10 pb-3">
           <div>
             <h2 className="font-serif text-xl font-bold text-[#000731] flex items-center gap-2">
               <HelpCircle className="w-4 h-4 text-[#B8976C]" />
-              <span>Client Care FAQs (`/faqs` &amp; PDP Two Questions)</span>
+              <span>Customer Care FAQs (`/faqs` &amp; PDP Two Questions)</span>
             </h2>
             <p className="text-xs text-[#5A5D6B] mt-0.5">
               {faqs.length} FAQ entries stored in MySQL (`faqs`).
@@ -756,7 +756,7 @@ export default function AdminCmsPage() {
                         setUploadedImgUrl('');
                         setFeedback({
                           type: 'success',
-                          message: 'Inserted <img> tag into page content — save page to publish.',
+                          message: 'Inserted <img> tag into page content â€” save page to publish.',
                         });
                       }}
                       className="bg-[#000731] hover:bg-[#B8976C] text-white text-[0.65rem] uppercase font-bold tracking-wider px-3 py-1 rounded transition-colors"

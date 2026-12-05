@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
@@ -42,6 +42,8 @@ export default function CheckoutPage() {
   const [storeName, setStoreName] = useState<string>('ORELLI PARIS');
   const [storeLogo, setStoreLogo] = useState<string>('/assets/orelli-paris-logo.png');
   const [signedInEmail, setSignedInEmail] = useState<string | null>(null);
+  const [savedAddresses, setSavedAddresses] = useState<any[]>([]);
+  const [selectedAddressId, setSelectedAddressId] = useState<string>('new');
 
   useEffect(() => {
     setMounted(true);
@@ -101,10 +103,14 @@ export default function CheckoutPage() {
           setFirstName((prev) => prev || parts[0] || '');
           setLastName((prev) => prev || parts.slice(1).join(' ') || '');
         }
+        if (Array.isArray(data.addresses) && data.addresses.length > 0) {
+          setSavedAddresses(data.addresses);
+        }
         const defaultAddr = Array.isArray(data.addresses)
           ? data.addresses.find((a: any) => a.isDefault) || data.addresses[0]
           : null;
         if (defaultAddr) {
+          setSelectedAddressId(String(defaultAddr.id));
           if (defaultAddr.line1) setAddress1((prev) => prev || defaultAddr.line1);
           if (defaultAddr.city) setCity((prev) => prev || defaultAddr.city);
           if (defaultAddr.state) setState((prev) => prev || defaultAddr.state);
@@ -362,7 +368,7 @@ export default function CheckoutPage() {
             </div>
 
             <p style={{ fontSize: '0.84rem', color: 'var(--text-subtle)', marginBottom: '16px' }}>
-              We’ll use these details for order updates.{' '}
+              Weâ€™ll use these details for order updates.{' '}
               {signedInEmail ? (
                 <span style={{ color: 'var(--color-navy)', fontWeight: 500 }}>
                   Signed in as <strong>{signedInEmail}</strong> (
@@ -373,7 +379,7 @@ export default function CheckoutPage() {
                 </span>
               ) : (
                 <span>
-                  Returning client?{' '}
+                  Returning customer?{' '}
                   <Link href="/account" style={{ color: 'var(--accent-gold)', textDecoration: 'underline' }}>
                     Sign in with Email OTP
                   </Link>{' '}
@@ -414,6 +420,74 @@ export default function CheckoutPage() {
               <span>Delivery address</span>
               <span className="section-step">Step 2 of 3</span>
             </div>
+
+            {savedAddresses.length > 0 && (
+              <div style={{ marginBottom: '18px' }}>
+                <div style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: '#5A5D6B', marginBottom: '8px' }}>
+                  Select a saved address
+                </div>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '10px' }}>
+                  {savedAddresses.map((addr) => {
+                    const isSelected = selectedAddressId === String(addr.id);
+                    return (
+                      <button
+                        key={addr.id}
+                        type="button"
+                        onClick={() => {
+                          setSelectedAddressId(String(addr.id));
+                          const parts = String(addr.recipientName || '').trim().split(/\s+/);
+                          if (parts[0]) setFirstName(parts[0]);
+                          if (parts.length > 1) setLastName(parts.slice(1).join(' '));
+                          if (addr.phone) setPhone(addr.phone);
+                          setAddress1(addr.line1 || '');
+                          setCity(addr.city || '');
+                          setState(addr.state || '');
+                          setPincode(addr.pincode || '');
+                        }}
+                        style={{
+                          textAlign: 'left',
+                          padding: '10px 12px',
+                          border: isSelected ? '1.5px solid #000731' : '1px solid rgba(0,7,49,0.15)',
+                          background: isSelected ? '#FAF8F5' : '#FFFFFF',
+                          cursor: 'pointer',
+                          fontSize: '0.78rem',
+                          lineHeight: 1.4,
+                        }}
+                      >
+                        <div style={{ fontWeight: 700, color: '#000731' }}>
+                          {addr.recipientName} ({addr.addressType})
+                        </div>
+                        <div style={{ color: '#5A5D6B' }}>
+                          {addr.line1}, {addr.city} - {addr.pincode}
+                        </div>
+                      </button>
+                    );
+                  })}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSelectedAddressId('new');
+                      setAddress1('');
+                      setCity('');
+                      setState('');
+                      setPincode('');
+                    }}
+                    style={{
+                      textAlign: 'left',
+                      padding: '10px 12px',
+                      border: selectedAddressId === 'new' ? '1.5px solid #000731' : '1px dashed rgba(0,7,49,0.25)',
+                      background: selectedAddressId === 'new' ? '#FAF8F5' : '#FFFFFF',
+                      cursor: 'pointer',
+                      fontSize: '0.78rem',
+                      fontWeight: 600,
+                      color: '#000731',
+                    }}
+                  >
+                    + Use a new delivery address
+                  </button>
+                </div>
+              </div>
+            )}
 
             <div className="form-grid-2">
               <div className="form-group">
@@ -518,7 +592,7 @@ export default function CheckoutPage() {
               <div className="shipping-method-box">
                 <div className="shipping-details">
                   <strong>Standard India delivery</strong>
-                  <span>Estimated delivery in 3–7 business days after dispatch (7–10 business days for remote locations).</span>
+                  <span>Estimated delivery in 3â€“7 business days after dispatch (7â€“10 business days for remote locations).</span>
                 </div>
                 <span className="shipping-price">Shown at summary</span>
               </div>
@@ -606,7 +680,7 @@ export default function CheckoutPage() {
                 ? 'Processing...'
                 : paymentMethod === 'COD'
                   ? 'Place order'
-                  : `Pay ₹${finalTotal.toLocaleString('en-IN')}.00`}
+                  : `Pay â‚¹${finalTotal.toLocaleString('en-IN')}.00`}
             </button>
           </section>
         </div>
@@ -636,7 +710,7 @@ export default function CheckoutPage() {
                     <span>{item.volume || 'Orelli Paris Formula'}</span>
                   </div>
                   <div className="order-item-price">
-                    ₹{(item.price * item.quantity).toLocaleString('en-IN')}.00
+                    â‚¹{(item.price * item.quantity).toLocaleString('en-IN')}.00
                   </div>
                 </div>
               ))
@@ -672,12 +746,12 @@ export default function CheckoutPage() {
 
           <div className="cost-row">
             <span>Subtotal</span>
-            <span id="subtotalPrice">₹{subtotal.toLocaleString('en-IN')}.00</span>
+            <span id="subtotalPrice">â‚¹{subtotal.toLocaleString('en-IN')}.00</span>
           </div>
           {appliedDiscount > 0 && (
             <div className="cost-row discount-row" id="discountRow" style={{ display: 'flex' }}>
               <span>Discount</span>
-              <span id="discountPrice">-₹{discountAmount.toLocaleString('en-IN')}.00</span>
+              <span id="discountPrice">-â‚¹{discountAmount.toLocaleString('en-IN')}.00</span>
             </div>
           )}
           <div className="cost-row">
@@ -685,7 +759,7 @@ export default function CheckoutPage() {
             <span>
               {shippingFee === 0
                 ? 'Complimentary'
-                : `₹${shippingFee.toLocaleString('en-IN')}.00`}
+                : `â‚¹${shippingFee.toLocaleString('en-IN')}.00`}
             </span>
           </div>
           <div className="cost-row">
@@ -696,7 +770,7 @@ export default function CheckoutPage() {
           <div className="total-row">
             <span className="total-label">Total</span>
             <span className="total-price" id="totalPrice">
-              ₹{finalTotal.toLocaleString('en-IN')}.00
+              â‚¹{finalTotal.toLocaleString('en-IN')}.00
             </span>
           </div>
           <div className="tax-note">All applicable taxes included.</div>
@@ -708,7 +782,7 @@ export default function CheckoutPage() {
             </div>
             <div className="guarantee-item">
               <i className="ph ph-package"></i>
-              <span>24–72 Hour Processing</span>
+              <span>24â€“72 Hour Processing</span>
             </div>
             <div className="guarantee-item">
               <i className="ph ph-truck"></i>
@@ -716,7 +790,7 @@ export default function CheckoutPage() {
             </div>
             <div className="guarantee-item">
               <i className="ph ph-envelope-simple"></i>
-              <span>Client Care Support</span>
+              <span>Customer Care Support</span>
             </div>
           </div>
         </aside>

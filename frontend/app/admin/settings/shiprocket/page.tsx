@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useState, useEffect } from 'react';
 import {
@@ -243,7 +243,7 @@ export default function AdminShiprocketSettingsPage() {
                   type="password"
                   value={settings.password}
                   onChange={(e) => setSettings({ ...settings, password: e.target.value })}
-                  placeholder="••••••••••••"
+                  placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
                   className="w-full pl-9 pr-3 py-2 text-xs font-mono border border-[#000731]/15 rounded focus:outline-none focus:border-[#B8976C]"
                 />
               </div>
@@ -351,7 +351,7 @@ export default function AdminShiprocketSettingsPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731] mb-1">
-                Complimentary Shipping Threshold (₹)
+                Complimentary Shipping Threshold (â‚¹)
               </label>
               <input
                 type="number"
@@ -368,7 +368,7 @@ export default function AdminShiprocketSettingsPage() {
 
             <div>
               <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731] mb-1">
-                Standard Shipping Fee Below Threshold (₹)
+                Standard Shipping Fee Below Threshold (â‚¹)
               </label>
               <input
                 type="number"
@@ -392,7 +392,7 @@ export default function AdminShiprocketSettingsPage() {
             <span>Test Destination Serviceability Sandbox</span>
           </div>
           <p className="text-xs text-[#5A5D6B]">
-            Simulate a client entering a 6-digit postal code on the PDP to verify delivery timelines.
+            Simulate a customer entering a 6-digit postal code on the PDP to verify delivery timelines.
           </p>
 
           <div className="flex gap-2 max-w-sm">

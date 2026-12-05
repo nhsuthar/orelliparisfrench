@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useState } from 'react';
 import Link from 'next/link';
@@ -104,7 +104,7 @@ export default function ProductDetailClient({
   const activesSummary =
     product.insideFormula ||
     (keyActives.length
-      ? keyActives.map((a) => `${a.name}: ${a.benefit}`).join(' · ')
+      ? keyActives.map((a) => `${a.name}: ${a.benefit}`).join(' Â· ')
       : product.fullIngredients || product.subtitle);
 
   const ritualSteps = ritual?.items || [];
@@ -135,7 +135,7 @@ export default function ProductDetailClient({
       quantity: qty,
     });
 
-    setToastMessage(`Added ${qty} × "${product.name}" to your bag.`);
+    setToastMessage(`Added ${qty} Ã— "${product.name}" to your bag.`);
     setTimeout(() => setToastMessage(null), 3000);
     openCart();
   };
@@ -208,7 +208,7 @@ export default function ProductDetailClient({
       const data = await res.json();
       if (data.serviceable) {
         const courierName = data.couriers?.[0]?.name || data.courier || 'Express Air Courier';
-        const eta = data.estimatedDays || '2–3 business days';
+        const eta = data.estimatedDays || '2â€“3 business days';
         setPincodeResult({
           checked: true,
           serviceable: true,
@@ -370,7 +370,7 @@ export default function ProductDetailClient({
                           boxShadow: '0 2px 4px rgba(0,0,0,0.3)',
                         }}
                       >
-                        ▶
+                        â–¶
                       </span>
                     </div>
                   </button>
@@ -411,11 +411,11 @@ export default function ProductDetailClient({
                 style={{ textDecoration: 'none' }}
               >
                 <span style={{ color: 'var(--accent-gold)', letterSpacing: '2px' }}>
-                  {'★'.repeat(Math.round(Number(avgRating)))}
+                  {'â˜…'.repeat(Math.round(Number(avgRating)))}
                 </span>
                 <span className="pdp-review-text">
-                  <strong>{avgRating}</strong> / 5.0 ·{' '}
-                  <span>{reviews.length} Client {reviews.length === 1 ? 'Review' : 'Reviews'}</span>
+                  <strong>{avgRating}</strong> / 5.0 Â·{' '}
+                  <span>{reviews.length} Customer {reviews.length === 1 ? 'Review' : 'Reviews'}</span>
                 </span>
               </a>
 
@@ -424,11 +424,11 @@ export default function ProductDetailClient({
                 <div>
                   <div className="price-digits-row">
                     <span className="pdp-current-price" id="pdpPrice">
-                      ₹{product.basePrice.toLocaleString('en-IN')}.00
+                      â‚¹{product.basePrice.toLocaleString('en-IN')}.00
                     </span>
                   </div>
                   <p className="tax-note">
-                    Inclusive of all taxes · Net contents: {product.volume}
+                    Inclusive of all taxes Â· Net contents: {product.volume}
                   </p>
                 </div>
               </div>
@@ -438,14 +438,14 @@ export default function ProductDetailClient({
                 <div>
                   <i className="ph ph-map-pin body-icon"></i>
                   <span>
-                    <strong>{pdpCopy?.deliveryPerkTitle || 'Delivery to your address'}</strong> —{' '}
+                    <strong>{pdpCopy?.deliveryPerkTitle || 'Delivery to your address'}</strong> â€”{' '}
                     {pdpCopy?.deliveryPerkText || 'Enter your PIN code to view delivery options.'}
                   </span>
                 </div>
                 <div>
                   <i className="ph ph-chat-circle-text body-icon"></i>
                   <span>
-                    <strong>{pdpCopy?.assistancePerkTitle || 'Personal assistance'}</strong> —{' '}
+                    <strong>{pdpCopy?.assistancePerkTitle || 'Personal assistance'}</strong> â€”{' '}
                     <Link href="/contact" style={{ color: 'var(--color-navy)', textDecoration: 'underline' }}>
                       {pdpCopy?.assistanceLinkLabel || 'Contact Orelli Paris'}
                     </Link>{' '}
@@ -471,7 +471,7 @@ export default function ProductDetailClient({
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
                     {keyActives.map((act, idx) => (
                       <div key={idx} style={{ fontSize: '0.88rem', lineHeight: 1.6, color: 'var(--text-subtle)' }}>
-                        <strong style={{ color: 'var(--color-navy)' }}>{act.name}</strong> — {act.benefit}
+                        <strong style={{ color: 'var(--color-navy)' }}>{act.name}</strong> â€” {act.benefit}
                       </div>
                     ))}
                   </div>
@@ -536,7 +536,7 @@ export default function ProductDetailClient({
                     onClick={() => setQty((q) => Math.max(1, q - 1))}
                     aria-label="Decrease quantity"
                   >
-                    −
+                    âˆ’
                   </button>
                   <span className="qty-display" id="qtyVal">{qty}</span>
                   <button
@@ -665,7 +665,7 @@ export default function ProductDetailClient({
                       {(
                         product.packagingDelivery ||
                         pdpCopy?.defaultPackagingDelivery ||
-                        `This product’s net contents (${product.volume}), ingredient list, and packaging details appear on its pack.`
+                        `This productâ€™s net contents (${product.volume}), ingredient list, and packaging details appear on its pack.`
                       ).replaceAll('{volume}', product.volume)}{' '}
                       <Link href="/shipping-returns" style={{ color: 'var(--color-navy)', textDecoration: 'underline' }}>
                         Shipping &amp; returns
@@ -746,7 +746,7 @@ export default function ProductDetailClient({
                   <span className="stripe-w"></span>
                   <span className="stripe-r"></span>
                 </span>
-                <span>The Orelli Ritual · {ritual.name}</span>
+                <span>The Orelli Ritual Â· {ritual.name}</span>
               </div>
               <h2 className="ritual-title">
                 Its place in your <em>ritual</em>
@@ -785,7 +785,7 @@ export default function ProductDetailClient({
                       <Link href={`/products/${step.slug}`}>{step.name}</Link>
                     </h3>
                     <div className="step-card-price-row">
-                      <span className="step-price">₹{step.basePrice.toLocaleString('en-IN')}.00</span>
+                      <span className="step-price">â‚¹{step.basePrice.toLocaleString('en-IN')}.00</span>
                     </div>
                     <div className="step-selection-bar">
                       <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
@@ -840,7 +840,7 @@ export default function ProductDetailClient({
               <div className="bundle-action-panel">
                 <div className="bundle-pricing-breakdown">
                   <span className="bundle-master-price" id="bundleSaleTotal">
-                    ₹{ritualTotalPrice.toLocaleString('en-IN')}.00
+                    â‚¹{ritualTotalPrice.toLocaleString('en-IN')}.00
                   </span>
                 </div>
                 <button
@@ -956,9 +956,9 @@ export default function ProductDetailClient({
                 <span className="stripe-w"></span>
                 <span className="stripe-r"></span>
               </span>
-              <span>Orelli Paris · Verified Feedback</span>
+              <span>Orelli Paris Â· Verified Feedback</span>
             </div>
-            <h2 className="reviews-title">Client <em>reviews</em></h2>
+            <h2 className="reviews-title">Customer <em>reviews</em></h2>
           </div>
 
           <div style={{ maxWidth: '880px', margin: '0 auto' }}>
@@ -987,12 +987,12 @@ export default function ProductDetailClient({
                     marginBottom: '0.35rem',
                   }}
                 >
-                  Client reviews ({reviews.length})
+                  Customer reviews ({reviews.length})
                 </p>
                 {reviews.length > 0 ? (
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.88rem', color: 'var(--text-subtle)' }}>
                     <span style={{ color: 'var(--accent-gold)', letterSpacing: '2px' }}>
-                      {'★'.repeat(
+                      {'â˜…'.repeat(
                         Math.round(
                           reviews.reduce((sum, r) => sum + Number(r.rating || 5), 0) / reviews.length
                         )
@@ -1028,7 +1028,7 @@ export default function ProductDetailClient({
               </div>
             </div>
 
-            {/* Client Review Submission Form */}
+            {/* Customer Review Submission Form */}
             {showReviewForm && (
               <form
                 id="pdpReviewForm"
@@ -1128,7 +1128,7 @@ export default function ProductDetailClient({
                             padding: '0 2px',
                           }}
                         >
-                          ★
+                          â˜…
                         </button>
                       ))}
                     </div>
@@ -1188,8 +1188,8 @@ export default function ProductDetailClient({
                   >
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
                       <span style={{ color: '#B8976C', fontSize: '0.95rem', letterSpacing: '1.5px' }}>
-                        {'★'.repeat(rev.rating)}
-                        <span style={{ color: '#E2E8F0' }}>{'★'.repeat(Math.max(0, 5 - rev.rating))}</span>
+                        {'â˜…'.repeat(rev.rating)}
+                        <span style={{ color: '#E2E8F0' }}>{'â˜…'.repeat(Math.max(0, 5 - rev.rating))}</span>
                       </span>
                       <span style={{ fontSize: '0.72rem', color: '#8E909A' }}>
                         {new Date(rev.createdAt).toLocaleDateString('en-GB', {

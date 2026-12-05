@@ -2516,6 +2516,182 @@ class MySqlStoreRepository {
     return { customer, addresses, orders };
   }
 
+  private async getUserIdByEmail(rawEmail: string): Promise<number | null> {
+    const pool = requirePool();
+    const email = rawEmail.trim().toLowerCase();
+    const [rows] = await pool.query<RowDataPacket[]>(
+      `SELECT id FROM users WHERE LOWER(email) = ? LIMIT 1`,
+      [email]
+    );
+    return rows.length ? Number(rows[0].id) : null;
+  }
+
+  async listCustomerAddresses(rawEmail: string) {
+    const pool = requirePool();
+    const userId = await this.getUserIdByEmail(rawEmail);
+    if (!userId) return [];
+    const [rows] = await pool.query<RowDataPacket[]>(
+      `SELECT * FROM user_addresses WHERE user_id = ? ORDER BY is_default DESC, id DESC`,
+      [userId]
+    );
+    return rows.map((a) => ({
+      id: String(a.id),
+      addressType: a.address_type || 'HOME',
+      recipientName: a.recipient_name || '',
+      phone: a.phone || '',
+      line1: a.address_line1 || '',
+      line2: a.address_line2 || undefined,
+      city: a.city || '',
+      state: a.state || '',
+      pincode: a.pincode || '',
+      isDefault: Boolean(a.is_default),
+    }));
+  }
+
+  async addCustomerAddress(
+    rawEmail: string,
+    input: {
+      addressType?: 'HOME' | 'WORK' | 'OTHER';
+      recipientName: string;
+      phone: string;
+      line1: string;
+      line2?: string;
+      city: string;
+      state: string;
+      pincode: string;
+      isDefault?: boolean;
+    }
+  ) {
+    const pool = requirePool();
+    let userId = await this.getUserIdByEmail(rawEmail);
+    if (!userId) {
+      const [ins] = await pool.query<ResultSetHeader>(
+        `INSERT INTO users (full_name, email, phone, role, status) VALUES (?, ?, ?, 'CUSTOMER', 'ACTIVE')`,
+        [input.recipientName.trim(), rawEmail.trim().toLowerCase(), input.phone.trim()]
+      );
+      userId = ins.insertId;
+    }
+
+    const existing = await this.listCustomerAddresses(rawEmail);
+    const makeDefault = Boolean(input.isDefault) || existing.length === 0;
+    if (makeDefault) {
+      await pool.query(`UPDATE user_addresses SET is_default = 0 WHERE user_id = ?`, [userId]);
+    }
+
+    const addrType = ['HOME', 'WORK', 'OTHER'].includes(String(input.addressType || '').toUpperCase())
+      ? String(input.addressType).toUpperCase()
+      : 'HOME';
+
+    await pool.query(
+      `INSERT INTO user_addresses
+         (user_id, address_type, recipient_name, phone, address_line1, address_line2, city, state, pincode, is_default)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      [
+        userId,
+        addrType,
+        input.recipientName.trim(),
+        input.phone.trim(),
+        input.line1.trim(),
+        input.line2?.trim() || null,
+        input.city.trim(),
+        input.state.trim(),
+        input.pincode.trim(),
+        makeDefault ? 1 : 0,
+      ]
+    );
+    return this.listCustomerAddresses(rawEmail);
+  }
+
+  async updateCustomerAddress(
+    rawEmail: string,
+    addressId: number,
+    input: {
+      addressType?: 'HOME' | 'WORK' | 'OTHER';
+      recipientName: string;
+      phone: string;
+      line1: string;
+      line2?: string;
+      city: string;
+      state: string;
+      pincode: string;
+      isDefault?: boolean;
+    }
+  ) {
+    const pool = requirePool();
+    const userId = await this.getUserIdByEmail(rawEmail);
+    if (!userId) throw new Error('Customer account not found.');
+
+    const addrType = ['HOME', 'WORK', 'OTHER'].includes(String(input.addressType || '').toUpperCase())
+      ? String(input.addressType).toUpperCase()
+      : 'HOME';
+
+    if (input.isDefault) {
+      await pool.query(`UPDATE user_addresses SET is_default = 0 WHERE user_id = ?`, [userId]);
+    }
+
+    const [res] = await pool.query<ResultSetHeader>(
+      `UPDATE user_addresses
+       SET address_type = ?, recipient_name = ?, phone = ?, address_line1 = ?, address_line2 = ?,
+           city = ?, state = ?, pincode = ?, is_default = COALESCE(?, is_default)
+       WHERE id = ? AND user_id = ?`,
+      [
+        addrType,
+        input.recipientName.trim(),
+        input.phone.trim(),
+        input.line1.trim(),
+        input.line2?.trim() || null,
+        input.city.trim(),
+        input.state.trim(),
+        input.pincode.trim(),
+        input.isDefault !== undefined ? (input.isDefault ? 1 : 0) : null,
+        addressId,
+        userId,
+      ]
+    );
+    if (res.affectedRows === 0) throw new Error('Address not found.');
+    return this.listCustomerAddresses(rawEmail);
+  }
+
+  async deleteCustomerAddress(rawEmail: string, addressId: number) {
+    const pool = requirePool();
+    const userId = await this.getUserIdByEmail(rawEmail);
+    if (!userId) throw new Error('Customer account not found.');
+
+    const [rows] = await pool.query<RowDataPacket[]>(
+      `SELECT is_default FROM user_addresses WHERE id = ? AND user_id = ? LIMIT 1`,
+      [addressId, userId]
+    );
+    if (!rows.length) throw new Error('Address not found.');
+    const wasDefault = Boolean(rows[0].is_default);
+
+    await pool.query(`DELETE FROM user_addresses WHERE id = ? AND user_id = ?`, [addressId, userId]);
+
+    if (wasDefault) {
+      const [remaining] = await pool.query<RowDataPacket[]>(
+        `SELECT id FROM user_addresses WHERE user_id = ? ORDER BY id DESC LIMIT 1`,
+        [userId]
+      );
+      if (remaining.length) {
+        await pool.query(`UPDATE user_addresses SET is_default = 1 WHERE id = ?`, [remaining[0].id]);
+      }
+    }
+    return this.listCustomerAddresses(rawEmail);
+  }
+
+  async setDefaultCustomerAddress(rawEmail: string, addressId: number) {
+    const pool = requirePool();
+    const userId = await this.getUserIdByEmail(rawEmail);
+    if (!userId) throw new Error('Customer account not found.');
+
+    await pool.query(`UPDATE user_addresses SET is_default = 0 WHERE user_id = ?`, [userId]);
+    const [res] = await pool.query<ResultSetHeader>(
+      `UPDATE user_addresses SET is_default = 1 WHERE id = ? AND user_id = ?`,
+      [addressId, userId]
+    );
+    if (res.affectedRows === 0) throw new Error('Address not found.');
+    return this.listCustomerAddresses(rawEmail);
+  }
+
   async createCustomerOtp(rawEmail: string): Promise<{ code: string }> {
     await this.ensureSchemaExtensions();
     const pool = requirePool();

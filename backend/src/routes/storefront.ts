@@ -368,6 +368,103 @@ router.put('/account/profile', async (req, res) => {
   }
 });
 
+router.get('/account/addresses', async (req, res) => {
+  try {
+    const verified = verifyCustomerToken(extractCustomerToken(req));
+    if (!verified) return res.status(401).json({ success: false, error: 'Please sign in.' });
+    const addresses = await ecommerceStore.listCustomerAddresses(verified.email);
+    return res.json({ success: true, addresses });
+  } catch (error: any) {
+    return res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+router.post('/account/addresses', async (req, res) => {
+  try {
+    const verified = verifyCustomerToken(extractCustomerToken(req));
+    if (!verified) return res.status(401).json({ success: false, error: 'Please sign in.' });
+    const { addressType, recipientName, phone, line1, line2, city, state, pincode, isDefault } =
+      req.body || {};
+    if (!recipientName || !phone || !line1 || !city || !state || !pincode) {
+      return res.status(400).json({
+        success: false,
+        error: 'Recipient name, phone, address line 1, city, state, and pincode are required.',
+      });
+    }
+    const addresses = await ecommerceStore.addCustomerAddress(verified.email, {
+      addressType,
+      recipientName: String(recipientName),
+      phone: String(phone),
+      line1: String(line1),
+      line2: line2 ? String(line2) : undefined,
+      city: String(city),
+      state: String(state),
+      pincode: String(pincode),
+      isDefault: Boolean(isDefault),
+    });
+    return res.json({ success: true, addresses });
+  } catch (error: any) {
+    return res.status(400).json({ success: false, error: error.message });
+  }
+});
+
+router.put('/account/addresses/:id', async (req, res) => {
+  try {
+    const verified = verifyCustomerToken(extractCustomerToken(req));
+    if (!verified) return res.status(401).json({ success: false, error: 'Please sign in.' });
+    const id = Number(req.params.id);
+    if (!id) return res.status(400).json({ success: false, error: 'Invalid address ID.' });
+    const { addressType, recipientName, phone, line1, line2, city, state, pincode, isDefault } =
+      req.body || {};
+    if (!recipientName || !phone || !line1 || !city || !state || !pincode) {
+      return res.status(400).json({
+        success: false,
+        error: 'Recipient name, phone, address line 1, city, state, and pincode are required.',
+      });
+    }
+    const addresses = await ecommerceStore.updateCustomerAddress(verified.email, id, {
+      addressType,
+      recipientName: String(recipientName),
+      phone: String(phone),
+      line1: String(line1),
+      line2: line2 ? String(line2) : undefined,
+      city: String(city),
+      state: String(state),
+      pincode: String(pincode),
+      isDefault,
+    });
+    return res.json({ success: true, addresses });
+  } catch (error: any) {
+    return res.status(400).json({ success: false, error: error.message });
+  }
+});
+
+router.put('/account/addresses/:id/default', async (req, res) => {
+  try {
+    const verified = verifyCustomerToken(extractCustomerToken(req));
+    if (!verified) return res.status(401).json({ success: false, error: 'Please sign in.' });
+    const id = Number(req.params.id);
+    if (!id) return res.status(400).json({ success: false, error: 'Invalid address ID.' });
+    const addresses = await ecommerceStore.setDefaultCustomerAddress(verified.email, id);
+    return res.json({ success: true, addresses });
+  } catch (error: any) {
+    return res.status(400).json({ success: false, error: error.message });
+  }
+});
+
+router.delete('/account/addresses/:id', async (req, res) => {
+  try {
+    const verified = verifyCustomerToken(extractCustomerToken(req));
+    if (!verified) return res.status(401).json({ success: false, error: 'Please sign in.' });
+    const id = Number(req.params.id);
+    if (!id) return res.status(400).json({ success: false, error: 'Invalid address ID.' });
+    const addresses = await ecommerceStore.deleteCustomerAddress(verified.email, id);
+    return res.json({ success: true, addresses });
+  } catch (error: any) {
+    return res.status(400).json({ success: false, error: error.message });
+  }
+});
+
 router.get('/track-order', async (req, res) => {
   try {
     const orderNumber = String(req.query.orderNumber || '').trim();
