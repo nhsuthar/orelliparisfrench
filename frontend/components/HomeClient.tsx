@@ -97,20 +97,23 @@ export default function HomeClient({
       {/* SECTION: HERO VIDEO */}
       <section className="hero" id="hero">
         <div className="hero-video-wrap">
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
-            poster={
-              pageConfig?.heroPosterUrl?.trim() &&
-              pageConfig.heroPosterUrl.trim() !== '/assets/hero-cosmetic-elixir.jpg'
-                ? pageConfig.heroPosterUrl.trim()
-                : undefined
-            }
-          >
-            <source src={pageConfig?.heroVideoUrl || '/assets/hero-video.mp4'} type="video/mp4" />
-          </video>
+          {pageConfig?.heroVideoUrl?.trim() ? (
+            <video
+              autoPlay
+              loop
+              muted
+              playsInline
+              poster={pageConfig?.heroPosterUrl?.trim() || undefined}
+            >
+              <source src={pageConfig.heroVideoUrl.trim()} type="video/mp4" />
+            </video>
+          ) : pageConfig?.heroPosterUrl?.trim() ? (
+            <img
+              src={pageConfig.heroPosterUrl.trim()}
+              alt={pageConfig?.heroHeading || 'ORELLI PARIS'}
+              style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+            />
+          ) : null}
         </div>
 
         <div className="hero-overlay">
@@ -144,10 +147,12 @@ export default function HomeClient({
             concerns.slice(0, 4).map((c) => (
               <div key={c.id} className="concern-card">
                 <div className="concern-thumb">
-                  <img
-                    src={c.imageUrl || '/assets/prod-gold-elixir.png'}
-                    alt={c.leadProductName || c.title}
-                  />
+                  {c.imageUrl?.trim() && (
+                    <img
+                      src={c.imageUrl}
+                      alt={c.leadProductName || c.title}
+                    />
+                  )}
                 </div>
                 <span className="concern-tag">{c.tag}</span>
                 <h3>{c.title}</h3>
@@ -321,10 +326,12 @@ export default function HomeClient({
       <section className="story-section" id="about-us">
         <div className="story">
           <div className="story-image">
-            <img
-              src={pageConfig?.storyImageUrl || '/assets/story-science-pipette.jpg'}
-              alt={pageConfig?.storyHeading || 'Maison Orelli Paris Skincare Formulation'}
-            />
+            {pageConfig?.storyImageUrl?.trim() && (
+              <img
+                src={pageConfig.storyImageUrl.trim()}
+                alt={pageConfig?.storyHeading || 'Maison Orelli Paris Skincare Formulation'}
+              />
+            )}
           </div>
           <div className="story-copy">
             <div className="eyebrow">{pageConfig?.storyEyebrow || 'Maison Orelli Paris'}</div>
@@ -406,10 +413,12 @@ export default function HomeClient({
       <section className="section" id="ingredients">
         <div className="ingredients">
           <div className="ingredient-photo">
-            <img
-              src={pageConfig?.ingredientsImageUrl || '/assets/story-grasse-harvest.jpg'}
-              alt={pageConfig?.ingredientsHeading || 'Inside the Orelli Paris Formula'}
-            />
+            {pageConfig?.ingredientsImageUrl?.trim() && (
+              <img
+                src={pageConfig.ingredientsImageUrl.trim()}
+                alt={pageConfig?.ingredientsHeading || 'Inside the Orelli Paris Formula'}
+              />
+            )}
           </div>
           <div className="ingredient-copy">
             <div className="eyebrow">{pageConfig?.ingredientsEyebrow || 'The Ingredients Edit'}</div>
@@ -452,17 +461,25 @@ export default function HomeClient({
         <div className="ritual-inner">
           <div className="ritual-media">
             <div className="ritual-video-wrap" id="ritualVideoContainer">
-              <video
-                className="ritual-video"
-                id="ritualVideo"
-                autoPlay
-                loop
-                muted
-                playsInline
-                poster={pageConfig?.ritualPosterUrl || '/assets/hero-cosmetic-elixir.jpg'}
-              >
-                <source src={pageConfig?.ritualVideoUrl || '/assets/hero-video.mp4'} type="video/mp4" />
-              </video>
+              {pageConfig?.ritualVideoUrl?.trim() ? (
+                <video
+                  className="ritual-video"
+                  id="ritualVideo"
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  poster={pageConfig?.ritualPosterUrl?.trim() || undefined}
+                >
+                  <source src={pageConfig.ritualVideoUrl.trim()} type="video/mp4" />
+                </video>
+              ) : pageConfig?.ritualPosterUrl?.trim() ? (
+                <img
+                  className="ritual-video"
+                  src={pageConfig.ritualPosterUrl.trim()}
+                  alt={pageConfig?.ritualHeading || 'The Orelli ritual'}
+                />
+              ) : null}
               <div className="ritual-video-badge">
                 <span className="ritual-pulse-dot" />
                 <span>{pageConfig?.ritualBadgeText || 'The Orelli ritual'}</span>

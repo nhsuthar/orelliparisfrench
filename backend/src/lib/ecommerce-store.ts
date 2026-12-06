@@ -161,7 +161,7 @@ const DEFAULT_PDP_COPY: PdpCopySettings = {
 };
 
 const DEFAULT_HOME_PAGE: HomePageConfig = {
-  heroVideoUrl: '/assets/hero-video.mp4',
+  heroVideoUrl: '',
   heroPosterUrl: '',
   heroHeading: 'Glow, the French Way',
   heroSubtitle: 'Skincare formulated in France, shaped by Next Gen Korean Skin Science.',
@@ -177,7 +177,7 @@ const DEFAULT_HOME_PAGE: HomePageConfig = {
     'Turn the Elixir bottle and fine gold drifts through the serum. Lift the Jelly Cream and its cool surface gives way. Discover our formulations, each with a texture to remember and a reason to reach for it.',
   collectionAllTabLabel: 'All skincare',
   collectionAddToBagLabel: 'Add to bag',
-  storyImageUrl: '/assets/story-science-pipette.jpg',
+  storyImageUrl: '',
   storyEyebrow: 'Maison Orelli Paris',
   storyHeading: 'The jar you reach for.',
   storyParagraph1:
@@ -186,15 +186,15 @@ const DEFAULT_HOME_PAGE: HomePageConfig = {
     'Orelli Paris was formulated in France with that place on the dressing table in mind. Our formulas draw on Korean skin science and a French appreciation for the pleasure of daily care.',
   storyCtaLabel: 'Discover the house',
   storyCtaHref: '/about',
-  ingredientsImageUrl: '/assets/story-grasse-harvest.jpg',
+  ingredientsImageUrl: '',
   ingredientsEyebrow: 'The Ingredients Edit',
   ingredientsHeading: 'Inside the formula.',
   ingredientsSubtitle:
     'A closer look at four ingredients that give the Orelli collection its character.',
   ingredientsCtaLabel: 'Explore the ingredients',
   ingredientsCtaHref: '/ingredients',
-  ritualVideoUrl: '/assets/hero-video.mp4',
-  ritualPosterUrl: '/assets/hero-cosmetic-elixir.jpg',
+  ritualVideoUrl: '',
+  ritualPosterUrl: '',
   ritualBadgeText: 'The Orelli ritual',
   ritualEyebrow: 'The Orelli ritual',
   ritualHeading: 'A few drops before you dress.',
