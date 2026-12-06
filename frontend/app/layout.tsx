@@ -55,6 +55,14 @@ export const metadata: Metadata = {
   authors: [{ name: 'Orelli Paris' }],
   creator: 'Orelli Paris',
   publisher: 'Orelli Paris',
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/assets/logo-crop.png', type: 'image/png' },
+    ],
+    shortcut: '/favicon.ico',
+    apple: '/assets/logo-crop.png',
+  },
   openGraph: {
     title: 'ORELLI PARIS — Glow, the French Way.',
     description:
@@ -62,6 +70,12 @@ export const metadata: Metadata = {
     url: 'https://orelliparis.com',
     siteName: 'Orelli Paris',
     images: [
+      {
+        url: '/assets/orelli-paris-logo.png',
+        width: 1200,
+        height: 630,
+        alt: 'ORELLI PARIS Logo',
+      },
       {
         url: '/assets/hero-cosmetic-elixir.jpg',
         width: 1200,
@@ -71,6 +85,13 @@ export const metadata: Metadata = {
     ],
     locale: 'en_IN',
     type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'ORELLI PARIS — Glow, the French Way.',
+    description:
+      'Skincare formulated in France, shaped by Korean skin science. Discover the first skincare collection from Orelli Paris.',
+    images: ['/assets/orelli-paris-logo.png'],
   },
   alternates: {
     canonical: 'https://orelliparis.com',
@@ -117,6 +138,8 @@ export default async function RootLayout({
     <html lang="en" className={`${cormorant.variable} ${jakarta.variable}`}>
       <head>
         <link rel="icon" href="/favicon.ico" sizes="any" />
+        <link rel="icon" href="/assets/logo-crop.png" type="image/png" />
+        <link rel="apple-touch-icon" href="/assets/logo-crop.png" />
         <script src="https://unpkg.com/@phosphor-icons/web" async />
         <script
           type="application/ld+json"
