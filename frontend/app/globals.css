@@ -13330,6 +13330,107 @@ body {
     align-self: flex-start !important;
     margin-top: 0.35rem !important;
   }
+
+  /* ========================================================================
+     9. FAQ, CARE GUIDE, SHIPPING & RETURNS, PRIVACY POLICY, TERMS MOBILE POLISH
+     ======================================================================== */
+  .faq-hero,
+  .policy-hero {
+    padding: 2.25rem 1rem 1.75rem !important;
+  }
+  .faq-hero h1,
+  .policy-hero h1 {
+    font-size: 1.85rem !important;
+    line-height: 1.18 !important;
+    margin-bottom: 0.75rem !important;
+  }
+  .faq-hero .hero-sub,
+  .policy-hero .hero-sub {
+    font-size: 0.84rem !important;
+    line-height: 1.55 !important;
+  }
+  .faq-container {
+    margin: 1.75rem auto 3rem !important;
+    padding: 0 0.75rem !important;
+  }
+  .faq-nav-tabs {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    justify-content: flex-start !important;
+    overflow-x: auto !important;
+    gap: 8px !important;
+    width: 100% !important;
+    padding-bottom: 6px !important;
+    margin-bottom: 1.5rem !important;
+    scrollbar-width: none !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+  .faq-nav-tabs::-webkit-scrollbar {
+    display: none !important;
+  }
+  .faq-tab-btn {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+    font-size: 0.7rem !important;
+    padding: 0.48rem 0.9rem !important;
+  }
+  .faq-container .accordion-header {
+    padding: 0.95rem 1rem !important;
+  }
+  .accordion-header h3 {
+    font-size: 0.98rem !important;
+    line-height: 1.35 !important;
+    padding-right: 0.75rem !important;
+  }
+  .accordion-body {
+    padding: 0.85rem !important;
+    font-size: 0.82rem !important;
+    line-height: 1.6 !important;
+  }
+  .assistance-banner {
+    padding: 1.5rem 1rem !important;
+    margin-top: 2rem !important;
+  }
+  .assistance-banner h3 {
+    font-size: 1.3rem !important;
+  }
+  .policy-wrap {
+    margin: 1.5rem auto 3rem !important;
+    padding: 0 0.75rem !important;
+  }
+  .policy-card {
+    padding: 1.25rem 1rem !important;
+  }
+  .policy-section {
+    margin-bottom: 1.75rem !important;
+  }
+  .policy-card .section-title {
+    font-size: 1.28rem !important;
+    line-height: 1.25 !important;
+    gap: 8px !important;
+    margin-bottom: 0.75rem !important;
+  }
+  .policy-card .section-title i {
+    font-size: 1.2rem !important;
+  }
+  .policy-text,
+  .policy-card li {
+    font-size: 0.84rem !important;
+    line-height: 1.65 !important;
+    margin-bottom: 0.75rem !important;
+  }
+  .transit-table {
+    display: block !important;
+    width: 100% !important;
+    overflow-x: auto !important;
+    font-size: 0.76rem !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+  .transit-table th,
+  .transit-table td {
+    padding: 8px 10px !important;
+    white-space: nowrap !important;
+  }
 }
 
 

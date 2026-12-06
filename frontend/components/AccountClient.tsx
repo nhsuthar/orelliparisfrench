@@ -308,10 +308,10 @@ export default function AccountClient({ initialQuery = '' }: Props) {
   );
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] py-12 lg:py-16">
-      <div className="max-w-[1240px] mx-auto px-6 lg:px-8">
+    <div className="min-h-screen bg-[#FAF8F5] py-6 sm:py-12 lg:py-16">
+      <div className="max-w-[1240px] mx-auto px-3 sm:px-6 lg:px-8">
         {/* Header Banner */}
-        <div className="bg-[#000731] text-white p-8 lg:p-10 rounded-sm mb-10 shadow-md border-b-2 border-[#B8976C] flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div className="bg-[#000731] text-white p-5 sm:p-8 lg:p-10 rounded-sm mb-6 sm:mb-10 shadow-md border-b-2 border-[#B8976C] flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6">
           <div>
             <div className="inline-flex items-center gap-2 px-2.5 py-0.5 bg-white/10 rounded-full text-[0.65rem] uppercase tracking-widest text-[#B8976C] font-semibold mb-2">
               <Sparkles className="w-3 h-3" />
@@ -357,9 +357,9 @@ export default function AccountClient({ initialQuery = '' }: Props) {
           </div>
         ) : !authenticated ? (
           <div className="space-y-8">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-8">
               {/* Card 1: Passwordless Email OTP Sign In */}
-              <div className="bg-white border border-[#000731]/10 rounded-sm p-7 lg:p-9 shadow-sm space-y-5">
+              <div className="bg-white border border-[#000731]/10 rounded-sm p-5 sm:p-7 lg:p-9 shadow-sm space-y-5">
                 <div className="border-b border-[#000731]/10 pb-3">
                   <span className="text-[0.65rem] uppercase tracking-widest text-[#B8976C] font-bold block mb-1">
                     Passwordless Access
@@ -468,7 +468,7 @@ export default function AccountClient({ initialQuery = '' }: Props) {
               </div>
 
               {/* Card 2: Quick Guest Order Tracking */}
-              <div className="bg-white border border-[#000731]/10 rounded-sm p-7 lg:p-9 shadow-sm space-y-5">
+              <div className="bg-white border border-[#000731]/10 rounded-sm p-5 sm:p-7 lg:p-9 shadow-sm space-y-5">
                 <div className="border-b border-[#000731]/10 pb-3">
                   <span className="text-[0.65rem] uppercase tracking-widest text-[#B8976C] font-bold block mb-1">
                     Guest Consignment Lookup
@@ -534,12 +534,12 @@ export default function AccountClient({ initialQuery = '' }: Props) {
             )}
           </div>
         ) : (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8">
             {/* Sidebar Navigation */}
-            <aside className="lg:col-span-3 space-y-2">
+            <aside className="lg:col-span-3 flex lg:flex-col gap-2 overflow-x-auto pb-1">
               <button
                 onClick={() => setActiveTab('orders')}
-                className={`w-full flex items-center gap-3 px-4 py-3 text-xs uppercase tracking-wider font-semibold rounded-sm transition-all cursor-pointer ${
+                className={`shrink-0 lg:w-full flex items-center gap-2 lg:gap-3 px-4 py-2.5 lg:py-3 text-xs uppercase tracking-wider font-semibold rounded-sm transition-all cursor-pointer whitespace-nowrap ${
                   activeTab === 'orders'
                     ? 'bg-[#000731] text-white shadow-sm'
                     : 'bg-white text-[#5A5D6B] hover:bg-gray-50 border border-[#000731]/10'
@@ -551,7 +551,7 @@ export default function AccountClient({ initialQuery = '' }: Props) {
 
               <button
                 onClick={() => setActiveTab('addresses')}
-                className={`w-full flex items-center gap-3 px-4 py-3 text-xs uppercase tracking-wider font-semibold rounded-sm transition-all cursor-pointer ${
+                className={`shrink-0 lg:w-full flex items-center gap-2 lg:gap-3 px-4 py-2.5 lg:py-3 text-xs uppercase tracking-wider font-semibold rounded-sm transition-all cursor-pointer whitespace-nowrap ${
                   activeTab === 'addresses'
                     ? 'bg-[#000731] text-white shadow-sm'
                     : 'bg-white text-[#5A5D6B] hover:bg-gray-50 border border-[#000731]/10'
@@ -563,7 +563,7 @@ export default function AccountClient({ initialQuery = '' }: Props) {
 
               <button
                 onClick={() => setActiveTab('profile')}
-                className={`w-full flex items-center gap-3 px-4 py-3 text-xs uppercase tracking-wider font-semibold rounded-sm transition-all cursor-pointer ${
+                className={`shrink-0 lg:w-full flex items-center gap-2 lg:gap-3 px-4 py-2.5 lg:py-3 text-xs uppercase tracking-wider font-semibold rounded-sm transition-all cursor-pointer whitespace-nowrap ${
                   activeTab === 'profile'
                     ? 'bg-[#000731] text-white shadow-sm'
                     : 'bg-white text-[#5A5D6B] hover:bg-gray-50 border border-[#000731]/10'
