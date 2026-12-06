@@ -162,7 +162,7 @@ const DEFAULT_PDP_COPY: PdpCopySettings = {
 
 const DEFAULT_HOME_PAGE: HomePageConfig = {
   heroVideoUrl: '/assets/hero-video.mp4',
-  heroPosterUrl: '/assets/hero-cosmetic-elixir.jpg',
+  heroPosterUrl: '',
   heroHeading: 'Glow, the French Way',
   heroSubtitle: 'Skincare formulated in France, shaped by Next Gen Korean Skin Science.',
   heroCtaLabel: 'Discover the collection',

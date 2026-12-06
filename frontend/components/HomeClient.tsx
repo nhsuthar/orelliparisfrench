@@ -102,7 +102,12 @@ export default function HomeClient({
             loop
             muted
             playsInline
-            poster={pageConfig?.heroPosterUrl || '/assets/hero-cosmetic-elixir.jpg'}
+            poster={
+              pageConfig?.heroPosterUrl?.trim() &&
+              pageConfig.heroPosterUrl.trim() !== '/assets/hero-cosmetic-elixir.jpg'
+                ? pageConfig.heroPosterUrl.trim()
+                : undefined
+            }
           >
             <source src={pageConfig?.heroVideoUrl || '/assets/hero-video.mp4'} type="video/mp4" />
           </video>
