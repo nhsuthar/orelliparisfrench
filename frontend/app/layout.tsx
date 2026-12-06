@@ -34,8 +34,10 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://orelliparis.com';
+
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://orelliparis.com'),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: 'ORELLI PARIS — Glow, the French Way.',
     template: '%s | ORELLI PARIS',
@@ -67,7 +69,7 @@ export const metadata: Metadata = {
     title: 'ORELLI PARIS — Glow, the French Way.',
     description:
       'Skincare formulated in France, shaped by Korean skin science. Discover the first skincare collection from Orelli Paris.',
-    url: 'https://orelliparis.com',
+    url: SITE_URL,
     siteName: 'Orelli Paris',
     images: [
       {
@@ -88,7 +90,7 @@ export const metadata: Metadata = {
     images: ['/assets/og-share.png'],
   },
   alternates: {
-    canonical: 'https://orelliparis.com',
+    canonical: SITE_URL,
   },
 };
 

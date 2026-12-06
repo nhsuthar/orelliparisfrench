@@ -92,6 +92,17 @@ export default function HomeClient({
   const retinolProduct = products.find((p) => p.slug === 'retinol-collagen');
   const jellyProduct = products.find((p) => p.slug === 'jelly-cream');
 
+  const heroPosterRaw = pageConfig?.heroPosterUrl?.trim() || '';
+  const heroPoster =
+    heroPosterRaw && heroPosterRaw !== '/assets/hero-cosmetic-elixir.jpg'
+      ? heroPosterRaw
+      : undefined;
+  const ritualPosterRaw = pageConfig?.ritualPosterUrl?.trim() || '';
+  const ritualPoster =
+    ritualPosterRaw && ritualPosterRaw !== '/assets/hero-cosmetic-elixir.jpg'
+      ? ritualPosterRaw
+      : undefined;
+
   return (
     <>
       {/* SECTION: HERO VIDEO */}
@@ -103,13 +114,13 @@ export default function HomeClient({
               loop
               muted
               playsInline
-              poster={pageConfig?.heroPosterUrl?.trim() || undefined}
+              poster={heroPoster}
             >
               <source src={pageConfig.heroVideoUrl.trim()} type="video/mp4" />
             </video>
-          ) : pageConfig?.heroPosterUrl?.trim() ? (
+          ) : heroPoster ? (
             <img
-              src={pageConfig.heroPosterUrl.trim()}
+              src={heroPoster}
               alt={pageConfig?.heroHeading || 'ORELLI PARIS'}
               style={{ width: '100%', height: '100%', objectFit: 'cover' }}
             />
@@ -469,14 +480,14 @@ export default function HomeClient({
                   loop
                   muted
                   playsInline
-                  poster={pageConfig?.ritualPosterUrl?.trim() || undefined}
+                  poster={ritualPoster}
                 >
                   <source src={pageConfig.ritualVideoUrl.trim()} type="video/mp4" />
                 </video>
-              ) : pageConfig?.ritualPosterUrl?.trim() ? (
+              ) : ritualPoster ? (
                 <img
                   className="ritual-video"
-                  src={pageConfig.ritualPosterUrl.trim()}
+                  src={ritualPoster}
                   alt={pageConfig?.ritualHeading || 'The Orelli ritual'}
                 />
               ) : null}
