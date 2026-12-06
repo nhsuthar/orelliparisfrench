@@ -193,6 +193,7 @@ export interface NavigationSettings {
 export interface BrandingSettings {
   storeName: string;
   tagline: string;
+  siteUrl?: string;
   logoUrl: string;
   faviconUrl: string;
   announcementText: string;

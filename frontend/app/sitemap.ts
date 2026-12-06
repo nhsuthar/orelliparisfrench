@@ -4,20 +4,22 @@ import {
   fetchStorefrontCmsPages,
   fetchStorefrontProducts,
   fetchStorefrontRituals,
+  fetchStorefrontSettings,
 } from '@/lib/storefront-api';
+import { resolveSiteUrl } from '@/lib/site-url';
 
 export const dynamic = 'force-dynamic';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://orelliparis.com';
-  const currentDate = new Date();
-
-  const [products, rituals, blogs, cmsPages] = await Promise.all([
+  const [{ branding }, products, rituals, blogs, cmsPages] = await Promise.all([
+    fetchStorefrontSettings(),
     fetchStorefrontProducts(),
     fetchStorefrontRituals(),
     fetchStorefrontBlogs(),
     fetchStorefrontCmsPages(),
   ]);
+  const baseUrl = await resolveSiteUrl(branding?.siteUrl);
+  const currentDate = new Date();
 
   const staticRoutes: MetadataRoute.Sitemap = [
     {

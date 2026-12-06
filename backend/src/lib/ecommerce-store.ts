@@ -103,6 +103,7 @@ const DEFAULT_NAVIGATION: NavigationSettings = {
 const DEFAULT_BRANDING: BrandingSettings = {
   storeName: 'ORELLI PARIS',
   tagline: 'Glow, the French Way.',
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || '',
   logoUrl: '/assets/orelli-paris-logo.png',
   faviconUrl: '/favicon.ico',
   announcementText:

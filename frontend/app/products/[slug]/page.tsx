@@ -6,6 +6,7 @@ import {
   fetchStorefrontProduct,
   fetchStorefrontSettings,
 } from '@/lib/storefront-api';
+import { resolveSiteUrl, toAbsoluteUrl } from '@/lib/site-url';
 
 export const dynamic = 'force-dynamic';
 
@@ -15,7 +16,10 @@ interface Props {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const data = await fetchStorefrontProduct(slug);
+  const [data, { branding }] = await Promise.all([
+    fetchStorefrontProduct(slug),
+    fetchStorefrontSettings(),
+  ]);
 
   if (!data?.product) {
     return {
@@ -23,10 +27,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     };
   }
 
+  const siteUrl = await resolveSiteUrl(branding?.siteUrl);
   const product = data.product;
-  const imgUrl = product.imageUrl.startsWith('http')
-    ? product.imageUrl
-    : `https://orelliparis.com${product.imageUrl}`;
+  const imgUrl = toAbsoluteUrl(siteUrl, product.imageUrl);
 
   return {
     title: product.metaTitle || `${product.name} | ${product.formulaNumber} | ORELLI PARIS`,
@@ -44,14 +47,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       ],
     },
     alternates: {
-      canonical: `https://orelliparis.com/products/${product.slug}`,
+      canonical: toAbsoluteUrl(siteUrl, `/products/${product.slug}`),
     },
   };
 }
 
 export default async function ProductDetailPage({ params }: Props) {
   const { slug } = await params;
-  const [data, faqs, { pdpCopy }] = await Promise.all([
+  const [data, faqs, { branding, pdpCopy }] = await Promise.all([
     fetchStorefrontProduct(slug),
     fetchStorefrontFaqs(),
     fetchStorefrontSettings(),
@@ -61,10 +64,9 @@ export default async function ProductDetailPage({ params }: Props) {
     notFound();
   }
 
+  const siteUrl = await resolveSiteUrl(branding?.siteUrl);
   const product = data.product;
-  const imgUrl = product.imageUrl.startsWith('http')
-    ? product.imageUrl
-    : `https://orelliparis.com${product.imageUrl}`;
+  const imgUrl = toAbsoluteUrl(siteUrl, product.imageUrl);
 
   const productJsonLd = {
     '@context': 'https://schema.org/',
@@ -79,7 +81,7 @@ export default async function ProductDetailPage({ params }: Props) {
     },
     offers: {
       '@type': 'Offer',
-      url: `https://orelliparis.com/products/${product.slug}`,
+      url: toAbsoluteUrl(siteUrl, `/products/${product.slug}`),
       priceCurrency: 'INR',
       price: product.basePrice,
       availability:

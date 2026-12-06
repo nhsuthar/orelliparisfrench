@@ -10,6 +10,7 @@ import {
   fetchStorefrontProducts,
   fetchStorefrontSettings,
 } from '@/lib/storefront-api';
+import { resolveSiteUrl, toAbsoluteUrl } from '@/lib/site-url';
 
 export const dynamic = 'force-dynamic';
 
@@ -34,65 +35,69 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://orelliparis.com';
+export async function generateMetadata(): Promise<Metadata> {
+  const { branding } = await fetchStorefrontSettings();
+  const siteUrl = await resolveSiteUrl(branding?.siteUrl);
+  const storeName = branding?.storeName || 'ORELLI PARIS';
 
-export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
-  title: {
-    default: 'ORELLI PARIS — Glow, the French Way.',
-    template: '%s | ORELLI PARIS',
-  },
-  description:
-    'Skincare formulated in France, shaped by Korean skin science. Discover the first skincare collection from Orelli Paris.',
-  keywords: [
-    'French skincare',
-    'Orelli Paris',
-    'Korean skin science',
-    '24K Gold Elixir Serum',
-    '377 Tone & Dark Spot Corrector',
-    'PDRN Collagen Jelly Cream',
-    'Retinol Collagen',
-    'Vitamin C Radiance Cream',
-  ],
-  authors: [{ name: 'Orelli Paris' }],
-  creator: 'Orelli Paris',
-  publisher: 'Orelli Paris',
-  icons: {
-    icon: [
-      { url: '/favicon.ico', sizes: 'any' },
-      { url: '/assets/icon-512.png', sizes: '512x512', type: 'image/png' },
-    ],
-    shortcut: '/favicon.ico',
-    apple: [{ url: '/assets/apple-icon.png', sizes: '180x180', type: 'image/png' }],
-  },
-  openGraph: {
-    title: 'ORELLI PARIS — Glow, the French Way.',
+  return {
+    metadataBase: new URL(siteUrl),
+    title: {
+      default: `${storeName} — Glow, the French Way.`,
+      template: `%s | ${storeName}`,
+    },
     description:
       'Skincare formulated in France, shaped by Korean skin science. Discover the first skincare collection from Orelli Paris.',
-    url: SITE_URL,
-    siteName: 'Orelli Paris',
-    images: [
-      {
-        url: '/assets/og-share.png',
-        width: 1200,
-        height: 630,
-        alt: 'ORELLI PARIS — Glow, the French Way.',
-      },
+    keywords: [
+      'French skincare',
+      'Orelli Paris',
+      'Korean skin science',
+      '24K Gold Elixir Serum',
+      '377 Tone & Dark Spot Corrector',
+      'PDRN Collagen Jelly Cream',
+      'Retinol Collagen',
+      'Vitamin C Radiance Cream',
     ],
-    locale: 'en_IN',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'ORELLI PARIS — Glow, the French Way.',
-    description:
-      'Skincare formulated in France, shaped by Korean skin science. Discover the first skincare collection from Orelli Paris.',
-    images: ['/assets/og-share.png'],
-  },
-  alternates: {
-    canonical: SITE_URL,
-  },
-};
+    authors: [{ name: 'Orelli Paris' }],
+    creator: 'Orelli Paris',
+    publisher: 'Orelli Paris',
+    icons: {
+      icon: [
+        { url: '/favicon.ico', sizes: 'any' },
+        { url: '/assets/icon-512.png', sizes: '512x512', type: 'image/png' },
+      ],
+      shortcut: '/favicon.ico',
+      apple: [{ url: '/assets/apple-icon.png', sizes: '180x180', type: 'image/png' }],
+    },
+    openGraph: {
+      title: `${storeName} — Glow, the French Way.`,
+      description:
+        'Skincare formulated in France, shaped by Korean skin science. Discover the first skincare collection from Orelli Paris.',
+      url: siteUrl,
+      siteName: storeName,
+      images: [
+        {
+          url: toAbsoluteUrl(siteUrl, '/assets/og-share.png'),
+          width: 1200,
+          height: 630,
+          alt: `${storeName} — Glow, the French Way.`,
+        },
+      ],
+      locale: 'en_IN',
+      type: 'website',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${storeName} — Glow, the French Way.`,
+      description:
+        'Skincare formulated in France, shaped by Korean skin science. Discover the first skincare collection from Orelli Paris.',
+      images: [toAbsoluteUrl(siteUrl, '/assets/og-share.png')],
+    },
+    alternates: {
+      canonical: siteUrl,
+    },
+  };
+}
 
 export default async function RootLayout({
   children,
@@ -104,6 +109,7 @@ export default async function RootLayout({
     fetchStorefrontProducts(),
   ]);
 
+  const siteUrl = await resolveSiteUrl(branding?.siteUrl);
   const storeName = branding?.storeName || 'ORELLI PARIS';
   const supportEmail = branding?.supportEmail || 'contact@orelliparis.com';
   const logoUrl = branding?.logoUrl || '/assets/orelli-paris-logo.png';
@@ -117,10 +123,8 @@ export default async function RootLayout({
     '@context': 'https://schema.org/',
     '@type': 'Organization',
     name: storeName,
-    url: 'https://orelliparis.com',
-    logo: logoUrl.startsWith('http')
-      ? logoUrl
-      : `https://orelliparis.com${logoUrl.startsWith('/') ? logoUrl : `/${logoUrl}`}`,
+    url: siteUrl,
+    logo: toAbsoluteUrl(siteUrl, logoUrl),
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'customer service',

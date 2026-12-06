@@ -211,6 +211,22 @@ export default function AdminBrandingSettingsPage() {
             </p>
           </div>
 
+          <div>
+            <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731] mb-1">
+              Storefront Site URL (Staging / Live Domain)
+            </label>
+            <input
+              type="url"
+              value={settings.siteUrl || ''}
+              onChange={(e) => setSettings({ ...settings, siteUrl: e.target.value })}
+              placeholder="https://orelliparis.com (leave blank to use NEXT_PUBLIC_SITE_URL or current host)"
+              className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded focus:outline-none focus:border-[#B8976C]"
+            />
+            <p className="text-[11px] text-[#8E909A] mt-1">
+              Used for share link previews, canonicals, sitemaps, and emails. Leave empty to auto-detect from environment or request domain.
+            </p>
+          </div>
+
           {/* Logo Field & Upload Controls */}
           <div className="bg-[#FAF8F5]/80 p-4 rounded border border-[#000731]/10 space-y-3">
             <MediaUploader

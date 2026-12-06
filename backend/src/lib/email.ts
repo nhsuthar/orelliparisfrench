@@ -4,8 +4,12 @@ import { ecommerceStore } from './ecommerce-store.js';
 const resendApiKey = process.env.RESEND_API_KEY;
 const resend = resendApiKey ? new Resend(resendApiKey) : null;
 
-function getSiteUrl(): string {
-  return (process.env.NEXT_PUBLIC_SITE_URL || 'https://orelliparis.com').replace(/\/$/, '');
+function getEnvSiteUrl(): string {
+  return (
+    process.env.SITE_URL ||
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    'https://orelliparis.com'
+  ).replace(/\/$/, '');
 }
 
 function getFromAddress(): string {
@@ -13,13 +17,14 @@ function getFromAddress(): string {
 }
 
 async function getEmailBranding() {
-  const siteUrl = getSiteUrl();
+  let siteUrl = getEnvSiteUrl();
   let storeName = 'ORELLI PARIS';
   let supportEmail = 'contact@orelliparis.com';
   let logoPath = '/assets/logo-white.png';
 
   try {
     const branding = await ecommerceStore.getBrandingSettings();
+    if (branding.siteUrl?.trim()) siteUrl = branding.siteUrl.trim().replace(/\/$/, '');
     if (branding.storeName) storeName = branding.storeName;
     if (branding.supportEmail) supportEmail = branding.supportEmail;
     // Use white crest on dark navy email header unless admin uploaded a custom logo
@@ -80,7 +85,13 @@ function renderEmailShell(params: {
     </tr>
     <tr>
       <td align="center" style="background-color: #FAF8F5; padding: 18px; font-size: 11px; color: #8E909A; border-top: 1px solid #00073112;">
-        &copy; ${new Date().getFullYear()} ${storeName} &middot; <a href="${siteUrl}" style="color: #8E909A; text-decoration: none;">orelliparis.com</a>
+        &copy; ${new Date().getFullYear()} ${storeName} &middot; <a href="${siteUrl}" style="color: #8E909A; text-decoration: none;">${(() => {
+          try {
+            return new URL(siteUrl).hostname;
+          } catch {
+            return siteUrl;
+          }
+        })()}</a>
       </td>
     </tr>
   </table>

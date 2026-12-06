@@ -1,7 +1,12 @@
 import { MetadataRoute } from 'next';
+import { fetchStorefrontSettings } from '@/lib/storefront-api';
+import { resolveSiteUrl } from '@/lib/site-url';
 
-export default function robots(): MetadataRoute.Robots {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://orelliparis.com';
+export const dynamic = 'force-dynamic';
+
+export default async function robots(): Promise<MetadataRoute.Robots> {
+  const { branding } = await fetchStorefrontSettings();
+  const baseUrl = await resolveSiteUrl(branding?.siteUrl);
 
   return {
     rules: [

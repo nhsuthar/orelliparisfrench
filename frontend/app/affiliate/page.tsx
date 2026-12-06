@@ -520,7 +520,9 @@ export default function AffiliatePortalPage() {
 
   const { affiliate, stats, commissions, payouts } = dashboard;
   const siteOrigin =
-    typeof window !== 'undefined' ? window.location.origin : 'https://orelliparis.com';
+    typeof window !== 'undefined'
+      ? window.location.origin
+      : process.env.NEXT_PUBLIC_SITE_URL || '';
   const baseReferralLink = `${siteOrigin}/?ref=${affiliate.code}`;
   const productReferralLink = selectedSlug
     ? `${siteOrigin}/products/${selectedSlug}?ref=${affiliate.code}`

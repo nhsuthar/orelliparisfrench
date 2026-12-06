@@ -4,7 +4,9 @@ import BlogDetailClient from '@/components/BlogDetailClient';
 import {
   fetchStorefrontBlog,
   fetchStorefrontProducts,
+  fetchStorefrontSettings,
 } from '@/lib/storefront-api';
+import { resolveSiteUrl, toAbsoluteUrl } from '@/lib/site-url';
 
 export const dynamic = 'force-dynamic';
 
@@ -12,15 +14,12 @@ interface Props {
   params: Promise<{ slug: string }>;
 }
 
-function normalizeAbsoluteUrl(url?: string): string {
-  if (!url) return 'https://orelliparis.com/assets/blog-retinol-vs-antiageing.png';
-  if (url.startsWith('http')) return url;
-  return `https://orelliparis.com${url.startsWith('/') ? url : `/${url}`}`;
-}
-
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const result = await fetchStorefrontBlog(slug);
+  const [result, { branding }] = await Promise.all([
+    fetchStorefrontBlog(slug),
+    fetchStorefrontSettings(),
+  ]);
 
   if (!result) {
     return {
@@ -28,6 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     };
   }
 
+  const siteUrl = await resolveSiteUrl(branding?.siteUrl);
   const { post: article } = result;
 
   return {
@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: article.excerpt,
       images: [
         {
-          url: normalizeAbsoluteUrl(article.coverImageUrl),
+          url: toAbsoluteUrl(siteUrl, article.coverImageUrl || '/assets/blog-retinol-vs-antiageing.png'),
           width: 1200,
           height: 630,
           alt: article.title,
@@ -46,22 +46,24 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       ],
     },
     alternates: {
-      canonical: `https://orelliparis.com/blogs/${article.slug}`,
+      canonical: toAbsoluteUrl(siteUrl, `/blogs/${article.slug}`),
     },
   };
 }
 
 export default async function BlogDetailPage({ params }: Props) {
   const { slug } = await params;
-  const [result, products] = await Promise.all([
+  const [result, products, { branding }] = await Promise.all([
     fetchStorefrontBlog(slug),
     fetchStorefrontProducts(),
+    fetchStorefrontSettings(),
   ]);
 
   if (!result) {
     notFound();
   }
 
+  const siteUrl = await resolveSiteUrl(branding?.siteUrl);
   const { post: article, relatedPosts } = result;
 
   // Match recommended products dynamically from MySQL catalog based on article content/title
@@ -79,7 +81,7 @@ export default async function BlogDetailPage({ params }: Props) {
     '@context': 'https://schema.org/',
     '@type': 'Article',
     headline: article.title,
-    image: [normalizeAbsoluteUrl(article.coverImageUrl)],
+    image: [toAbsoluteUrl(siteUrl, article.coverImageUrl || '/assets/blog-retinol-vs-antiageing.png')],
     datePublished: article.date,
     author: {
       '@type': 'Organization',
@@ -90,7 +92,7 @@ export default async function BlogDetailPage({ params }: Props) {
       name: 'ORELLI PARIS',
       logo: {
         '@type': 'ImageObject',
-        url: 'https://orelliparis.com/assets/orelli-paris-logo.png',
+        url: toAbsoluteUrl(siteUrl, branding?.logoUrl || '/assets/orelli-paris-logo.png'),
       },
     },
     description: article.excerpt,
