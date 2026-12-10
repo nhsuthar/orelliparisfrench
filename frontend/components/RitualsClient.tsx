@@ -89,16 +89,26 @@ export default function RitualsClient({ rituals, pageConfig = null }: Props) {
 
   return (
     <div className="rituals-page">
-      <header className="rituals-hero">
-        <div className="hero-inner">
-          <div className="eyebrow" style={{ color: 'var(--accent-gold)', marginBottom: '12px' }}>
-            {pageConfig?.heroEyebrow || 'Paired skincare'}
+      <header className="rituals-hero concerns-codex-hero">
+        <div className={pageConfig?.heroImageUrl?.trim() ? 'concerns-hero-split' : 'hero-inner'}>
+          {pageConfig?.heroImageUrl?.trim() && (
+            <div className="story-image concerns-codex-media">
+              <img
+                src={normalizeAssetUrl(pageConfig.heroImageUrl.trim())}
+                alt={pageConfig?.heroHeading || 'Curated routines from the Paris collection.'}
+              />
+            </div>
+          )}
+          <div className={pageConfig?.heroImageUrl?.trim() ? 'concerns-codex-copy' : ''}>
+            <div className="eyebrow" style={{ color: 'var(--accent-gold)', marginBottom: '12px' }}>
+              {pageConfig?.heroEyebrow || 'Paired skincare'}
+            </div>
+            <h1>{pageConfig?.heroHeading || 'Curated routines from the Paris collection.'}</h1>
+            <p className="hero-sub">
+              {pageConfig?.heroSubtitle ||
+                'Discover how Orelli Paris formulas sit together across morning hydration, targeted tone care, and evening texture renewal. Explore each individual product or bring the full routine into your bag.'}
+            </p>
           </div>
-          <h1>{pageConfig?.heroHeading || 'Curated routines from the Paris collection.'}</h1>
-          <p className="hero-sub">
-            {pageConfig?.heroSubtitle ||
-              'Discover how Orelli Paris formulas sit together across morning hydration, targeted tone care, and evening texture renewal. Explore each individual product or bring the full routine into your bag.'}
-          </p>
         </div>
       </header>
 

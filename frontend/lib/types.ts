@@ -334,6 +334,7 @@ export interface RitualsPageConfig {
   heroEyebrow: string;
   heroHeading: string;
   heroSubtitle: string;
+  heroImageUrl?: string;
   allTabLabel: string;
   filterTabs?: Array<{ value: string; label: string; isActive?: boolean }>;
   insideTitleLabel: string;
@@ -369,6 +370,7 @@ export interface ConcernsPageConfig {
   heroEyebrow: string;
   heroHeading: string;
   heroSubtitle: string;
+  heroImageUrl?: string;
   leadFormulaLabel: string;
   bottomCtaLabel: string;
   bottomCtaHref: string;
@@ -408,7 +410,16 @@ export interface HomePageConfig {
   collectionSubtitle: string;
   collectionAllTabLabel: string;
   collectionAddToBagLabel: string;
+  openingBannerLeftImageUrl?: string;
+  openingBannerEyebrow?: string;
+  openingBannerHeading?: string;
+  openingBannerBody?: string;
+  openingBannerCtaLabel?: string;
+  openingBannerCtaHref?: string;
   storyImageUrl: string;
+  editorialPairHeading?: string;
+  editorialPairLeftImageUrl?: string;
+  editorialPairRightImageUrl?: string;
   storyEyebrow: string;
   storyHeading: string;
   storyParagraph1: string;

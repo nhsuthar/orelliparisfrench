@@ -83,16 +83,6 @@ export default function BlogDetailClient({
     <main>
       {/* Article Header */}
       <header className="article-header">
-        <nav className="breadcrumbs" aria-label="Breadcrumb">
-          <Link href="/">Home</Link>
-          <span>/</span>
-          <Link href="/blogs">Blogs</Link>
-          <span>/</span>
-          <span className="current" id="breadcrumbTitle">
-            {article.title}
-          </span>
-        </nav>
-
         <div className="article-meta">
           <span className="article-cat-badge" id="articleCategory">
             {article.category}

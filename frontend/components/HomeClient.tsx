@@ -143,6 +143,32 @@ export default function HomeClient({
         </div>
       </section>
 
+      {/* SECTION: BELOW-HERO OPENING FEATURE (ONE SQUARE IMAGE + TEXT BESIDE) */}
+      {pageConfig?.openingBannerLeftImageUrl?.trim() && (
+        <section className="story-section" aria-label="Featured House Note">
+          <div className="story">
+            <div className="story-image">
+              <img
+                src={pageConfig.openingBannerLeftImageUrl.trim()}
+                alt={pageConfig?.openingBannerHeading || 'Orelli Paris — 24K Gold Radiance Elixir'}
+                style={{ objectPosition: 'top center' }}
+              />
+            </div>
+            <div className="story-copy">
+              <div className="eyebrow">{pageConfig?.openingBannerEyebrow || 'Maison Orelli Paris'}</div>
+              <h2>{pageConfig?.openingBannerHeading || 'The jar you reach for.'}</h2>
+              <p>
+                {pageConfig?.openingBannerBody ||
+                  'Half-awake, your hand finds it on the dressing table. You know the weight of the lid, the first touch of the cream. Somewhere between the first jar and the next, a formula becomes your favourite.'}
+              </p>
+              <Link className="button button-dark" href={pageConfig?.openingBannerCtaHref || '/about'}>
+                {pageConfig?.openingBannerCtaLabel || 'Discover the House'} <span>↗</span>
+              </Link>
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* SECTION: CONCERNS */}
       <section className="section concerns-section" id="concerns">
         <div className="section-heading">
@@ -332,6 +358,34 @@ export default function HomeClient({
           })}
         </div>
       </section>
+
+      {/* SECTION: EDITORIAL PAIR (AFTER THE COLLECTION) */}
+      {(pageConfig?.editorialPairLeftImageUrl?.trim() ||
+        pageConfig?.editorialPairRightImageUrl?.trim()) && (
+        <section className="section editorial-pair-section" aria-label="New Editorial Pair">
+          <div className="section-heading">
+            <h2>{pageConfig?.editorialPairHeading || 'New Editorial Pair'}</h2>
+          </div>
+          <div className="editorial-pair-grid">
+            {pageConfig?.editorialPairLeftImageUrl?.trim() && (
+              <div className="editorial-pair-card">
+                <img
+                  src={pageConfig.editorialPairLeftImageUrl.trim()}
+                  alt="Orelli Paris — Retinol Collagen Crème application"
+                />
+              </div>
+            )}
+            {pageConfig?.editorialPairRightImageUrl?.trim() && (
+              <div className="editorial-pair-card">
+                <img
+                  src={pageConfig.editorialPairRightImageUrl.trim()}
+                  alt="Orelli Paris — Serum pipette ritual on skin"
+                />
+              </div>
+            )}
+          </div>
+        </section>
+      )}
 
       {/* SECTION: BRAND INTRODUCTION */}
       <section className="story-section" id="about-us">

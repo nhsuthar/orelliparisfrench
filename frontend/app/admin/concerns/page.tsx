@@ -400,6 +400,14 @@ export default function AdminConcernsPage() {
               />
             </div>
           </div>
+          <div className="mb-4">
+            <MediaUploader
+              label='Hero Image (Beside "Find your formula", Square)'
+              value={pageConfig.heroImageUrl || ''}
+              onChange={(url) => setPageConfig({ ...pageConfig, heroImageUrl: url })}
+              mediaType="image"
+            />
+          </div>
           <div>
             <label className="block text-xs font-semibold uppercase text-[#000731] mb-1">
               Hero Subtitle

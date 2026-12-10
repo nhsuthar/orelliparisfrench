@@ -235,16 +235,9 @@ export default function ShopClient({
 
   return (
     <>
-      {/* SHOP HEADER & BREADCRUMBS */}
+      {/* SHOP HEADER */}
       <header className="shop-header">
         <div className="container">
-          <nav className="breadcrumbs" aria-label="Breadcrumbs">
-            <Link href="/">{pageConfig?.breadcrumbHomeLabel || 'Home'}</Link>
-            <span>/</span>
-            <span style={{ color: 'var(--color-navy)', fontWeight: 600 }}>
-              {pageConfig?.breadcrumbCurrentLabel || 'The collection'}
-            </span>
-          </nav>
           <div className="eyebrow" style={{ marginBottom: '10px' }}>
             {pageConfig?.heroEyebrow || 'ORELLI PARIS SKINCARE'}
           </div>

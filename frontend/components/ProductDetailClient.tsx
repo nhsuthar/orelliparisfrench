@@ -236,23 +236,6 @@ export default function ProductDetailClient({
 
   return (
     <>
-      {/* BREADCRUMBS */}
-      <div className="breadcrumbs-bar">
-        <div className="container">
-          <nav className="breadcrumbs" aria-label="Breadcrumbs">
-            <Link href="/">Home</Link>
-            <span>/</span>
-            <Link href="/shop">The collection</Link>
-            <span>/</span>
-            <span id="breadcrumbCategory">{product.categoryName}</span>
-            <span>/</span>
-            <span id="breadcrumbProduct" style={{ color: 'var(--color-navy)', fontWeight: 600 }}>
-              {product.name}
-            </span>
-          </nav>
-        </div>
-      </div>
-
       {/* MAIN PRODUCT SHOWCASE (2-COLUMN ARCHITECTURE) */}
       <section className="product-hero-section">
         <div className="container">

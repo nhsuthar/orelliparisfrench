@@ -389,6 +389,14 @@ export default function AdminRitualsPage() {
               />
             </div>
             <div className="md:col-span-2">
+              <MediaUploader
+                label="Hero Image (Beside Heading, Square)"
+                value={pageConfig.heroImageUrl || ''}
+                onChange={(url) => setPageConfig({ ...pageConfig, heroImageUrl: url })}
+                mediaType="image"
+              />
+            </div>
+            <div className="md:col-span-2">
               <label className="block text-xs font-semibold uppercase text-[#000731] mb-1">
                 Hero Subtitle
               </label>

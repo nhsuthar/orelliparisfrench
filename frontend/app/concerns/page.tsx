@@ -19,24 +19,27 @@ export default async function ConcernsPage() {
 
   return (
     <main>
-      {/* Hero Banner */}
-      <header className="shop-header">
-        <div className="container">
-          <nav className="breadcrumbs" aria-label="Breadcrumbs">
-            <Link href="/">{pageConfig?.breadcrumbHomeLabel || 'Home'}</Link>
-            <span>/</span>
-            <span style={{ color: 'var(--color-navy)', fontWeight: 600 }}>
-              {pageConfig?.breadcrumbCurrentLabel || 'Shop by concern'}
-            </span>
-          </nav>
-          <div className="eyebrow" style={{ marginBottom: '10px' }}>
-            {pageConfig?.heroEyebrow || 'Shop by concern'}
+      {/* Hero Banner (matching /ingredients .codex-hero background & typography) */}
+      <header className="codex-hero concerns-codex-hero">
+        <div className={pageConfig?.heroImageUrl?.trim() ? 'concerns-hero-split' : 'hero-inner'}>
+          {pageConfig?.heroImageUrl?.trim() && (
+            <div className="story-image concerns-codex-media">
+              <img
+                src={normalizeAssetUrl(pageConfig.heroImageUrl.trim())}
+                alt={pageConfig?.heroHeading || 'Find your formula'}
+              />
+            </div>
+          )}
+          <div className={pageConfig?.heroImageUrl?.trim() ? 'concerns-codex-copy' : ''}>
+            <div className="eyebrow" style={{ marginBottom: '12px' }}>
+              {pageConfig?.heroEyebrow || 'Shop by concern'}
+            </div>
+            <h1>{pageConfig?.heroHeading || 'Find your formula'}</h1>
+            <p className="hero-sub">
+              {pageConfig?.heroSubtitle ||
+                'Look closely. What would you like your skincare to care for first?'}
+            </p>
           </div>
-          <h1 className="shop-title">{pageConfig?.heroHeading || 'Find your formula'}</h1>
-          <p className="shop-subtitle">
-            {pageConfig?.heroSubtitle ||
-              'Begin with what you see in the mirror or feel on your skin. A single observation can guide you to the right place in the collection.'}
-          </p>
         </div>
       </header>
 

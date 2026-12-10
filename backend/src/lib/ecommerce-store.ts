@@ -178,7 +178,17 @@ const DEFAULT_HOME_PAGE: HomePageConfig = {
     'Turn the Elixir bottle and fine gold drifts through the serum. Lift the Jelly Cream and its cool surface gives way. Discover our formulations, each with a texture to remember and a reason to reach for it.',
   collectionAllTabLabel: 'All skincare',
   collectionAddToBagLabel: 'Add to bag',
+  openingBannerLeftImageUrl: '',
+  openingBannerEyebrow: 'Maison Orelli Paris',
+  openingBannerHeading: 'The jar you reach for.',
+  openingBannerBody:
+    'Half-awake, your hand finds it on the dressing table. You know the weight of the lid, the first touch of the cream. Somewhere between the first jar and the next, a formula becomes your favourite.',
+  openingBannerCtaLabel: 'Discover the House',
+  openingBannerCtaHref: '/about',
   storyImageUrl: '',
+  editorialPairHeading: 'New Editorial Pair',
+  editorialPairLeftImageUrl: '',
+  editorialPairRightImageUrl: '',
   storyEyebrow: 'Maison Orelli Paris',
   storyHeading: 'The jar you reach for.',
   storyParagraph1:
@@ -568,7 +578,8 @@ class MySqlStoreRepository {
         heroEyebrow: 'Shop by concern',
         heroHeading: 'Find your formula',
         heroSubtitle:
-          'Begin with what you see in the mirror or feel on your skin. A single observation can guide you to the right place in the collection.',
+          'Look closely. What would you like your skincare to care for first?',
+        heroImageUrl: '/assets/concerns-hero.jpg',
         leadFormulaLabel: 'Lead formula:',
         bottomCtaLabel: 'Explore the full collection',
         bottomCtaHref: '/shop',
@@ -2084,7 +2095,8 @@ class MySqlStoreRepository {
       heroEyebrow: 'Shop by concern',
       heroHeading: 'Find your formula',
       heroSubtitle:
-        'Begin with what you see in the mirror or feel on your skin. A single observation can guide you to the right place in the collection.',
+        'Look closely. What would you like your skincare to care for first?',
+      heroImageUrl: '/assets/concerns-hero.jpg',
       leadFormulaLabel: 'Lead formula:',
       bottomCtaLabel: 'Explore the full collection',
       bottomCtaHref: '/shop',

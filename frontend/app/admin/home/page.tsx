@@ -341,9 +341,93 @@ export default function AdminHomePage() {
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <MediaUploader
+                label="Below Hero Banner — Image (Square)"
+                value={config.openingBannerLeftImageUrl || ''}
+                onChange={(url) => updateField('openingBannerLeftImageUrl', url)}
+                mediaType="image"
+              />
+              <div>
+                <label className="block text-xs font-semibold uppercase text-[#000731] mb-1">
+                  Below Hero Eyebrow
+                </label>
+                <input
+                  type="text"
+                  value={config.openingBannerEyebrow || ''}
+                  onChange={(e) => updateField('openingBannerEyebrow', e.target.value)}
+                  className="w-full px-3 py-2 border border-[#D4CEC3] rounded text-sm"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold uppercase text-[#000731] mb-1">
+                  Below Hero Heading
+                </label>
+                <input
+                  type="text"
+                  value={config.openingBannerHeading || ''}
+                  onChange={(e) => updateField('openingBannerHeading', e.target.value)}
+                  className="w-full px-3 py-2 border border-[#D4CEC3] rounded text-sm"
+                />
+              </div>
+              <div className="md:col-span-2">
+                <label className="block text-xs font-semibold uppercase text-[#000731] mb-1">
+                  Below Hero Description
+                </label>
+                <textarea
+                  rows={3}
+                  value={config.openingBannerBody || ''}
+                  onChange={(e) => updateField('openingBannerBody', e.target.value)}
+                  className="w-full px-3 py-2 border border-[#D4CEC3] rounded text-sm"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold uppercase text-[#000731] mb-1">
+                  Below Hero Button Label
+                </label>
+                <input
+                  type="text"
+                  value={config.openingBannerCtaLabel || ''}
+                  onChange={(e) => updateField('openingBannerCtaLabel', e.target.value)}
+                  className="w-full px-3 py-2 border border-[#D4CEC3] rounded text-sm"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold uppercase text-[#000731] mb-1">
+                  Below Hero Button Link
+                </label>
+                <input
+                  type="text"
+                  value={config.openingBannerCtaHref || ''}
+                  onChange={(e) => updateField('openingBannerCtaHref', e.target.value)}
+                  className="w-full px-3 py-2 border border-[#D4CEC3] rounded text-sm"
+                />
+              </div>
+              <MediaUploader
                 label="Brand Story Image"
                 value={config.storyImageUrl}
                 onChange={(url) => updateField('storyImageUrl', url)}
+                mediaType="image"
+              />
+              <div>
+                <label className="block text-xs font-semibold uppercase text-[#000731] mb-1">
+                  Editorial Pair Heading
+                </label>
+                <input
+                  type="text"
+                  value={config.editorialPairHeading || ''}
+                  onChange={(e) => updateField('editorialPairHeading', e.target.value)}
+                  className="w-full px-3 py-2 border border-[#D4CEC3] rounded text-sm"
+                />
+              </div>
+              <MediaUploader
+                label="Editorial Pair Left Shot (After Collection)"
+                value={config.editorialPairLeftImageUrl || ''}
+                onChange={(url) => updateField('editorialPairLeftImageUrl', url)}
+                mediaType="image"
+              />
+              <MediaUploader
+                label="Editorial Pair Right Shot (After Collection)"
+                value={config.editorialPairRightImageUrl || ''}
+                onChange={(url) => updateField('editorialPairRightImageUrl', url)}
                 mediaType="image"
               />
               <MediaUploader
