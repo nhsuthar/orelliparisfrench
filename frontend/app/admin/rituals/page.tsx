@@ -798,6 +798,14 @@ export default function AdminRitualsPage() {
                 placeholder="/assets/combo-advanced-repair.png"
               />
 
+              <MediaUploader
+                label="Additional Editorial Image (Paired Beside Card)"
+                value={editingRitual.editorialImageUrl || ''}
+                onChange={(url) => setEditingRitual({ ...editingRitual, editorialImageUrl: url })}
+                mediaType="image"
+                placeholder="/assets/ritual-editorial-advanced-repair.jpg"
+              />
+
               <div>
                 <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731] mb-2">
                   Included Formulations (Inside the Ritual)

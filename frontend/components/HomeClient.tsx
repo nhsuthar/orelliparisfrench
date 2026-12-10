@@ -156,10 +156,14 @@ export default function HomeClient({
             </div>
             <div className="story-copy">
               <div className="eyebrow">{pageConfig?.openingBannerEyebrow || 'Maison Orelli Paris'}</div>
-              <h2>{pageConfig?.openingBannerHeading || 'The jar you reach for.'}</h2>
+              <h2>
+                <em>
+                  {pageConfig?.openingBannerHeading ||
+                    'The light catches a cheekbone. A moment later, the day begins.'}
+                </em>
+              </h2>
               <p>
-                {pageConfig?.openingBannerBody ||
-                  'Half-awake, your hand finds it on the dressing table. You know the weight of the lid, the first touch of the cream. Somewhere between the first jar and the next, a formula becomes your favourite.'}
+                {pageConfig?.openingBannerBody || 'Glow, the French Way.'}
               </p>
               <Link className="button button-dark" href={pageConfig?.openingBannerCtaHref || '/about'}>
                 {pageConfig?.openingBannerCtaLabel || 'Discover the House'} <span>↗</span>
@@ -364,7 +368,7 @@ export default function HomeClient({
         pageConfig?.editorialPairRightImageUrl?.trim()) && (
         <section className="section editorial-pair-section" aria-label="New Editorial Pair">
           <div className="section-heading">
-            <h2>{pageConfig?.editorialPairHeading || 'New Editorial Pair'}</h2>
+            <h2>{pageConfig?.editorialPairHeading || 'Parisian Glamour Unveiled'}</h2>
           </div>
           <div className="editorial-pair-grid">
             {pageConfig?.editorialPairLeftImageUrl?.trim() && (
@@ -568,10 +572,10 @@ export default function HomeClient({
       {/* SECTION: CAMPAIGN LOOKBOOK PAIR (EVENING IN PARIS) */}
       {(pageConfig?.campaignPairLeftImageUrl?.trim() ||
         pageConfig?.campaignPairRightImageUrl?.trim()) && (
-        <section className="section editorial-pair-section" aria-label="Evening in Paris">
+        <section className="section editorial-pair-section" aria-label="The Art of Elegance">
           <div className="section-heading">
             <div className="eyebrow">Campagne Parisienne</div>
-            <h2>{pageConfig?.campaignPairHeading || 'Evening in Paris'}</h2>
+            <h2>{pageConfig?.campaignPairHeading || 'The Art of Elegance'}</h2>
           </div>
           <div className="editorial-pair-grid">
             {pageConfig?.campaignPairLeftImageUrl?.trim() && (
@@ -595,6 +599,82 @@ export default function HomeClient({
           </div>
         </section>
       )}
+
+      {/* SECTION: INSTAGRAM FEED (BEFORE NOTES ON BEAUTY) */}
+      {pageConfig?.instagramEnabled !== false && (() => {
+        const igUrl = branding?.socialInstagram?.trim() || 'https://instagram.com/orelliparis';
+        const defaultIgPosts = [
+          {
+            imageUrl: '/assets/home-opening-elixir.jpg',
+            caption: '24K Gold Radiance Elixir — morning light.',
+            permalink: igUrl,
+          },
+          {
+            imageUrl: '/assets/home-editorial-left.jpg',
+            caption: 'Retinol Collagen Crème — velvety evening care.',
+            permalink: igUrl,
+          },
+          {
+            imageUrl: '/assets/home-ritual.jpg',
+            caption: 'A few drops before you dress.',
+            permalink: igUrl,
+          },
+          {
+            imageUrl: '/assets/home-opening-377.jpg',
+            caption: '377 Tone & Dark Spot Corrector.',
+            permalink: igUrl,
+          },
+        ];
+        const igPosts =
+          Array.isArray(pageConfig?.instagramPosts) && pageConfig.instagramPosts.length > 0
+            ? pageConfig.instagramPosts.filter((p) => p.imageUrl?.trim())
+            : defaultIgPosts;
+        if (igPosts.length === 0) return null;
+
+        return (
+          <section className="section instagram-section" id="instagram">
+            <div className="section-heading">
+              <div className="eyebrow">{pageConfig?.instagramEyebrow || '@orelliparis'}</div>
+              <h2>{pageConfig?.instagramHeading || 'On Instagram'}</h2>
+              <p>
+                {pageConfig?.instagramSubtitle ||
+                  'Daily Parisian rituals, textures, and behind-the-scenes moments from the house.'}
+              </p>
+            </div>
+            <div className="instagram-grid">
+              {igPosts.slice(0, 4).map((post, idx) => (
+                <a
+                  key={idx}
+                  href={post.permalink?.trim() || igUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="instagram-tile"
+                  aria-label={post.caption || 'View on Instagram'}
+                >
+                  <img
+                    src={post.imageUrl}
+                    alt={post.caption || 'Orelli Paris on Instagram'}
+                  />
+                  <span className="instagram-tile-overlay">
+                    <i className="ph ph-instagram-logo" aria-hidden="true" />
+                  </span>
+                </a>
+              ))}
+            </div>
+            <div style={{ textAlign: 'center', marginTop: '34px' }}>
+              <a
+                href={igUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="button button-dark"
+              >
+                <i className="ph ph-instagram-logo" style={{ marginRight: '8px', fontSize: '1rem' }} aria-hidden="true" />
+                {pageConfig?.instagramCtaLabel || 'Follow @orelliparis'} <span>↗</span>
+              </a>
+            </div>
+          </section>
+        );
+      })()}
 
       {/* SECTION: THE ORELLI JOURNAL (LIVE FROM DB) */}
       <section className="section" id="blogs">

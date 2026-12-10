@@ -180,13 +180,12 @@ const DEFAULT_HOME_PAGE: HomePageConfig = {
   collectionAddToBagLabel: 'Add to bag',
   openingBannerLeftImageUrl: '',
   openingBannerEyebrow: 'Maison Orelli Paris',
-  openingBannerHeading: 'The jar you reach for.',
-  openingBannerBody:
-    'Half-awake, your hand finds it on the dressing table. You know the weight of the lid, the first touch of the cream. Somewhere between the first jar and the next, a formula becomes your favourite.',
+  openingBannerHeading: 'The light catches a cheekbone. A moment later, the day begins.',
+  openingBannerBody: 'Glow, the French Way.',
   openingBannerCtaLabel: 'Discover the House',
   openingBannerCtaHref: '/about',
   storyImageUrl: '',
-  editorialPairHeading: 'New Editorial Pair',
+  editorialPairHeading: 'Parisian Glamour Unveiled',
   editorialPairLeftImageUrl: '',
   editorialPairRightImageUrl: '',
   storyEyebrow: 'Maison Orelli Paris',
@@ -213,9 +212,16 @@ const DEFAULT_HOME_PAGE: HomePageConfig = {
     'Bare skin. Morning light. A few drops of Elixir smoothed over the face before cream. A small gesture with a place of its own in the day.',
   ritualCtaLabel: 'Discover the rituals',
   ritualCtaHref: '/rituals',
-  campaignPairHeading: 'Evening in Paris',
+  campaignPairHeading: 'The Art of Elegance',
   campaignPairLeftImageUrl: '',
   campaignPairRightImageUrl: '',
+  instagramEnabled: true,
+  instagramEyebrow: '@orelliparis',
+  instagramHeading: 'On Instagram',
+  instagramSubtitle:
+    'Daily Parisian rituals, textures, and behind-the-scenes moments from the house.',
+  instagramCtaLabel: 'Follow @orelliparis',
+  instagramPosts: [],
   journalEyebrow: 'Notes on beauty',
   journalHeading: 'The Orelli Journal',
   journalSubtitle:
@@ -423,7 +429,7 @@ class MySqlStoreRepository {
       }
 
       const defaultIngredientsPage: IngredientsPageConfig = {
-        eyebrow: 'Orelli Paris · Featured Ingredients',
+        eyebrow: 'Featured Ingredients',
         heading: 'Inside the',
         headingEmphasis: 'formula',
         subtitle:
@@ -1299,6 +1305,7 @@ class MySqlStoreRepository {
       tagline: r.tagline || '',
       description: r.description || '',
       imageUrl: r.image_url,
+      editorialImageUrl: r.editorial_image_url || '',
       bundlePrice: Number(r.bundle_price),
       originalTotalPrice: Number(r.original_total_price),
       savingsAmount: Number(r.savings_amount),
@@ -1395,6 +1402,7 @@ class MySqlStoreRepository {
                tagline = COALESCE(?, tagline),
                description = COALESCE(?, description),
                image_url = COALESCE(?, image_url),
+               editorial_image_url = COALESCE(?, editorial_image_url),
                bundle_price = COALESCE(?, bundle_price),
                original_total_price = COALESCE(?, original_total_price),
                savings_amount = COALESCE(?, savings_amount),
@@ -1407,6 +1415,7 @@ class MySqlStoreRepository {
             input.tagline ?? null,
             input.description ?? null,
             input.imageUrl ?? null,
+            input.editorialImageUrl ?? null,
             input.bundlePrice !== undefined ? Number(input.bundlePrice) : null,
             input.originalTotalPrice !== undefined ? Number(input.originalTotalPrice) : null,
             input.savingsAmount !== undefined ? Number(input.savingsAmount) : null,
@@ -1421,14 +1430,15 @@ class MySqlStoreRepository {
         const savings = input.savingsAmount !== undefined ? Number(input.savingsAmount) : Math.max(0, origPrice - bundlePrice);
         const [ins] = await conn.query<ResultSetHeader>(
           `INSERT INTO combo_rituals
-             (name, slug, tagline, description, image_url, bundle_price, original_total_price, savings_amount, filter_category, is_active)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+             (name, slug, tagline, description, image_url, editorial_image_url, bundle_price, original_total_price, savings_amount, filter_category, is_active)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
           [
             input.name || 'New Ritual',
             slug,
             input.tagline || '',
             input.description || '',
             input.imageUrl || '/assets/combo-advanced-repair.png',
+            input.editorialImageUrl || '',
             bundlePrice,
             origPrice,
             savings,
@@ -1895,7 +1905,7 @@ class MySqlStoreRepository {
   async getIngredientsPageSettings(): Promise<IngredientsPageConfig> {
     await this.ensureSchemaExtensions();
     const defaults: IngredientsPageConfig = {
-      eyebrow: 'Orelli Paris · Featured Ingredients',
+      eyebrow: 'Featured Ingredients',
       heading: 'Inside the',
       headingEmphasis: 'formula',
       subtitle:

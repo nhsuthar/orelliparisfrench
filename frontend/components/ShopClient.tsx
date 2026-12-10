@@ -523,10 +523,10 @@ export default function ShopClient({
         </div>
 
         {/* EDITORIAL PAIR BELOW COLLECTION */}
-        <section className="section editorial-pair-section" aria-label="At the Dressing Table" style={{ paddingBottom: '12px' }}>
+        <section className="section editorial-pair-section" aria-label="Nightly Glow Ritual" style={{ paddingBottom: '12px' }}>
           <div className="section-heading">
             <div className="eyebrow">Campagne Parisienne</div>
-            <h2>At the Dressing Table</h2>
+            <h2>Nightly Glow Ritual</h2>
           </div>
           <div className="editorial-pair-grid">
             <Link href="/products/jelly-cream" className="editorial-pair-card">

@@ -19,6 +19,7 @@ import {
   TrendingDown,
   Layers,
   Archive,
+  GripVertical,
 } from 'lucide-react';
 import {
   ShopPageConfig,
@@ -56,6 +57,8 @@ export default function AdminProductsPage() {
   const [feedback, setFeedback] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
   const [confirmConfig, setConfirmConfig] = useState<ConfirmDialogConfig | null>(null);
   const [confirmBusy, setConfirmBusy] = useState(false);
+  const [draggedImgIdx, setDraggedImgIdx] = useState<number | null>(null);
+  const [dragOverImgIdx, setDragOverImgIdx] = useState<number | null>(null);
 
   useEffect(() => {
     document.title = 'Formulations & Inventory Management | ORELLI PARIS Maison Admin';
@@ -182,10 +185,9 @@ export default function AdminProductsPage() {
 
   const handleOpenEdit = (prod: StoreProduct) => {
     setIsNew(false);
-    const existingGallery = prod.gallery && prod.gallery.length ? [...prod.gallery] : [];
-    while (existingGallery.length < 3) {
-      existingGallery.push('');
-    }
+    const existingGallery = Array.isArray(prod.gallery)
+      ? prod.gallery.filter((u) => typeof u === 'string' && u.trim() !== '')
+      : [];
     setEditingProduct({
       ...prod,
       gallery: existingGallery,
@@ -193,6 +195,44 @@ export default function AdminProductsPage() {
       packagingDelivery: prod.packagingDelivery || '',
       keyActives: Array.isArray(prod.keyActives) ? prod.keyActives : [],
     });
+  };
+
+  // Unified ordered list [heroImage, ...galleryImages] for drag-and-drop + add/remove
+  const getOrderedImages = (prod: Partial<StoreProduct> | null): string[] => {
+    if (!prod) return [];
+    const hero = prod.imageUrl ?? '';
+    const gal = Array.isArray(prod.gallery) ? prod.gallery : [];
+    return [hero, ...gal];
+  };
+
+  const applyOrderedImages = (list: string[]) => {
+    if (!editingProduct) return;
+    const [nextHero = '', ...nextGallery] = list;
+    setEditingProduct({
+      ...editingProduct,
+      imageUrl: nextHero,
+      gallery: nextGallery,
+    });
+  };
+
+  const handleReorderProductImages = (fromIdx: number, toIdx: number) => {
+    if (fromIdx === toIdx || fromIdx < 0 || toIdx < 0) return;
+    const list = getOrderedImages(editingProduct);
+    if (fromIdx >= list.length || toIdx >= list.length) return;
+    const [moved] = list.splice(fromIdx, 1);
+    list.splice(toIdx, 0, moved);
+    applyOrderedImages(list);
+  };
+
+  const handleRemoveProductImage = (idx: number) => {
+    const list = getOrderedImages(editingProduct);
+    list.splice(idx, 1);
+    applyOrderedImages(list);
+  };
+
+  const handleSetAsHeroImage = (idx: number) => {
+    if (idx <= 0) return;
+    handleReorderProductImages(idx, 0);
   };
 
   const performSave = async () => {
@@ -203,11 +243,22 @@ export default function AdminProductsPage() {
     setFeedback(null);
 
     try {
+      const cleanedImages = [
+        editingProduct.imageUrl || '',
+        ...(Array.isArray(editingProduct.gallery) ? editingProduct.gallery : []),
+      ]
+        .map((u) => u.trim())
+        .filter(Boolean);
+      const payload = {
+        ...editingProduct,
+        imageUrl: cleanedImages[0] || '',
+        gallery: cleanedImages.slice(1),
+      };
       const method = isNew ? 'POST' : 'PUT';
       const res = await fetch('/api/admin/products', {
         method,
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(editingProduct),
+        body: JSON.stringify(payload),
       });
 
       const data = await res.json();
@@ -1334,116 +1385,160 @@ export default function AdminProductsPage() {
                   </div>
                 </div>
 
-                {/* Right Column: Formulation Media Suite (1 Main Image, 3 Gallery Images & 1 Video) */}
+                {/* Right Column: Formulation Media Suite (Drag-and-Drop Hero, Unlimited Gallery Images & Video) */}
                 <div className="lg:col-span-6 bg-[#FAF8F5]/80 p-5 rounded-sm border border-[#000731]/10 space-y-5">
                   <div className="border-b border-[#000731]/10 pb-3">
                     <div className="flex items-center justify-between gap-2 flex-wrap">
                       <h4 className="font-serif text-base font-bold text-[#000731] flex items-center gap-1.5">
                         <Sparkles className="w-4 h-4 text-[#B8976C]" />
-                        <span>Formulation Media Suite (Main, 3 Gallery Images &amp; Video)</span>
+                        <span>Formulation Media Suite (Hero, Gallery &amp; Video)</span>
                       </h4>
                       <span className="text-[0.62rem] uppercase tracking-wider font-semibold text-[#B8976C] bg-white px-2 py-0.5 rounded border border-[#000731]/10">
-                        Upload from Admin Supported
+                        Drag &amp; Drop to Reorder
                       </span>
                     </div>
                     <p className="text-[0.68rem] text-[#5A5D6B] mt-0.5">
-                      Upload formulation photos and ritual videos directly from your computer, or input file paths.
+                      Position #1 is the <strong>Hero Image</strong>. Drag any card to reorder, add unlimited gallery images, or remove images.
                     </p>
                   </div>
 
-                  {/* 1. Main Hero Formulation Image */}
-                  <div className="bg-white p-4 rounded border border-[#000731]/10 shadow-xs">
-                    <MediaUploader
-                      label="1. Main Product Hero Image *"
-                      value={editingProduct.imageUrl || ''}
-                      onChange={(url) => setEditingProduct({ ...editingProduct, imageUrl: url })}
-                      mediaType="image"
-                      helpText="Primary hero image displayed across catalog listings, search, and PDP main viewport."
-                      placeholder="/assets/prod-gold-elixir.png or /uploads/my-hero.png"
-                    />
-                    <div className="flex items-center gap-2 flex-wrap mt-2.5 pt-2.5 border-t border-[#000731]/5">
-                      <span className="text-[0.65rem] text-[#8E909A] font-semibold uppercase">Presets:</span>
-                      {IMAGE_PRESETS.map((img) => (
-                        <button
-                          key={img.url}
-                          type="button"
-                          onClick={() => {
-                            setEditingProduct({ ...editingProduct, imageUrl: img.url });
-                            setFeedback({
-                              type: 'success',
-                              message: `Applied hero image preset "${img.label}" — save formulation to persist.`,
-                            });
-                          }}
-                          className="text-[0.65rem] bg-gray-100 hover:bg-[#B8976C]/20 hover:text-[#000731] px-2 py-0.5 rounded text-[#5A5D6B] transition-colors"
-                        >
-                          {img.label}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* 2. Three Gallery Perspective Images */}
+                  {/* Unified Drag-and-Drop Hero + Gallery Image List */}
                   <div className="space-y-3">
-                    <div className="flex items-center justify-between flex-wrap gap-1">
+                    <div className="flex items-center justify-between flex-wrap gap-2">
                       <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731]">
-                        2. Additional Gallery Perspectives (3 Images)
+                        Hero &amp; Gallery Images ({getOrderedImages(editingProduct).length})
                       </label>
-                      <span className="text-[0.65rem] text-[#8E909A]">
-                        Rendered in interactive thumbnail carousel on Product Details
-                      </span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const list = getOrderedImages(editingProduct);
+                          applyOrderedImages([...list, '']);
+                        }}
+                        className="inline-flex items-center gap-1 text-[0.7rem] font-semibold uppercase tracking-wider px-2.5 py-1 rounded bg-[#000731] text-white hover:bg-[#B8976C] transition-colors"
+                      >
+                        <Plus className="w-3.5 h-3.5" /> Add Image
+                      </button>
                     </div>
 
-                    <div className="grid grid-cols-1 gap-3">
-                      {/* Gallery Image 1 */}
-                      <div className="bg-white p-3.5 rounded border border-[#000731]/10 shadow-xs">
-                        <MediaUploader
-                          label="Gallery Image 1"
-                          value={editingProduct.gallery?.[0] || ''}
-                          onChange={(url) => {
-                            const gal = editingProduct.gallery ? [...editingProduct.gallery] : ['', '', ''];
-                            while (gal.length < 3) gal.push('');
-                            gal[0] = url;
-                            setEditingProduct({ ...editingProduct, gallery: gal });
-                          }}
-                          mediaType="image"
-                          helpText="Texture / Dropper Action"
-                          placeholder="/assets/story-science-pipette.jpg"
-                        />
-                      </div>
+                    <div className="space-y-3">
+                      {getOrderedImages(editingProduct).map((imgUrl, idx) => {
+                        const isHero = idx === 0;
+                        const isDragTarget = dragOverImgIdx === idx && draggedImgIdx !== idx;
+                        return (
+                          <div
+                            key={`prod-img-${idx}`}
+                            draggable
+                            onDragStart={(e) => {
+                              setDraggedImgIdx(idx);
+                              e.dataTransfer.effectAllowed = 'move';
+                            }}
+                            onDragOver={(e) => {
+                              e.preventDefault();
+                              if (dragOverImgIdx !== idx) setDragOverImgIdx(idx);
+                            }}
+                            onDragLeave={() => {
+                              if (dragOverImgIdx === idx) setDragOverImgIdx(null);
+                            }}
+                            onDrop={(e) => {
+                              e.preventDefault();
+                              if (draggedImgIdx !== null) {
+                                handleReorderProductImages(draggedImgIdx, idx);
+                              }
+                              setDraggedImgIdx(null);
+                              setDragOverImgIdx(null);
+                            }}
+                            onDragEnd={() => {
+                              setDraggedImgIdx(null);
+                              setDragOverImgIdx(null);
+                            }}
+                            className={`bg-white p-3.5 rounded border shadow-xs transition-all ${
+                              isDragTarget
+                                ? 'border-[#B8976C] ring-2 ring-[#B8976C]/30'
+                                : isHero
+                                ? 'border-[#B8976C]/70'
+                                : 'border-[#000731]/10'
+                            } ${draggedImgIdx === idx ? 'opacity-60' : ''}`}
+                          >
+                            <div className="flex items-center justify-between gap-2 mb-2 pb-2 border-b border-[#000731]/5">
+                              <div className="flex items-center gap-2">
+                                <span
+                                  className="cursor-grab active:cursor-grabbing text-[#8E909A] hover:text-[#000731]"
+                                  title="Drag to reorder"
+                                >
+                                  <GripVertical className="w-4 h-4" />
+                                </span>
+                                {isHero ? (
+                                  <span className="text-[0.65rem] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#B8976C]/15 text-[#8C6D46] border border-[#B8976C]/40">
+                                    1. Hero Image (Primary)
+                                  </span>
+                                ) : (
+                                  <span className="text-[0.65rem] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-[#FAF8F5] text-[#5A5D6B] border border-[#000731]/10">
+                                    Gallery #{idx}
+                                  </span>
+                                )}
+                              </div>
+                              <div className="flex items-center gap-1.5">
+                                {!isHero && (
+                                  <button
+                                    type="button"
+                                    onClick={() => handleSetAsHeroImage(idx)}
+                                    className="text-[0.65rem] font-semibold uppercase tracking-wider px-2 py-0.5 rounded border border-[#B8976C]/40 text-[#8C6D46] hover:bg-[#B8976C]/10 transition-colors"
+                                  >
+                                    Set as Hero
+                                  </button>
+                                )}
+                                <button
+                                  type="button"
+                                  onClick={() => handleRemoveProductImage(idx)}
+                                  className="inline-flex items-center gap-1 text-[0.65rem] font-semibold uppercase tracking-wider px-2 py-0.5 rounded border border-red-200 text-red-600 hover:bg-red-50 transition-colors"
+                                  title="Remove image"
+                                >
+                                  <Trash2 className="w-3 h-3" /> Remove
+                                </button>
+                              </div>
+                            </div>
 
-                      {/* Gallery Image 2 */}
-                      <div className="bg-white p-3.5 rounded border border-[#000731]/10 shadow-xs">
-                        <MediaUploader
-                          label="Gallery Image 2"
-                          value={editingProduct.gallery?.[1] || ''}
-                          onChange={(url) => {
-                            const gal = editingProduct.gallery ? [...editingProduct.gallery] : ['', '', ''];
-                            while (gal.length < 3) gal.push('');
-                            gal[1] = url;
-                            setEditingProduct({ ...editingProduct, gallery: gal });
-                          }}
-                          mediaType="image"
-                          helpText="Active Botanical / Grasse Harvest"
-                          placeholder="/assets/story-grasse-harvest.jpg"
-                        />
-                      </div>
+                            <MediaUploader
+                              label=""
+                              value={imgUrl}
+                              onChange={(url) => {
+                                const list = getOrderedImages(editingProduct);
+                                list[idx] = url;
+                                applyOrderedImages(list);
+                              }}
+                              mediaType="image"
+                              helpText={
+                                isHero
+                                  ? 'Primary hero image displayed across shop cards, search, and PDP main viewport.'
+                                  : 'Displayed in the Product Detail gallery carousel in this exact order.'
+                              }
+                              placeholder="/assets/prod-gold-elixir.png or /uploads/image.jpg"
+                            />
 
-                      {/* Gallery Image 3 */}
-                      <div className="bg-white p-3.5 rounded border border-[#000731]/10 shadow-xs">
-                        <MediaUploader
-                          label="Gallery Image 3"
-                          value={editingProduct.gallery?.[2] || ''}
-                          onChange={(url) => {
-                            const gal = editingProduct.gallery ? [...editingProduct.gallery] : ['', '', ''];
-                            while (gal.length < 3) gal.push('');
-                            gal[2] = url;
-                            setEditingProduct({ ...editingProduct, gallery: gal });
-                          }}
-                          mediaType="image"
-                          helpText="Cellular Science / Clinical Results"
-                          placeholder="/assets/story-dermatology.jpg"
-                        />
-                      </div>
+                            {isHero && (
+                              <div className="flex items-center gap-2 flex-wrap mt-2.5 pt-2.5 border-t border-[#000731]/5">
+                                <span className="text-[0.65rem] text-[#8E909A] font-semibold uppercase">Presets:</span>
+                                {IMAGE_PRESETS.map((img) => (
+                                  <button
+                                    key={img.url}
+                                    type="button"
+                                    onClick={() => {
+                                      setEditingProduct({ ...editingProduct, imageUrl: img.url });
+                                      setFeedback({
+                                        type: 'success',
+                                        message: `Applied hero image preset "${img.label}" — save formulation to persist.`,
+                                      });
+                                    }}
+                                    className="text-[0.65rem] bg-gray-100 hover:bg-[#B8976C]/20 hover:text-[#000731] px-2 py-0.5 rounded text-[#5A5D6B] transition-colors"
+                                  >
+                                    {img.label}
+                                  </button>
+                                ))}
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })}
                     </div>
                   </div>
 

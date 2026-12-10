@@ -133,11 +133,13 @@ export default function RitualsClient({ rituals, pageConfig = null }: Props) {
           ))}
         </div>
 
-        <div className="combos-grid">
-          {filteredCombos.map((combo) => {
+        <div className="rituals-editorial-list">
+          {filteredCombos.map((combo, idx) => {
             const isExpanded = expandedRituals.includes(combo.id);
-            return (
-              <article key={combo.id} className="combo-card" data-category={combo.filterCategory}>
+            const hasEditorial = Boolean(combo.editorialImageUrl?.trim());
+            const isReverse = idx % 2 === 1;
+            const cardEl = (
+              <article className="combo-card" data-category={combo.filterCategory}>
                 <div className="combo-img-wrap">
                   <span className="combo-badge-steps">
                     <i className="ph ph-sparkle"></i> {combo.items.length} Formulas Included
@@ -256,6 +258,25 @@ export default function RitualsClient({ rituals, pageConfig = null }: Props) {
                   </div>
                 </div>
               </article>
+            );
+
+            if (!hasEditorial) {
+              return <div key={combo.id}>{cardEl}</div>;
+            }
+
+            return (
+              <div
+                key={combo.id}
+                className={`ritual-editorial-row ${isReverse ? 'reverse' : ''}`}
+              >
+                <div className="ritual-editorial-media">
+                  <img
+                    src={normalizeAssetUrl(combo.editorialImageUrl)}
+                    alt={`${combo.name} — Orelli Paris`}
+                  />
+                </div>
+                <div className="ritual-editorial-card-col">{cardEl}</div>
+              </div>
             );
           })}
         </div>

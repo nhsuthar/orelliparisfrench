@@ -594,6 +594,48 @@ export default function AdminHomePage() {
               />
               <div>
                 <label className="block text-xs font-semibold uppercase text-[#000731] mb-1">
+                  Instagram Section (Before Journal)
+                </label>
+                <div className="grid grid-cols-2 gap-2">
+                  <input
+                    type="text"
+                    placeholder="Eyebrow (@orelliparis)"
+                    value={config.instagramEyebrow || ''}
+                    onChange={(e) => updateField('instagramEyebrow', e.target.value)}
+                    className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded-sm"
+                  />
+                  <input
+                    type="text"
+                    placeholder="Heading (On Instagram)"
+                    value={config.instagramHeading || ''}
+                    onChange={(e) => updateField('instagramHeading', e.target.value)}
+                    className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded-sm"
+                  />
+                </div>
+              </div>
+              <div>
+                <label className="block text-xs font-semibold uppercase text-[#000731] mb-1">
+                  Instagram Subtitle &amp; Button
+                </label>
+                <div className="grid grid-cols-2 gap-2">
+                  <input
+                    type="text"
+                    placeholder="Subtitle"
+                    value={config.instagramSubtitle || ''}
+                    onChange={(e) => updateField('instagramSubtitle', e.target.value)}
+                    className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded-sm"
+                  />
+                  <input
+                    type="text"
+                    placeholder="Follow @orelliparis"
+                    value={config.instagramCtaLabel || ''}
+                    onChange={(e) => updateField('instagramCtaLabel', e.target.value)}
+                    className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded-sm"
+                  />
+                </div>
+              </div>
+              <div>
+                <label className="block text-xs font-semibold uppercase text-[#000731] mb-1">
                   Ritual Eyebrow &amp; Badge
                 </label>
                 <div className="grid grid-cols-2 gap-2">

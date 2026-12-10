@@ -230,6 +230,7 @@ export interface StoreRitual {
   tagline: string;
   description: string;
   imageUrl: string;
+  editorialImageUrl?: string;
   bundlePrice: number;
   originalTotalPrice: number;
   savingsAmount: number;
@@ -447,6 +448,12 @@ export interface HomePageConfig {
   campaignPairHeading?: string;
   campaignPairLeftImageUrl?: string;
   campaignPairRightImageUrl?: string;
+  instagramEnabled?: boolean;
+  instagramEyebrow?: string;
+  instagramHeading?: string;
+  instagramSubtitle?: string;
+  instagramCtaLabel?: string;
+  instagramPosts?: Array<{ imageUrl: string; caption?: string; permalink?: string }>;
   journalEyebrow: string;
   journalHeading: string;
   journalSubtitle: string;

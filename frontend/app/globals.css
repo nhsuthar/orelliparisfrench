@@ -631,6 +631,18 @@ img { display: block; max-width: 100%; height: auto; }
 .editorial-pair-card { width: 100%; max-width: 800px; border-radius: 2px; overflow: hidden; border: 1px solid var(--border-light); box-shadow: var(--shadow-subtle); background: var(--bg-surface); margin: 0 auto; }
 .editorial-pair-card img { width: 100%; height: auto; object-fit: contain; display: block; transition: transform 0.6s ease; }
 .editorial-pair-card:hover img { transform: scale(1.04); }
+
+/* Instagram Feed Section */
+.instagram-section { background: var(--bg-stone); border-top: 1px solid var(--border-light); border-bottom: 1px solid var(--border-light); }
+.instagram-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; max-width: 1200px; margin: 0 auto; }
+.instagram-tile { position: relative; display: block; aspect-ratio: 1 / 1; overflow: hidden; border-radius: 2px; border: 1px solid var(--border-light); background: #FFFFFF; box-shadow: var(--shadow-subtle); }
+.instagram-tile img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; transition: transform 0.55s ease; }
+.instagram-tile:hover img { transform: scale(1.05); }
+.instagram-tile-overlay { position: absolute; inset: 0; background: rgba(0, 7, 49, 0.28); color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 1.75rem; opacity: 0; transition: opacity 0.3s ease; }
+.instagram-tile:hover .instagram-tile-overlay { opacity: 1; }
+@media (max-width: 768px) {
+  .instagram-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+}
 .story-copy { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 0; }
 .story-copy .eyebrow { color: var(--accent-gold); }
 .story-copy h1,
@@ -641,7 +653,7 @@ img { display: block; max-width: 100%; height: auto; }
 
 /* Ingredients Highlight */
 .ingredients { display: grid; grid-template-columns: 1fr 1fr; gap: 8%; align-items: center; max-width: 1200px; margin: auto; }
-.ingredient-photo img { width: 100%; max-width: 460px; margin: 0 auto; aspect-ratio: 1 / 1; object-fit: cover; display: block; border: 1px solid var(--border-light); border-radius: 2px; box-shadow: var(--shadow-subtle); }
+.ingredient-photo img { width: 100%; max-width: 520px; margin: 0 auto; aspect-ratio: 4 / 5; object-fit: cover; display: block; border: 1px solid var(--border-light); border-radius: 2px; box-shadow: var(--shadow-subtle); }
 .ingredient-copy .eyebrow { color: var(--accent-gold); }
 .ingredient-copy h2 { font: 400 clamp(2.3rem, 3.4vw, 3.2rem)/1.15 var(--font-serif); margin: 18px 0; color: var(--text-noir); }
 .ingredient-copy p { color: var(--text-subtle); font-size: 0.95rem; line-height: 1.8; font-family: var(--font-sans); font-weight: 300; }
@@ -3197,6 +3209,51 @@ footer { background-color: var(--color-navy); color: #E2E8F0; padding: 6.5rem 7%
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 3rem;
+    }
+
+    .rituals-editorial-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4rem;
+    }
+    .ritual-editorial-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .ritual-editorial-row.reverse .ritual-editorial-media {
+      order: 2;
+    }
+    .ritual-editorial-row.reverse .ritual-editorial-card-col {
+      order: 1;
+    }
+    .ritual-editorial-media {
+      width: 100%;
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid var(--border-light);
+      box-shadow: 0 14px 40px rgba(0, 7, 49, 0.08);
+      background: var(--bg-surface);
+    }
+    .ritual-editorial-media img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+    @media (max-width: 900px) {
+      .rituals-editorial-list {
+        gap: 2.5rem;
+      }
+      .ritual-editorial-row {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+      .ritual-editorial-row.reverse .ritual-editorial-media,
+      .ritual-editorial-row.reverse .ritual-editorial-card-col {
+        order: initial;
+      }
     }
 
     /* Combo Card */

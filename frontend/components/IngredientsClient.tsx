@@ -53,7 +53,7 @@ export default function IngredientsClient({ ingredients, pageConfig }: Props) {
           )}
           <div className={pageConfig?.heroImageUrl?.trim() ? 'concerns-codex-copy' : ''}>
             <div className="eyebrow" style={{ marginBottom: '12px' }}>
-              {pageConfig?.eyebrow || 'Orelli Paris · Featured Ingredients'}
+              {pageConfig?.eyebrow || 'Featured Ingredients'}
             </div>
             <h1>
               {pageConfig?.heading || 'Inside the'}{' '}
