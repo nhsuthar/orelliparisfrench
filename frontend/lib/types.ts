@@ -36,6 +36,8 @@ export interface StoreProduct {
   ingredientSlugs?: string[];
   imageUrl: string;
   gallery?: string[];
+  featureImage1Url?: string;
+  featureImage2Url?: string;
   videoUrl?: string;
   isFeatured?: boolean;
   metaTitle?: string;

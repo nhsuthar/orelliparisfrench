@@ -632,6 +632,31 @@ img { display: block; max-width: 100%; height: auto; }
 .editorial-pair-card img { width: 100%; height: auto; object-fit: contain; display: block; transition: transform 0.6s ease; }
 .editorial-pair-card:hover img { transform: scale(1.04); }
 
+.pdp-below-gallery-rows {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-top: 20px;
+}
+.pdp-below-gallery-card {
+  width: 100%;
+  max-width: 400px;
+  aspect-ratio: 400 / 450;
+  margin: 0 auto;
+  border-radius: 3px;
+  overflow: hidden;
+  border: 1px solid var(--border-light);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-subtle);
+}
+.pdp-below-gallery-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
 /* Instagram Feed Section */
 .instagram-section { background: var(--bg-stone); border-top: 1px solid var(--border-light); border-bottom: 1px solid var(--border-light); }
 .instagram-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; max-width: 1200px; margin: 0 auto; }

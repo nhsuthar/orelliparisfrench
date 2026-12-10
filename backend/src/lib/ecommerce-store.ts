@@ -810,6 +810,8 @@ class MySqlStoreRepository {
       ingredientSlugs: parseJson<string[]>(r.ingredient_slugs, []),
       imageUrl: primary?.image_url || '/assets/prod-gold-elixir.png',
       gallery,
+      featureImage1Url: r.feature_image_1_url || undefined,
+      featureImage2Url: r.feature_image_2_url || undefined,
       videoUrl: r.video_url || undefined,
       isFeatured: Boolean(r.is_featured),
       metaTitle: r.meta_title || undefined,
@@ -912,6 +914,8 @@ class MySqlStoreRepository {
                concern_slugs = IF(? = 1, ?, concern_slugs),
                ingredient_slugs = IF(? = 1, ?, ingredient_slugs),
                video_url = IF(? = 1, ?, video_url),
+               feature_image_1_url = IF(? = 1, ?, feature_image_1_url),
+               feature_image_2_url = IF(? = 1, ?, feature_image_2_url),
                is_featured = COALESCE(?, is_featured),
                meta_title = COALESCE(?, meta_title),
                meta_description = COALESCE(?, meta_description)
@@ -946,6 +950,10 @@ class MySqlStoreRepository {
             JSON.stringify(Array.isArray(prod.ingredientSlugs) ? prod.ingredientSlugs : []),
             hasFullPayload || Object.prototype.hasOwnProperty.call(prod, 'videoUrl') ? 1 : 0,
             prod.videoUrl ?? null,
+            hasFullPayload || Object.prototype.hasOwnProperty.call(prod, 'featureImage1Url') ? 1 : 0,
+            prod.featureImage1Url ?? null,
+            hasFullPayload || Object.prototype.hasOwnProperty.call(prod, 'featureImage2Url') ? 1 : 0,
+            prod.featureImage2Url ?? null,
             prod.isFeatured === undefined ? null : prod.isFeatured ? 1 : 0,
             prod.metaTitle ?? null,
             prod.metaDescription ?? null,
@@ -957,8 +965,8 @@ class MySqlStoreRepository {
           `INSERT INTO products
              (name, slug, formula_number, subtitle, description, inside_formula, how_to_use, full_ingredients, packaging_delivery, highlight_badges, key_actives,
               volume, base_price, compare_price, sku, stock_quantity, low_stock_threshold, weight_grams, status,
-              category_slug, category_name, concern, concern_slugs, ingredient_slugs, video_url, is_featured, meta_title, meta_description)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 150, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+              category_slug, category_name, concern, concern_slugs, ingredient_slugs, video_url, feature_image_1_url, feature_image_2_url, is_featured, meta_title, meta_description)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 150, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
           [
             prod.name || 'New Formula',
             slug,
@@ -985,6 +993,8 @@ class MySqlStoreRepository {
             JSON.stringify(Array.isArray(prod.concernSlugs) ? prod.concernSlugs : []),
             JSON.stringify(Array.isArray(prod.ingredientSlugs) ? prod.ingredientSlugs : []),
             prod.videoUrl || null,
+            prod.featureImage1Url || null,
+            prod.featureImage2Url || null,
             prod.isFeatured ? 1 : 0,
             prod.metaTitle || prod.name || 'New Formula',
             prod.metaDescription || prod.subtitle || '',

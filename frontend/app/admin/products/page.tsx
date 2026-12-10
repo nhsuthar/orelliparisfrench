@@ -191,6 +191,8 @@ export default function AdminProductsPage() {
     setEditingProduct({
       ...prod,
       gallery: existingGallery,
+      featureImage1Url: prod.featureImage1Url || '',
+      featureImage2Url: prod.featureImage2Url || '',
       videoUrl: prod.videoUrl || '',
       packagingDelivery: prod.packagingDelivery || '',
       keyActives: Array.isArray(prod.keyActives) ? prod.keyActives : [],
@@ -1542,7 +1544,32 @@ export default function AdminProductsPage() {
                     </div>
                   </div>
 
-                  {/* 3. Product Demonstration Video */}
+                  {/* 3. Two Stacked Images Below Guarantee Pills */}
+                  <div className="bg-white p-4 rounded border border-[#000731]/10 shadow-xs space-y-3">
+                    <div className="text-xs font-semibold uppercase tracking-wider text-[#000731]">
+                      3. Below-Gallery Stacked Images (2 Rows)
+                    </div>
+                    <MediaUploader
+                      label="Row 1 Image (Below Guarantee Pills)"
+                      value={editingProduct.featureImage1Url || ''}
+                      onChange={(url) =>
+                        setEditingProduct({ ...editingProduct, featureImage1Url: url })
+                      }
+                      mediaType="image"
+                      placeholder="/assets/..."
+                    />
+                    <MediaUploader
+                      label="Row 2 Image (Below Guarantee Pills)"
+                      value={editingProduct.featureImage2Url || ''}
+                      onChange={(url) =>
+                        setEditingProduct({ ...editingProduct, featureImage2Url: url })
+                      }
+                      mediaType="image"
+                      placeholder="/assets/..."
+                    />
+                  </div>
+
+                  {/* 4. Product Demonstration Video */}
                   <div className="bg-white p-4 rounded border border-[#000731]/10 shadow-xs">
                     <MediaUploader
                       label="3. Product Demonstration Video (MP4 / WebM)"

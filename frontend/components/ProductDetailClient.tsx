@@ -369,6 +369,28 @@ export default function ProductDetailClient({
                   </div>
                 ))}
               </div>
+
+              {/* Two Stacked Feature Images Below Guarantee Pills */}
+              {(product.featureImage1Url?.trim() || product.featureImage2Url?.trim()) && (
+                <div className="pdp-below-gallery-rows">
+                  {product.featureImage1Url?.trim() && (
+                    <div className="pdp-below-gallery-card">
+                      <img
+                        src={normalizeAssetUrl(product.featureImage1Url.trim())}
+                        alt={`${product.name} — Detail 1`}
+                      />
+                    </div>
+                  )}
+                  {product.featureImage2Url?.trim() && (
+                    <div className="pdp-below-gallery-card">
+                      <img
+                        src={normalizeAssetUrl(product.featureImage2Url.trim())}
+                        alt={`${product.name} — Detail 2`}
+                      />
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
 
             {/* RIGHT COLUMN: PRODUCT DETAILS & PURCHASE */}
