@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { ecommerceStore } from '../lib/ecommerce-store.js';
+import { fetchLiveInstagramPosts } from '../lib/instagram-feed.js';
 import { sendCustomerOtpEmail, sendAdminInquiryEmail } from '../lib/email.js';
 import {
   createCustomerToken,
@@ -152,6 +153,18 @@ router.get('/home', async (_req, res) => {
         ecommerceStore.getHomePageSettings(),
         ecommerceStore.getPdpCopySettings(),
       ]);
+    const liveIgPosts =
+      pageConfig.instagramEnabled !== false
+        ? await fetchLiveInstagramPosts(
+            pageConfig.instagramFeedJsonUrl,
+            pageConfig.instagramAccessToken
+          )
+        : [];
+    const { instagramAccessToken: _hiddenToken, ...safePageConfig } = pageConfig;
+    const finalPageConfig =
+      liveIgPosts.length > 0
+        ? { ...safePageConfig, instagramPosts: liveIgPosts }
+        : safePageConfig;
     return res.json({
       success: true,
       products,
@@ -160,7 +173,7 @@ router.get('/home', async (_req, res) => {
       ingredients,
       journalPosts,
       branding,
-      pageConfig,
+      pageConfig: finalPageConfig,
       pdpCopy,
     });
   } catch (error: any) {

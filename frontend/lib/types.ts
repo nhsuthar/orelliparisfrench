@@ -455,6 +455,8 @@ export interface HomePageConfig {
   instagramHeading?: string;
   instagramSubtitle?: string;
   instagramCtaLabel?: string;
+  instagramFeedJsonUrl?: string;
+  instagramAccessToken?: string;
   instagramPosts?: Array<{ imageUrl: string; caption?: string; permalink?: string }>;
   journalEyebrow: string;
   journalHeading: string;

@@ -636,6 +636,30 @@ export default function AdminHomePage() {
               </div>
               <div>
                 <label className="block text-xs font-semibold uppercase text-[#000731] mb-1">
+                  Live Instagram Feed JSON URL (Optional, e.g. Behold.so)
+                </label>
+                <input
+                  type="text"
+                  placeholder="https://feeds.behold.so/..."
+                  value={config.instagramFeedJsonUrl || ''}
+                  onChange={(e) => updateField('instagramFeedJsonUrl', e.target.value)}
+                  className="w-full px-3 py-2 text-xs font-mono border border-[#000731]/15 rounded-sm"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold uppercase text-[#000731] mb-1">
+                  Instagram Graph API Access Token (Optional)
+                </label>
+                <input
+                  type="password"
+                  placeholder="IGQ... (or set INSTAGRAM_ACCESS_TOKEN in backend .env)"
+                  value={config.instagramAccessToken || ''}
+                  onChange={(e) => updateField('instagramAccessToken', e.target.value)}
+                  className="w-full px-3 py-2 text-xs font-mono border border-[#000731]/15 rounded-sm"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold uppercase text-[#000731] mb-1">
                   Ritual Eyebrow &amp; Badge
                 </label>
                 <div className="grid grid-cols-2 gap-2">
