@@ -521,6 +521,30 @@ export default function ShopClient({
             </section>
           </div>
         </div>
+
+        {/* EDITORIAL PAIR BELOW COLLECTION */}
+        <section className="section editorial-pair-section" aria-label="At the Dressing Table" style={{ paddingBottom: '12px' }}>
+          <div className="section-heading">
+            <div className="eyebrow">Campagne Parisienne</div>
+            <h2>At the Dressing Table</h2>
+          </div>
+          <div className="editorial-pair-grid">
+            <Link href="/products/jelly-cream" className="editorial-pair-card">
+              <img
+                src="/assets/campaign-shop-1.jpg"
+                alt="Orelli Paris — PDRN Collagen Jelly Cream"
+                style={{ objectPosition: 'top center' }}
+              />
+            </Link>
+            <Link href="/products/retinol-collagen" className="editorial-pair-card">
+              <img
+                src="/assets/campaign-shop-2.jpg"
+                alt="Orelli Paris — Retinol Collagen Crème"
+                style={{ objectPosition: 'top center' }}
+              />
+            </Link>
+          </div>
+        </section>
       </main>
 
       {/* QUICK VIEW MODAL DIALOG */}

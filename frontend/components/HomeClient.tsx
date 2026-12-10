@@ -565,6 +565,37 @@ export default function HomeClient({
         </div>
       </section>
 
+      {/* SECTION: CAMPAIGN LOOKBOOK PAIR (EVENING IN PARIS) */}
+      {(pageConfig?.campaignPairLeftImageUrl?.trim() ||
+        pageConfig?.campaignPairRightImageUrl?.trim()) && (
+        <section className="section editorial-pair-section" aria-label="Evening in Paris">
+          <div className="section-heading">
+            <div className="eyebrow">Campagne Parisienne</div>
+            <h2>{pageConfig?.campaignPairHeading || 'Evening in Paris'}</h2>
+          </div>
+          <div className="editorial-pair-grid">
+            {pageConfig?.campaignPairLeftImageUrl?.trim() && (
+              <Link href="/products/retinol-collagen" className="editorial-pair-card">
+                <img
+                  src={pageConfig.campaignPairLeftImageUrl.trim()}
+                  alt="Orelli Paris — Retinol Collagen Crème in Paris"
+                  style={{ objectPosition: 'top center' }}
+                />
+              </Link>
+            )}
+            {pageConfig?.campaignPairRightImageUrl?.trim() && (
+              <Link href="/products/retinol-collagen" className="editorial-pair-card">
+                <img
+                  src={pageConfig.campaignPairRightImageUrl.trim()}
+                  alt="Orelli Paris — Evening Ritual"
+                  style={{ objectPosition: 'top center' }}
+                />
+              </Link>
+            )}
+          </div>
+        </section>
+      )}
+
       {/* SECTION: THE ORELLI JOURNAL (LIVE FROM DB) */}
       <section className="section" id="blogs">
         <div className="section-heading">

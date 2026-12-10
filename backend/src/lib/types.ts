@@ -365,6 +365,7 @@ export interface IngredientsPageConfig {
   heading: string;
   headingEmphasis: string;
   subtitle: string;
+  heroImageUrl?: string;
   allTabLabel?: string;
   filterTabs?: Array<{ slug: string; label: string; isActive?: boolean }>;
   closingEyebrow: string;
@@ -437,6 +438,9 @@ export interface ShopPageConfig {
   collectionCountLabel: string;
   emptyHeading: string;
   emptyBody: string;
+  editorialPairHeading?: string;
+  editorialPairLeftImageUrl?: string;
+  editorialPairRightImageUrl?: string;
 }
 
 export interface HomePageConfig {
@@ -484,6 +488,9 @@ export interface HomePageConfig {
   ritualBody: string;
   ritualCtaLabel: string;
   ritualCtaHref: string;
+  campaignPairHeading?: string;
+  campaignPairLeftImageUrl?: string;
+  campaignPairRightImageUrl?: string;
   journalEyebrow: string;
   journalHeading: string;
   journalSubtitle: string;

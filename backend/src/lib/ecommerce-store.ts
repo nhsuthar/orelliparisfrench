@@ -213,6 +213,9 @@ const DEFAULT_HOME_PAGE: HomePageConfig = {
     'Bare skin. Morning light. A few drops of Elixir smoothed over the face before cream. A small gesture with a place of its own in the day.',
   ritualCtaLabel: 'Discover the rituals',
   ritualCtaHref: '/rituals',
+  campaignPairHeading: 'Evening in Paris',
+  campaignPairLeftImageUrl: '',
+  campaignPairRightImageUrl: '',
   journalEyebrow: 'Notes on beauty',
   journalHeading: 'The Orelli Journal',
   journalSubtitle:

@@ -41,19 +41,29 @@ export default function IngredientsClient({ ingredients, pageConfig }: Props) {
   return (
     <div className="ingredients-page">
       {/* Hero */}
-      <section className="codex-hero">
-        <div className="hero-inner">
-          <div className="eyebrow">
-            {pageConfig?.eyebrow || 'Orelli Paris · Featured Ingredients'}
+      <section className="codex-hero concerns-codex-hero">
+        <div className={pageConfig?.heroImageUrl?.trim() ? 'concerns-hero-split' : 'hero-inner'}>
+          {pageConfig?.heroImageUrl?.trim() && (
+            <div className="story-image concerns-codex-media uncropped-media">
+              <img
+                src={pageConfig.heroImageUrl.trim()}
+                alt={`${pageConfig?.heading || 'Inside the'} ${pageConfig?.headingEmphasis || 'formula'}`}
+              />
+            </div>
+          )}
+          <div className={pageConfig?.heroImageUrl?.trim() ? 'concerns-codex-copy' : ''}>
+            <div className="eyebrow" style={{ marginBottom: '12px' }}>
+              {pageConfig?.eyebrow || 'Orelli Paris · Featured Ingredients'}
+            </div>
+            <h1>
+              {pageConfig?.heading || 'Inside the'}{' '}
+              <em>{pageConfig?.headingEmphasis || 'formula'}</em>
+            </h1>
+            <p className="hero-sub">
+              {pageConfig?.subtitle ||
+                'Discover ingredient dossiers and the Orelli formulas to which they belong.'}
+            </p>
           </div>
-          <h1>
-            {pageConfig?.heading || 'Inside the'}{' '}
-            <em>{pageConfig?.headingEmphasis || 'formula'}</em>
-          </h1>
-          <p className="hero-sub">
-            {pageConfig?.subtitle ||
-              'Discover ingredient dossiers and the Orelli formulas to which they belong.'}
-          </p>
         </div>
       </section>
 

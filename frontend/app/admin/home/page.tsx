@@ -430,6 +430,29 @@ export default function AdminHomePage() {
                 onChange={(url) => updateField('editorialPairRightImageUrl', url)}
                 mediaType="image"
               />
+              <div>
+                <label className="block text-xs font-semibold uppercase text-[#000731] mb-1">
+                  Campaign Pair Heading (After Ritual)
+                </label>
+                <input
+                  type="text"
+                  value={config.campaignPairHeading || ''}
+                  onChange={(e) => updateField('campaignPairHeading', e.target.value)}
+                  className="w-full px-3 py-2 border border-[#D4CEC3] rounded text-sm"
+                />
+              </div>
+              <MediaUploader
+                label="Campaign Pair Left Shot (After Ritual)"
+                value={config.campaignPairLeftImageUrl || ''}
+                onChange={(url) => updateField('campaignPairLeftImageUrl', url)}
+                mediaType="image"
+              />
+              <MediaUploader
+                label="Campaign Pair Right Shot (After Ritual)"
+                value={config.campaignPairRightImageUrl || ''}
+                onChange={(url) => updateField('campaignPairRightImageUrl', url)}
+                mediaType="image"
+              />
               <MediaUploader
                 label="Ingredients Edit Image"
                 value={config.ingredientsImageUrl}

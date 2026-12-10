@@ -14,6 +14,7 @@ import {
   X,
 } from 'lucide-react';
 import type { IngredientsPageConfig, StoreIngredient } from '@/lib/types';
+import MediaUploader from '@/components/admin/MediaUploader';
 import AdminConfirmModal, { ConfirmDialogConfig } from '@/components/admin/AdminConfirmModal';
 
 export default function AdminIngredientsPage() {
@@ -355,6 +356,14 @@ export default function AdminIngredientsPage() {
                   setPageConfig({ ...pageConfig, headingEmphasis: e.target.value })
                 }
                 className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded-sm"
+              />
+            </div>
+            <div className="md:col-span-3">
+              <MediaUploader
+                label="Hero Image (Beside Heading, Square)"
+                value={pageConfig.heroImageUrl || ''}
+                onChange={(url) => setPageConfig({ ...pageConfig, heroImageUrl: url })}
+                mediaType="image"
               />
             </div>
             <div className="md:col-span-3">
