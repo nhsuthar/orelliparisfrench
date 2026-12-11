@@ -307,6 +307,13 @@ export interface StoreFaq {
   sortOrder: number;
 }
 
+export interface VideoPlaybackSettings {
+  showControls: boolean;
+  showMuteButton: boolean;
+  autoplay: boolean;
+  autoplayAudio: boolean;
+}
+
 export interface PdpCopySettings {
   originBadgeText: string;
   deliveryPerkTitle: string;
@@ -319,6 +326,7 @@ export interface PdpCopySettings {
   trustSeal3: string;
   defaultPackagingDelivery: string;
   formulationStandards?: Array<{ icon: string; label: string; isActive?: boolean }>;
+  productVideoOptions?: VideoPlaybackSettings;
 }
 
 export interface StoreProductReview {
@@ -449,6 +457,7 @@ export interface ShopPageConfig {
 export interface HomePageConfig {
   heroVideoUrl: string;
   heroPosterUrl: string;
+  heroVideoOptions?: VideoPlaybackSettings;
   heroHeading: string;
   heroSubtitle: string;
   heroCtaLabel: string;
@@ -485,6 +494,7 @@ export interface HomePageConfig {
   ingredientsCtaHref: string;
   ritualVideoUrl: string;
   ritualPosterUrl: string;
+  ritualVideoOptions?: VideoPlaybackSettings;
   ritualBadgeText: string;
   ritualEyebrow: string;
   ritualHeading: string;

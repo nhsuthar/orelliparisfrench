@@ -22,6 +22,7 @@ import {
   GripVertical,
 } from 'lucide-react';
 import {
+  PdpCopySettings,
   ShopPageConfig,
   StoreCategory,
   StoreConcern,
@@ -30,6 +31,7 @@ import {
 } from '@/lib/types';
 import MediaUploader from '@/components/admin/MediaUploader';
 import AdminConfirmModal, { ConfirmDialogConfig } from '@/components/admin/AdminConfirmModal';
+import VideoOptionsFields from '@/components/admin/VideoOptionsFields';
 import { Film, Video } from 'lucide-react';
 
 const IMAGE_PRESETS = [
@@ -47,6 +49,7 @@ export default function AdminProductsPage() {
   const [concerns, setConcerns] = useState<StoreConcern[]>([]);
   const [ingredients, setIngredients] = useState<StoreIngredient[]>([]);
   const [shopConfig, setShopConfig] = useState<ShopPageConfig | null>(null);
+  const [pdpCopy, setPdpCopy] = useState<PdpCopySettings | null>(null);
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState<'ALL' | 'ACTIVE' | 'DRAFT' | 'LOW_STOCK'>('ALL');
   const [selectedCategory, setSelectedCategory] = useState<string>('ALL');
@@ -77,20 +80,22 @@ export default function AdminProductsPage() {
   const loadData = async () => {
     try {
       setLoading(true);
-      const [resProd, resCat, resConcerns, resIng, resShop] = await Promise.all([
+      const [resProd, resCat, resConcerns, resIng, resShop, resPdp] = await Promise.all([
         fetch('/api/admin/products', { cache: 'no-store' }),
         fetch('/api/admin/categories', { cache: 'no-store' }),
         fetch('/api/admin/concerns', { cache: 'no-store' }),
         fetch('/api/admin/ingredients', { cache: 'no-store' }),
         fetch('/api/admin/settings?type=shop_page', { cache: 'no-store' }),
+        fetch('/api/admin/settings?type=pdp_copy', { cache: 'no-store' }),
       ]);
 
-      const [dataProd, dataCat, dataConcerns, dataIng, dataShop] = await Promise.all([
+      const [dataProd, dataCat, dataConcerns, dataIng, dataShop, dataPdp] = await Promise.all([
         resProd.json(),
         resCat.json(),
         resConcerns.json(),
         resIng.json(),
         resShop.json(),
+        resPdp.json(),
       ]);
 
       if (resProd.ok && dataProd.success) {
@@ -109,6 +114,9 @@ export default function AdminProductsPage() {
       }
       if (resShop.ok && dataShop.success && dataShop.settings) {
         setShopConfig(dataShop.settings);
+      }
+      if (resPdp.ok && dataPdp.success && dataPdp.settings) {
+        setPdpCopy(dataPdp.settings);
       }
     } catch (err: any) {
       console.error('Error loading product data:', err);
@@ -266,6 +274,21 @@ export default function AdminProductsPage() {
       const data = await res.json();
       if (!res.ok || !data.success) {
         throw new Error(data.error || 'Failed to save product.');
+      }
+
+      if (pdpCopy) {
+        const pdpRes = await fetch('/api/admin/settings', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            type: 'pdp_copy',
+            productVideoOptions: pdpCopy.productVideoOptions,
+          }),
+        });
+        const pdpData = await pdpRes.json();
+        if (!pdpRes.ok || !pdpData.success) {
+          throw new Error(pdpData.error || 'Product saved, but failed to update video playback options.');
+        }
       }
 
       setFeedback({
@@ -1600,6 +1623,15 @@ export default function AdminProductsPage() {
                       </button>
                     </div>
                   </div>
+
+                  {pdpCopy && (
+                    <VideoOptionsFields
+                      title="Product Video Playback & Audio Options (Frontend)"
+                      description="Applies to Product Demonstration & Below-Gallery videos across product pages."
+                      value={pdpCopy.productVideoOptions}
+                      onChange={(next) => setPdpCopy({ ...pdpCopy, productVideoOptions: next })}
+                    />
+                  )}
                 </div>
               </div>
             </div>

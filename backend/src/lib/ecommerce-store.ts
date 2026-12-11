@@ -28,6 +28,7 @@ import type {
   ShopPageConfig,
   HomePageConfig,
   NewsletterSubscriber,
+  VideoPlaybackSettings,
 } from './types.js';
 
 export type {
@@ -139,6 +140,13 @@ const DEFAULT_SHIPROCKET_SETTINGS: ShiprocketSettings = {
   standardShippingFee: 150,
 };
 
+const DEFAULT_VIDEO_OPTIONS: VideoPlaybackSettings = {
+  showControls: false,
+  showMuteButton: false,
+  autoplay: true,
+  autoplayAudio: false,
+};
+
 const DEFAULT_PDP_COPY: PdpCopySettings = {
   originBadgeText: 'Formulated in France',
   deliveryPerkTitle: 'Delivery to your address',
@@ -159,11 +167,13 @@ const DEFAULT_PDP_COPY: PdpCopySettings = {
     { icon: 'ph-waves', label: 'Sulphate-free', isActive: true },
     { icon: 'ph-percent', label: 'Designed with transparent active percentages', isActive: true },
   ],
+  productVideoOptions: { ...DEFAULT_VIDEO_OPTIONS },
 };
 
 const DEFAULT_HOME_PAGE: HomePageConfig = {
   heroVideoUrl: '',
   heroPosterUrl: '',
+  heroVideoOptions: { ...DEFAULT_VIDEO_OPTIONS },
   heroHeading: 'Glow, the French Way',
   heroSubtitle: 'Skincare formulated in France, shaped by Next Gen Korean Skin Science.',
   heroCtaLabel: 'Discover the collection',
@@ -205,6 +215,7 @@ const DEFAULT_HOME_PAGE: HomePageConfig = {
   ingredientsCtaHref: '/ingredients',
   ritualVideoUrl: '',
   ritualPosterUrl: '',
+  ritualVideoOptions: { ...DEFAULT_VIDEO_OPTIONS },
   ritualBadgeText: 'The Orelli ritual',
   ritualEyebrow: 'The Orelli ritual',
   ritualHeading: 'A few drops before you dress.',
@@ -2169,7 +2180,12 @@ class MySqlStoreRepository {
   async getHomePageSettings(): Promise<HomePageConfig> {
     await this.ensureSchemaExtensions();
     const stored = await this.getSetting<Partial<HomePageConfig>>('home_page', DEFAULT_HOME_PAGE);
-    return { ...DEFAULT_HOME_PAGE, ...stored };
+    return {
+      ...DEFAULT_HOME_PAGE,
+      ...stored,
+      heroVideoOptions: { ...DEFAULT_VIDEO_OPTIONS, ...(stored.heroVideoOptions || {}) },
+      ritualVideoOptions: { ...DEFAULT_VIDEO_OPTIONS, ...(stored.ritualVideoOptions || {}) },
+    };
   }
 
   async updateHomePageSettings(updates: Partial<HomePageConfig>): Promise<HomePageConfig> {
@@ -2941,6 +2957,7 @@ class MySqlStoreRepository {
         Array.isArray(stored.formulationStandards) && stored.formulationStandards.length > 0
           ? stored.formulationStandards
           : DEFAULT_PDP_COPY.formulationStandards,
+      productVideoOptions: { ...DEFAULT_VIDEO_OPTIONS, ...(stored.productVideoOptions || {}) },
     };
   }
 

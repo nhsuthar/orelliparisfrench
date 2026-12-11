@@ -1,11 +1,11 @@
 'use client';
 
-import { useState, useRef } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useCartStore } from '@/lib/cart-store';
 import { isVideoMediaUrl } from '@/lib/media';
-import VideoMuteButton from '@/components/VideoMuteButton';
+import StorefrontVideoPlayer from '@/components/StorefrontVideoPlayer';
 import type {
   PdpCopySettings,
   StoreFaq,
@@ -36,10 +36,6 @@ export default function ProductDetailClient({
 }: Props) {
   const router = useRouter();
   const [activeThumb, setActiveThumb] = useState(0);
-  const [demoVideoMuted, setDemoVideoMuted] = useState(true);
-  const [stackedMuted, setStackedMuted] = useState<Record<number, boolean>>({ 0: true, 1: true });
-  const demoVideoRef = useRef<HTMLVideoElement>(null);
-  const stackedVideoRefs = useRef<Record<number, HTMLVideoElement | null>>({});
   const [qty, setQty] = useState(1);
   const [openAccordions, setOpenAccordions] = useState<number[]>([0]);
   const [pincode, setPincode] = useState('');
@@ -259,32 +255,13 @@ export default function ProductDetailClient({
                 </span>
 
                 {activeThumb === videoIndex && videoUrl ? (
-                  <>
-                    <video
-                      ref={demoVideoRef}
-                      src={videoUrl}
-                      controls
-                      autoPlay
-                      muted={demoVideoMuted}
-                      playsInline
-                      onVolumeChange={(e) => setDemoVideoMuted(e.currentTarget.muted)}
-                      className="w-full h-full object-contain rounded bg-black"
-                      style={{ width: '100%', height: '100%', maxHeight: '480px' }}
-                    />
-                    <VideoMuteButton
-                      muted={demoVideoMuted}
-                      onToggle={() => {
-                        const next = !demoVideoMuted;
-                        setDemoVideoMuted(next);
-                        if (demoVideoRef.current) {
-                          demoVideoRef.current.muted = next;
-                          if (!next && demoVideoRef.current.paused) {
-                            demoVideoRef.current.play().catch(() => {});
-                          }
-                        }
-                      }}
-                    />
-                  </>
+                  <StorefrontVideoPlayer
+                    src={videoUrl}
+                    options={pdpCopy?.productVideoOptions}
+                    className="w-full h-full object-contain rounded bg-black"
+                    style={{ width: '100%', height: '100%', maxHeight: '480px' }}
+                    ariaLabel={`${product.name} Demonstration Video`}
+                  />
                 ) : (
                   <img
                     id="mainPdpImg"
@@ -404,39 +381,12 @@ export default function ProductDetailClient({
                       return (
                         <div key={`${mediaUrl}-${idx}`} className="pdp-below-gallery-card">
                           {isVideoMediaUrl(resolvedUrl) ? (
-                            <>
-                              <video
-                                ref={(el) => {
-                                  stackedVideoRefs.current[idx] = el;
-                                }}
-                                src={resolvedUrl}
-                                autoPlay
-                                loop
-                                muted={stackedMuted[idx] ?? true}
-                                playsInline
-                                controls
-                                preload="metadata"
-                                onVolumeChange={(e) => {
-                                  const isMuted = e.currentTarget.muted;
-                                  setStackedMuted((prev) => ({ ...prev, [idx]: isMuted }));
-                                }}
-                                aria-label={`${product.name} — Detail ${idx + 1}`}
-                              />
-                              <VideoMuteButton
-                                muted={stackedMuted[idx] ?? true}
-                                onToggle={() => {
-                                  const next = !(stackedMuted[idx] ?? true);
-                                  setStackedMuted((prev) => ({ ...prev, [idx]: next }));
-                                  const vidEl = stackedVideoRefs.current[idx];
-                                  if (vidEl) {
-                                    vidEl.muted = next;
-                                    if (!next && vidEl.paused) {
-                                      vidEl.play().catch(() => {});
-                                    }
-                                  }
-                                }}
-                              />
-                            </>
+                            <StorefrontVideoPlayer
+                              src={resolvedUrl}
+                              options={pdpCopy?.productVideoOptions}
+                              preload="metadata"
+                              ariaLabel={`${product.name} — Detail ${idx + 1}`}
+                            />
                           ) : (
                             <img
                               src={resolvedUrl}

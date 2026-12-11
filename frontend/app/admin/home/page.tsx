@@ -14,6 +14,7 @@ import {
 import type { HomePageConfig, NewsletterSubscriber } from '@/lib/types';
 import MediaUploader from '@/components/admin/MediaUploader';
 import AdminConfirmModal, { ConfirmDialogConfig } from '@/components/admin/AdminConfirmModal';
+import VideoOptionsFields from '@/components/admin/VideoOptionsFields';
 
 export default function AdminHomePage() {
   const [config, setConfig] = useState<HomePageConfig | null>(null);
@@ -190,6 +191,13 @@ export default function AdminHomePage() {
                 onChange={(url) => updateField('heroPosterUrl', url)}
                 mediaType="image"
               />
+              <div className="md:col-span-2">
+                <VideoOptionsFields
+                  title="Hero Video Playback & Audio Options (Frontend)"
+                  value={config.heroVideoOptions}
+                  onChange={(next) => updateField('heroVideoOptions', next)}
+                />
+              </div>
               <div>
                 <label className="block text-xs font-semibold uppercase text-[#000731] mb-1">
                   Hero Headline
@@ -592,6 +600,13 @@ export default function AdminHomePage() {
                 onChange={(url) => updateField('ritualPosterUrl', url)}
                 mediaType="image"
               />
+              <div className="md:col-span-2">
+                <VideoOptionsFields
+                  title="Ritual Video Playback & Audio Options (Frontend)"
+                  value={config.ritualVideoOptions}
+                  onChange={(next) => updateField('ritualVideoOptions', next)}
+                />
+              </div>
               <div>
                 <label className="block text-xs font-semibold uppercase text-[#000731] mb-1">
                   Instagram Section (Before Journal)

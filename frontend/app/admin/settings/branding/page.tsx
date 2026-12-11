@@ -18,6 +18,7 @@ import {
 import { BrandingSettings, PdpCopySettings } from '@/lib/types';
 import MediaUploader from '@/components/admin/MediaUploader';
 import AdminConfirmModal, { ConfirmDialogConfig } from '@/components/admin/AdminConfirmModal';
+import VideoOptionsFields from '@/components/admin/VideoOptionsFields';
 
 const LOGO_PRESETS = [
   { label: 'Original Dark Navy Emblem', url: '/assets/orelli-paris-logo.png' },
@@ -579,6 +580,15 @@ export default function AdminBrandingSettingsPage() {
                     setPdpCopy({ ...pdpCopy, defaultPackagingDelivery: e.target.value })
                   }
                   className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded"
+                />
+              </div>
+
+              <div className="md:col-span-2 pt-3 border-t border-[#000731]/10">
+                <VideoOptionsFields
+                  title="Product Page Video Playback & Audio Options (Frontend)"
+                  description="Controls how Product Demonstration and Below-Gallery videos behave on product pages."
+                  value={pdpCopy.productVideoOptions}
+                  onChange={(next) => setPdpCopy({ ...pdpCopy, productVideoOptions: next })}
                 />
               </div>
 

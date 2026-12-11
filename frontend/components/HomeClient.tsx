@@ -1,9 +1,9 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useCartStore } from '@/lib/cart-store';
-import VideoMuteButton from '@/components/VideoMuteButton';
+import StorefrontVideoPlayer from '@/components/StorefrontVideoPlayer';
 import type {
   BrandingSettings,
   HomePageConfig,
@@ -52,10 +52,6 @@ export default function HomeClient({
   ).filter((s) => s.isActive !== false && s.label);
   const [activeFilter, setActiveFilter] = useState<string>('all');
   const [showFinalHeroFrame, setShowFinalHeroFrame] = useState(false);
-  const [heroMuted, setHeroMuted] = useState(true);
-  const [ritualMuted, setRitualMuted] = useState(true);
-  const heroVideoRef = useRef<HTMLVideoElement>(null);
-  const ritualVideoRef = useRef<HTMLVideoElement>(null);
   const [newsletterMsg, setNewsletterMsg] = useState<string | null>(null);
   const [newsletterSubmitting, setNewsletterSubmitting] = useState(false);
   const addItem = useCartStore((state) => state.addItem);
@@ -114,17 +110,12 @@ export default function HomeClient({
       <section className="hero" id="hero">
         <div className="hero-video-wrap">
           {pageConfig?.heroVideoUrl?.trim() ? (
-            <video
-              ref={heroVideoRef}
-              autoPlay
-              loop
-              muted={heroMuted}
-              playsInline
+            <StorefrontVideoPlayer
+              src={pageConfig.heroVideoUrl.trim()}
               poster={heroPoster}
-              onVolumeChange={(e) => setHeroMuted(e.currentTarget.muted)}
-            >
-              <source src={pageConfig.heroVideoUrl.trim()} type="video/mp4" />
-            </video>
+              options={pageConfig.heroVideoOptions}
+              muteButtonClassName="video-audio-toggle-btn--hero"
+            />
           ) : heroPoster ? (
             <img
               src={heroPoster}
@@ -148,22 +139,6 @@ export default function HomeClient({
             </div>
           )}
         </div>
-        {pageConfig?.heroVideoUrl?.trim() && (
-          <VideoMuteButton
-            muted={heroMuted}
-            className="video-audio-toggle-btn--hero"
-            onToggle={() => {
-              const next = !heroMuted;
-              setHeroMuted(next);
-              if (heroVideoRef.current) {
-                heroVideoRef.current.muted = next;
-                if (!next && heroVideoRef.current.paused) {
-                  heroVideoRef.current.play().catch(() => {});
-                }
-              }
-            }}
-          />
-        )}
       </section>
 
       {/* SECTION: BELOW-HERO OPENING FEATURE (ONE SQUARE IMAGE + TEXT BESIDE) */}
@@ -554,34 +529,13 @@ export default function HomeClient({
           <div className="ritual-media">
             <div className="ritual-video-wrap" id="ritualVideoContainer">
               {pageConfig?.ritualVideoUrl?.trim() ? (
-                <>
-                  <video
-                    ref={ritualVideoRef}
-                    className="ritual-video"
-                    id="ritualVideo"
-                    autoPlay
-                    loop
-                    muted={ritualMuted}
-                    playsInline
-                    poster={ritualPoster}
-                    onVolumeChange={(e) => setRitualMuted(e.currentTarget.muted)}
-                  >
-                    <source src={pageConfig.ritualVideoUrl.trim()} type="video/mp4" />
-                  </video>
-                  <VideoMuteButton
-                    muted={ritualMuted}
-                    onToggle={() => {
-                      const next = !ritualMuted;
-                      setRitualMuted(next);
-                      if (ritualVideoRef.current) {
-                        ritualVideoRef.current.muted = next;
-                        if (!next && ritualVideoRef.current.paused) {
-                          ritualVideoRef.current.play().catch(() => {});
-                        }
-                      }
-                    }}
-                  />
-                </>
+                <StorefrontVideoPlayer
+                  src={pageConfig.ritualVideoUrl.trim()}
+                  className="ritual-video"
+                  id="ritualVideo"
+                  poster={ritualPoster}
+                  options={pageConfig.ritualVideoOptions}
+                />
               ) : ritualPoster ? (
                 <img
                   className="ritual-video"
