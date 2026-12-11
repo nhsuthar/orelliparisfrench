@@ -2963,8 +2963,8 @@ class MySqlStoreRepository {
     }
 
     const defaultCreds: AdminCredentials = {
-      email: 'admin@orelliparis.com',
-      passwordHashOrPlain: 'Admin@Orelli2026!',
+      email: 'contact@orelliparis.com',
+      passwordHashOrPlain: 'Admin@#1357',
     };
 
     const stored = getPool()

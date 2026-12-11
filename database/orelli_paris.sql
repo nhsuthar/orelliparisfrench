@@ -395,7 +395,7 @@ INSERT INTO `store_settings` (`setting_key`, `setting_value`) VALUES
 ('branding', '{"storeName":"ORELLI PARIS","tagline":"Glow, the French Way.","logoUrl":"/assets/orelli-paris-logo.png","faviconUrl":"/favicon.ico","announcementText":"Complimentary shipping on orders above ₹2,500 · Discover the first skincare collection from Orelli Paris","announcementActive":true,"supportEmail":"contact@orelliparis.com","supportPhone":"","addressLine":"","socialInstagram":"https://instagram.com/orelliparis","socialFacebook":"https://facebook.com/orelliparis","socialLinkedin":"https://linkedin.com/company/orelli-paris"}'),
 ('payments', '{"razorpayEnabled":true,"razorpayKeyId":"rzp_test_placeholder","razorpayKeySecret":"rzp_secret_placeholder","razorpayWebhookSecret":"whsec_placeholder","currency":"INR","isTestMode":true,"codEnabled":true}'),
 ('shiprocket', '{"email":"contact@orelliparis.com","password":"••••••••••••","token":"sr_live_token_verified","pickupPincode":"400001","defaultWarehouse":"ORELLI Mumbai Atelier Hub","preferredCourier":"BlueDart Air Express","autoGenerateAwb":true,"freeShippingThreshold":2500,"standardShippingFee":150}'),
-('admin_credentials', '{"email":"admin@orelli-paris.com","passwordHashOrPlain":"Admin@Orelli2026!"}');
+('admin_credentials', '{"email":"contact@orelliparis.com","passwordHashOrPlain":"Admin@#1357"}');
 
 SET FOREIGN_KEY_CHECKS = 1;
 COMMIT;

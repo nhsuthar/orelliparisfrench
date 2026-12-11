@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { Lock, Mail, ArrowRight, ShieldCheck, Sparkles, AlertCircle, CheckCircle2 } from 'lucide-react';
+import { Lock, Mail, ArrowRight, ShieldCheck, AlertCircle, CheckCircle2 } from 'lucide-react';
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -50,13 +50,6 @@ export default function AdminLoginPage() {
     } finally {
       setLoading(false);
     }
-  };
-
-  const autofillDemo = () => {
-    setEmail('admin@orelliparis.com');
-    setPassword('Admin@Orelli2026!');
-    setError(null);
-    setNotice('Demo admin credentials populated. Click "Enter Operations Hub" to sign in.');
   };
 
   return (
@@ -113,7 +106,7 @@ export default function AdminLoginPage() {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="admin@orelliparis.com"
+                placeholder="contact@orelliparis.com"
                 className="w-full pl-10 pr-4 py-2.5 bg-white border border-[#000731]/15 text-xs text-[#000731] rounded-sm focus:outline-none focus:border-[#B8976C] focus:ring-1 focus:ring-[#B8976C] transition-all"
               />
             </div>
@@ -153,19 +146,6 @@ export default function AdminLoginPage() {
             )}
           </button>
         </form>
-
-        {/* Demo Credentials Quick-Fill Pill */}
-        <div className="mt-6 pt-6 border-t border-[#000731]/10 text-center">
-          <p className="text-[0.7rem] text-[#8E909A] mb-2 font-medium">Demo Credentials Provided</p>
-          <button
-            type="button"
-            onClick={autofillDemo}
-            className="inline-flex items-center gap-1.5 text-xs text-[#000731] bg-white hover:bg-[#F3EFEA] border border-[#000731]/15 px-3 py-1.5 rounded-sm font-semibold transition-colors shadow-sm"
-          >
-            <Sparkles className="w-3.5 h-3.5 text-[#B8976C]" />
-            <span>Autofill Admin Credentials</span>
-          </button>
-        </div>
 
         <div className="mt-6 text-center">
           <Link
