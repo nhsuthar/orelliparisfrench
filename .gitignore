@@ -13,6 +13,14 @@ backend/dist/
 backend/uploads/
 public/uploads/
 
+# product demonstration videos (uploaded manually to VPS)
+frontend/public/assets/serumproduct.mp4
+frontend/public/assets/377.mp4
+frontend/public/assets/mask.mp4
+frontend/public/assets/pdrnjely-1.mp4
+frontend/public/assets/RETINOL-1.mp4
+frontend/public/assets/vitC-1.mp4
+
 # environment files
 .env
 .env.local
