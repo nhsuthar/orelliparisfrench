@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useCartStore } from '@/lib/cart-store';
+import { isVideoMediaUrl } from '@/lib/media';
 import type {
   PdpCopySettings,
   StoreFaq,
@@ -370,25 +371,35 @@ export default function ProductDetailClient({
                 ))}
               </div>
 
-              {/* Two Stacked Feature Images Below Guarantee Pills */}
+              {/* Two Stacked Feature Media Rows Below Guarantee Pills */}
               {(product.featureImage1Url?.trim() || product.featureImage2Url?.trim()) && (
                 <div className="pdp-below-gallery-rows">
-                  {product.featureImage1Url?.trim() && (
-                    <div className="pdp-below-gallery-card">
-                      <img
-                        src={normalizeAssetUrl(product.featureImage1Url.trim())}
-                        alt={`${product.name} — Detail 1`}
-                      />
-                    </div>
-                  )}
-                  {product.featureImage2Url?.trim() && (
-                    <div className="pdp-below-gallery-card">
-                      <img
-                        src={normalizeAssetUrl(product.featureImage2Url.trim())}
-                        alt={`${product.name} — Detail 2`}
-                      />
-                    </div>
-                  )}
+                  {[product.featureImage1Url?.trim(), product.featureImage2Url?.trim()]
+                    .filter((mediaUrl): mediaUrl is string => Boolean(mediaUrl))
+                    .map((mediaUrl, idx) => {
+                      const resolvedUrl = normalizeAssetUrl(mediaUrl);
+                      return (
+                        <div key={`${mediaUrl}-${idx}`} className="pdp-below-gallery-card">
+                          {isVideoMediaUrl(resolvedUrl) ? (
+                            <video
+                              src={resolvedUrl}
+                              autoPlay
+                              loop
+                              muted
+                              playsInline
+                              controls
+                              preload="metadata"
+                              aria-label={`${product.name} — Detail ${idx + 1}`}
+                            />
+                          ) : (
+                            <img
+                              src={resolvedUrl}
+                              alt={`${product.name} — Detail ${idx + 1}`}
+                            />
+                          )}
+                        </div>
+                      );
+                    })}
                 </div>
               )}
             </div>

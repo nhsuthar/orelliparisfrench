@@ -3,12 +3,13 @@
 import { useState, useRef } from 'react';
 import { Upload, X, Film, Image as ImageIcon, Loader2, CheckCircle2, Play } from 'lucide-react';
 import AdminConfirmModal, { ConfirmDialogConfig } from './AdminConfirmModal';
+import { isVideoMediaUrl } from '@/lib/media';
 
 interface MediaUploaderProps {
   label: string;
   value: string;
   onChange: (url: string) => void;
-  mediaType: 'image' | 'video' | 'logo' | 'favicon';
+  mediaType: 'image' | 'video' | 'media' | 'logo' | 'favicon';
   helpText?: string;
   placeholder?: string;
 }
@@ -28,8 +29,12 @@ export default function MediaUploader({
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const isVideo = mediaType === 'video';
+  const isMixedMedia = mediaType === 'media';
+  const showVideoPreview = isVideo || (isMixedMedia && isVideoMediaUrl(value));
   const acceptTypes = isVideo
     ? 'video/mp4,video/webm,video/quicktime,video/*'
+    : isMixedMedia
+    ? 'image/png,image/jpeg,image/webp,image/svg+xml,image/*,video/mp4,video/webm,video/quicktime,video/x-matroska,video/*'
     : mediaType === 'favicon'
     ? '.ico,image/x-icon,image/png,image/svg+xml'
     : 'image/png,image/jpeg,image/webp,image/svg+xml,image/*';
@@ -43,9 +48,14 @@ export default function MediaUploader({
     setNotice(null);
 
     try {
+      const uploadMediaType = isMixedMedia
+        ? file.type.startsWith('video/') || isVideoMediaUrl(file.name)
+          ? 'vid'
+          : 'img'
+        : mediaType;
       const formData = new FormData();
       formData.append('file', file);
-      formData.append('mediaType', mediaType);
+      formData.append('mediaType', uploadMediaType);
 
       const res = await fetch('/api/admin/upload', {
         method: 'POST',
@@ -119,7 +129,14 @@ export default function MediaUploader({
           type="text"
           value={value || ''}
           onChange={(e) => onChange(e.target.value)}
-          placeholder={placeholder || (isVideo ? 'e.g. /uploads/video.mp4 or URL' : 'e.g. /uploads/image.png or URL')}
+          placeholder={
+            placeholder ||
+            (isVideo
+              ? 'e.g. /uploads/video.mp4 or URL'
+              : isMixedMedia
+              ? 'e.g. /uploads/image.png, /uploads/video.mp4 or URL'
+              : 'e.g. /uploads/image.png or URL')
+          }
           className="min-w-0 flex-1 px-3 py-2 text-xs font-mono border border-[#000731]/15 rounded focus:outline-none focus:border-[#B8976C] bg-white"
         />
 
@@ -155,7 +172,7 @@ export default function MediaUploader({
       {/* Live Preview Container */}
       {value && (
         <div className="mt-2 p-2.5 bg-[#FAF8F5] border border-[#000731]/10 rounded flex items-center gap-3">
-          {isVideo ? (
+          {showVideoPreview ? (
             <div className="w-full max-w-sm rounded overflow-hidden border border-[#000731]/15 bg-black">
               <video
                 src={value}

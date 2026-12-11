@@ -1544,28 +1544,30 @@ export default function AdminProductsPage() {
                     </div>
                   </div>
 
-                  {/* 3. Two Stacked Images Below Guarantee Pills */}
+                  {/* 3. Two Stacked Media Items Below Guarantee Pills */}
                   <div className="bg-white p-4 rounded border border-[#000731]/10 shadow-xs space-y-3">
                     <div className="text-xs font-semibold uppercase tracking-wider text-[#000731]">
-                      3. Below-Gallery Stacked Images (2 Rows)
+                      3. Below-Gallery Stacked Media (2 Rows — Image or Video)
                     </div>
                     <MediaUploader
-                      label="Row 1 Image (Below Guarantee Pills)"
+                      label="Row 1 Image or Video (Below Guarantee Pills)"
                       value={editingProduct.featureImage1Url || ''}
                       onChange={(url) =>
                         setEditingProduct({ ...editingProduct, featureImage1Url: url })
                       }
-                      mediaType="image"
-                      placeholder="/assets/..."
+                      mediaType="media"
+                      helpText="Supports images (PNG, JPG, WebP) or videos (MP4, WebM, MOV)."
+                      placeholder="/assets/... or /uploads/video.mp4"
                     />
                     <MediaUploader
-                      label="Row 2 Image (Below Guarantee Pills)"
+                      label="Row 2 Image or Video (Below Guarantee Pills)"
                       value={editingProduct.featureImage2Url || ''}
                       onChange={(url) =>
                         setEditingProduct({ ...editingProduct, featureImage2Url: url })
                       }
-                      mediaType="image"
-                      placeholder="/assets/..."
+                      mediaType="media"
+                      helpText="Supports images (PNG, JPG, WebP) or videos (MP4, WebM, MOV)."
+                      placeholder="/assets/... or /uploads/video.mp4"
                     />
                   </div>
 
