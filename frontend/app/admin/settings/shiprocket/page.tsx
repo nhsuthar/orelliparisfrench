@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from 'react';
 import {
-  Truck,
   CheckCircle,
   AlertCircle,
   Lock,
@@ -127,24 +126,13 @@ export default function AdminShiprocketSettingsPage() {
       )}
 
       {/* Header */}
-      <div className="bg-white p-6 rounded-sm border border-[#000731]/10 shadow-sm flex flex-col sm:flex-row justify-between sm:items-center gap-4">
-        <div>
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#B8976C] mb-1">
-            <Truck className="w-4 h-4" />
-            <span>Air Express Logistics</span>
-          </div>
-          <h1 className="font-serif text-2xl font-bold text-[#000731]">
-            Shiprocket API &amp; Shipping Pricing
-          </h1>
-          <p className="text-xs text-[#5A5D6B] mt-1">
-            Connect your Shiprocket API user and set checkout shipping fee rules. Pickup addresses and courier priorities are pulled from your Shiprocket account.
-          </p>
-        </div>
-
-        <span className="text-xs bg-emerald-100 text-emerald-800 font-bold px-3 py-1 rounded w-fit flex items-center gap-1.5">
-          <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse" />
-          <span>Air Express Synced</span>
-        </span>
+      <div className="bg-white p-6 rounded-sm border border-[#000731]/10 shadow-sm">
+        <h1 className="font-serif text-2xl font-bold text-[#000731]">
+          Shiprocket API &amp; Shipping Pricing
+        </h1>
+        <p className="text-xs text-[#5A5D6B] mt-1">
+          Connect your Shiprocket API user and set checkout shipping fee rules. Pickup addresses and courier priorities are pulled from your Shiprocket account.
+        </p>
       </div>
 
       {feedback && (
