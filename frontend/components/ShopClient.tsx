@@ -471,7 +471,11 @@ export default function ShopClient({
                         </span>
 
                         <div className="card-img-wrap">
-                          <Link href={`/products/${prod.slug}`} aria-label={`View ${prod.name}`}>
+                          <Link
+                            href={`/products/${prod.slug}`}
+                            aria-label={`View ${prod.name}`}
+                            style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '100%', height: '100%' }}
+                          >
                             <img src={prod.imageUrl} alt={prod.name} />
                           </Link>
                           <div className="card-overlay-actions">

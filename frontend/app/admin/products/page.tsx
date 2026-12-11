@@ -1556,6 +1556,7 @@ export default function AdminProductsPage() {
                         setEditingProduct({ ...editingProduct, featureImage1Url: url })
                       }
                       mediaType="media"
+                      defaultAspect="400:450"
                       helpText="Supports images (PNG, JPG, WebP) or videos (MP4, WebM, MOV)."
                       placeholder="/assets/... or /uploads/video.mp4"
                     />
@@ -1566,6 +1567,7 @@ export default function AdminProductsPage() {
                         setEditingProduct({ ...editingProduct, featureImage2Url: url })
                       }
                       mediaType="media"
+                      defaultAspect="400:450"
                       helpText="Supports images (PNG, JPG, WebP) or videos (MP4, WebM, MOV)."
                       placeholder="/assets/... or /uploads/video.mp4"
                     />
