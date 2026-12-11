@@ -12,6 +12,20 @@ const tokenCache: ShiprocketTokenCache = {
   expiresAt: 0,
 };
 
+interface PickupHubCache {
+  cacheKey: string | null;
+  pickupLocation: string;
+  pickupPincode: string;
+  expiresAt: number;
+}
+
+const pickupCache: PickupHubCache = {
+  cacheKey: null,
+  pickupLocation: '',
+  pickupPincode: '',
+  expiresAt: 0,
+};
+
 const SHIPROCKET_BASE_URL = 'https://apiv2.shiprocket.in/v1/external';
 
 interface ShiprocketRuntimeConfig {
@@ -60,10 +74,56 @@ async function getShiprocketRuntimeConfig(): Promise<ShiprocketRuntimeConfig> {
     email,
     password,
     staticToken,
-    pickupPincode: (dbSettings?.pickupPincode || '400001').trim(),
-    pickupLocation: (dbSettings?.defaultWarehouse || 'Primary').trim(),
+    pickupPincode: (process.env.SHIPROCKET_PICKUP_PINCODE || dbSettings?.pickupPincode || '400001').trim(),
+    pickupLocation: (process.env.SHIPROCKET_PICKUP_LOCATION || dbSettings?.defaultWarehouse || 'Primary').trim(),
     preferredCourier: (dbSettings?.preferredCourier || 'Shiprocket Priority').trim(),
     autoGenerateAwb: dbSettings?.autoGenerateAwb !== false,
+  };
+}
+
+async function resolvePrimaryPickupFromShiprocket(
+  token: string,
+  config: ShiprocketRuntimeConfig
+): Promise<{ pickupLocation: string; pickupPincode: string }> {
+  const now = Date.now();
+  const cacheKey = token.slice(-16);
+  if (pickupCache.cacheKey === cacheKey && pickupCache.expiresAt > now) {
+    return {
+      pickupLocation: pickupCache.pickupLocation,
+      pickupPincode: pickupCache.pickupPincode,
+    };
+  }
+
+  try {
+    const res = await fetch(`${SHIPROCKET_BASE_URL}/settings/company/pickup`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    if (res.ok) {
+      const data = (await res.json()) as any;
+      const addresses: any[] = data?.data?.shipping_address || [];
+      const primary =
+        addresses.find((a) => Number(a?.is_primary_location) === 1 && Number(a?.status) !== 0) ||
+        addresses.find((a) => Number(a?.status) !== 0) ||
+        addresses[0];
+      if (primary?.pickup_location) {
+        const resolved = {
+          pickupLocation: String(primary.pickup_location).trim(),
+          pickupPincode: String(primary.pin_code || config.pickupPincode).trim(),
+        };
+        pickupCache.cacheKey = cacheKey;
+        pickupCache.pickupLocation = resolved.pickupLocation;
+        pickupCache.pickupPincode = resolved.pickupPincode;
+        pickupCache.expiresAt = now + 3600 * 1000;
+        return resolved;
+      }
+    }
+  } catch (err: any) {
+    console.warn('Shiprocket pickup lookup warning:', err.message);
+  }
+
+  return {
+    pickupLocation: config.pickupLocation,
+    pickupPincode: config.pickupPincode,
   };
 }
 
@@ -130,7 +190,6 @@ export async function checkPincodeServiceability(
   isCod = false
 ): Promise<PincodeCheckResult> {
   const config = await getShiprocketRuntimeConfig();
-  const resolvedPickupPincode = (pickupPincode || config.pickupPincode || '400001').trim();
   const token = await getShiprocketToken(config);
 
   if (!token) {
@@ -153,8 +212,11 @@ export async function checkPincodeServiceability(
   }
 
   try {
+    const resolvedPickup = pickupPincode
+      ? { pickupPincode: pickupPincode.trim() }
+      : await resolvePrimaryPickupFromShiprocket(token, config);
     const url = `${SHIPROCKET_BASE_URL}/courier/serviceability/?pickup_postcode=${encodeURIComponent(
-      resolvedPickupPincode
+      resolvedPickup.pickupPincode
     )}&delivery_postcode=${encodeURIComponent(deliveryPincode.trim())}&weight=${encodeURIComponent(
       weight
     )}&cod=${isCod ? 1 : 0}`;
@@ -240,10 +302,11 @@ export async function createShiprocketOrder(params: CreateShiprocketOrderParams)
   }
 
   try {
+    const pickup = await resolvePrimaryPickupFromShiprocket(token, config);
     const payload = {
       order_id: params.orderNumber,
       order_date: new Date(params.orderDate).toISOString().slice(0, 19).replace('T', ' '),
-      pickup_location: config.pickupLocation,
+      pickup_location: pickup.pickupLocation,
       billing_customer_name: params.customerName,
       billing_last_name: '',
       billing_address: params.shippingAddress.line1,
