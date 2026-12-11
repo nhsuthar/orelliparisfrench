@@ -822,13 +822,13 @@ footer { background-color: var(--color-navy); color: #E2E8F0; padding: 6.5rem 7%
   padding: 0 !important;
   align-self: flex-start !important;
 }
-.footer-brand p { max-width: 330px; color: #94A3B8; font-size: 0.86rem; line-height: 1.75; margin-top: 0; margin-bottom: 0.5rem; font-weight: 300; }
-.footer-address { margin-top: 1.2rem; font-size: 0.84rem; line-height: 1.65; color: #94A3B8; }
-.footer-address p { margin: 0 0 0.4rem; color: #94A3B8; font-size: 0.84rem; line-height: 1.65; font-weight: 300; }
-.footer-email { display: inline-block; color: var(--accent-gold); text-decoration: none; font-size: 0.84rem; letter-spacing: 0.03em; transition: color 0.2s ease; }
+.footer-brand p { max-width: 330px; color: #94A3B8; font-size: 1rem; line-height: 1.75; margin-top: 0; margin-bottom: 0.5rem; font-weight: 300; }
+.footer-address { margin-top: 1.2rem; font-size: 0.98rem; line-height: 1.65; color: #94A3B8; }
+.footer-address p { margin: 0 0 0.4rem; color: #94A3B8; font-size: 0.98rem; line-height: 1.65; font-weight: 300; }
+.footer-email { display: inline-block; color: var(--accent-gold); text-decoration: none; font-size: 1rem; letter-spacing: 0.03em; transition: color 0.2s ease; }
 .footer-email:hover { color: #FFFFFF; text-decoration: underline; }
-.footer-col h4 { font-size: 0.76rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600; margin: 4px 0 1.4rem; color: var(--accent-gold); font-family: var(--font-sans); }
-.footer-col a { display: block; color: #CBD5E1; font-size: 0.85rem; margin: 12px 0; transition: all 0.3s var(--ease-luxury); text-decoration: none; }
+.footer-col h4 { font-size: 0.9rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600; margin: 4px 0 1.4rem; color: var(--accent-gold); font-family: var(--font-sans); }
+.footer-col a { display: block; color: #CBD5E1; font-size: 1rem; margin: 12px 0; transition: all 0.3s var(--ease-luxury); text-decoration: none; }
 .footer-col a:hover { color: #FFFFFF; padding-left: 4px; }
 .social-instagram-link {
   display: inline-flex !important;
@@ -847,7 +847,7 @@ footer { background-color: var(--color-navy); color: #E2E8F0; padding: 6.5rem 7%
 .social-instagram-link i { font-size: 1.25rem; color: var(--accent-gold); transition: transform 0.3s ease; }
 .social-instagram-link:hover { color: #FFFFFF !important; border-color: var(--accent-gold) !important; background: rgba(184, 151, 108, 0.12) !important; transform: translateY(-2px); }
 .social-instagram-link:hover i { transform: scale(1.15); color: #FFFFFF; }
-.footer-bottom { max-width: var(--max); margin: auto; border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: 2.2rem; display: flex; justify-content: space-between; color: #64748B; font-size: 0.75rem; letter-spacing: 0.05em; }
+.footer-bottom { max-width: var(--max); margin: auto; border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: 2.2rem; display: flex; justify-content: space-between; color: #64748B; font-size: 0.9rem; letter-spacing: 0.05em; }
 
 /* Responsive Adjustments */
 @media (max-width: 900px) {
@@ -11665,7 +11665,7 @@ a.footer-brand-logo {
 .footer-brand p {
   max-width: 320px !important;
   color: #94A3B8 !important;
-  font-size: 0.86rem !important;
+  font-size: 1rem !important;
   line-height: 1.7 !important;
   margin: 0 0 0.5rem 0 !important;
   font-weight: 300 !important;
@@ -11673,7 +11673,7 @@ a.footer-brand-logo {
 
 .footer-address {
   margin-top: 1.2rem !important;
-  font-size: 0.84rem !important;
+  font-size: 0.98rem !important;
   line-height: 1.65 !important;
   color: #94A3B8 !important;
 }
@@ -11681,7 +11681,7 @@ a.footer-brand-logo {
 .footer-address p {
   margin: 0 0 0.4rem 0 !important;
   color: #94A3B8 !important;
-  font-size: 0.84rem !important;
+  font-size: 0.98rem !important;
   line-height: 1.65 !important;
   font-weight: 300 !important;
 }
@@ -11690,7 +11690,7 @@ a.footer-brand-logo {
   display: inline-block !important;
   color: var(--accent-gold) !important;
   text-decoration: none !important;
-  font-size: 0.84rem !important;
+  font-size: 1rem !important;
   letter-spacing: 0.03em !important;
   transition: color 0.2s ease !important;
 }
@@ -11706,7 +11706,7 @@ a.footer-brand-logo {
 }
 
 .footer-col h4 {
-  font-size: 0.76rem !important;
+  font-size: 0.9rem !important;
   letter-spacing: 0.2em !important;
   text-transform: uppercase !important;
   font-weight: 600 !important;
@@ -11718,7 +11718,7 @@ a.footer-brand-logo {
 .footer-col a {
   display: block !important;
   color: #CBD5E1 !important;
-  font-size: 0.85rem !important;
+  font-size: 1rem !important;
   margin: 10px 0 !important;
   padding: 0 !important;
   text-decoration: none !important;
@@ -11759,7 +11759,7 @@ a.footer-brand-logo {
   justify-content: space-between !important;
   align-items: center !important;
   color: #64748B !important;
-  font-size: 0.75rem !important;
+  font-size: 0.9rem !important;
   letter-spacing: 0.05em !important;
 }
 
@@ -13068,7 +13068,7 @@ body {
   }
   .footer-accordion-trigger h4 {
     margin: 0 !important;
-    font-size: 0.78rem !important;
+    font-size: 0.92rem !important;
   }
   .footer-accordion-icon {
     display: inline-flex !important;
