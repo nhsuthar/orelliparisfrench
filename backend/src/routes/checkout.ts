@@ -1,10 +1,10 @@
 import { Router } from 'express';
 import Razorpay from 'razorpay';
-import crypto from 'crypto';
 import { normalizeAndPriceCheckout } from '../lib/checkout-helpers.js';
 import { ecommerceStore } from '../lib/ecommerce-store.js';
 import { ordersRepository } from '../lib/orders-repository.js';
 import { sendPostOrderNotifications } from '../lib/order-notifications.js';
+import { verifyRazorpaySignature } from '../lib/razorpay.js';
 import { createShiprocketOrder } from '../lib/shiprocket.js';
 
 const router = Router();
@@ -17,13 +17,22 @@ router.post('/razorpay', async (req, res) => {
     const invoiceNumber = `INV-${new Date().getFullYear()}-${Date.now().toString().slice(-5)}`;
 
     const paymentSettings = await ecommerceStore.getPaymentSettings();
-    const keyId = paymentSettings.razorpayKeyId || process.env.RAZORPAY_KEY_ID || '';
-    const keySecret = paymentSettings.razorpayKeySecret || process.env.RAZORPAY_KEY_SECRET || '';
+    const keyId =
+      paymentSettings.razorpayKeyId && !paymentSettings.razorpayKeyId.includes('placeholder')
+        ? paymentSettings.razorpayKeyId
+        : process.env.RAZORPAY_KEY_ID || '';
+    const keySecret =
+      paymentSettings.razorpayKeySecret && !paymentSettings.razorpayKeySecret.includes('placeholder')
+        ? paymentSettings.razorpayKeySecret
+        : process.env.RAZORPAY_KEY_SECRET || '';
 
     let razorpayOrderId: string | undefined;
 
     if (priced.paymentMethod !== 'COD') {
-      if (keyId && keySecret && !keyId.includes('placeholder')) {
+      if (paymentSettings.razorpayEnabled === false) {
+        return res.status(400).json({ error: 'Online card/UPI payments are currently disabled.' });
+      }
+      if (keyId && keySecret && !keyId.includes('placeholder') && !keySecret.includes('placeholder')) {
         const client = new Razorpay({ key_id: keyId, key_secret: keySecret });
         const rzpOrder = await client.orders.create({
           amount: Math.round(priced.grandTotal * 100),
@@ -184,18 +193,22 @@ router.post('/verify', async (req, res) => {
       return res.status(404).json({ error: 'Order not found' });
     }
 
+    if (!razorpayOrderId || !razorpayPaymentId || !razorpaySignature) {
+      return res.status(400).json({ error: 'Missing payment verification fields.' });
+    }
+
     const paymentSettings = await ecommerceStore.getPaymentSettings();
     const keySecret =
-      paymentSettings.razorpayKeySecret ||
-      process.env.RAZORPAY_KEY_SECRET ||
-      'secret_test_luxury_orelli_123';
+      paymentSettings.razorpayKeySecret && !paymentSettings.razorpayKeySecret.includes('placeholder')
+        ? paymentSettings.razorpayKeySecret
+        : process.env.RAZORPAY_KEY_SECRET || '';
 
-    const isMock = razorpaySignature === 'test_mock_signature';
-    const expectedSig = crypto
-      .createHmac('sha256', keySecret)
-      .update(`${razorpayOrderId}|${razorpayPaymentId}`)
-      .digest('hex');
-    const isValid = isMock || (Boolean(razorpaySignature) && expectedSig === razorpaySignature);
+    const isValid = verifyRazorpaySignature(
+      String(razorpayOrderId),
+      String(razorpayPaymentId),
+      String(razorpaySignature),
+      keySecret
+    );
 
     if (!isValid) {
       await ordersRepository.updateOrder(existingOrder.orderNumber, { paymentStatus: 'FAILED' });

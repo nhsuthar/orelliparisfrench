@@ -9,17 +9,22 @@ export const razorpayClient = new Razorpay({
   key_secret: keySecret,
 });
 
+function verifyHmacHex(payload: string, signature: string, secret: string): boolean {
+  if (!signature || !secret) return false;
+  const expected = crypto.createHmac('sha256', secret).update(payload).digest('hex');
+  const sigBuf = Buffer.from(signature, 'utf8');
+  const expBuf = Buffer.from(expected, 'utf8');
+  return sigBuf.length === expBuf.length && crypto.timingSafeEqual(sigBuf, expBuf);
+}
+
 export function verifyRazorpaySignature(
   orderId: string,
   paymentId: string,
-  signature: string
+  signature: string,
+  secretOverride?: string
 ): boolean {
-  if (!signature) return false;
-  const expectedSignature = crypto
-    .createHmac('sha256', keySecret)
-    .update(`${orderId}|${paymentId}`)
-    .digest('hex');
-  return expectedSignature === signature;
+  if (!orderId || !paymentId) return false;
+  return verifyHmacHex(`${orderId}|${paymentId}`, signature, secretOverride || keySecret);
 }
 
 export function verifyWebhookSignature(
@@ -27,9 +32,5 @@ export function verifyWebhookSignature(
   signature: string,
   webhookSecret: string
 ): boolean {
-  const expectedSignature = crypto
-    .createHmac('sha256', webhookSecret)
-    .update(rawBody)
-    .digest('hex');
-  return expectedSignature === signature;
+  return verifyHmacHex(rawBody, signature, webhookSecret);
 }

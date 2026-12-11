@@ -241,7 +241,7 @@ export default function CheckoutPage() {
       const options = {
         key: initData.keyId || razorpayKeyId || process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || '',
         amount: initData.amount,
-        currency: 'INR',
+        currency: initData.currency || 'INR',
         name: storeName,
         description: `${storeName} Order`,
         image: storeLogo,

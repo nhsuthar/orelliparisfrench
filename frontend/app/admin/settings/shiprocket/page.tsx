@@ -119,8 +119,8 @@ export default function AdminShiprocketSettingsPage() {
       setFeedback({
         type: data.serviceable ? 'success' : 'error',
         message: data.serviceable
-          ? `Pincode ${testPincode.trim()} verified serviceable (${data.estimatedDays || '2-3 Business Days'}).`
-          : `Pincode ${testPincode.trim()} is currently not serviceable.`,
+          ? `Pincode ${testPincode.trim()} verified serviceable (${data.estimatedDays || '2-3 Business Days'})${data.simulated ? ' [Simulated fallback — configure live Shiprocket email/password]' : ' [Live Shiprocket API]'}.`
+          : `Pincode ${testPincode.trim()} is currently not serviceable${data.simulated ? ' [Simulated]' : ' [Live Shiprocket API]'}.`,
       });
     } catch (err: any) {
       setFeedback({ type: 'error', message: err?.message || 'Unable to verify pincode serviceability.' });

@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import { ecommerceStore } from '../lib/ecommerce-store.js';
 import { verifyWebhookSignature } from '../lib/razorpay.js';
 import { ordersRepository } from '../lib/orders-repository.js';
 import { affiliateRepository } from '../lib/affiliate-repository.js';
@@ -12,9 +13,23 @@ router.post('/razorpay', async (req, res) => {
   try {
     const rawBody = (req as any).rawBody || JSON.stringify(req.body || {});
     const signature = req.header('x-razorpay-signature');
-    const webhookSecret = process.env.RAZORPAY_WEBHOOK_SECRET || 'orelli_webhook_secret_2025';
+    const paymentSettings = await ecommerceStore.getPaymentSettings();
+    const dbWebhookSecret =
+      paymentSettings.razorpayWebhookSecret &&
+      !paymentSettings.razorpayWebhookSecret.includes('placeholder')
+        ? paymentSettings.razorpayWebhookSecret.trim()
+        : '';
+    const envWebhookSecret =
+      process.env.RAZORPAY_WEBHOOK_SECRET &&
+      !process.env.RAZORPAY_WEBHOOK_SECRET.includes('placeholder')
+        ? process.env.RAZORPAY_WEBHOOK_SECRET.trim()
+        : '';
+    const webhookSecret = envWebhookSecret || dbWebhookSecret;
 
-    if (signature && !verifyWebhookSignature(rawBody, signature, webhookSecret)) {
+    if (!webhookSecret) {
+      return res.status(503).json({ error: 'Razorpay webhook secret is not configured.' });
+    }
+    if (!signature || !verifyWebhookSignature(rawBody, signature, webhookSecret)) {
       return res.status(400).json({ error: 'Invalid webhook signature' });
     }
 
@@ -42,7 +57,7 @@ router.post('/razorpay', async (req, res) => {
                 paymentId: razorpayPaymentId,
               });
 
-              await createShiprocketOrder({
+              const srResult = await createShiprocketOrder({
                 orderNumber: updatedOrder.orderNumber,
                 orderDate: updatedOrder.createdAt,
                 customerName: updatedOrder.customerName,
@@ -53,6 +68,14 @@ router.post('/razorpay', async (req, res) => {
                 totalAmount: updatedOrder.grandTotal,
                 paymentMethod: 'Prepaid',
               });
+              if (srResult.success) {
+                await ordersRepository.updateOrder(updatedOrder.orderNumber, {
+                  shiprocketOrderId: srResult.shiprocketOrderId,
+                  shiprocketShipmentId: srResult.shipmentId,
+                  shiprocketAwb: srResult.awbCode,
+                  shiprocketCourier: srResult.courierName,
+                });
+              }
             } catch (err: any) {
               console.warn('Webhook background fulfill error:', err.message);
             }
