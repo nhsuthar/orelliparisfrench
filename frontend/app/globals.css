@@ -815,10 +815,10 @@ img { display: block; max-width: 100%; height: auto; }
 
 /* Blogs Section */
 .journal-grid { max-width: 1250px; margin: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-.journal-card { background-color: var(--bg-surface); border: 1px solid var(--border-light); border-radius: 2px; padding: 22px; display: flex; flex-direction: column; transition: transform .3s var(--ease-luxury), border-color .3s ease, box-shadow .3s ease; }
+.journal-card { background-color: var(--bg-surface); border: 1px solid var(--border-light); border-radius: 2px; padding: 22px; display: flex; flex-direction: column; overflow: hidden; transition: transform .3s var(--ease-luxury), border-color .3s ease, box-shadow .3s ease; }
 .journal-card:hover { transform: translateY(-4px); border-color: var(--accent-gold); box-shadow: var(--shadow-elevated); }
-.journal-card-img-wrap { width: 100%; aspect-ratio: 1 / 1; height: auto; background: var(--bg-surface); display: flex; align-items: center; justify-content: center; overflow: hidden; border: 0; border-radius: 2px; padding: 0; }
-.journal-card-img-wrap img { max-width: 100%; max-height: 100%; width: 100%; height: 100%; object-fit: contain; transition: transform 0.5s var(--ease-luxury); }
+.journal-card-img-wrap { width: calc(100% + 44px); aspect-ratio: 1 / 1; height: auto; margin: -22px -22px 0; background: var(--bg-surface); display: flex; align-items: center; justify-content: center; overflow: hidden; border: 0; border-bottom: 1px solid var(--border-light); border-radius: 0; padding: 0; }
+.journal-card-img-wrap img { max-width: 100%; max-height: 100%; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; transition: transform 0.5s var(--ease-luxury); }
 .journal-card:hover .journal-card-img-wrap img { transform: scale(1.08); }
 .journal-card .eyebrow { color: var(--accent-gold); font-size: 0.7rem; letter-spacing: 0.18em; margin-top: 18px; font-weight: 600; }
 .journal-card h3 { font: 500 1.45rem/1.25 var(--font-serif); margin: 9px 0 10px; color: var(--text-noir); }
@@ -3341,23 +3341,23 @@ footer { background-color: var(--color-navy); color: #E2E8F0; padding: 6.5rem 7%
     .combo-img-wrap {
       position: relative;
       width: 100%;
+      aspect-ratio: 1 / 1;
       height: auto;
       background: #FFFFFF;
       padding: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: stretch;
-      justify-content: flex-start;
+      display: block;
       overflow: hidden;
       border-bottom: 1px solid var(--border-light);
     }
     .combo-img {
       width: 100%;
-      height: 290px;
+      height: 100%;
       max-width: 100%;
-      max-height: 290px;
+      max-height: none;
       padding: 0;
-      object-fit: contain;
+      display: block;
+      object-fit: cover;
+      object-position: center;
       -webkit-mask-image: none !important;
       mask-image: none !important;
       mix-blend-mode: normal !important;
@@ -3385,10 +3385,12 @@ footer { background-color: var(--color-navy); color: #E2E8F0; padding: 6.5rem 7%
       z-index: 2;
     }
     .combo-badge-steps {
-      position: static;
-      align-self: flex-start;
-      margin: 12px 12px 6px;
-      background: var(--bg-stone);
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      margin: 0;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(4px);
       color: var(--color-navy);
       border: 1px solid var(--border-refined);
       padding: 5px 12px;
@@ -5110,24 +5112,23 @@ footer { background-color: var(--color-navy); color: #E2E8F0; padding: 6.5rem 7%
         }
 
         .pairing-img-wrap {
-            height: 230px;
+            aspect-ratio: 1 / 1;
+            height: auto;
             width: 100%;
             display: flex;
             align-items: center;
             justify-content: center;
             margin-bottom: 1.4rem;
-            background: radial-gradient(circle at center, #FFFFFF 0%, #F5F2EC 100%);
+            background: #FFFFFF;
             border-radius: 2px;
-            padding: 1.25rem;
+            padding: 0;
             position: relative;
             overflow: hidden;
             box-sizing: border-box;
         }
 
         .pairing-img-wrap a {
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            display: block;
             width: 100%;
             height: 100%;
             max-height: 100%;
@@ -5136,15 +5137,16 @@ footer { background-color: var(--color-navy); color: #E2E8F0; padding: 6.5rem 7%
         }
 
         .pairing-img-wrap img {
-            max-height: 185px;
+            max-height: 100%;
             max-width: 100%;
-            width: auto;
-            height: auto;
-            object-fit: contain;
-            filter: drop-shadow(0 10px 18px rgba(0, 7, 49, 0.12));
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            filter: none;
             transition: transform 0.4s var(--ease-luxury);
             display: block;
-            margin: 0 auto;
+            margin: 0;
         }
 
         .ritual-step-card:hover .pairing-img-wrap img {
@@ -12721,7 +12723,8 @@ body {
     padding: 0.75rem !important;
   }
   .ritual-step-card .pairing-img-wrap {
-    height: 195px !important;
+    aspect-ratio: 1 / 1 !important;
+    height: auto !important;
     padding: 0 !important;
     margin: 0.45rem 0 0.65rem !important;
   }
@@ -12729,16 +12732,16 @@ body {
     width: 100% !important;
     height: 100% !important;
     padding: 0 !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
+    display: block !important;
   }
   .ritual-step-card .pairing-img-wrap img {
     width: 100% !important;
     height: 100% !important;
     max-width: 100% !important;
     max-height: 100% !important;
-    object-fit: contain !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    filter: none !important;
   }
   .step-selection-bar {
     flex-direction: column !important;
@@ -12896,18 +12899,26 @@ body {
   }
   .journal-card {
     scroll-snap-align: start;
+    padding: 0.85rem !important;
+    overflow: hidden;
   }
   .journal-card-img-wrap {
+    width: calc(100% + 1.7rem) !important;
+    max-width: none !important;
     height: auto !important;
     aspect-ratio: 1 / 1 !important;
+    margin: -0.85rem -0.85rem 0.65rem !important;
     padding: 0 !important;
+    border-radius: 0 !important;
+    border-bottom: 1px solid var(--border-light) !important;
   }
   .journal-card-img-wrap img {
     width: 100% !important;
     height: 100% !important;
     max-width: 100% !important;
     max-height: 100% !important;
-    object-fit: contain !important;
+    object-fit: cover !important;
+    object-position: center !important;
   }
   .journal-card .eyebrow {
     font-size: 0.6rem !important;
@@ -13370,30 +13381,27 @@ body {
     gap: 0.55rem !important;
   }
   .combo-img-wrap {
-    display: flex !important;
-    flex-direction: column !important;
-    justify-content: flex-start !important;
-    align-items: stretch !important;
-    aspect-ratio: auto !important;
+    display: block !important;
+    aspect-ratio: 1 / 1 !important;
     height: auto !important;
     padding: 0 !important;
   }
   .combo-badge-steps {
-    position: static !important;
-    top: auto !important;
-    left: auto !important;
+    position: absolute !important;
+    top: 10px !important;
+    left: 10px !important;
     transform: none !important;
-    align-self: flex-start !important;
-    margin: 0.45rem 0.45rem 0.2rem !important;
+    margin: 0 !important;
     font-size: 0.54rem !important;
     padding: 0.2rem 0.45rem !important;
   }
   .combo-img-wrap img.combo-img {
     width: 100% !important;
-    height: 205px !important;
+    height: 100% !important;
     max-width: 100% !important;
-    max-height: 205px !important;
-    object-fit: contain !important;
+    max-height: none !important;
+    object-fit: cover !important;
+    object-position: center !important;
     padding: 0 !important;
     -webkit-mask-image: none !important;
     mask-image: none !important;
