@@ -117,14 +117,6 @@ export default function MediaUploader({
     await uploadFile(file);
   };
 
-  const defaultBgForCrop: 'white' | 'transparent' =
-    mediaType === 'logo' ||
-    cropFile?.type === 'image/png' ||
-    cropFile?.type === 'image/webp' ||
-    cropExistingUrl?.toLowerCase().includes('.png')
-      ? 'transparent'
-      : 'white';
-
   return (
     <div className="space-y-1.5">
       {(label || value) && (
@@ -311,7 +303,7 @@ export default function MediaUploader({
           imageUrl={cropExistingUrl}
           fileNameHint={cropExistingUrl?.split('/').pop()?.split('?')[0] || 'cropped-image'}
           defaultAspect={resolvedAspect}
-          defaultBackground={defaultBgForCrop}
+          defaultBackground="transparent"
           onCancel={() => {
             setCropFile(null);
             setCropExistingUrl(null);

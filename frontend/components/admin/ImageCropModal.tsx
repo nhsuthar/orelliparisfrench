@@ -25,7 +25,7 @@ interface ImageCropModalProps {
   imageUrl?: string | null;
   fileNameHint?: string;
   defaultAspect?: CropAspectPreset;
-  defaultBackground?: 'white' | 'transparent';
+  defaultBackground?: 'transparent' | 'white';
   onCancel: () => void;
   onSkipCrop?: (file: File) => void;
   onConfirm: (croppedFile: File) => void;
@@ -50,7 +50,7 @@ export default function ImageCropModal({
   imageUrl,
   fileNameHint,
   defaultAspect = '1:1',
-  defaultBackground = 'white',
+  defaultBackground = 'transparent',
   onCancel,
   onSkipCrop,
   onConfirm,
@@ -65,7 +65,7 @@ export default function ImageCropModal({
   const [brightness, setBrightness] = useState<number>(100);
   const [contrast, setContrast] = useState<number>(100);
   const [saturation, setSaturation] = useState<number>(100);
-  const [background, setBackground] = useState<'white' | 'transparent'>(defaultBackground);
+  const [background, setBackground] = useState<'transparent' | 'white'>(defaultBackground);
   const [exporting, setExporting] = useState(false);
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -103,7 +103,11 @@ export default function ImageCropModal({
       setLoadError(null);
     };
     img.onerror = () => {
-      setLoadError('Could not load image preview for cropping.');
+      setLoadError(
+        file
+          ? 'Could not load image preview for cropping.'
+          : 'Remote image host blocks canvas editing — upload a local file instead.'
+      );
       setImgEl(null);
     };
 
@@ -157,9 +161,31 @@ export default function ImageCropModal({
       const rotH = isQuarterTurn ? img.naturalWidth : img.naturalHeight;
       const coverScale = Math.max(frameW / rotW, frameH / rotH);
       const containScale = Math.min(frameW / rotW, frameH / rotH);
-      return { coverScale, containScale };
+      return { coverScale, containScale, rotW, rotH };
     },
     [rotation]
+  );
+
+  const clampOffset = useCallback(
+    (
+      rawOffset: { x: number; y: number },
+      img: HTMLImageElement | null,
+      targetZoom: number
+    ): { x: number; y: number } => {
+      if (!img) return rawOffset;
+      const { outW, outH } = getOutputDimensions(img);
+      const { frameW, frameH } = getFrameDimensions(outW, outH);
+      const { coverScale, rotW, rotH } = getFitScales(img, frameW, frameH);
+      const drawW = rotW * coverScale * targetZoom;
+      const drawH = rotH * coverScale * targetZoom;
+      const maxX = Math.max(0, (drawW - frameW) / 2);
+      const maxY = Math.max(0, (drawH - frameH) / 2);
+      return {
+        x: Math.max(-maxX, Math.min(maxX, rawOffset.x)),
+        y: Math.max(-maxY, Math.min(maxY, rawOffset.y)),
+      };
+    },
+    [getFitScales, getFrameDimensions, getOutputDimensions]
   );
 
   const drawScene = useCallback(
@@ -177,7 +203,7 @@ export default function ImageCropModal({
         ctx.fillStyle = '#FFFFFF';
         ctx.fillRect(0, 0, targetW, targetH);
       } else if (showGrid) {
-        // Checkerboard indicator only in interactive preview
+        // Checkerboard indicator only in interactive preview (never exported)
         const tile = 14;
         for (let y = 0; y < targetH; y += tile) {
           for (let x = 0; x < targetW; x += tile) {
@@ -264,6 +290,7 @@ export default function ImageCropModal({
     const { coverScale, containScale } = getFitScales(imgEl, frameW, frameH);
     setZoom(Number((containScale / coverScale).toFixed(3)));
     setOffset({ x: 0, y: 0 });
+    setBackground('transparent');
   };
 
   const handleFillCover = () => {
@@ -279,6 +306,7 @@ export default function ImageCropModal({
     setBrightness(100);
     setContrast(100);
     setSaturation(100);
+    setBackground('transparent');
   };
 
   const handlePointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
@@ -294,10 +322,11 @@ export default function ImageCropModal({
 
   const handlePointerMove = (e: React.PointerEvent<HTMLCanvasElement>) => {
     if (!dragStateRef.current.dragging) return;
-    setOffset({
+    const raw = {
       x: dragStateRef.current.origX + (e.clientX - dragStateRef.current.startX),
       y: dragStateRef.current.origY + (e.clientY - dragStateRef.current.startY),
-    });
+    };
+    setOffset(clampOffset(raw, imgEl, zoom));
   };
 
   const handlePointerUp = (e: React.PointerEvent<HTMLCanvasElement>) => {
@@ -320,9 +349,18 @@ export default function ImageCropModal({
       const scaleFactor = outW / frameW;
       drawScene(ctx, imgEl, outW, outH, scaleFactor, false);
 
-      const usePng = background === 'transparent';
-      const mimeType = usePng ? 'image/png' : 'image/jpeg';
-      const ext = usePng ? '.png' : '.jpg';
+      // Keep full transparency (PNG) whenever background is transparent and either
+      // source is PNG/WebP or zoomed out below 100%; export compact JPEG when opaque photo fills frame 100%
+      const { coverScale, rotW, rotH } = getFitScales(imgEl, frameW, frameH);
+      const fillsFrame =
+        rotW * coverScale * zoom >= frameW - 0.5 && rotH * coverScale * zoom >= frameH - 0.5;
+      const sourceIsOpaqueJpeg =
+        file?.type === 'image/jpeg' ||
+        (!file && /\.(jpe?g)(?:[?#].*)?$/i.test(imageUrl || ''));
+      const exportAsJpg = background === 'white' || (fillsFrame && sourceIsOpaqueJpeg);
+
+      const mimeType = exportAsJpg ? 'image/jpeg' : 'image/png';
+      const ext = exportAsJpg ? '.jpg' : '.png';
       const rawName = (file?.name || fileNameHint || 'image').replace(/\.[^/.]+$/, '');
       const cleanBase = rawName.replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 40) || 'image';
 
@@ -330,7 +368,7 @@ export default function ImageCropModal({
         exportCanvas.toBlob(
           (result) => (result ? resolve(result) : reject(new Error('Failed to encode cropped image'))),
           mimeType,
-          usePng ? undefined : 0.92
+          exportAsJpg ? 0.92 : undefined
         );
       });
 
@@ -383,7 +421,7 @@ export default function ImageCropModal({
               <div className="text-xs text-[#8E909A]">Loading image editor...</div>
             ) : (
               <>
-                <div className="border-2 border-[#B8976C] shadow-md rounded-xs overflow-hidden bg-white">
+                <div className="border-2 border-[#B8976C] shadow-md rounded-xs overflow-hidden">
                   <canvas
                     ref={canvasRef}
                     onPointerDown={handlePointerDown}
@@ -446,7 +484,7 @@ export default function ImageCropModal({
                     type="button"
                     onClick={handleFitContain}
                     className="inline-flex items-center gap-1 px-2 py-0.5 text-[0.65rem] font-semibold bg-white border border-[#000731]/15 rounded hover:bg-gray-50"
-                    title="Fit whole image inside frame"
+                    title="Fit whole image inside frame (transparent margins)"
                   >
                     <Minimize2 className="w-3 h-3" /> Fit
                   </button>
@@ -454,7 +492,7 @@ export default function ImageCropModal({
                     type="button"
                     onClick={handleFillCover}
                     className="inline-flex items-center gap-1 px-2 py-0.5 text-[0.65rem] font-semibold bg-white border border-[#000731]/15 rounded hover:bg-gray-50"
-                    title="Fill frame edge-to-edge"
+                    title="Fill frame edge-to-edge (no background)"
                   >
                     <Maximize2 className="w-3 h-3" /> Fill
                   </button>
@@ -468,7 +506,11 @@ export default function ImageCropModal({
                   max={3}
                   step={0.02}
                   value={zoom}
-                  onChange={(e) => setZoom(parseFloat(e.target.value))}
+                  onChange={(e) => {
+                    const nextZoom = parseFloat(e.target.value);
+                    setZoom(nextZoom);
+                    setOffset((prev) => clampOffset(prev, imgEl, nextZoom));
+                  }}
                   className="flex-1 accent-[#000731]"
                 />
                 <ZoomIn className="w-3.5 h-3.5 text-[#8E909A]" />
@@ -555,20 +597,9 @@ export default function ImageCropModal({
             {/* Background Fill */}
             <div>
               <label className="block text-[0.68rem] font-bold uppercase tracking-wider text-[#000731] mb-1.5">
-                Padding / Background
+                Canvas Background
               </label>
               <div className="grid grid-cols-2 gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => setBackground('white')}
-                  className={`px-2.5 py-1.5 rounded border text-[0.68rem] font-semibold ${
-                    background === 'white'
-                      ? 'bg-[#000731] text-white border-[#000731]'
-                      : 'bg-white text-[#000731] border-[#000731]/15'
-                  }`}
-                >
-                  Pure White (.jpg)
-                </button>
                 <button
                   type="button"
                   onClick={() => setBackground('transparent')}
@@ -578,7 +609,18 @@ export default function ImageCropModal({
                       : 'bg-white text-[#000731] border-[#000731]/15'
                   }`}
                 >
-                  Transparent (.png)
+                  No Background (Transparent)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setBackground('white')}
+                  className={`px-2.5 py-1.5 rounded border text-[0.68rem] font-semibold ${
+                    background === 'white'
+                      ? 'bg-[#000731] text-white border-[#000731]'
+                      : 'bg-white text-[#000731] border-[#000731]/15'
+                  }`}
+                >
+                  White Fill (.jpg)
                 </button>
               </div>
             </div>
