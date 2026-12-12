@@ -2149,7 +2149,7 @@ class MySqlStoreRepository {
 
   async getShopPageSettings(): Promise<ShopPageConfig> {
     await this.ensureSchemaExtensions();
-    return this.getSetting<ShopPageConfig>('shop_page', {
+    const defaults: ShopPageConfig = {
       breadcrumbHomeLabel: 'Home',
       breadcrumbCurrentLabel: 'The collection',
       heroEyebrow: 'ORELLI PARIS SKINCARE',
@@ -2167,7 +2167,12 @@ class MySqlStoreRepository {
       collectionCountLabel: 'The collection',
       emptyHeading: 'No Formulations Found',
       emptyBody: 'There are no treatments matching your exact filter selection.',
-    });
+      editorialPairHeading: 'Nightly Glow Ritual',
+      editorialPairLeftImageUrl: '/assets/campaign-shop-1.jpg',
+      editorialPairRightImageUrl: '/assets/campaign-shop-2.jpg',
+    };
+    const stored = await this.getSetting<Partial<ShopPageConfig>>('shop_page', defaults);
+    return { ...defaults, ...stored };
   }
 
   async updateShopPageSettings(updates: Partial<ShopPageConfig>): Promise<ShopPageConfig> {

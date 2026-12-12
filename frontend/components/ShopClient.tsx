@@ -527,22 +527,26 @@ export default function ShopClient({
         </div>
 
         {/* EDITORIAL PAIR BELOW COLLECTION */}
-        <section className="section editorial-pair-section" aria-label="Nightly Glow Ritual" style={{ paddingBottom: '12px' }}>
+        <section
+          className="section editorial-pair-section"
+          aria-label={pageConfig?.editorialPairHeading || 'Nightly Glow Ritual'}
+          style={{ paddingBottom: '12px' }}
+        >
           <div className="section-heading">
             <div className="eyebrow">Campagne Parisienne</div>
-            <h2>Nightly Glow Ritual</h2>
+            <h2>{pageConfig?.editorialPairHeading || 'Nightly Glow Ritual'}</h2>
           </div>
           <div className="editorial-pair-grid">
             <Link href="/products/jelly-cream" className="editorial-pair-card">
               <img
-                src="/assets/campaign-shop-1.jpg"
+                src={pageConfig?.editorialPairLeftImageUrl?.trim() || '/assets/campaign-shop-1.jpg'}
                 alt="Orelli Paris — PDRN Collagen Jelly Cream"
                 style={{ objectPosition: 'top center' }}
               />
             </Link>
             <Link href="/products/retinol-collagen" className="editorial-pair-card">
               <img
-                src="/assets/campaign-shop-2.jpg"
+                src={pageConfig?.editorialPairRightImageUrl?.trim() || '/assets/campaign-shop-2.jpg'}
                 alt="Orelli Paris — Retinol Collagen Crème"
                 style={{ objectPosition: 'top center' }}
               />
