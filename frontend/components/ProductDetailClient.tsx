@@ -258,8 +258,8 @@ export default function ProductDetailClient({
                   <StorefrontVideoPlayer
                     src={videoUrl}
                     options={pdpCopy?.productVideoOptions}
-                    className="w-full h-full object-contain rounded bg-black"
-                    style={{ width: '100%', height: '100%', maxHeight: '480px' }}
+                    className="w-full h-full object-contain bg-black"
+                    style={{ width: '100%', height: '100%' }}
                     ariaLabel={`${product.name} Demonstration Video`}
                   />
                 ) : (
@@ -271,7 +271,8 @@ export default function ProductDetailClient({
                       transition: 'all 0.3s ease',
                       width: '100%',
                       height: '100%',
-                      objectFit: 'contain',
+                      objectFit: 'cover',
+                      objectPosition: 'center',
                     }}
                   />
                 )}
@@ -297,14 +298,22 @@ export default function ProductDetailClient({
                     style={{
                       aspectRatio: '1 / 1',
                       height: 'auto',
-                      padding: '4px',
+                      padding: 0,
                       width: '100%',
+                      overflow: 'hidden',
                     }}
                   >
                     <img
                       src={imgUrl}
                       alt={`Perspective ${idx + 1}`}
-                      style={{ maxWidth: '90%', maxHeight: '90%', objectFit: 'contain' }}
+                      style={{
+                        width: '100%',
+                        height: '100%',
+                        maxWidth: '100%',
+                        maxHeight: '100%',
+                        objectFit: 'cover',
+                        objectPosition: 'center',
+                      }}
                     />
                   </button>
                 ))}
@@ -319,7 +328,7 @@ export default function ProductDetailClient({
                     style={{
                       aspectRatio: '1 / 1',
                       height: 'auto',
-                      padding: '4px',
+                      padding: 0,
                       width: '100%',
                       position: 'relative',
                       overflow: 'hidden',
@@ -328,7 +337,15 @@ export default function ProductDetailClient({
                     <img
                       src={mainHeroImg}
                       alt="Video Preview"
-                      style={{ maxWidth: '90%', maxHeight: '90%', objectFit: 'contain', opacity: 0.6 }}
+                      style={{
+                        width: '100%',
+                        height: '100%',
+                        maxWidth: '100%',
+                        maxHeight: '100%',
+                        objectFit: 'cover',
+                        objectPosition: 'center',
+                        opacity: 0.6,
+                      }}
                     />
                     <div
                       style={{
