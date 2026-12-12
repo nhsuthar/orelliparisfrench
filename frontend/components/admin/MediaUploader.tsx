@@ -94,8 +94,10 @@ export default function MediaUploader({
 
       onChange(data.url);
       setNotice(`Uploaded ${data.originalName || data.fileName || 'media'} cleanly.`);
+      return true;
     } catch (err: any) {
       setError(err.message || 'File upload error.');
+      throw err;
     } finally {
       setUploading(false);
     }
@@ -114,7 +116,7 @@ export default function MediaUploader({
       return;
     }
 
-    await uploadFile(file);
+    await uploadFile(file).catch(() => {});
   };
 
   return (
@@ -309,14 +311,14 @@ export default function MediaUploader({
             setCropExistingUrl(null);
           }}
           onSkipCrop={async (originalFile) => {
+            await uploadFile(originalFile);
             setCropFile(null);
             setCropExistingUrl(null);
-            await uploadFile(originalFile);
           }}
           onConfirm={async (croppedFile) => {
+            await uploadFile(croppedFile);
             setCropFile(null);
             setCropExistingUrl(null);
-            await uploadFile(croppedFile);
           }}
         />
       )}

@@ -1527,9 +1527,17 @@ export default function AdminProductsPage() {
                               label=""
                               value={imgUrl}
                               onChange={(url) => {
-                                const list = getOrderedImages(editingProduct);
-                                list[idx] = url;
-                                applyOrderedImages(list);
+                                setEditingProduct((prev) => {
+                                  if (!prev) return prev;
+                                  const list = getOrderedImages(prev);
+                                  list[idx] = url;
+                                  const [nextHero = '', ...nextGallery] = list;
+                                  return {
+                                    ...prev,
+                                    imageUrl: nextHero,
+                                    gallery: nextGallery,
+                                  };
+                                });
                               }}
                               mediaType="image"
                               helpText={
