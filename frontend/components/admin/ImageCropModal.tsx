@@ -18,7 +18,18 @@ import {
   Upload,
 } from 'lucide-react';
 
-export type CropAspectPreset = '1:1' | '400:450' | '4:5' | '16:9' | 'original';
+export type CropAspectPreset =
+  | '1:1'
+  | '1:1-500'
+  | '1:1-400'
+  | '400:450'
+  | '400:450-1x'
+  | '4:5'
+  | '4:5-600'
+  | '4:3-640'
+  | '16:9'
+  | '16:9-960'
+  | 'original';
 
 interface ImageCropModalProps {
   file: File | null;
@@ -39,9 +50,15 @@ const ASPECT_OPTIONS: Array<{
   height?: number;
 }> = [
   { id: '1:1', label: '1:1 Square', sublabel: '800×800', width: 800, height: 800 },
-  { id: '400:450', label: 'PDP Stack', sublabel: '800×900', width: 800, height: 900 },
+  { id: '1:1-500', label: '1:1 Compact', sublabel: '500×500', width: 500, height: 500 },
+  { id: '1:1-400', label: '1:1 Small', sublabel: '400×400', width: 400, height: 400 },
+  { id: '400:450', label: 'PDP Stack 2×', sublabel: '800×900', width: 800, height: 900 },
+  { id: '400:450-1x', label: 'PDP Stack 1×', sublabel: '400×450', width: 400, height: 450 },
   { id: '4:5', label: '4:5 Editorial', sublabel: '800×1000', width: 800, height: 1000 },
+  { id: '4:5-600', label: '4:5 Compact', sublabel: '600×750', width: 600, height: 750 },
+  { id: '4:3-640', label: '4:3 Card', sublabel: '640×480', width: 640, height: 480 },
   { id: '16:9', label: '16:9 Banner', sublabel: '1600×900', width: 1600, height: 900 },
+  { id: '16:9-960', label: '16:9 Small', sublabel: '960×540', width: 960, height: 540 },
   { id: 'original', label: 'Original', sublabel: 'Auto ratio' },
 ];
 
@@ -445,7 +462,7 @@ export default function ImageCropModal({
               <label className="block text-[0.68rem] font-bold uppercase tracking-wider text-[#000731] mb-1.5">
                 Aspect Ratio &amp; Output Size
               </label>
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-1.5">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
                 {ASPECT_OPTIONS.map((opt) => (
                   <button
                     key={opt.id}
