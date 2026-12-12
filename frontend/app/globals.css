@@ -3341,7 +3341,7 @@ footer { background-color: var(--color-navy); color: #E2E8F0; padding: 6.5rem 7%
     .combo-img-wrap {
       position: relative;
       width: 100%;
-      aspect-ratio: 1 / 1;
+      aspect-ratio: 2 / 1;
       height: auto;
       background: #FFFFFF;
       padding: 0;
@@ -13395,7 +13395,7 @@ body {
   }
   .combo-img-wrap {
     display: block !important;
-    aspect-ratio: 1 / 1 !important;
+    aspect-ratio: 2 / 1 !important;
     height: auto !important;
     padding: 0 !important;
   }
