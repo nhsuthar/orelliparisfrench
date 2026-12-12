@@ -16,6 +16,8 @@ import {
   Contrast,
   Droplets,
   Upload,
+  Lock,
+  Unlock,
 } from 'lucide-react';
 
 export type CropAspectPreset =
@@ -29,7 +31,8 @@ export type CropAspectPreset =
   | '4:3-640'
   | '16:9'
   | '16:9-960'
-  | 'original';
+  | 'original'
+  | 'custom';
 
 interface ImageCropModalProps {
   file: File | null;
@@ -60,7 +63,13 @@ const ASPECT_OPTIONS: Array<{
   { id: '16:9', label: '16:9 Banner', sublabel: '1600×900', width: 1600, height: 900 },
   { id: '16:9-960', label: '16:9 Small', sublabel: '960×540', width: 960, height: 540 },
   { id: 'original', label: 'Original', sublabel: 'Auto ratio' },
+  { id: 'custom', label: 'Custom Size', sublabel: 'Manual W × H' },
 ];
+
+function clampDim(val: number, fallback = 800): number {
+  if (!Number.isFinite(val)) return fallback;
+  return Math.max(32, Math.min(4000, Math.round(val)));
+}
 
 export default function ImageCropModal({
   file,
@@ -75,6 +84,10 @@ export default function ImageCropModal({
   const [imgEl, setImgEl] = useState<HTMLImageElement | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [aspect, setAspect] = useState<CropAspectPreset>(defaultAspect);
+  const [framingMode, setFramingMode] = useState<'contain' | 'cover'>('contain');
+  const [customWidth, setCustomWidth] = useState<number>(800);
+  const [customHeight, setCustomHeight] = useState<number>(800);
+  const [lockRatio, setLockRatio] = useState<boolean>(true);
   const [zoom, setZoom] = useState<number>(1);
   const [offset, setOffset] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
   const [rotation, setRotation] = useState<number>(0); // 0, 90, 180, 270
@@ -96,6 +109,13 @@ export default function ImageCropModal({
 
   useEffect(() => {
     setAspect(defaultAspect);
+    const preset = ASPECT_OPTIONS.find((a) => a.id === defaultAspect);
+    if (preset?.width && preset?.height) {
+      setCustomWidth(preset.width);
+      setCustomHeight(preset.height);
+    }
+    setFramingMode('contain');
+    setLockRatio(true);
     setBackground(defaultBackground);
     setZoom(1);
     setOffset({ x: 0, y: 0 });
@@ -140,48 +160,73 @@ export default function ImageCropModal({
     };
   }, [file, imageUrl]);
 
+  const getRotatedImageSize = useCallback(
+    (img: HTMLImageElement | null, rotDeg = rotation) => {
+      if (!img) return { rotW: 800, rotH: 800 };
+      const isQuarterTurn = rotDeg % 180 !== 0;
+      return {
+        rotW: isQuarterTurn ? img.naturalHeight : img.naturalWidth,
+        rotH: isQuarterTurn ? img.naturalWidth : img.naturalHeight,
+      };
+    },
+    [rotation]
+  );
+
   const getOutputDimensions = useCallback(
     (img: HTMLImageElement | null): { outW: number; outH: number } => {
+      if (aspect === 'custom') {
+        return {
+          outW: clampDim(customWidth, 800),
+          outH: clampDim(customHeight, 800),
+        };
+      }
       const preset = ASPECT_OPTIONS.find((a) => a.id === aspect);
       if (preset?.width && preset?.height) {
         return { outW: preset.width, outH: preset.height };
       }
       if (!img) return { outW: 800, outH: 800 };
-      const isQuarterTurn = rotation % 180 !== 0;
-      const natW = isQuarterTurn ? img.naturalHeight : img.naturalWidth;
-      const natH = isQuarterTurn ? img.naturalWidth : img.naturalHeight;
+      const { rotW, rotH } = getRotatedImageSize(img);
       const maxDim = 1400;
-      const scale = Math.min(1, maxDim / Math.max(natW, natH));
+      const scale = Math.min(1, maxDim / Math.max(rotW, rotH));
       return {
-        outW: Math.max(1, Math.round(natW * scale)),
-        outH: Math.max(1, Math.round(natH * scale)),
+        outW: Math.max(1, Math.round(rotW * scale)),
+        outH: Math.max(1, Math.round(rotH * scale)),
       };
     },
-    [aspect, rotation]
+    [aspect, customHeight, customWidth, getRotatedImageSize]
   );
 
   const getFrameDimensions = useCallback(
     (outW: number, outH: number): { frameW: number; frameH: number } => {
       const maxBox = 360;
       if (outW >= outH) {
-        return { frameW: maxBox, frameH: Math.max(140, Math.round((maxBox * outH) / outW)) };
+        return { frameW: maxBox, frameH: Math.max(100, Math.round((maxBox * outH) / outW)) };
       }
-      return { frameW: Math.max(140, Math.round((maxBox * outW) / outH)), frameH: maxBox };
+      return { frameW: Math.max(100, Math.round((maxBox * outW) / outH)), frameH: maxBox };
     },
     []
   );
 
   const getFitScales = useCallback(
     (img: HTMLImageElement, frameW: number, frameH: number) => {
-      const isQuarterTurn = rotation % 180 !== 0;
-      const rotW = isQuarterTurn ? img.naturalHeight : img.naturalWidth;
-      const rotH = isQuarterTurn ? img.naturalWidth : img.naturalHeight;
+      const { rotW, rotH } = getRotatedImageSize(img);
       const coverScale = Math.max(frameW / rotW, frameH / rotH);
       const containScale = Math.min(frameW / rotW, frameH / rotH);
       return { coverScale, containScale, rotW, rotH };
     },
-    [rotation]
+    [getRotatedImageSize]
   );
+
+  // Keep zoom synced automatically when framingMode === 'contain' (whole image, no crop)
+  useEffect(() => {
+    if (!imgEl || framingMode !== 'contain') return;
+    const { outW, outH } = getOutputDimensions(imgEl);
+    const { frameW, frameH } = getFrameDimensions(outW, outH);
+    const { coverScale, containScale } = getFitScales(imgEl, frameW, frameH);
+    const fitZoom = Number((containScale / coverScale).toFixed(4));
+    setZoom(fitZoom);
+    setOffset({ x: 0, y: 0 });
+  }, [imgEl, framingMode, aspect, customWidth, customHeight, rotation, getOutputDimensions, getFrameDimensions, getFitScales]);
 
   const clampOffset = useCallback(
     (
@@ -195,8 +240,8 @@ export default function ImageCropModal({
       const { coverScale, rotW, rotH } = getFitScales(img, frameW, frameH);
       const drawW = rotW * coverScale * targetZoom;
       const drawH = rotH * coverScale * targetZoom;
-      const maxX = Math.max(0, (drawW - frameW) / 2);
-      const maxY = Math.max(0, (drawH - frameH) / 2);
+      const maxX = Math.abs(drawW - frameW) / 2;
+      const maxY = Math.abs(drawH - frameH) / 2;
       return {
         x: Math.max(-maxX, Math.min(maxX, rawOffset.x)),
         y: Math.max(-maxY, Math.min(maxY, rawOffset.y)),
@@ -302,21 +347,80 @@ export default function ImageCropModal({
   const { outW, outH } = getOutputDimensions(imgEl);
   const { frameW, frameH } = getFrameDimensions(outW, outH);
 
+  const handleSelectPreset = (opt: (typeof ASPECT_OPTIONS)[number]) => {
+    setAspect(opt.id);
+    setOffset({ x: 0, y: 0 });
+    if (opt.width && opt.height) {
+      setCustomWidth(opt.width);
+      setCustomHeight(opt.height);
+    } else if (opt.id === 'custom' && imgEl) {
+      const { rotW, rotH } = getRotatedImageSize(imgEl);
+      const targetW = clampDim(customWidth, 800);
+      setCustomWidth(targetW);
+      if (lockRatio) {
+        setCustomHeight(clampDim((targetW * rotH) / rotW, targetW));
+      }
+    } else if (opt.id === 'original' && imgEl) {
+      const { rotW, rotH } = getRotatedImageSize(imgEl);
+      const scale = Math.min(1, 1400 / Math.max(rotW, rotH));
+      setCustomWidth(Math.max(1, Math.round(rotW * scale)));
+      setCustomHeight(Math.max(1, Math.round(rotH * scale)));
+    }
+  };
+
+  const handleManualWidthChange = (rawVal: string) => {
+    const parsed = parseInt(rawVal, 10);
+    if (Number.isNaN(parsed)) return;
+    const nextW = clampDim(parsed, customWidth);
+    setAspect('custom');
+    setCustomWidth(nextW);
+    if (lockRatio && imgEl) {
+      const { rotW, rotH } = getRotatedImageSize(imgEl);
+      setCustomHeight(clampDim((nextW * rotH) / rotW, nextW));
+    }
+  };
+
+  const handleManualHeightChange = (rawVal: string) => {
+    const parsed = parseInt(rawVal, 10);
+    if (Number.isNaN(parsed)) return;
+    const nextH = clampDim(parsed, customHeight);
+    setAspect('custom');
+    setCustomHeight(nextH);
+    if (lockRatio && imgEl) {
+      const { rotW, rotH } = getRotatedImageSize(imgEl);
+      setCustomWidth(clampDim((nextH * rotW) / rotH, nextH));
+    }
+  };
+
+  const handleSnapToImageRatio = () => {
+    if (!imgEl) return;
+    const { rotW, rotH } = getRotatedImageSize(imgEl);
+    const targetW = clampDim(outW, 800);
+    setAspect('custom');
+    setLockRatio(true);
+    setCustomWidth(targetW);
+    setCustomHeight(clampDim((targetW * rotH) / rotW, targetW));
+    setFramingMode('contain');
+    setOffset({ x: 0, y: 0 });
+  };
+
   const handleFitContain = () => {
+    setFramingMode('contain');
+    setBackground('transparent');
     if (!imgEl) return;
     const { coverScale, containScale } = getFitScales(imgEl, frameW, frameH);
-    setZoom(Number((containScale / coverScale).toFixed(3)));
+    setZoom(Number((containScale / coverScale).toFixed(4)));
     setOffset({ x: 0, y: 0 });
-    setBackground('transparent');
   };
 
   const handleFillCover = () => {
+    setFramingMode('cover');
     setZoom(1);
     setOffset({ x: 0, y: 0 });
   };
 
   const handleResetAll = () => {
-    setZoom(1);
+    setFramingMode('contain');
     setOffset({ x: 0, y: 0 });
     setRotation(0);
     setFlipX(false);
@@ -366,8 +470,6 @@ export default function ImageCropModal({
       const scaleFactor = outW / frameW;
       drawScene(ctx, imgEl, outW, outH, scaleFactor, false);
 
-      // Keep full transparency (PNG) whenever background is transparent and either
-      // source is PNG/WebP or zoomed out below 100%; export compact JPEG when opaque photo fills frame 100%
       const { coverScale, rotW, rotH } = getFitScales(imgEl, frameW, frameH);
       const fillsFrame =
         rotW * coverScale * zoom >= frameW - 0.5 && rotH * coverScale * zoom >= frameH - 0.5;
@@ -383,7 +485,7 @@ export default function ImageCropModal({
 
       const blob = await new Promise<Blob>((resolve, reject) => {
         exportCanvas.toBlob(
-          (result) => (result ? resolve(result) : reject(new Error('Failed to encode cropped image'))),
+          (result) => (result ? resolve(result) : reject(new Error('Failed to encode resized image'))),
           mimeType,
           exportAsJpg ? 0.92 : undefined
         );
@@ -392,7 +494,7 @@ export default function ImageCropModal({
       const croppedFile = new File([blob], `${cleanBase}${ext}`, { type: mimeType });
       onConfirm(croppedFile);
     } catch (err: any) {
-      setLoadError(err?.message || 'Unable to export cropped image.');
+      setLoadError(err?.message || 'Unable to export resized image.');
     } finally {
       setExporting(false);
     }
@@ -410,10 +512,13 @@ export default function ImageCropModal({
         <div className="px-5 py-3.5 bg-[#000731] text-white flex items-center justify-between flex-shrink-0">
           <div>
             <h3 className="font-serif text-base sm:text-lg font-bold tracking-wide">
-              Crop &amp; Adjust Image
+              Resize, Crop &amp; Adjust Image
             </h3>
             <p className="text-[0.68rem] text-[#CBD5E1]">
-              Drag to position, zoom, rotate, or tune lighting &bull; Output: {outW}×{outH}px
+              {framingMode === 'contain'
+                ? 'Whole Image mode — resized cleanly without cutting'
+                : 'Fill & Crop mode — drag to frame'}
+              {' '}&bull; Output: {outW}×{outH}px
             </p>
           </div>
           <button
@@ -428,7 +533,7 @@ export default function ImageCropModal({
 
         {/* Body */}
         <div className="p-4 sm:p-5 overflow-y-auto grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-          {/* Left: Interactive Crop Canvas */}
+          {/* Left: Interactive Crop/Resize Canvas */}
           <div className="lg:col-span-7 flex flex-col items-center justify-center bg-[#FAF8F5] border border-[#000731]/10 rounded p-4 min-h-[340px]">
             {loadError ? (
               <div className="text-xs text-rose-700 bg-rose-50 border border-rose-200 px-3 py-2 rounded">
@@ -449,14 +554,47 @@ export default function ImageCropModal({
                   />
                 </div>
                 <span className="mt-2.5 text-[0.68rem] text-[#5A5D6B]">
-                  Drag image inside the frame to adjust framing
+                  Original: {imgEl.naturalWidth}×{imgEl.naturalHeight}px &bull; Output: {outW}×{outH}px
                 </span>
               </>
             )}
           </div>
 
           {/* Right: Controls */}
-          <div className="lg:col-span-5 space-y-4 text-xs">
+          <div className="lg:col-span-5 space-y-3.5 text-xs">
+            {/* Framing Mode Toggle */}
+            <div>
+              <label className="block text-[0.68rem] font-bold uppercase tracking-wider text-[#000731] mb-1.5">
+                Resize Mode
+              </label>
+              <div className="grid grid-cols-2 gap-1.5">
+                <button
+                  type="button"
+                  onClick={handleFitContain}
+                  className={`inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded border text-[0.68rem] font-semibold transition-colors ${
+                    framingMode === 'contain'
+                      ? 'bg-[#000731] text-white border-[#000731]'
+                      : 'bg-white text-[#000731] border-[#000731]/15 hover:bg-[#FAF8F5]'
+                  }`}
+                >
+                  <Minimize2 className="w-3.5 h-3.5" />
+                  <span>Whole Image (No Crop)</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={handleFillCover}
+                  className={`inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded border text-[0.68rem] font-semibold transition-colors ${
+                    framingMode === 'cover'
+                      ? 'bg-[#000731] text-white border-[#000731]'
+                      : 'bg-white text-[#000731] border-[#000731]/15 hover:bg-[#FAF8F5]'
+                  }`}
+                >
+                  <Maximize2 className="w-3.5 h-3.5" />
+                  <span>Fill &amp; Crop</span>
+                </button>
+              </div>
+            </div>
+
             {/* Aspect Ratio Presets */}
             <div>
               <label className="block text-[0.68rem] font-bold uppercase tracking-wider text-[#000731] mb-1.5">
@@ -467,19 +605,16 @@ export default function ImageCropModal({
                   <button
                     key={opt.id}
                     type="button"
-                    onClick={() => {
-                      setAspect(opt.id);
-                      setOffset({ x: 0, y: 0 });
-                    }}
-                    className={`px-2.5 py-1.5 rounded border text-left transition-colors ${
+                    onClick={() => handleSelectPreset(opt)}
+                    className={`px-2 py-1.5 rounded border text-left transition-colors ${
                       aspect === opt.id
                         ? 'bg-[#000731] text-white border-[#000731]'
                         : 'bg-white text-[#000731] border-[#000731]/15 hover:bg-[#FAF8F5]'
                     }`}
                   >
-                    <div className="font-semibold text-[0.7rem]">{opt.label}</div>
+                    <div className="font-semibold text-[0.68rem] leading-tight">{opt.label}</div>
                     <div
-                      className={`text-[0.62rem] ${
+                      className={`text-[0.6rem] ${
                         aspect === opt.id ? 'text-[#B8976C]' : 'text-[#8E909A]'
                       }`}
                     >
@@ -490,41 +625,89 @@ export default function ImageCropModal({
               </div>
             </div>
 
-            {/* Zoom & Quick Fit */}
+            {/* Manual Resize Inputs */}
+            <div className="bg-[#FAF8F5] p-3 rounded border border-[#000731]/10 space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[0.68rem] font-bold uppercase tracking-wider text-[#000731]">
+                  Manual Resize (px)
+                </span>
+                <button
+                  type="button"
+                  onClick={handleSnapToImageRatio}
+                  className="text-[0.64rem] font-semibold text-[#8C6D46] hover:text-[#000731] underline"
+                  title="Resize canvas height to match image's exact ratio with zero empty space"
+                >
+                  Match Image Ratio (No Margins)
+                </button>
+              </div>
+              <div className="grid grid-cols-2 gap-2">
+                <div>
+                  <label className="block text-[0.62rem] text-[#5A5D6B] mb-0.5">Width (px)</label>
+                  <input
+                    type="number"
+                    min={32}
+                    max={4000}
+                    value={aspect === 'custom' ? customWidth : outW}
+                    onChange={(e) => handleManualWidthChange(e.target.value)}
+                    className="w-full px-2.5 py-1.5 text-xs font-mono border border-[#000731]/15 rounded bg-white"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[0.62rem] text-[#5A5D6B] mb-0.5">Height (px)</label>
+                  <input
+                    type="number"
+                    min={32}
+                    max={4000}
+                    value={aspect === 'custom' ? customHeight : outH}
+                    onChange={(e) => handleManualHeightChange(e.target.value)}
+                    className="w-full px-2.5 py-1.5 text-xs font-mono border border-[#000731]/15 rounded bg-white"
+                  />
+                </div>
+              </div>
+              <label className="flex items-center gap-1.5 text-[0.68rem] text-[#000731] cursor-pointer pt-0.5">
+                <input
+                  type="checkbox"
+                  checked={lockRatio}
+                  onChange={(e) => {
+                    const nextLock = e.target.checked;
+                    setLockRatio(nextLock);
+                    if (nextLock && imgEl) {
+                      const { rotW, rotH } = getRotatedImageSize(imgEl);
+                      const baseW = clampDim(aspect === 'custom' ? customWidth : outW, 800);
+                      setAspect('custom');
+                      setCustomWidth(baseW);
+                      setCustomHeight(clampDim((baseW * rotH) / rotW, baseW));
+                    }
+                  }}
+                  className="accent-[#000731] w-3.5 h-3.5"
+                />
+                {lockRatio ? (
+                  <Lock className="w-3 h-3 text-[#B8976C]" />
+                ) : (
+                  <Unlock className="w-3 h-3 text-[#8E909A]" />
+                )}
+                <span>Lock original image aspect ratio (no stretching/cutting)</span>
+              </label>
+            </div>
+
+            {/* Zoom & Transform */}
             <div className="bg-[#FAF8F5] p-3 rounded border border-[#000731]/10 space-y-2.5">
               <div className="flex items-center justify-between">
                 <span className="text-[0.68rem] font-bold uppercase tracking-wider text-[#000731]">
                   Zoom ({Math.round(zoom * 100)}%)
                 </span>
-                <div className="flex items-center gap-1">
-                  <button
-                    type="button"
-                    onClick={handleFitContain}
-                    className="inline-flex items-center gap-1 px-2 py-0.5 text-[0.65rem] font-semibold bg-white border border-[#000731]/15 rounded hover:bg-gray-50"
-                    title="Fit whole image inside frame (transparent margins)"
-                  >
-                    <Minimize2 className="w-3 h-3" /> Fit
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handleFillCover}
-                    className="inline-flex items-center gap-1 px-2 py-0.5 text-[0.65rem] font-semibold bg-white border border-[#000731]/15 rounded hover:bg-gray-50"
-                    title="Fill frame edge-to-edge (no background)"
-                  >
-                    <Maximize2 className="w-3 h-3" /> Fill
-                  </button>
-                </div>
               </div>
               <div className="flex items-center gap-2">
                 <ZoomOut className="w-3.5 h-3.5 text-[#8E909A]" />
                 <input
                   type="range"
-                  min={0.4}
+                  min={0.25}
                   max={3}
                   step={0.02}
                   value={zoom}
                   onChange={(e) => {
                     const nextZoom = parseFloat(e.target.value);
+                    setFramingMode('cover');
                     setZoom(nextZoom);
                     setOffset((prev) => clampOffset(prev, imgEl, nextZoom));
                   }}
