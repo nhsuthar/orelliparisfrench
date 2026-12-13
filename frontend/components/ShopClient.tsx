@@ -521,8 +521,6 @@ export default function ShopClient({
                             ))}
                           </div>
 
-                          <p className="product-card-desc">{prod.description}</p>
-
                           <div className="card-bottom">
                             <div className="card-price-group">
                               <span className="card-price">₹{prod.basePrice.toLocaleString('en-IN')}.00</span>
