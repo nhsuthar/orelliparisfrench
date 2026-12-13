@@ -592,7 +592,7 @@ img { display: block; max-width: 100%; height: auto; }
 
 .bestsellers { background-color: var(--bg-alabaster); }
 .products-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.2rem; max-width: 1250px; margin: auto; }
-.product-card { background-color: var(--bg-surface); border: 1px solid var(--border-light); border-radius: 2px; position: relative; transition: all 0.45s var(--ease-luxury); display: flex; flex-direction: column; overflow: hidden; }
+.product-card { background-color: var(--bg-surface); border: 1px solid var(--border-light); border-radius: 2px; position: relative; transition: transform 0.45s var(--ease-luxury), box-shadow 0.45s var(--ease-luxury), border-color 0.45s var(--ease-luxury); display: flex; flex-direction: column; overflow: hidden; }
 .product-card:hover { transform: translateY(-7px); box-shadow: var(--shadow-elevated); border-color: var(--accent-gold); }
 .product-badge-flag { position: absolute; top: 14px; left: 14px; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(4px); padding: 0.35rem 0.75rem; border-radius: 2px; font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; color: var(--color-navy); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06); display: flex; align-items: center; gap: 0.5rem; z-index: 5; border: 1px solid var(--border-light); font-family: var(--font-sans); }
 .french-flag-badge { display: inline-flex; width: 13px; height: 9px; border-radius: 1px; overflow: hidden; }
@@ -601,8 +601,8 @@ img { display: block; max-width: 100%; height: auto; }
 .french-flag-badge .stripe-r { width: 33.33%; height: 100%; background-color: #E1000F; }
 
 .products-grid .card-img-wrap { position: relative; aspect-ratio: 1 / 1; height: auto; background-color: var(--bg-surface); display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 0; border-bottom: 1px solid var(--border-light); }
-.products-grid .card-img-wrap img { max-width: 100%; max-height: 100%; width: 100%; height: 100%; object-fit: cover; object-position: center; filter: none; transition: transform 0.6s var(--ease-luxury); }
-.product-card:hover .card-img-wrap img { transform: scale(1.08); }
+.products-grid .card-img-wrap img { max-width: 100%; max-height: 100%; width: 100%; height: 100%; object-fit: cover; object-position: center; filter: none !important; mix-blend-mode: normal !important; -webkit-mask-image: none !important; mask-image: none !important; transform: translateZ(0); backface-visibility: hidden; will-change: transform; transition: transform 0.6s var(--ease-luxury); }
+.product-card:hover .card-img-wrap img { transform: translateZ(0) scale(1.08); }
 
 .quick-bag-btn { position: absolute; bottom: 0; left: 0; width: 100%; background-color: var(--color-navy); color: #FFFFFF; padding: 1rem; font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 0.6rem; transform: translateY(100%); transition: transform 0.35s var(--ease-luxury), background 0.25s; border: 0; cursor: pointer; font-family: var(--font-sans); }
 .product-card:hover .quick-bag-btn { transform: translateY(0); }
@@ -1963,7 +1963,7 @@ footer { background-color: var(--color-navy); color: #E2E8F0; padding: 6.5rem 7%
             display: flex;
             flex-direction: column;
             position: relative;
-            transition: all 0.4s var(--ease-luxury);
+            transition: transform 0.4s var(--ease-luxury), box-shadow 0.4s var(--ease-luxury), border-color 0.4s var(--ease-luxury);
             overflow: hidden;
         }
 
@@ -2027,7 +2027,7 @@ footer { background-color: var(--color-navy); color: #E2E8F0; padding: 6.5rem 7%
         }
 
         .product-card:hover .card-img-wrap img {
-            transform: scale(1.06);
+            transform: translateZ(0) scale(1.06);
         }
 
         /* Card Overlay Actions */
@@ -5121,7 +5121,7 @@ footer { background-color: var(--color-navy); color: #E2E8F0; padding: 6.5rem 7%
             display: flex;
             flex-direction: column;
             position: relative;
-            transition: all 0.4s var(--ease-luxury);
+            transition: transform 0.4s var(--ease-luxury), box-shadow 0.4s var(--ease-luxury), border-color 0.4s var(--ease-luxury);
             box-shadow: var(--shadow-subtle);
             overflow: hidden;
         }
@@ -12066,6 +12066,12 @@ a.footer-brand-logo {
   object-fit: cover !important;
   object-position: center !important;
   filter: none !important;
+  mix-blend-mode: normal !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  will-change: transform;
   display: block;
 }
 
@@ -12501,6 +12507,11 @@ body {
     object-fit: cover !important;
     object-position: center !important;
     filter: none !important;
+    mix-blend-mode: normal !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+    transform: translateZ(0);
+    backface-visibility: hidden;
   }
   .shop-grid .card-content {
     padding: 0.65rem !important;
@@ -13111,6 +13122,11 @@ body {
     object-fit: cover !important;
     object-position: center !important;
     filter: none !important;
+    mix-blend-mode: normal !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+    transform: translateZ(0);
+    backface-visibility: hidden;
   }
   .products-grid .card-img-wrap .quick-bag-btn {
     position: static !important;
