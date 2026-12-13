@@ -1993,7 +1993,7 @@ class MySqlStoreRepository {
     return {
       ...defaults,
       ...stored,
-      allTabLabel: stored.allTabLabel || defaults.allTabLabel,
+      allTabLabel: stored.allTabLabel ?? defaults.allTabLabel,
       filterTabs:
         Array.isArray(stored.filterTabs) && stored.filterTabs.length > 0
           ? stored.filterTabs

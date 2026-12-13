@@ -34,11 +34,13 @@ export default async function DynamicCmsPage({ params }: Props) {
     notFound();
   }
 
+  const cmsEyebrow = branding?.cmsPageEyebrow ?? 'Orelli Paris · Atelier';
+
   return (
     <main>
       <section className="faq-hero">
         <div className="hero-inner">
-          <div className="eyebrow">{branding?.cmsPageEyebrow || 'Orelli Paris · Atelier'}</div>
+          {cmsEyebrow.trim() && <div className="eyebrow">{cmsEyebrow}</div>}
           <h1>{page.title}</h1>
           {page.metaDescription && <p className="hero-sub">{page.metaDescription}</p>}
         </div>

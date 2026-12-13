@@ -52,17 +52,27 @@ export default function IngredientsClient({ ingredients, pageConfig }: Props) {
             </div>
           )}
           <div className={pageConfig?.heroImageUrl?.trim() ? 'concerns-codex-copy' : ''}>
-            <div className="eyebrow" style={{ marginBottom: '12px' }}>
-              {pageConfig?.eyebrow || 'Featured Ingredients'}
-            </div>
-            <h1>
-              {pageConfig?.heading || 'Inside the'}{' '}
-              <em>{pageConfig?.headingEmphasis || 'formula'}</em>
-            </h1>
-            <p className="hero-sub">
-              {pageConfig?.subtitle ||
-                'Discover ingredient dossiers and the Orelli formulas to which they belong.'}
-            </p>
+            {(pageConfig?.eyebrow ?? 'Featured Ingredients').trim() && (
+              <div className="eyebrow" style={{ marginBottom: '12px' }}>
+                {pageConfig?.eyebrow ?? 'Featured Ingredients'}
+              </div>
+            )}
+            {((pageConfig?.heading ?? 'Inside the').trim() ||
+              (pageConfig?.headingEmphasis ?? 'formula').trim()) && (
+              <h1>
+                {pageConfig?.heading ?? 'Inside the'}{' '}
+                {(pageConfig?.headingEmphasis ?? 'formula').trim() && (
+                  <em>{pageConfig?.headingEmphasis ?? 'formula'}</em>
+                )}
+              </h1>
+            )}
+            {(pageConfig?.subtitle ??
+              'Discover ingredient dossiers and the Orelli formulas to which they belong.').trim() && (
+              <p className="hero-sub">
+                {pageConfig?.subtitle ??
+                  'Discover ingredient dossiers and the Orelli formulas to which they belong.'}
+              </p>
+            )}
           </div>
         </div>
       </section>
@@ -71,13 +81,15 @@ export default function IngredientsClient({ ingredients, pageConfig }: Props) {
       <div className="codex-container">
         {/* Filter Tabs */}
         <div className="filter-tabs">
-          <button
-            type="button"
-            className={`filter-tab ${filter === 'all' ? 'active' : ''}`}
-            onClick={() => setFilter('all')}
-          >
-            {pageConfig?.allTabLabel || 'All ingredients'}
-          </button>
+          {(pageConfig?.allTabLabel ?? 'All ingredients').trim() && (
+            <button
+              type="button"
+              className={`filter-tab ${filter === 'all' ? 'active' : ''}`}
+              onClick={() => setFilter('all')}
+            >
+              {pageConfig?.allTabLabel ?? 'All ingredients'}
+            </button>
+          )}
           {categories.map((cat) => (
             <button
               key={cat.slug}
@@ -132,36 +144,45 @@ export default function IngredientsClient({ ingredients, pageConfig }: Props) {
             boxShadow: 'var(--shadow-subtle)',
           }}
         >
-          <div className="eyebrow" style={{ marginBottom: '0.5rem' }}>
-            {pageConfig?.closingEyebrow || 'Label & Pack Guidance'}
-          </div>
-          <h2
-            style={{
-              fontFamily: 'var(--font-serif)',
-              fontSize: 'clamp(1.75rem, 2.8vw, 2.25rem)',
-              fontWeight: 400,
-              color: 'var(--color-navy)',
-              marginBottom: '0.75rem',
-            }}
-          >
-            {pageConfig?.closingHeading || 'Reading a formula'}
-          </h2>
-          <p
-            style={{
-              color: 'var(--text-subtle)',
-              fontSize: '0.94rem',
-              lineHeight: 1.75,
-              maxWidth: '640px',
-              margin: '0 auto 1.5rem',
-              fontWeight: 300,
-            }}
-          >
-            {pageConfig?.closingBody ||
-              'Featured ingredients introduce the product. Consult the ingredients, directions, and precautions on the pack for your chosen creation.'}
-          </p>
-          <Link href={pageConfig?.closingCtaHref || '/shop'} className="button button-dark">
-            {pageConfig?.closingCtaLabel || 'Explore the collection'} <span>↗</span>
-          </Link>
+          {(pageConfig?.closingEyebrow ?? 'Label & Pack Guidance').trim() && (
+            <div className="eyebrow" style={{ marginBottom: '0.5rem' }}>
+              {pageConfig?.closingEyebrow ?? 'Label & Pack Guidance'}
+            </div>
+          )}
+          {(pageConfig?.closingHeading ?? 'Reading a formula').trim() && (
+            <h2
+              style={{
+                fontFamily: 'var(--font-serif)',
+                fontSize: 'clamp(1.75rem, 2.8vw, 2.25rem)',
+                fontWeight: 400,
+                color: 'var(--color-navy)',
+                marginBottom: '0.75rem',
+              }}
+            >
+              {pageConfig?.closingHeading ?? 'Reading a formula'}
+            </h2>
+          )}
+          {(pageConfig?.closingBody ??
+            'Featured ingredients introduce the product. Consult the ingredients, directions, and precautions on the pack for your chosen creation.').trim() && (
+            <p
+              style={{
+                color: 'var(--text-subtle)',
+                fontSize: '0.94rem',
+                lineHeight: 1.75,
+                maxWidth: '640px',
+                margin: '0 auto 1.5rem',
+                fontWeight: 300,
+              }}
+            >
+              {pageConfig?.closingBody ??
+                'Featured ingredients introduce the product. Consult the ingredients, directions, and precautions on the pack for your chosen creation.'}
+            </p>
+          )}
+          {(pageConfig?.closingCtaLabel ?? 'Explore the collection').trim() && (
+            <Link href={pageConfig?.closingCtaHref || '/shop'} className="button button-dark">
+              {pageConfig?.closingCtaLabel ?? 'Explore the collection'} <span>↗</span>
+            </Link>
+          )}
         </section>
       </div>
     </div>

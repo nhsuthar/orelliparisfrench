@@ -72,11 +72,12 @@ export default function ProductDetailClient({
   const videoIndex = galleryList.length;
 
   const badgeIcons = ['ph-sparkle', 'ph-drop', 'ph-flask', 'ph-leaf'];
+  const originBadge = (pdpCopy?.originBadgeText ?? 'Formulated in France').trim();
   const highlightBadges =
     Array.isArray(product.highlightBadges) && product.highlightBadges.filter(Boolean).length > 0
       ? product.highlightBadges.filter(Boolean)
       : [
-          pdpCopy?.originBadgeText || 'Formulated in France',
+          ...(originBadge ? [originBadge] : []),
           product.volume,
           product.categoryName,
           ...(product.concern ? [product.concern] : []),
@@ -245,14 +246,16 @@ export default function ProductDetailClient({
             {/* LEFT COLUMN: VISUAL GALLERY */}
             <div className="product-gallery-sticky">
               <div className="main-image-viewport">
-                <span className="pdp-badge-flag" id="pdpBadge">
-                  <span className="french-flag-badge">
-                    <span className="stripe-b"></span>
-                    <span className="stripe-w"></span>
-                    <span className="stripe-r"></span>
+                {(pdpCopy?.originBadgeText ?? 'Formulated in France').trim() && (
+                  <span className="pdp-badge-flag" id="pdpBadge">
+                    <span className="french-flag-badge">
+                      <span className="stripe-b"></span>
+                      <span className="stripe-w"></span>
+                      <span className="stripe-r"></span>
+                    </span>
+                    {pdpCopy?.originBadgeText ?? 'Formulated in France'}
                   </span>
-                  {pdpCopy?.originBadgeText || 'Formulated in France'}
-                </span>
+                )}
 
                 {activeThumb === videoIndex && videoUrl ? (
                   <StorefrontVideoPlayer
@@ -467,18 +470,31 @@ export default function ProductDetailClient({
                 <div>
                   <i className="ph ph-map-pin body-icon"></i>
                   <span>
-                    <strong>{pdpCopy?.deliveryPerkTitle || 'Delivery to your address'}</strong> —{' '}
-                    {pdpCopy?.deliveryPerkText || 'Enter your PIN code to view delivery options.'}
+                    {(pdpCopy?.deliveryPerkTitle ?? 'Delivery to your address').trim() && (
+                      <strong>{pdpCopy?.deliveryPerkTitle ?? 'Delivery to your address'}</strong>
+                    )}
+                    {(pdpCopy?.deliveryPerkTitle ?? 'Delivery to your address').trim() &&
+                      (pdpCopy?.deliveryPerkText ?? 'Enter your PIN code to view delivery options.').trim() &&
+                      ' — '}
+                    {pdpCopy?.deliveryPerkText ?? 'Enter your PIN code to view delivery options.'}
                   </span>
                 </div>
                 <div>
                   <i className="ph ph-chat-circle-text body-icon"></i>
                   <span>
-                    <strong>{pdpCopy?.assistancePerkTitle || 'Personal assistance'}</strong> —{' '}
-                    <Link href="/contact" style={{ color: 'var(--color-navy)', textDecoration: 'underline' }}>
-                      {pdpCopy?.assistanceLinkLabel || 'Contact Orelli Paris'}
-                    </Link>{' '}
-                    {pdpCopy?.assistanceSuffixText || 'for help choosing your formula.'}
+                    {(pdpCopy?.assistancePerkTitle ?? 'Personal assistance').trim() && (
+                      <strong>{pdpCopy?.assistancePerkTitle ?? 'Personal assistance'}</strong>
+                    )}
+                    {(pdpCopy?.assistancePerkTitle ?? 'Personal assistance').trim() &&
+                      ((pdpCopy?.assistanceLinkLabel ?? 'Contact Orelli Paris').trim() ||
+                        (pdpCopy?.assistanceSuffixText ?? 'for help choosing your formula.').trim()) &&
+                      ' — '}
+                    {(pdpCopy?.assistanceLinkLabel ?? 'Contact Orelli Paris').trim() && (
+                      <Link href="/contact" style={{ color: 'var(--color-navy)', textDecoration: 'underline' }}>
+                        {pdpCopy?.assistanceLinkLabel ?? 'Contact Orelli Paris'}
+                      </Link>
+                    )}{' '}
+                    {pdpCopy?.assistanceSuffixText ?? 'for help choosing your formula.'}
                   </span>
                 </div>
               </div>
@@ -597,9 +613,15 @@ export default function ProductDetailClient({
               </button>
 
               <div className="trust-seals-row">
-                <span><i className="ph ph-lock-key body-icon"></i> {pdpCopy?.trustSeal1 || '256-Bit SSL Encrypted'}</span>
-                <span><i className="ph ph-truck body-icon"></i> {pdpCopy?.trustSeal2 || 'Tracked Delivery'}</span>
-                <span><i className="ph ph-shield-check body-icon"></i> {pdpCopy?.trustSeal3 || 'Authentic Orelli Paris'}</span>
+                {(pdpCopy?.trustSeal1 ?? '256-Bit SSL Encrypted').trim() && (
+                  <span><i className="ph ph-lock-key body-icon"></i> {pdpCopy?.trustSeal1 ?? '256-Bit SSL Encrypted'}</span>
+                )}
+                {(pdpCopy?.trustSeal2 ?? 'Tracked Delivery').trim() && (
+                  <span><i className="ph ph-truck body-icon"></i> {pdpCopy?.trustSeal2 ?? 'Tracked Delivery'}</span>
+                )}
+                {(pdpCopy?.trustSeal3 ?? 'Authentic Orelli Paris').trim() && (
+                  <span><i className="ph ph-shield-check body-icon"></i> {pdpCopy?.trustSeal3 ?? 'Authentic Orelli Paris'}</span>
+                )}
               </div>
 
               {/* ACCORDION DETAILS */}
@@ -693,8 +715,8 @@ export default function ProductDetailClient({
                     >
                       {(
                         product.packagingDelivery ||
-                        pdpCopy?.defaultPackagingDelivery ||
-                        `This product’s net contents (${product.volume}), ingredient list, and packaging details appear on its pack.`
+                        (pdpCopy?.defaultPackagingDelivery ??
+                          `This product’s net contents (${product.volume}), ingredient list, and packaging details appear on its pack.`)
                       ).replaceAll('{volume}', product.volume)}{' '}
                       <Link href="/shipping-returns" style={{ color: 'var(--color-navy)', textDecoration: 'underline' }}>
                         Shipping &amp; returns
@@ -775,18 +797,24 @@ export default function ProductDetailClient({
                   <span className="stripe-w"></span>
                   <span className="stripe-r"></span>
                 </span>
-                <span>{pdpCopy?.ritualEyebrowPrefix || 'The Orelli Ritual'} · {ritual.name}</span>
+                <span>
+                  {(pdpCopy?.ritualEyebrowPrefix ?? 'The Orelli Ritual').trim()
+                    ? `${pdpCopy?.ritualEyebrowPrefix ?? 'The Orelli Ritual'} · ${ritual.name}`
+                    : ritual.name}
+                </span>
               </div>
-              <h2 className="ritual-title">
-                {pdpCopy?.ritualSectionTitle &&
-                pdpCopy.ritualSectionTitle !== 'Its place in your ritual' ? (
-                  pdpCopy.ritualSectionTitle
-                ) : (
-                  <>
-                    Its place in your <em>ritual</em>
-                  </>
-                )}
-              </h2>
+              {(pdpCopy?.ritualSectionTitle ?? 'Its place in your ritual').trim() && (
+                <h2 className="ritual-title">
+                  {pdpCopy?.ritualSectionTitle &&
+                  pdpCopy.ritualSectionTitle !== 'Its place in your ritual' ? (
+                    pdpCopy.ritualSectionTitle
+                  ) : (
+                    <>
+                      Its place in your <em>ritual</em>
+                    </>
+                  )}
+                </h2>
+              )}
               <p className="ritual-desc">
                 {ritual.description}{' '}
                 <Link
@@ -911,26 +939,30 @@ export default function ProductDetailClient({
         >
           <div className="container" style={{ maxWidth: '1040px', margin: '0 auto', padding: '0 2rem' }}>
             <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
-              <div className="eyebrow" style={{ marginBottom: '0.5rem' }}>
-                {pdpCopy?.faqEyebrow || 'Before You Choose'}
-              </div>
-              <h2
-                style={{
-                  fontFamily: 'var(--font-serif)',
-                  fontSize: 'clamp(1.9rem, 3vw, 2.5rem)',
-                  fontWeight: 400,
-                  color: 'var(--color-navy)',
-                  margin: 0,
-                }}
-              >
-                {pdpCopy?.faqSectionTitle && pdpCopy.faqSectionTitle !== 'Two questions' ? (
-                  pdpCopy.faqSectionTitle
-                ) : (
-                  <>
-                    Two <em>questions</em>
-                  </>
-                )}
-              </h2>
+              {(pdpCopy?.faqEyebrow ?? 'Before You Choose').trim() && (
+                <div className="eyebrow" style={{ marginBottom: '0.5rem' }}>
+                  {pdpCopy?.faqEyebrow ?? 'Before You Choose'}
+                </div>
+              )}
+              {(pdpCopy?.faqSectionTitle ?? 'Two questions').trim() && (
+                <h2
+                  style={{
+                    fontFamily: 'var(--font-serif)',
+                    fontSize: 'clamp(1.9rem, 3vw, 2.5rem)',
+                    fontWeight: 400,
+                    color: 'var(--color-navy)',
+                    margin: 0,
+                  }}
+                >
+                  {pdpCopy?.faqSectionTitle && pdpCopy.faqSectionTitle !== 'Two questions' ? (
+                    pdpCopy.faqSectionTitle
+                  ) : (
+                    <>
+                      Two <em>questions</em>
+                    </>
+                  )}
+                </h2>
+              )}
             </div>
 
             <div
@@ -999,24 +1031,28 @@ export default function ProductDetailClient({
       <section className="reviews-section" id="reviewsSection">
         <div className="container">
           <div className="reviews-header">
-            <div className="reviews-eyebrow">
-              <span className="french-flag-badge">
-                <span className="stripe-b"></span>
-                <span className="stripe-w"></span>
-                <span className="stripe-r"></span>
-              </span>
-              <span>{pdpCopy?.reviewsEyebrow || 'Orelli Paris · Verified Feedback'}</span>
-            </div>
-            <h2 className="reviews-title">
-              {pdpCopy?.reviewsSectionTitle &&
-              pdpCopy.reviewsSectionTitle !== 'Customer reviews' ? (
-                pdpCopy.reviewsSectionTitle
-              ) : (
-                <>
-                  Customer <em>reviews</em>
-                </>
-              )}
-            </h2>
+            {(pdpCopy?.reviewsEyebrow ?? 'Orelli Paris · Verified Feedback').trim() && (
+              <div className="reviews-eyebrow">
+                <span className="french-flag-badge">
+                  <span className="stripe-b"></span>
+                  <span className="stripe-w"></span>
+                  <span className="stripe-r"></span>
+                </span>
+                <span>{pdpCopy?.reviewsEyebrow ?? 'Orelli Paris · Verified Feedback'}</span>
+              </div>
+            )}
+            {(pdpCopy?.reviewsSectionTitle ?? 'Customer reviews').trim() && (
+              <h2 className="reviews-title">
+                {pdpCopy?.reviewsSectionTitle &&
+                pdpCopy.reviewsSectionTitle !== 'Customer reviews' ? (
+                  pdpCopy.reviewsSectionTitle
+                ) : (
+                  <>
+                    Customer <em>reviews</em>
+                  </>
+                )}
+              </h2>
+            )}
           </div>
 
           <div style={{ maxWidth: '880px', margin: '0 auto' }}>
@@ -1081,9 +1117,11 @@ export default function ProductDetailClient({
                 >
                   {showReviewForm ? 'Close Review Form' : 'Write a Review'}
                 </button>
-                <Link href="/contact" className="btn btn-outline" style={{ fontSize: '0.78rem', padding: '0.7rem 1.2rem', minHeight: 'unset' }}>
-                  {pdpCopy?.assistanceLinkLabel || 'Contact Orelli Paris'}
-                </Link>
+                {(pdpCopy?.assistanceLinkLabel ?? 'Contact Orelli Paris').trim() && (
+                  <Link href="/contact" className="btn btn-outline" style={{ fontSize: '0.78rem', padding: '0.7rem 1.2rem', minHeight: 'unset' }}>
+                    {pdpCopy?.assistanceLinkLabel ?? 'Contact Orelli Paris'}
+                  </Link>
+                )}
               </div>
             </div>
 

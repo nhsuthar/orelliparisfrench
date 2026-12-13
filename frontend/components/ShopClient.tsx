@@ -238,14 +238,21 @@ export default function ShopClient({
       {/* SHOP HEADER */}
       <header className="shop-header">
         <div className="container">
-          <div className="eyebrow" style={{ marginBottom: '10px' }}>
-            {pageConfig?.heroEyebrow || 'ORELLI PARIS SKINCARE'}
-          </div>
-          <h1 className="shop-title">{pageConfig?.heroHeading || 'The Paris Collection'}</h1>
-          <p className="shop-subtitle">
-            {pageConfig?.heroSubtitle ||
-              'A gold-flecked elixir. A cool PDRN jelly. A cream for the dark mark that lingers. Formulated in France and shaped by Korean skin science, the first Orelli collection brings six distinct expressions of care to the dressing table.'}
-          </p>
+          {(pageConfig?.heroEyebrow ?? 'ORELLI PARIS SKINCARE').trim() && (
+            <div className="eyebrow" style={{ marginBottom: '10px' }}>
+              {pageConfig?.heroEyebrow ?? 'ORELLI PARIS SKINCARE'}
+            </div>
+          )}
+          {(pageConfig?.heroHeading ?? 'The Paris Collection').trim() && (
+            <h1 className="shop-title">{pageConfig?.heroHeading ?? 'The Paris Collection'}</h1>
+          )}
+          {(pageConfig?.heroSubtitle ??
+            'A gold-flecked elixir. A cool PDRN jelly. A cream for the dark mark that lingers. Formulated in France and shaped by Korean skin science, the first Orelli collection brings six distinct expressions of care to the dressing table.').trim() && (
+            <p className="shop-subtitle">
+              {pageConfig?.heroSubtitle ??
+                'A gold-flecked elixir. A cool PDRN jelly. A cream for the dark mark that lingers. Formulated in France and shaped by Korean skin science, the first Orelli collection brings six distinct expressions of care to the dressing table.'}
+            </p>
+          )}
         </div>
       </header>
 
@@ -256,20 +263,24 @@ export default function ShopClient({
             {/* SIDEBAR FILTERS (DESKTOP & MOBILE DRAWER) */}
             <aside className={`filter-sidebar ${mobileFilterOpen ? 'active' : ''}`} id="filterSidebar">
               <div className="filter-sidebar-header">
-                <h2 className="filter-sidebar-title">
-                  <i className="ph ph-sliders body-icon"></i>{' '}
-                  {pageConfig?.sidebarTitle || 'Find your formula'}
-                </h2>
-                <button className="clear-filters-btn" id="clearAllFiltersBtn" onClick={clearAllFilters}>
-                  {pageConfig?.clearFiltersLabel || 'Clear filters'}
-                </button>
+                {(pageConfig?.sidebarTitle ?? 'Find your formula').trim() && (
+                  <h2 className="filter-sidebar-title">
+                    <i className="ph ph-sliders body-icon"></i>{' '}
+                    {pageConfig?.sidebarTitle ?? 'Find your formula'}
+                  </h2>
+                )}
+                {(pageConfig?.clearFiltersLabel ?? 'Clear filters').trim() && (
+                  <button className="clear-filters-btn" id="clearAllFiltersBtn" onClick={clearAllFilters}>
+                    {pageConfig?.clearFiltersLabel ?? 'Clear filters'}
+                  </button>
+                )}
               </div>
 
               {/* Formula Type / Category Filter (Optional, toggleable in Admin) */}
               {pageConfig?.showCategoryFilter && categoryOptions.length > 0 && (
                 <div className="filter-group">
                   <h3 className="filter-group-title">
-                    {pageConfig?.categoryFilterTitle || 'Formula Type'}
+                    {pageConfig?.categoryFilterTitle ?? 'Formula Type'}
                   </h3>
                   <ul className="filter-options-list">
                     {categoryOptions.map((opt) => {
@@ -301,7 +312,7 @@ export default function ShopClient({
               {(pageConfig?.showConcernFilter ?? true) && concernOptions.length > 0 && (
                 <div className="filter-group">
                   <h3 className="filter-group-title">
-                    {pageConfig?.concernFilterTitle || 'Skin Concern'}
+                    {pageConfig?.concernFilterTitle ?? 'Skin Concern'}
                   </h3>
                   <ul className="filter-options-list">
                     {concernOptions.map((opt) => {
@@ -333,7 +344,7 @@ export default function ShopClient({
               {(pageConfig?.showIngredientFilter ?? true) && ingredientOptions.length > 0 && (
                 <div className="filter-group">
                   <h3 className="filter-group-title">
-                    {pageConfig?.ingredientFilterTitle || 'Featured ingredients'}
+                    {pageConfig?.ingredientFilterTitle ?? 'Featured ingredients'}
                   </h3>
                   <ul className="filter-options-list">
                     {ingredientOptions.map((opt) => {
@@ -444,14 +455,16 @@ export default function ShopClient({
                   <div className="empty-results" style={{ gridColumn: '1 / -1', padding: '4rem 1rem', textAlign: 'center' }}>
                     <i className="ph ph-magnifying-glass body-icon" style={{ fontSize: '2.5rem', color: 'var(--text-subtle)' }}></i>
                     <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.5rem', margin: '1rem 0 0.5rem' }}>
-                      {pageConfig?.emptyHeading || 'No Formulations Found'}
+                      {pageConfig?.emptyHeading ?? 'No Formulations Found'}
                     </h3>
                     <p style={{ color: 'var(--text-subtle)', marginBottom: '1.5rem' }}>
-                      {pageConfig?.emptyBody || 'There are no treatments matching your exact filter selection.'}
+                      {pageConfig?.emptyBody ?? 'There are no treatments matching your exact filter selection.'}
                     </p>
-                    <button className="btn btn-outline" onClick={clearAllFilters}>
-                      {pageConfig?.clearFiltersLabel || 'Clear filters'}
-                    </button>
+                    {(pageConfig?.clearFiltersLabel ?? 'Clear filters').trim() && (
+                      <button className="btn btn-outline" onClick={clearAllFilters}>
+                        {pageConfig?.clearFiltersLabel ?? 'Clear filters'}
+                      </button>
+                    )}
                   </div>
                 ) : (
                   filteredProducts.map((prod) => {
@@ -532,8 +545,12 @@ export default function ShopClient({
           style={{ paddingBottom: '12px' }}
         >
           <div className="section-heading">
-            <div className="eyebrow">{pageConfig?.editorialPairEyebrow || 'Campagne Parisienne'}</div>
-            <h2>{pageConfig?.editorialPairHeading || 'Nightly Glow Ritual'}</h2>
+            {(pageConfig?.editorialPairEyebrow ?? 'Campagne Parisienne').trim() && (
+              <div className="eyebrow">{pageConfig?.editorialPairEyebrow ?? 'Campagne Parisienne'}</div>
+            )}
+            {(pageConfig?.editorialPairHeading ?? 'Nightly Glow Ritual').trim() && (
+              <h2>{pageConfig?.editorialPairHeading ?? 'Nightly Glow Ritual'}</h2>
+            )}
           </div>
           <div className="editorial-pair-grid">
             <Link href="/products/jelly-cream" className="editorial-pair-card">

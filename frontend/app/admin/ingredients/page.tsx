@@ -447,7 +447,7 @@ export default function AdminIngredientsPage() {
               </label>
               <input
                 type="text"
-                value={pageConfig.allTabLabel || 'All ingredients'}
+                value={pageConfig.allTabLabel ?? 'All ingredients'}
                 onChange={(e) => setPageConfig({ ...pageConfig, allTabLabel: e.target.value })}
                 className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded-sm"
               />

@@ -132,12 +132,18 @@ export default function BlogDetailClient({
       {recommendedProducts.length > 0 && (
         <section className="recommended-section" id="recommendedBox">
           <div className="recommended-header">
-            <div className="eyebrow">
-              {branding?.blogDetailSolutionsEyebrow || 'Targeted Solutions'}
-            </div>
-            <h2>
-              {branding?.blogDetailSolutionsHeading || 'Recommended Formulations in this Ritual'}
-            </h2>
+            {(branding?.blogDetailSolutionsEyebrow ?? 'Targeted Solutions').trim() && (
+              <div className="eyebrow">
+                {branding?.blogDetailSolutionsEyebrow ?? 'Targeted Solutions'}
+              </div>
+            )}
+            {(branding?.blogDetailSolutionsHeading ??
+              'Recommended Formulations in this Ritual').trim() && (
+              <h2>
+                {branding?.blogDetailSolutionsHeading ??
+                  'Recommended Formulations in this Ritual'}
+              </h2>
+            )}
           </div>
           <div className="recommended-grid" id="recommendedGrid">
             {recommendedProducts.map((prod) => (
@@ -221,10 +227,14 @@ export default function BlogDetailClient({
         <section className="related-wrap">
           <div className="related-inner">
             <div className="related-header">
-              <div className="eyebrow">
-                {branding?.blogDetailRelatedEyebrow || 'Further Reading'}
-              </div>
-              <h2>{branding?.blogDetailRelatedHeading || 'Related Formulation Dossiers'}</h2>
+              {(branding?.blogDetailRelatedEyebrow ?? 'Further Reading').trim() && (
+                <div className="eyebrow">
+                  {branding?.blogDetailRelatedEyebrow ?? 'Further Reading'}
+                </div>
+              )}
+              {(branding?.blogDetailRelatedHeading ?? 'Related Formulation Dossiers').trim() && (
+                <h2>{branding?.blogDetailRelatedHeading ?? 'Related Formulation Dossiers'}</h2>
+              )}
             </div>
             <div className="related-grid" id="relatedGrid">
               {relatedArticles.map((rel) => (

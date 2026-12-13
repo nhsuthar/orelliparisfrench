@@ -24,7 +24,7 @@ function OrderConfirmationContent() {
           if (data.branding.supportEmail) {
             setSupportEmail(data.branding.supportEmail);
           }
-          if (data.branding.orderConfirmationEyebrow) {
+          if (data.branding.orderConfirmationEyebrow !== undefined) {
             setHeroEyebrow(data.branding.orderConfirmationEyebrow);
           }
         }
@@ -112,7 +112,7 @@ function OrderConfirmationContent() {
           ></i>
         </div>
 
-        <div className="hero-eyebrow">{heroEyebrow}</div>
+        {heroEyebrow.trim() && <div className="hero-eyebrow">{heroEyebrow}</div>}
 
         {loading ? (
           <>

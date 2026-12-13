@@ -100,27 +100,36 @@ export default function RitualsClient({ rituals, pageConfig = null }: Props) {
             </div>
           )}
           <div className={pageConfig?.heroImageUrl?.trim() ? 'concerns-codex-copy' : ''}>
-            <div className="eyebrow" style={{ color: 'var(--accent-gold)', marginBottom: '12px' }}>
-              {pageConfig?.heroEyebrow || 'Paired skincare'}
-            </div>
-            <h1>{pageConfig?.heroHeading || 'Curated routines from the Paris collection.'}</h1>
-            <p className="hero-sub">
-              {pageConfig?.heroSubtitle ||
-                'Discover how Orelli Paris formulas sit together across morning hydration, targeted tone care, and evening texture renewal. Explore each individual product or bring the full routine into your bag.'}
-            </p>
+            {(pageConfig?.heroEyebrow ?? 'Paired skincare').trim() && (
+              <div className="eyebrow" style={{ color: 'var(--accent-gold)', marginBottom: '12px' }}>
+                {pageConfig?.heroEyebrow ?? 'Paired skincare'}
+              </div>
+            )}
+            {(pageConfig?.heroHeading ?? 'Curated routines from the Paris collection.').trim() && (
+              <h1>{pageConfig?.heroHeading ?? 'Curated routines from the Paris collection.'}</h1>
+            )}
+            {(pageConfig?.heroSubtitle ??
+              'Discover how Orelli Paris formulas sit together across morning hydration, targeted tone care, and evening texture renewal. Explore each individual product or bring the full routine into your bag.').trim() && (
+              <p className="hero-sub">
+                {pageConfig?.heroSubtitle ??
+                  'Discover how Orelli Paris formulas sit together across morning hydration, targeted tone care, and evening texture renewal. Explore each individual product or bring the full routine into your bag.'}
+              </p>
+            )}
           </div>
         </div>
       </header>
 
       <div className="rituals-container">
         <div className="ritual-filter-tabs">
-          <button
-            type="button"
-            className={`ritual-tab-btn ${filter === 'all' ? 'active' : ''}`}
-            onClick={() => setFilter('all')}
-          >
-            {pageConfig?.allTabLabel || 'All Rituals'}
-          </button>
+          {(pageConfig?.allTabLabel ?? 'All Rituals').trim() && (
+            <button
+              type="button"
+              className={`ritual-tab-btn ${filter === 'all' ? 'active' : ''}`}
+              onClick={() => setFilter('all')}
+            >
+              {pageConfig?.allTabLabel ?? 'All Rituals'}
+            </button>
+          )}
           {filterTabOptions.map((tab) => (
             <button
               type="button"
@@ -156,9 +165,12 @@ export default function RitualsClient({ rituals, pageConfig = null }: Props) {
                   <p className="combo-desc">{combo.description}</p>
 
                   <div className="bundle-includes">
-                    <div className="bundle-includes-title">
-                      <i className="ph ph-package"></i> {pageConfig?.insideTitleLabel || 'Inside the ritual'}
-                    </div>
+                    {(pageConfig?.insideTitleLabel ?? 'Inside the ritual').trim() && (
+                      <div className="bundle-includes-title">
+                        <i className="ph ph-package"></i>{' '}
+                        {pageConfig?.insideTitleLabel ?? 'Inside the ritual'}
+                      </div>
+                    )}
                     <ul className="bundle-items-list">
                       {combo.items.map((item) => (
                         <li key={item.productId} className="bundle-item">
@@ -207,7 +219,7 @@ export default function RitualsClient({ rituals, pageConfig = null }: Props) {
                         gap: '6px',
                       }}
                     >
-                      <span>{pageConfig?.exploreLabel || 'Explore each formula'}</span>
+                      <span>{pageConfig?.exploreLabel ?? 'Explore each formula'}</span>
                       <i className={`ph ph-caret-${isExpanded ? 'up' : 'down'}`} />
                     </button>
                     {isExpanded && (
@@ -243,9 +255,10 @@ export default function RitualsClient({ rituals, pageConfig = null }: Props) {
                       onClick={() => handleAddComboToBag(combo)}
                     >
                       <i className="ph ph-handbag"></i>{' '}
-                      {pageConfig?.addToBagLabel &&
-                      pageConfig.addToBagLabel.toLowerCase() !== 'add ritual to bag'
-                        ? pageConfig.addToBagLabel
+                      {pageConfig?.addToBagLabel !== undefined
+                        ? pageConfig.addToBagLabel.trim()
+                          ? pageConfig.addToBagLabel
+                          : 'Add to bag'
                         : 'Add to bag'}
                     </button>
                     <button
@@ -253,7 +266,7 @@ export default function RitualsClient({ rituals, pageConfig = null }: Props) {
                       className="btn-buynow-combo"
                       onClick={() => handleBuyComboNow(combo)}
                     >
-                      <i className="ph ph-lightning"></i> {pageConfig?.buyNowLabel || 'Buy now'}
+                      <i className="ph ph-lightning"></i> {pageConfig?.buyNowLabel ?? 'Buy now'}
                     </button>
                   </div>
                 </div>
@@ -283,19 +296,28 @@ export default function RitualsClient({ rituals, pageConfig = null }: Props) {
 
         <section className="rituals-why-section">
           <div className="why-header">
-            <div className="eyebrow" style={{ color: 'var(--accent-gold)' }}>
-              {pageConfig?.guidanceEyebrow || 'Routine Guidance'}
-            </div>
-            <h2>{pageConfig?.guidanceHeading || 'Choosing your ritual'}</h2>
-            <p>
-              {pageConfig?.guidanceBody ||
-                'Start with the concern you notice most. Each product can be explored individually, so you can see what it brings to the set and decide which steps belong in your routine.'}
-            </p>
-            <div style={{ marginTop: '2rem' }}>
-              <Link href={pageConfig?.guidanceCtaHref || '/concerns'} className="button button-light">
-                {pageConfig?.guidanceCtaLabel || 'Shop by concern'} <span>↗</span>
-              </Link>
-            </div>
+            {(pageConfig?.guidanceEyebrow ?? 'Routine Guidance').trim() && (
+              <div className="eyebrow" style={{ color: 'var(--accent-gold)' }}>
+                {pageConfig?.guidanceEyebrow ?? 'Routine Guidance'}
+              </div>
+            )}
+            {(pageConfig?.guidanceHeading ?? 'Choosing your ritual').trim() && (
+              <h2>{pageConfig?.guidanceHeading ?? 'Choosing your ritual'}</h2>
+            )}
+            {(pageConfig?.guidanceBody ??
+              'Start with the concern you notice most. Each product can be explored individually, so you can see what it brings to the set and decide which steps belong in your routine.').trim() && (
+              <p>
+                {pageConfig?.guidanceBody ??
+                  'Start with the concern you notice most. Each product can be explored individually, so you can see what it brings to the set and decide which steps belong in your routine.'}
+              </p>
+            )}
+            {(pageConfig?.guidanceCtaLabel ?? 'Shop by concern').trim() && (
+              <div style={{ marginTop: '2rem' }}>
+                <Link href={pageConfig?.guidanceCtaHref || '/concerns'} className="button button-light">
+                  {pageConfig?.guidanceCtaLabel ?? 'Shop by concern'} <span>↗</span>
+                </Link>
+              </div>
+            )}
           </div>
         </section>
       </div>

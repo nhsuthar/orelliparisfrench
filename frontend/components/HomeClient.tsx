@@ -128,14 +128,21 @@ export default function HomeClient({
         <div className="hero-overlay">
           {showFinalHeroFrame && (
             <div className="hero-frame hero-final-signature" style={{ opacity: 1 }}>
-              <h1>{pageConfig?.heroHeading || 'Glow, the French Way'}</h1>
-              <p>
-                {pageConfig?.heroSubtitle ||
-                  'Skincare formulated in France, shaped by Next Gen Korean Skin Science.'}
-              </p>
-              <a className="button button-light" href={pageConfig?.heroCtaHref || '#shop'}>
-                {pageConfig?.heroCtaLabel || 'Discover the collection'} <span>↗</span>
-              </a>
+              {(pageConfig?.heroHeading ?? 'Glow, the French Way').trim() && (
+                <h1>{pageConfig?.heroHeading ?? 'Glow, the French Way'}</h1>
+              )}
+              {(pageConfig?.heroSubtitle ??
+                'Skincare formulated in France, shaped by Next Gen Korean Skin Science.').trim() && (
+                <p>
+                  {pageConfig?.heroSubtitle ??
+                    'Skincare formulated in France, shaped by Next Gen Korean Skin Science.'}
+                </p>
+              )}
+              {(pageConfig?.heroCtaLabel ?? 'Discover the collection').trim() && (
+                <a className="button button-light" href={pageConfig?.heroCtaHref || '#shop'}>
+                  {pageConfig?.heroCtaLabel ?? 'Discover the collection'} <span>↗</span>
+                </a>
+              )}
             </div>
           )}
         </div>
@@ -153,19 +160,26 @@ export default function HomeClient({
               />
             </div>
             <div className="story-copy">
-              <div className="eyebrow">{pageConfig?.openingBannerEyebrow || 'Maison Orelli Paris'}</div>
-              <h2>
-                <em>
-                  {pageConfig?.openingBannerHeading ||
-                    'The light catches a cheekbone. A moment later, the day begins.'}
-                </em>
-              </h2>
-              <p>
-                {pageConfig?.openingBannerBody || 'Glow, the French Way.'}
-              </p>
-              <Link className="button button-dark" href={pageConfig?.openingBannerCtaHref || '/about'}>
-                {pageConfig?.openingBannerCtaLabel || 'Discover the House'} <span>↗</span>
-              </Link>
+              {(pageConfig?.openingBannerEyebrow ?? 'Maison Orelli Paris').trim() && (
+                <div className="eyebrow">{pageConfig?.openingBannerEyebrow ?? 'Maison Orelli Paris'}</div>
+              )}
+              {(pageConfig?.openingBannerHeading ??
+                'The light catches a cheekbone. A moment later, the day begins.').trim() && (
+                <h2>
+                  <em>
+                    {pageConfig?.openingBannerHeading ??
+                      'The light catches a cheekbone. A moment later, the day begins.'}
+                  </em>
+                </h2>
+              )}
+              {(pageConfig?.openingBannerBody ?? 'Glow, the French Way.').trim() && (
+                <p>{pageConfig?.openingBannerBody ?? 'Glow, the French Way.'}</p>
+              )}
+              {(pageConfig?.openingBannerCtaLabel ?? 'Discover the House').trim() && (
+                <Link className="button button-dark" href={pageConfig?.openingBannerCtaHref || '/about'}>
+                  {pageConfig?.openingBannerCtaLabel ?? 'Discover the House'} <span>↗</span>
+                </Link>
+              )}
             </div>
           </div>
         </section>
@@ -174,12 +188,19 @@ export default function HomeClient({
       {/* SECTION: CONCERNS */}
       <section className="section concerns-section" id="concerns">
         <div className="section-heading">
-          <div className="eyebrow">{pageConfig?.concernsEyebrow || 'Shop by Skin Concern'}</div>
-          <h2>{pageConfig?.concernsHeading || 'What do you notice first?'}</h2>
-          <p>
-            {pageConfig?.concernsSubtitle ||
-              'A mark that lingers on one cheek. Fine lines that catch the afternoon light. Skin that feels tight long before the day is over. A good skincare ritual begins with an observation that is entirely your own.'}
-          </p>
+          {(pageConfig?.concernsEyebrow ?? 'Shop by Skin Concern').trim() && (
+            <div className="eyebrow">{pageConfig?.concernsEyebrow ?? 'Shop by Skin Concern'}</div>
+          )}
+          {(pageConfig?.concernsHeading ?? 'What do you notice first?').trim() && (
+            <h2>{pageConfig?.concernsHeading ?? 'What do you notice first?'}</h2>
+          )}
+          {(pageConfig?.concernsSubtitle ??
+            'A mark that lingers on one cheek. Fine lines that catch the afternoon light. Skin that feels tight long before the day is over. A good skincare ritual begins with an observation that is entirely your own.').trim() && (
+            <p>
+              {pageConfig?.concernsSubtitle ??
+                'A mark that lingers on one cheek. Fine lines that catch the afternoon light. Skin that feels tight long before the day is over. A good skincare ritual begins with an observation that is entirely your own.'}
+            </p>
+          )}
         </div>
         <div className="concerns-grid home-concerns-grid">
           {concerns.length > 0 ? (
@@ -274,22 +295,31 @@ export default function HomeClient({
       <section className="section bestsellers" id="shop">
         <div className="catalog-header">
           <div>
-            <div className="eyebrow">{pageConfig?.collectionEyebrow || 'The first collection'}</div>
-            <h2>{pageConfig?.collectionHeading || 'Six formulas, up close.'}</h2>
-            <p>
-              {pageConfig?.collectionSubtitle ||
-                'Turn the Elixir bottle and fine gold drifts through the serum. Lift the Jelly Cream and its cool surface gives way. Discover our formulations, each with a texture to remember and a reason to reach for it.'}
-            </p>
+            {(pageConfig?.collectionEyebrow ?? 'The first collection').trim() && (
+              <div className="eyebrow">{pageConfig?.collectionEyebrow ?? 'The first collection'}</div>
+            )}
+            {(pageConfig?.collectionHeading ?? 'Six formulas, up close.').trim() && (
+              <h2>{pageConfig?.collectionHeading ?? 'Six formulas, up close.'}</h2>
+            )}
+            {(pageConfig?.collectionSubtitle ??
+              'Turn the Elixir bottle and fine gold drifts through the serum. Lift the Jelly Cream and its cool surface gives way. Discover our formulations, each with a texture to remember and a reason to reach for it.').trim() && (
+              <p>
+                {pageConfig?.collectionSubtitle ??
+                  'Turn the Elixir bottle and fine gold drifts through the serum. Lift the Jelly Cream and its cool surface gives way. Discover our formulations, each with a texture to remember and a reason to reach for it.'}
+              </p>
+            )}
           </div>
           <ul className="filter-tabs">
-            <li>
-              <button
-                className={`filter-btn ${activeFilter === 'all' ? 'active' : ''}`}
-                onClick={() => setActiveFilter('all')}
-              >
-                {pageConfig?.collectionAllTabLabel || 'All skincare'}
-              </button>
-            </li>
+            {(pageConfig?.collectionAllTabLabel ?? 'All skincare').trim() && (
+              <li>
+                <button
+                  className={`filter-btn ${activeFilter === 'all' ? 'active' : ''}`}
+                  onClick={() => setActiveFilter('all')}
+                >
+                  {pageConfig?.collectionAllTabLabel ?? 'All skincare'}
+                </button>
+              </li>
+            )}
             {productTypeTabs.map((cat) => (
               <li key={cat.id}>
                 <button
@@ -330,7 +360,7 @@ export default function HomeClient({
                     className="quick-bag-btn"
                     onClick={() => handleQuickAdd(p)}
                   >
-                    <i className="ph ph-handbag" /> {pageConfig?.collectionAddToBagLabel || 'Add to bag'}
+                    <i className="ph ph-handbag" /> {pageConfig?.collectionAddToBagLabel ?? 'Add to bag'}
                   </button>
                 </div>
                 <div className="card-content">
@@ -365,9 +395,11 @@ export default function HomeClient({
       {(pageConfig?.editorialPairLeftImageUrl?.trim() ||
         pageConfig?.editorialPairRightImageUrl?.trim()) && (
         <section className="section editorial-pair-section" aria-label="New Editorial Pair">
-          <div className="section-heading">
-            <h2>{pageConfig?.editorialPairHeading || 'Parisian Glamour Unveiled'}</h2>
-          </div>
+          {(pageConfig?.editorialPairHeading ?? 'Parisian Glamour Unveiled').trim() && (
+            <div className="section-heading">
+              <h2>{pageConfig?.editorialPairHeading ?? 'Parisian Glamour Unveiled'}</h2>
+            </div>
+          )}
           <div className="editorial-pair-grid">
             {pageConfig?.editorialPairLeftImageUrl?.trim() && (
               <div className="editorial-pair-card">
@@ -401,19 +433,31 @@ export default function HomeClient({
             )}
           </div>
           <div className="story-copy">
-            <div className="eyebrow">{pageConfig?.storyEyebrow || 'Maison Orelli Paris'}</div>
-            <h2>{pageConfig?.storyHeading || 'The jar you reach for.'}</h2>
-            <p>
-              {pageConfig?.storyParagraph1 ||
-                'There is a particular distinction a skincare house can earn. Its jar is the one you reach for half-awake. You know how the cream will feel before you lift the lid. When it is almost empty, you begin to think about the next.'}
-            </p>
-            <p>
-              {pageConfig?.storyParagraph2 ||
-                'Orelli Paris was formulated in France with that place on the dressing table in mind. Our formulas draw on Korean skin science and a French appreciation for the pleasure of daily care.'}
-            </p>
-            <Link className="button button-dark" href={pageConfig?.storyCtaHref || '/about'}>
-              {pageConfig?.storyCtaLabel || 'Discover the house'} <span>↗</span>
-            </Link>
+            {(pageConfig?.storyEyebrow ?? 'Maison Orelli Paris').trim() && (
+              <div className="eyebrow">{pageConfig?.storyEyebrow ?? 'Maison Orelli Paris'}</div>
+            )}
+            {(pageConfig?.storyHeading ?? 'The jar you reach for.').trim() && (
+              <h2>{pageConfig?.storyHeading ?? 'The jar you reach for.'}</h2>
+            )}
+            {(pageConfig?.storyParagraph1 ??
+              'There is a particular distinction a skincare house can earn. Its jar is the one you reach for half-awake. You know how the cream will feel before you lift the lid. When it is almost empty, you begin to think about the next.').trim() && (
+              <p>
+                {pageConfig?.storyParagraph1 ??
+                  'There is a particular distinction a skincare house can earn. Its jar is the one you reach for half-awake. You know how the cream will feel before you lift the lid. When it is almost empty, you begin to think about the next.'}
+              </p>
+            )}
+            {(pageConfig?.storyParagraph2 ??
+              'Orelli Paris was formulated in France with that place on the dressing table in mind. Our formulas draw on Korean skin science and a French appreciation for the pleasure of daily care.').trim() && (
+              <p>
+                {pageConfig?.storyParagraph2 ??
+                  'Orelli Paris was formulated in France with that place on the dressing table in mind. Our formulas draw on Korean skin science and a French appreciation for the pleasure of daily care.'}
+              </p>
+            )}
+            {(pageConfig?.storyCtaLabel ?? 'Discover the house').trim() && (
+              <Link className="button button-dark" href={pageConfig?.storyCtaHref || '/about'}>
+                {pageConfig?.storyCtaLabel ?? 'Discover the house'} <span>↗</span>
+              </Link>
+            )}
           </div>
         </div>
       </section>
@@ -488,12 +532,19 @@ export default function HomeClient({
             )}
           </div>
           <div className="ingredient-copy">
-            <div className="eyebrow">{pageConfig?.ingredientsEyebrow || 'The Ingredients Edit'}</div>
-            <h2>{pageConfig?.ingredientsHeading || 'Inside the formula.'}</h2>
-            <p>
-              {pageConfig?.ingredientsSubtitle ||
-                'A closer look at four ingredients that give the Orelli collection its character.'}
-            </p>
+            {(pageConfig?.ingredientsEyebrow ?? 'The Ingredients Edit').trim() && (
+              <div className="eyebrow">{pageConfig?.ingredientsEyebrow ?? 'The Ingredients Edit'}</div>
+            )}
+            {(pageConfig?.ingredientsHeading ?? 'Inside the formula.').trim() && (
+              <h2>{pageConfig?.ingredientsHeading ?? 'Inside the formula.'}</h2>
+            )}
+            {(pageConfig?.ingredientsSubtitle ??
+              'A closer look at four ingredients that give the Orelli collection its character.').trim() && (
+              <p>
+                {pageConfig?.ingredientsSubtitle ??
+                  'A closer look at four ingredients that give the Orelli collection its character.'}
+              </p>
+            )}
             <div className="ingredient-list">
               {ingredients.length > 0
                 ? ingredients.slice(0, 4).map((ing) => (
@@ -516,9 +567,11 @@ export default function HomeClient({
                     );
                   })}
             </div>
-            <Link className="button button-dark" href={pageConfig?.ingredientsCtaHref || '/ingredients'}>
-              {pageConfig?.ingredientsCtaLabel || 'Explore the ingredients'} <span>↗</span>
-            </Link>
+            {(pageConfig?.ingredientsCtaLabel ?? 'Explore the ingredients').trim() && (
+              <Link className="button button-dark" href={pageConfig?.ingredientsCtaHref || '/ingredients'}>
+                {pageConfig?.ingredientsCtaLabel ?? 'Explore the ingredients'} <span>↗</span>
+              </Link>
+            )}
           </div>
         </div>
       </section>
@@ -543,22 +596,33 @@ export default function HomeClient({
                   alt={pageConfig?.ritualHeading || 'The Orelli ritual'}
                 />
               ) : null}
-              <div className="ritual-video-badge">
-                <span className="ritual-pulse-dot" />
-                <span>{pageConfig?.ritualBadgeText || 'The Orelli ritual'}</span>
-              </div>
+              {(pageConfig?.ritualBadgeText ?? 'The Orelli ritual').trim() && (
+                <div className="ritual-video-badge">
+                  <span className="ritual-pulse-dot" />
+                  <span>{pageConfig?.ritualBadgeText ?? 'The Orelli ritual'}</span>
+                </div>
+              )}
             </div>
           </div>
           <div className="ritual-content">
-            <div className="eyebrow">{pageConfig?.ritualEyebrow || 'The Orelli ritual'}</div>
-            <h2>{pageConfig?.ritualHeading || 'A few drops before you dress.'}</h2>
-            <p>
-              {pageConfig?.ritualBody ||
-                'Bare skin. Morning light. A few drops of Elixir smoothed over the face before cream. A small gesture with a place of its own in the day.'}
-            </p>
-            <Link className="button button-light" href={pageConfig?.ritualCtaHref || '/rituals'}>
-              {pageConfig?.ritualCtaLabel || 'Discover the rituals'} <span>↗</span>
-            </Link>
+            {(pageConfig?.ritualEyebrow ?? 'The Orelli ritual').trim() && (
+              <div className="eyebrow">{pageConfig?.ritualEyebrow ?? 'The Orelli ritual'}</div>
+            )}
+            {(pageConfig?.ritualHeading ?? 'A few drops before you dress.').trim() && (
+              <h2>{pageConfig?.ritualHeading ?? 'A few drops before you dress.'}</h2>
+            )}
+            {(pageConfig?.ritualBody ??
+              'Bare skin. Morning light. A few drops of Elixir smoothed over the face before cream. A small gesture with a place of its own in the day.').trim() && (
+              <p>
+                {pageConfig?.ritualBody ??
+                  'Bare skin. Morning light. A few drops of Elixir smoothed over the face before cream. A small gesture with a place of its own in the day.'}
+              </p>
+            )}
+            {(pageConfig?.ritualCtaLabel ?? 'Discover the rituals').trim() && (
+              <Link className="button button-light" href={pageConfig?.ritualCtaHref || '/rituals'}>
+                {pageConfig?.ritualCtaLabel ?? 'Discover the rituals'} <span>↗</span>
+              </Link>
+            )}
           </div>
         </div>
       </section>
@@ -568,8 +632,12 @@ export default function HomeClient({
         pageConfig?.campaignPairRightImageUrl?.trim()) && (
         <section className="section editorial-pair-section" aria-label="The Art of Elegance">
           <div className="section-heading">
-            <div className="eyebrow">{pageConfig?.campaignPairEyebrow || 'Campagne Parisienne'}</div>
-            <h2>{pageConfig?.campaignPairHeading || 'The Art of Elegance'}</h2>
+            {(pageConfig?.campaignPairEyebrow ?? 'Campagne Parisienne').trim() && (
+              <div className="eyebrow">{pageConfig?.campaignPairEyebrow ?? 'Campagne Parisienne'}</div>
+            )}
+            {(pageConfig?.campaignPairHeading ?? 'The Art of Elegance').trim() && (
+              <h2>{pageConfig?.campaignPairHeading ?? 'The Art of Elegance'}</h2>
+            )}
           </div>
           <div className="campaign-zigzag-list">
             {pageConfig?.campaignPairLeftImageUrl?.trim() && (
@@ -582,7 +650,7 @@ export default function HomeClient({
                     <img
                       src={pageConfig.campaignPairLeftImageUrl.trim()}
                       alt={
-                        pageConfig?.campaignRow1Heading ||
+                        pageConfig?.campaignRow1Heading ??
                         'Orelli Paris — Retinol Collagen Crème in Paris'
                       }
                       style={{ objectPosition: 'top center' }}
@@ -590,23 +658,32 @@ export default function HomeClient({
                   </Link>
                 </div>
                 <div className="campaign-zigzag-copy">
-                  <div className="eyebrow">
-                    {pageConfig?.campaignRow1Eyebrow || 'Nocturnal Repair'}
-                  </div>
-                  <h3>
-                    {pageConfig?.campaignRow1Heading || 'Retinol Collagen Crème in Paris'}
-                  </h3>
-                  <p>
-                    {pageConfig?.campaignRow1Body ||
-                      'Formulated in Paris with encapsulated retinol and plant collagen to visibly smooth texture, firm contours, and restore luminosity overnight.'}
-                  </p>
-                  <Link
-                    className="button button-dark"
-                    href={pageConfig?.campaignRow1CtaHref || '/products/retinol-collagen'}
-                  >
-                    {pageConfig?.campaignRow1CtaLabel || 'Discover Retinol Collagen'}{' '}
-                    <span>↗</span>
-                  </Link>
+                  {(pageConfig?.campaignRow1Eyebrow ?? 'Nocturnal Repair').trim() && (
+                    <div className="eyebrow">
+                      {pageConfig?.campaignRow1Eyebrow ?? 'Nocturnal Repair'}
+                    </div>
+                  )}
+                  {(pageConfig?.campaignRow1Heading ?? 'Retinol Collagen Crème in Paris').trim() && (
+                    <h3>
+                      {pageConfig?.campaignRow1Heading ?? 'Retinol Collagen Crème in Paris'}
+                    </h3>
+                  )}
+                  {(pageConfig?.campaignRow1Body ??
+                    'Formulated in Paris with encapsulated retinol and plant collagen to visibly smooth texture, firm contours, and restore luminosity overnight.').trim() && (
+                    <p>
+                      {pageConfig?.campaignRow1Body ??
+                        'Formulated in Paris with encapsulated retinol and plant collagen to visibly smooth texture, firm contours, and restore luminosity overnight.'}
+                    </p>
+                  )}
+                  {(pageConfig?.campaignRow1CtaLabel ?? 'Discover Retinol Collagen').trim() && (
+                    <Link
+                      className="button button-dark"
+                      href={pageConfig?.campaignRow1CtaHref || '/products/retinol-collagen'}
+                    >
+                      {pageConfig?.campaignRow1CtaLabel ?? 'Discover Retinol Collagen'}{' '}
+                      <span>↗</span>
+                    </Link>
+                  )}
                 </div>
               </div>
             )}
@@ -620,30 +697,39 @@ export default function HomeClient({
                     <img
                       src={pageConfig.campaignPairRightImageUrl.trim()}
                       alt={
-                        pageConfig?.campaignRow2Heading || 'Orelli Paris — Evening Ritual'
+                        pageConfig?.campaignRow2Heading ?? 'Orelli Paris — Evening Ritual'
                       }
                       style={{ objectPosition: 'top center' }}
                     />
                   </Link>
                 </div>
                 <div className="campaign-zigzag-copy">
-                  <div className="eyebrow">
-                    {pageConfig?.campaignRow2Eyebrow || 'Evening Ritual'}
-                  </div>
-                  <h3>
-                    {pageConfig?.campaignRow2Heading || 'Timeless Radiance by Candlelight'}
-                  </h3>
-                  <p>
-                    {pageConfig?.campaignRow2Body ||
-                      'A sensorial nightly routine that envelops skin in deep cellular nourishment—crafted for effortless Parisian elegance every evening.'}
-                  </p>
-                  <Link
-                    className="button button-dark"
-                    href={pageConfig?.campaignRow2CtaHref || '/products/retinol-collagen'}
-                  >
-                    {pageConfig?.campaignRow2CtaLabel || 'Explore the Ritual'}{' '}
-                    <span>↗</span>
-                  </Link>
+                  {(pageConfig?.campaignRow2Eyebrow ?? 'Evening Ritual').trim() && (
+                    <div className="eyebrow">
+                      {pageConfig?.campaignRow2Eyebrow ?? 'Evening Ritual'}
+                    </div>
+                  )}
+                  {(pageConfig?.campaignRow2Heading ?? 'Timeless Radiance by Candlelight').trim() && (
+                    <h3>
+                      {pageConfig?.campaignRow2Heading ?? 'Timeless Radiance by Candlelight'}
+                    </h3>
+                  )}
+                  {(pageConfig?.campaignRow2Body ??
+                    'A sensorial nightly routine that envelops skin in deep cellular nourishment—crafted for effortless Parisian elegance every evening.').trim() && (
+                    <p>
+                      {pageConfig?.campaignRow2Body ??
+                        'A sensorial nightly routine that envelops skin in deep cellular nourishment—crafted for effortless Parisian elegance every evening.'}
+                    </p>
+                  )}
+                  {(pageConfig?.campaignRow2CtaLabel ?? 'Explore the Ritual').trim() && (
+                    <Link
+                      className="button button-dark"
+                      href={pageConfig?.campaignRow2CtaHref || '/products/retinol-collagen'}
+                    >
+                      {pageConfig?.campaignRow2CtaLabel ?? 'Explore the Ritual'}{' '}
+                      <span>↗</span>
+                    </Link>
+                  )}
                 </div>
               </div>
             )}
@@ -685,12 +771,19 @@ export default function HomeClient({
         return (
           <section className="section instagram-section" id="instagram">
             <div className="section-heading">
-              <div className="eyebrow">{pageConfig?.instagramEyebrow || '@orelliparis'}</div>
-              <h2>{pageConfig?.instagramHeading || 'On Instagram'}</h2>
-              <p>
-                {pageConfig?.instagramSubtitle ||
-                  'Daily Parisian rituals, textures, and behind-the-scenes moments from the house.'}
-              </p>
+              {(pageConfig?.instagramEyebrow ?? '@orelliparis').trim() && (
+                <div className="eyebrow">{pageConfig?.instagramEyebrow ?? '@orelliparis'}</div>
+              )}
+              {(pageConfig?.instagramHeading ?? 'On Instagram').trim() && (
+                <h2>{pageConfig?.instagramHeading ?? 'On Instagram'}</h2>
+              )}
+              {(pageConfig?.instagramSubtitle ??
+                'Daily Parisian rituals, textures, and behind-the-scenes moments from the house.').trim() && (
+                <p>
+                  {pageConfig?.instagramSubtitle ??
+                    'Daily Parisian rituals, textures, and behind-the-scenes moments from the house.'}
+                </p>
+              )}
             </div>
             <div className="instagram-grid">
               {igPosts.slice(0, 4).map((post, idx) => (
@@ -712,17 +805,19 @@ export default function HomeClient({
                 </a>
               ))}
             </div>
-            <div style={{ textAlign: 'center', marginTop: '34px' }}>
-              <a
-                href={igUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="button button-dark"
-              >
-                <i className="ph ph-instagram-logo" style={{ marginRight: '8px', fontSize: '1rem' }} aria-hidden="true" />
-                {pageConfig?.instagramCtaLabel || 'Follow @orelliparis'} <span>↗</span>
-              </a>
-            </div>
+            {(pageConfig?.instagramCtaLabel ?? 'Follow @orelliparis').trim() && (
+              <div style={{ textAlign: 'center', marginTop: '34px' }}>
+                <a
+                  href={igUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="button button-dark"
+                >
+                  <i className="ph ph-instagram-logo" style={{ marginRight: '8px', fontSize: '1rem' }} aria-hidden="true" />
+                  {pageConfig?.instagramCtaLabel ?? 'Follow @orelliparis'} <span>↗</span>
+                </a>
+              </div>
+            )}
           </section>
         );
       })()}
@@ -730,12 +825,19 @@ export default function HomeClient({
       {/* SECTION: THE ORELLI JOURNAL (LIVE FROM DB) */}
       <section className="section" id="blogs">
         <div className="section-heading">
-          <div className="eyebrow">{pageConfig?.journalEyebrow || 'Notes on beauty'}</div>
-          <h2>{pageConfig?.journalHeading || 'The Orelli Journal'}</h2>
-          <p>
-            {pageConfig?.journalSubtitle ||
-              'Notes on ingredients, textures, and the small decisions that make skincare personal.'}
-          </p>
+          {(pageConfig?.journalEyebrow ?? 'Notes on beauty').trim() && (
+            <div className="eyebrow">{pageConfig?.journalEyebrow ?? 'Notes on beauty'}</div>
+          )}
+          {(pageConfig?.journalHeading ?? 'The Orelli Journal').trim() && (
+            <h2>{pageConfig?.journalHeading ?? 'The Orelli Journal'}</h2>
+          )}
+          {(pageConfig?.journalSubtitle ??
+            'Notes on ingredients, textures, and the small decisions that make skincare personal.').trim() && (
+            <p>
+              {pageConfig?.journalSubtitle ??
+                'Notes on ingredients, textures, and the small decisions that make skincare personal.'}
+            </p>
+          )}
         </div>
         <div className="journal-grid">
           {journalPosts.slice(0, 3).map((post) => (
@@ -744,7 +846,9 @@ export default function HomeClient({
                 <img src={post.coverImageUrl} alt={post.title} />
               </Link>
               <div className="eyebrow">
-                {pageConfig?.journalCardEyebrowPrefix || 'The Orelli Journal'} · {post.readTime}
+                {(pageConfig?.journalCardEyebrowPrefix ?? 'The Orelli Journal').trim()
+                  ? `${pageConfig?.journalCardEyebrowPrefix ?? 'The Orelli Journal'} · ${post.readTime}`
+                  : post.readTime}
               </div>
               <h3>
                 <Link href={`/blogs/${post.slug}`} style={{ color: 'inherit', textDecoration: 'none' }}>
@@ -769,23 +873,25 @@ export default function HomeClient({
                     paddingBottom: '2px',
                   }}
                 >
-                  {pageConfig?.journalReadMoreLabel || 'Read Article'} <span>↗</span>
+                  {pageConfig?.journalReadMoreLabel ?? 'Read Article'} <span>↗</span>
                 </Link>
               </div>
             </article>
           ))}
         </div>
 
-        <div style={{ textAlign: 'center', marginTop: '48px' }}>
-          <Link
-            className="button button-dark"
-            href={pageConfig?.journalCtaHref || '/blogs'}
-            id="viewAllBlogsBottomBtn"
-            style={{ padding: '16px 36px', fontSize: '0.82rem', letterSpacing: '0.16em' }}
-          >
-            {pageConfig?.journalCtaLabel || 'View All Journal Notes'} <span>↗</span>
-          </Link>
-        </div>
+        {(pageConfig?.journalCtaLabel ?? 'View All Journal Notes').trim() && (
+          <div style={{ textAlign: 'center', marginTop: '48px' }}>
+            <Link
+              className="button button-dark"
+              href={pageConfig?.journalCtaHref || '/blogs'}
+              id="viewAllBlogsBottomBtn"
+              style={{ padding: '16px 36px', fontSize: '0.82rem', letterSpacing: '0.16em' }}
+            >
+              {pageConfig?.journalCtaLabel ?? 'View All Journal Notes'} <span>↗</span>
+            </Link>
+          </div>
+        )}
       </section>
 
       {/* SECTION: RETURN & REFUND POLICY */}
@@ -810,48 +916,66 @@ export default function HomeClient({
           }}
         >
           <div style={{ flex: '1 1 540px' }}>
-            <div className="eyebrow" style={{ color: 'var(--accent-gold)', marginBottom: '6px' }}>
-              {pageConfig?.policyEyebrow || 'Customer care · Return & refund policy'}
-            </div>
-            <h2
-              style={{
-                fontFamily: 'var(--font-serif)',
-                fontSize: 'clamp(1.5rem, 2.2vw, 1.95rem)',
-                fontWeight: 400,
-                color: 'var(--color-navy)',
-                margin: '0 0 8px',
-              }}
-            >
-              {pageConfig?.policyHeading || 'Opened products are not eligible for returns or refunds.'}
-            </h2>
-            <p
-              style={{
-                color: 'var(--text-subtle)',
-                fontSize: '0.9rem',
-                lineHeight: 1.65,
-                margin: 0,
-              }}
-            >
-              {(
-                pageConfig?.policyBody ||
-                'For hygiene reasons, opened, used, or partially used skincare products cannot be returned, exchanged, or refunded. If a parcel arrives damaged, leaking, incorrect, or missing an item, write to {email} within 24 hours of delivery.'
-              ).replace('{email}', branding?.supportEmail || 'contact@orelliparis.com')}
-            </p>
+            {(pageConfig?.policyEyebrow ?? 'Customer care · Return & refund policy').trim() && (
+              <div className="eyebrow" style={{ color: 'var(--accent-gold)', marginBottom: '6px' }}>
+                {pageConfig?.policyEyebrow ?? 'Customer care · Return & refund policy'}
+              </div>
+            )}
+            {(pageConfig?.policyHeading ?? 'Opened products are not eligible for returns or refunds.').trim() && (
+              <h2
+                style={{
+                  fontFamily: 'var(--font-serif)',
+                  fontSize: 'clamp(1.5rem, 2.2vw, 1.95rem)',
+                  fontWeight: 400,
+                  color: 'var(--color-navy)',
+                  margin: '0 0 8px',
+                }}
+              >
+                {pageConfig?.policyHeading ?? 'Opened products are not eligible for returns or refunds.'}
+              </h2>
+            )}
+            {(
+              pageConfig?.policyBody ??
+              'For hygiene reasons, opened, used, or partially used skincare products cannot be returned, exchanged, or refunded. If a parcel arrives damaged, leaking, incorrect, or missing an item, write to {email} within 24 hours of delivery.'
+            ).trim() && (
+              <p
+                style={{
+                  color: 'var(--text-subtle)',
+                  fontSize: '0.9rem',
+                  lineHeight: 1.65,
+                  margin: 0,
+                }}
+              >
+                {(
+                  pageConfig?.policyBody ??
+                  'For hygiene reasons, opened, used, or partially used skincare products cannot be returned, exchanged, or refunded. If a parcel arrives damaged, leaking, incorrect, or missing an item, write to {email} within 24 hours of delivery.'
+                ).replace('{email}', branding?.supportEmail || 'contact@orelliparis.com')}
+              </p>
+            )}
           </div>
-          <Link className="button button-dark" href={pageConfig?.policyCtaHref || '/shipping-returns'}>
-            {pageConfig?.policyCtaLabel || 'Shipping & returns policy'} <span>↗</span>
-          </Link>
+          {(pageConfig?.policyCtaLabel ?? 'Shipping & returns policy').trim() && (
+            <Link className="button button-dark" href={pageConfig?.policyCtaHref || '/shipping-returns'}>
+              {pageConfig?.policyCtaLabel ?? 'Shipping & returns policy'} <span>↗</span>
+            </Link>
+          )}
         </div>
       </section>
 
       {/* SECTION: NEWSLETTER */}
       <section className="newsletter">
-        <div className="eyebrow">{pageConfig?.newsletterEyebrow || 'A note from the house'}</div>
-        <h2>{pageConfig?.newsletterHeading || 'Letters from Orelli Paris'}</h2>
-        <p>
-          {pageConfig?.newsletterSubtitle ||
-            'New creations, notes from the house, and invitations to discover the collection.'}
-        </p>
+        {(pageConfig?.newsletterEyebrow ?? 'A note from the house').trim() && (
+          <div className="eyebrow">{pageConfig?.newsletterEyebrow ?? 'A note from the house'}</div>
+        )}
+        {(pageConfig?.newsletterHeading ?? 'Letters from Orelli Paris').trim() && (
+          <h2>{pageConfig?.newsletterHeading ?? 'Letters from Orelli Paris'}</h2>
+        )}
+        {(pageConfig?.newsletterSubtitle ??
+          'New creations, notes from the house, and invitations to discover the collection.').trim() && (
+          <p>
+            {pageConfig?.newsletterSubtitle ??
+              'New creations, notes from the house, and invitations to discover the collection.'}
+          </p>
+        )}
         <form
           className="newsletter-form"
           id="newsletterForm"

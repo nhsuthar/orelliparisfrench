@@ -38,12 +38,19 @@ export default function FaqsClient({ faqs, branding = null }: Props) {
     <main>
       <section className="faq-hero">
         <div className="hero-inner">
-          <div className="eyebrow">{branding?.faqsEyebrow || 'Customer care'}</div>
-          <h1>{branding?.faqsHeading || 'Questions about Orelli Paris'}</h1>
-          <p className="hero-sub">
-            {branding?.faqsSubtitle ||
-              'Guidance on choosing a formula, placing an order, and caring for your Orelli Paris skincare.'}
-          </p>
+          {(branding?.faqsEyebrow ?? 'Customer care').trim() && (
+            <div className="eyebrow">{branding?.faqsEyebrow ?? 'Customer care'}</div>
+          )}
+          {(branding?.faqsHeading ?? 'Questions about Orelli Paris').trim() && (
+            <h1>{branding?.faqsHeading ?? 'Questions about Orelli Paris'}</h1>
+          )}
+          {(branding?.faqsSubtitle ??
+            'Guidance on choosing a formula, placing an order, and caring for your Orelli Paris skincare.').trim() && (
+            <p className="hero-sub">
+              {branding?.faqsSubtitle ??
+                'Guidance on choosing a formula, placing an order, and caring for your Orelli Paris skincare.'}
+            </p>
+          )}
         </div>
       </section>
 

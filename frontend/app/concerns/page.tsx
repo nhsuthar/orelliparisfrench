@@ -31,14 +31,21 @@ export default async function ConcernsPage() {
             </div>
           )}
           <div className={pageConfig?.heroImageUrl?.trim() ? 'concerns-codex-copy' : ''}>
-            <div className="eyebrow" style={{ marginBottom: '12px' }}>
-              {pageConfig?.heroEyebrow || 'Shop by concern'}
-            </div>
-            <h1>{pageConfig?.heroHeading || 'Find your formula'}</h1>
-            <p className="hero-sub">
-              {pageConfig?.heroSubtitle ||
-                'Look closely. What would you like your skincare to care for first?'}
-            </p>
+            {(pageConfig?.heroEyebrow ?? 'Shop by concern').trim() && (
+              <div className="eyebrow" style={{ marginBottom: '12px' }}>
+                {pageConfig?.heroEyebrow ?? 'Shop by concern'}
+              </div>
+            )}
+            {(pageConfig?.heroHeading ?? 'Find your formula').trim() && (
+              <h1>{pageConfig?.heroHeading ?? 'Find your formula'}</h1>
+            )}
+            {(pageConfig?.heroSubtitle ??
+              'Look closely. What would you like your skincare to care for first?').trim() && (
+              <p className="hero-sub">
+                {pageConfig?.heroSubtitle ??
+                  'Look closely. What would you like your skincare to care for first?'}
+              </p>
+            )}
           </div>
         </div>
       </header>
@@ -75,7 +82,9 @@ export default async function ConcernsPage() {
                 >
                   {concern.leadProductName && (
                     <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontStyle: 'italic' }}>
-                      {pageConfig?.leadFormulaLabel || 'Lead formula:'} {concern.leadProductName}
+                      {(pageConfig?.leadFormulaLabel ?? 'Lead formula:').trim()
+                        ? `${pageConfig?.leadFormulaLabel ?? 'Lead formula:'} ${concern.leadProductName}`
+                        : concern.leadProductName}
                     </span>
                   )}
                   <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', alignItems: 'center' }}>
@@ -92,11 +101,13 @@ export default async function ConcernsPage() {
           </div>
         )}
 
-        <div style={{ textAlign: 'center', marginTop: '56px' }}>
-          <Link href={pageConfig?.bottomCtaHref || '/shop'} className="button button-dark">
-            {pageConfig?.bottomCtaLabel || 'Explore the full collection'} <span>↗</span>
-          </Link>
-        </div>
+        {(pageConfig?.bottomCtaLabel ?? 'Explore the full collection').trim() && (
+          <div style={{ textAlign: 'center', marginTop: '56px' }}>
+            <Link href={pageConfig?.bottomCtaHref || '/shop'} className="button button-dark">
+              {pageConfig?.bottomCtaLabel ?? 'Explore the full collection'} <span>↗</span>
+            </Link>
+          </div>
+        )}
       </section>
     </main>
   );

@@ -68,14 +68,21 @@ export default function BlogsClient({ posts, branding = null }: Props) {
     <main>
       {/* Hero Section */}
       <section className="blogs-hero">
-        <div className="eyebrow">
-          {branding?.blogsHeroEyebrow || "L'Atelier Journal · Skincare Science"}
-        </div>
-        <h1>{branding?.blogsHeroHeading || 'Reflections on beauty & formulation.'}</h1>
-        <p>
-          {branding?.blogsHeroSubtitle ||
-            'Clinical evaluations, active ingredient dossiers, and French cellular formulation insights from our Parisian development lab.'}
-        </p>
+        {(branding?.blogsHeroEyebrow ?? "L'Atelier Journal · Skincare Science").trim() && (
+          <div className="eyebrow">
+            {branding?.blogsHeroEyebrow ?? "L'Atelier Journal · Skincare Science"}
+          </div>
+        )}
+        {(branding?.blogsHeroHeading ?? 'Reflections on beauty & formulation.').trim() && (
+          <h1>{branding?.blogsHeroHeading ?? 'Reflections on beauty & formulation.'}</h1>
+        )}
+        {(branding?.blogsHeroSubtitle ??
+          'Clinical evaluations, active ingredient dossiers, and French cellular formulation insights from our Parisian development lab.').trim() && (
+          <p>
+            {branding?.blogsHeroSubtitle ??
+              'Clinical evaluations, active ingredient dossiers, and French cellular formulation insights from our Parisian development lab.'}
+          </p>
+        )}
       </section>
 
       {/* Filters & Live Search */}
@@ -206,12 +213,19 @@ export default function BlogsClient({ posts, branding = null }: Props) {
 
       {/* Consultation & Newsletter CTA */}
       <section className="blogs-newsletter">
-        <div className="eyebrow">{branding?.blogsNewsletterEyebrow || 'Atelier Correspondence'}</div>
-        <h2>{branding?.blogsNewsletterHeading || 'Receive our clinical dossiers.'}</h2>
-        <p>
-          {branding?.blogsNewsletterSubtitle ||
-            'Subscribe for considered notes on French cellular beauty, ingredient breakthroughs, and private release invitations.'}
-        </p>
+        {(branding?.blogsNewsletterEyebrow ?? 'Atelier Correspondence').trim() && (
+          <div className="eyebrow">{branding?.blogsNewsletterEyebrow ?? 'Atelier Correspondence'}</div>
+        )}
+        {(branding?.blogsNewsletterHeading ?? 'Receive our clinical dossiers.').trim() && (
+          <h2>{branding?.blogsNewsletterHeading ?? 'Receive our clinical dossiers.'}</h2>
+        )}
+        {(branding?.blogsNewsletterSubtitle ??
+          'Subscribe for considered notes on French cellular beauty, ingredient breakthroughs, and private release invitations.').trim() && (
+          <p>
+            {branding?.blogsNewsletterSubtitle ??
+              'Subscribe for considered notes on French cellular beauty, ingredient breakthroughs, and private release invitations.'}
+          </p>
+        )}
         <form className="newsletter-form" onSubmit={handleNewsletter}>
           <input
             type="email"
