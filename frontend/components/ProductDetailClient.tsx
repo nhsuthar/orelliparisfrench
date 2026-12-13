@@ -775,7 +775,7 @@ export default function ProductDetailClient({
                   <span className="stripe-w"></span>
                   <span className="stripe-r"></span>
                 </span>
-                <span>The Orelli Ritual · {ritual.name}</span>
+                <span>{pdpCopy?.ritualEyebrowPrefix || 'The Orelli Ritual'} · {ritual.name}</span>
               </div>
               <h2 className="ritual-title">
                 Its place in your <em>ritual</em>
@@ -905,7 +905,7 @@ export default function ProductDetailClient({
           <div className="container" style={{ maxWidth: '1040px', margin: '0 auto', padding: '0 2rem' }}>
             <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
               <div className="eyebrow" style={{ marginBottom: '0.5rem' }}>
-                Before You Choose
+                {pdpCopy?.faqEyebrow || 'Before You Choose'}
               </div>
               <h2
                 style={{
@@ -992,7 +992,7 @@ export default function ProductDetailClient({
                 <span className="stripe-w"></span>
                 <span className="stripe-r"></span>
               </span>
-              <span>Orelli Paris · Verified Feedback</span>
+              <span>{pdpCopy?.reviewsEyebrow || 'Orelli Paris · Verified Feedback'}</span>
             </div>
             <h2 className="reviews-title">Customer <em>reviews</em></h2>
           </div>

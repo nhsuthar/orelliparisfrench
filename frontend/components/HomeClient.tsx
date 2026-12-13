@@ -568,7 +568,7 @@ export default function HomeClient({
         pageConfig?.campaignPairRightImageUrl?.trim()) && (
         <section className="section editorial-pair-section" aria-label="The Art of Elegance">
           <div className="section-heading">
-            <div className="eyebrow">Campagne Parisienne</div>
+            <div className="eyebrow">{pageConfig?.campaignPairEyebrow || 'Campagne Parisienne'}</div>
             <h2>{pageConfig?.campaignPairHeading || 'The Art of Elegance'}</h2>
           </div>
           <div className="campaign-zigzag-list">

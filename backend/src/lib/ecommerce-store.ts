@@ -116,6 +116,14 @@ const DEFAULT_BRANDING: BrandingSettings = {
   socialInstagram: 'https://instagram.com/orelliparis',
   socialFacebook: 'https://facebook.com/orelliparis',
   socialLinkedin: 'https://linkedin.com/company/orelli-paris',
+  blogsHeroEyebrow: "L'Atelier Journal · Skincare Science",
+  blogsNewsletterEyebrow: 'Atelier Correspondence',
+  blogDetailSolutionsEyebrow: 'Targeted Solutions',
+  blogDetailRelatedEyebrow: 'Further Reading',
+  contactEyebrow: 'Customer care',
+  faqsEyebrow: 'Customer care',
+  cmsPageEyebrow: 'Orelli Paris · Atelier',
+  orderConfirmationEyebrow: 'Orelli Paris',
 };
 
 const DEFAULT_PAYMENT_SETTINGS: PaymentGatewaySettings = {
@@ -159,6 +167,9 @@ const DEFAULT_PDP_COPY: PdpCopySettings = {
   trustSeal3: 'Authentic Orelli Paris',
   defaultPackagingDelivery:
     'This product’s net contents ({volume}), ingredient list, and packaging details appear on its pack. Enter your delivery PIN code above to see the options available for your address. For hygiene reasons, opened, used, or partially used skincare products are not eligible for returns or refunds.',
+  ritualEyebrowPrefix: 'The Orelli Ritual',
+  faqEyebrow: 'Before You Choose',
+  reviewsEyebrow: 'Orelli Paris · Verified Feedback',
   formulationStandards: [
     { icon: 'ph-flask', label: 'Dermatologically tested', isActive: true },
     { icon: 'ph-plant', label: 'Vegan & cruelty-free', isActive: true },
@@ -223,6 +234,7 @@ const DEFAULT_HOME_PAGE: HomePageConfig = {
     'Bare skin. Morning light. A few drops of Elixir smoothed over the face before cream. A small gesture with a place of its own in the day.',
   ritualCtaLabel: 'Discover the rituals',
   ritualCtaHref: '/rituals',
+  campaignPairEyebrow: 'Campagne Parisienne',
   campaignPairHeading: 'The Art of Elegance',
   campaignPairLeftImageUrl: '',
   campaignPairRightImageUrl: '',
@@ -2179,6 +2191,7 @@ class MySqlStoreRepository {
       collectionCountLabel: 'The collection',
       emptyHeading: 'No Formulations Found',
       emptyBody: 'There are no treatments matching your exact filter selection.',
+      editorialPairEyebrow: 'Campagne Parisienne',
       editorialPairHeading: 'Nightly Glow Ritual',
       editorialPairLeftImageUrl: '/assets/campaign-shop-1.jpg',
       editorialPairRightImageUrl: '/assets/campaign-shop-2.jpg',
@@ -2954,7 +2967,8 @@ class MySqlStoreRepository {
   }
 
   async getBrandingSettings(): Promise<BrandingSettings> {
-    return this.getSetting('branding', DEFAULT_BRANDING);
+    const stored = await this.getSetting<Partial<BrandingSettings>>('branding', DEFAULT_BRANDING);
+    return { ...DEFAULT_BRANDING, ...stored };
   }
 
   async updateBrandingSettings(

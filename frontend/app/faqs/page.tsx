@@ -1,9 +1,12 @@
 import FaqsClient from '@/components/FaqsClient';
-import { fetchStorefrontFaqs } from '@/lib/storefront-api';
+import { fetchStorefrontFaqs, fetchStorefrontSettings } from '@/lib/storefront-api';
 
 export const dynamic = 'force-dynamic';
 
 export default async function FaqsPage() {
-  const faqs = await fetchStorefrontFaqs();
-  return <FaqsClient faqs={faqs} />;
+  const [faqs, { branding }] = await Promise.all([
+    fetchStorefrontFaqs(),
+    fetchStorefrontSettings(),
+  ]);
+  return <FaqsClient faqs={faqs} branding={branding} />;
 }

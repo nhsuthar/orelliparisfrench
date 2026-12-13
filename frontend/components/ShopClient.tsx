@@ -532,7 +532,7 @@ export default function ShopClient({
           style={{ paddingBottom: '12px' }}
         >
           <div className="section-heading">
-            <div className="eyebrow">Campagne Parisienne</div>
+            <div className="eyebrow">{pageConfig?.editorialPairEyebrow || 'Campagne Parisienne'}</div>
             <h2>{pageConfig?.editorialPairHeading || 'Nightly Glow Ritual'}</h2>
           </div>
           <div className="editorial-pair-grid">

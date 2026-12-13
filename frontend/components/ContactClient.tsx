@@ -50,7 +50,7 @@ export default function ContactClient({ branding }: Props) {
       {/* Contact Hero */}
       <section className="contact-hero">
         <div className="hero-inner">
-          <div className="eyebrow">Customer care</div>
+          <div className="eyebrow">{branding?.contactEyebrow || 'Customer care'}</div>
           <h1>Contact {branding?.storeName || 'Orelli Paris'}</h1>
           <p className="hero-sub">
             For help choosing a formula, finding an order, or speaking with the house about press and partnerships, write to our team.

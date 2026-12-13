@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { fetchStorefrontCmsPage } from '@/lib/storefront-api';
+import { fetchStorefrontCmsPage, fetchStorefrontSettings } from '@/lib/storefront-api';
 
 export const dynamic = 'force-dynamic';
 
@@ -25,7 +25,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function DynamicCmsPage({ params }: Props) {
   const { slug } = await params;
-  const page = await fetchStorefrontCmsPage(slug);
+  const [page, { branding }] = await Promise.all([
+    fetchStorefrontCmsPage(slug),
+    fetchStorefrontSettings(),
+  ]);
 
   if (!page) {
     notFound();
@@ -35,7 +38,7 @@ export default async function DynamicCmsPage({ params }: Props) {
     <main>
       <section className="faq-hero">
         <div className="hero-inner">
-          <div className="eyebrow">Orelli Paris · Atelier</div>
+          <div className="eyebrow">{branding?.cmsPageEyebrow || 'Orelli Paris · Atelier'}</div>
           <h1>{page.title}</h1>
           {page.metaDescription && <p className="hero-sub">{page.metaDescription}</p>}
         </div>

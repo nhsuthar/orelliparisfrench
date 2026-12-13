@@ -928,7 +928,21 @@ export default function AdminProductsPage() {
 
           {/* Nightly Glow Ritual — Editorial Pair Images */}
           <div className="pt-4 border-t border-[#000731]/10 space-y-4">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-semibold uppercase text-[#000731] mb-1">
+                  Editorial Pair Eyebrow (Below Collection)
+                </label>
+                <input
+                  type="text"
+                  value={shopConfig.editorialPairEyebrow ?? 'Campagne Parisienne'}
+                  onChange={(e) =>
+                    setShopConfig({ ...shopConfig, editorialPairEyebrow: e.target.value })
+                  }
+                  placeholder="Campagne Parisienne"
+                  className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded-sm"
+                />
+              </div>
               <div>
                 <label className="block text-xs font-semibold uppercase text-[#000731] mb-1">
                   Editorial Pair Heading (Below Collection)
@@ -943,6 +957,8 @@ export default function AdminProductsPage() {
                   className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded-sm"
                 />
               </div>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-end">
               <MediaUploader
                 label="Nightly Glow Ritual — Left Image"
                 value={shopConfig.editorialPairLeftImageUrl ?? '/assets/campaign-shop-1.jpg'}

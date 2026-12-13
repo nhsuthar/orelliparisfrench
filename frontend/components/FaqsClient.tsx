@@ -2,10 +2,11 @@
 
 import { useState, useMemo } from 'react';
 import Link from 'next/link';
-import type { StoreFaq } from '@/lib/types';
+import type { BrandingSettings, StoreFaq } from '@/lib/types';
 
 interface Props {
   faqs: StoreFaq[];
+  branding?: BrandingSettings | null;
 }
 
 const CATEGORY_LABELS: Record<string, string> = {
@@ -14,7 +15,7 @@ const CATEGORY_LABELS: Record<string, string> = {
   delivery: 'Returns & delivery',
 };
 
-export default function FaqsClient({ faqs }: Props) {
+export default function FaqsClient({ faqs, branding = null }: Props) {
   const [filter, setFilter] = useState('all');
   const [openItems, setOpenItems] = useState<string[]>(() =>
     faqs[0]?.id ? [String(faqs[0].id)] : []
@@ -37,7 +38,7 @@ export default function FaqsClient({ faqs }: Props) {
     <main>
       <section className="faq-hero">
         <div className="hero-inner">
-          <div className="eyebrow">Customer care</div>
+          <div className="eyebrow">{branding?.faqsEyebrow || 'Customer care'}</div>
           <h1>Questions about Orelli Paris</h1>
           <p className="hero-sub">
             Guidance on choosing a formula, placing an order, and caring for your Orelli Paris skincare.

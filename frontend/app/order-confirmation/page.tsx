@@ -14,13 +14,19 @@ function OrderConfirmationContent() {
   const [order, setOrder] = useState<OrderRecord | null>(null);
   const [loading, setLoading] = useState(Boolean(orderNumber));
   const [supportEmail, setSupportEmail] = useState('');
+  const [heroEyebrow, setHeroEyebrow] = useState('Orelli Paris');
 
   useEffect(() => {
     fetch('/api/storefront/settings', { cache: 'no-store' })
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
-        if (data?.success && data.branding?.supportEmail) {
-          setSupportEmail(data.branding.supportEmail);
+        if (data?.success && data.branding) {
+          if (data.branding.supportEmail) {
+            setSupportEmail(data.branding.supportEmail);
+          }
+          if (data.branding.orderConfirmationEyebrow) {
+            setHeroEyebrow(data.branding.orderConfirmationEyebrow);
+          }
         }
       })
       .catch(() => {});
@@ -106,7 +112,7 @@ function OrderConfirmationContent() {
           ></i>
         </div>
 
-        <div className="hero-eyebrow">Orelli Paris</div>
+        <div className="hero-eyebrow">{heroEyebrow}</div>
 
         {loading ? (
           <>

@@ -2,10 +2,11 @@
 
 import { useState, useMemo } from 'react';
 import Link from 'next/link';
-import type { StoreBlogPost } from '@/lib/types';
+import type { BrandingSettings, StoreBlogPost } from '@/lib/types';
 
 interface Props {
   posts: StoreBlogPost[];
+  branding?: BrandingSettings | null;
 }
 
 function normalizeAssetUrl(url?: string): string {
@@ -13,7 +14,7 @@ function normalizeAssetUrl(url?: string): string {
   return url.startsWith('http') || url.startsWith('/') ? url : `/${url}`;
 }
 
-export default function BlogsClient({ posts }: Props) {
+export default function BlogsClient({ posts, branding = null }: Props) {
   const [currentCategory, setCurrentCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [toastMsg, setToastMsg] = useState<string | null>(null);
@@ -67,7 +68,9 @@ export default function BlogsClient({ posts }: Props) {
     <main>
       {/* Hero Section */}
       <section className="blogs-hero">
-        <div className="eyebrow">L&apos;Atelier Journal · Skincare Science</div>
+        <div className="eyebrow">
+          {branding?.blogsHeroEyebrow || "L'Atelier Journal · Skincare Science"}
+        </div>
         <h1>Reflections on beauty &amp; formulation.</h1>
         <p>
           Clinical evaluations, active ingredient dossiers, and French cellular formulation insights from our Parisian development lab.
@@ -202,7 +205,7 @@ export default function BlogsClient({ posts }: Props) {
 
       {/* Consultation & Newsletter CTA */}
       <section className="blogs-newsletter">
-        <div className="eyebrow">Atelier Correspondence</div>
+        <div className="eyebrow">{branding?.blogsNewsletterEyebrow || 'Atelier Correspondence'}</div>
         <h2>Receive our clinical dossiers.</h2>
         <p>
           Subscribe for considered notes on French cellular beauty, ingredient breakthroughs, and private release invitations.

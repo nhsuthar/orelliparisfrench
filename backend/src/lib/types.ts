@@ -250,6 +250,14 @@ export interface BrandingSettings {
   socialInstagram: string;
   socialFacebook: string;
   socialLinkedin: string;
+  blogsHeroEyebrow?: string;
+  blogsNewsletterEyebrow?: string;
+  blogDetailSolutionsEyebrow?: string;
+  blogDetailRelatedEyebrow?: string;
+  contactEyebrow?: string;
+  faqsEyebrow?: string;
+  cmsPageEyebrow?: string;
+  orderConfirmationEyebrow?: string;
 }
 
 export interface AdminCredentials {
@@ -325,6 +333,9 @@ export interface PdpCopySettings {
   trustSeal2: string;
   trustSeal3: string;
   defaultPackagingDelivery: string;
+  ritualEyebrowPrefix?: string;
+  faqEyebrow?: string;
+  reviewsEyebrow?: string;
   formulationStandards?: Array<{ icon: string; label: string; isActive?: boolean }>;
   productVideoOptions?: VideoPlaybackSettings;
 }
@@ -449,6 +460,7 @@ export interface ShopPageConfig {
   collectionCountLabel: string;
   emptyHeading: string;
   emptyBody: string;
+  editorialPairEyebrow?: string;
   editorialPairHeading?: string;
   editorialPairLeftImageUrl?: string;
   editorialPairRightImageUrl?: string;
@@ -501,6 +513,7 @@ export interface HomePageConfig {
   ritualBody: string;
   ritualCtaLabel: string;
   ritualCtaHref: string;
+  campaignPairEyebrow?: string;
   campaignPairHeading?: string;
   campaignPairLeftImageUrl?: string;
   campaignPairRightImageUrl?: string;

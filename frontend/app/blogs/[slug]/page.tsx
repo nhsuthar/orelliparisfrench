@@ -108,6 +108,7 @@ export default async function BlogDetailPage({ params }: Props) {
         article={article}
         relatedArticles={relatedPosts}
         recommendedProducts={recommendedProducts}
+        branding={branding}
       />
     </>
   );

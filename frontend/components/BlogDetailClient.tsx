@@ -2,13 +2,14 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import type { StoreBlogPost, StoreProduct } from '@/lib/types';
+import type { BrandingSettings, StoreBlogPost, StoreProduct } from '@/lib/types';
 import { useCartStore } from '@/lib/cart-store';
 
 interface Props {
   article: StoreBlogPost;
   relatedArticles: StoreBlogPost[];
   recommendedProducts?: StoreProduct[];
+  branding?: BrandingSettings | null;
 }
 
 function normalizeAssetUrl(url?: string): string {
@@ -20,6 +21,7 @@ export default function BlogDetailClient({
   article,
   relatedArticles,
   recommendedProducts = [],
+  branding = null,
 }: Props) {
   const [toastMsg, setToastMsg] = useState<string | null>(null);
 
@@ -130,7 +132,9 @@ export default function BlogDetailClient({
       {recommendedProducts.length > 0 && (
         <section className="recommended-section" id="recommendedBox">
           <div className="recommended-header">
-            <div className="eyebrow">Targeted Solutions</div>
+            <div className="eyebrow">
+              {branding?.blogDetailSolutionsEyebrow || 'Targeted Solutions'}
+            </div>
             <h2>Recommended Formulations in this Ritual</h2>
           </div>
           <div className="recommended-grid" id="recommendedGrid">
@@ -215,7 +219,9 @@ export default function BlogDetailClient({
         <section className="related-wrap">
           <div className="related-inner">
             <div className="related-header">
-              <div className="eyebrow">Further Reading</div>
+              <div className="eyebrow">
+                {branding?.blogDetailRelatedEyebrow || 'Further Reading'}
+              </div>
               <h2>Related Formulation Dossiers</h2>
             </div>
             <div className="related-grid" id="relatedGrid">

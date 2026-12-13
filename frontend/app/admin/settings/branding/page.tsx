@@ -583,6 +583,47 @@ export default function AdminBrandingSettingsPage() {
                 />
               </div>
 
+              <div>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731] mb-1">
+                  PDP Ritual Eyebrow Prefix
+                </label>
+                <input
+                  type="text"
+                  value={pdpCopy.ritualEyebrowPrefix ?? 'The Orelli Ritual'}
+                  onChange={(e) =>
+                    setPdpCopy({ ...pdpCopy, ritualEyebrowPrefix: e.target.value })
+                  }
+                  placeholder="The Orelli Ritual"
+                  className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731] mb-1">
+                  PDP Two Questions Eyebrow
+                </label>
+                <input
+                  type="text"
+                  value={pdpCopy.faqEyebrow ?? 'Before You Choose'}
+                  onChange={(e) => setPdpCopy({ ...pdpCopy, faqEyebrow: e.target.value })}
+                  placeholder="Before You Choose"
+                  className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded"
+                />
+              </div>
+
+              <div className="md:col-span-2">
+                <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731] mb-1">
+                  PDP Customer Reviews Eyebrow
+                </label>
+                <input
+                  type="text"
+                  value={pdpCopy.reviewsEyebrow ?? 'Orelli Paris · Verified Feedback'}
+                  onChange={(e) => setPdpCopy({ ...pdpCopy, reviewsEyebrow: e.target.value })}
+                  placeholder="Orelli Paris · Verified Feedback"
+                  className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded"
+                />
+              </div>
+
               <div className="md:col-span-2 pt-3 border-t border-[#000731]/10">
                 <VideoOptionsFields
                   title="Product Page Video Playback & Audio Options (Frontend)"
@@ -644,6 +685,123 @@ export default function AdminBrandingSettingsPage() {
             </div>
           </div>
         )}
+
+        {/* Section 6: Storefront Page & Editorial Eyebrows */}
+        <div className="bg-white border border-[#000731]/10 rounded-sm shadow-sm p-6 space-y-4">
+          <h2 className="font-serif text-lg font-bold text-[#000731] border-b border-[#000731]/10 pb-2 flex items-center gap-2">
+            <Sparkles className="w-4 h-4 text-[#B8976C]" />
+            <span>Page &amp; Editorial Eyebrows</span>
+          </h2>
+          <p className="text-xs text-[#5A5D6B]">
+            Customize the eyebrow labels shown across Journal, Contact, FAQ, CMS Policy Pages, and Order Confirmation.
+          </p>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731] mb-1">
+                Blogs / Journal Hero Eyebrow
+              </label>
+              <input
+                type="text"
+                value={settings.blogsHeroEyebrow ?? "L'Atelier Journal · Skincare Science"}
+                onChange={(e) => setSettings({ ...settings, blogsHeroEyebrow: e.target.value })}
+                className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731] mb-1">
+                Blogs Newsletter Eyebrow
+              </label>
+              <input
+                type="text"
+                value={settings.blogsNewsletterEyebrow ?? 'Atelier Correspondence'}
+                onChange={(e) =>
+                  setSettings({ ...settings, blogsNewsletterEyebrow: e.target.value })
+                }
+                className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731] mb-1">
+                Blog Article Recommended Solutions Eyebrow
+              </label>
+              <input
+                type="text"
+                value={settings.blogDetailSolutionsEyebrow ?? 'Targeted Solutions'}
+                onChange={(e) =>
+                  setSettings({ ...settings, blogDetailSolutionsEyebrow: e.target.value })
+                }
+                className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731] mb-1">
+                Blog Article Related Reading Eyebrow
+              </label>
+              <input
+                type="text"
+                value={settings.blogDetailRelatedEyebrow ?? 'Further Reading'}
+                onChange={(e) =>
+                  setSettings({ ...settings, blogDetailRelatedEyebrow: e.target.value })
+                }
+                className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731] mb-1">
+                Contact Page Eyebrow
+              </label>
+              <input
+                type="text"
+                value={settings.contactEyebrow ?? 'Customer care'}
+                onChange={(e) => setSettings({ ...settings, contactEyebrow: e.target.value })}
+                className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731] mb-1">
+                FAQs Page Eyebrow
+              </label>
+              <input
+                type="text"
+                value={settings.faqsEyebrow ?? 'Customer care'}
+                onChange={(e) => setSettings({ ...settings, faqsEyebrow: e.target.value })}
+                className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731] mb-1">
+                CMS Pages Eyebrow (Shipping, Privacy, Terms, etc.)
+              </label>
+              <input
+                type="text"
+                value={settings.cmsPageEyebrow ?? 'Orelli Paris · Atelier'}
+                onChange={(e) => setSettings({ ...settings, cmsPageEyebrow: e.target.value })}
+                className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731] mb-1">
+                Order Confirmation Eyebrow
+              </label>
+              <input
+                type="text"
+                value={settings.orderConfirmationEyebrow ?? 'Orelli Paris'}
+                onChange={(e) =>
+                  setSettings({ ...settings, orderConfirmationEyebrow: e.target.value })
+                }
+                className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded"
+              />
+            </div>
+          </div>
+        </div>
 
         {/* Save Button */}
         <div className="flex justify-end">

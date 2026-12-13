@@ -438,16 +438,30 @@ export default function AdminHomePage() {
                 onChange={(url) => updateField('editorialPairRightImageUrl', url)}
                 mediaType="image"
               />
-              <div>
-                <label className="block text-xs font-semibold uppercase text-[#000731] mb-1">
-                  Campaign Pair Heading (After Ritual)
-                </label>
-                <input
-                  type="text"
-                  value={config.campaignPairHeading || ''}
-                  onChange={(e) => updateField('campaignPairHeading', e.target.value)}
-                  className="w-full px-3 py-2 border border-[#D4CEC3] rounded text-sm"
-                />
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-semibold uppercase text-[#000731] mb-1">
+                    Campaign Pair Eyebrow (After Ritual)
+                  </label>
+                  <input
+                    type="text"
+                    value={config.campaignPairEyebrow || ''}
+                    onChange={(e) => updateField('campaignPairEyebrow', e.target.value)}
+                    placeholder="Campagne Parisienne"
+                    className="w-full px-3 py-2 border border-[#D4CEC3] rounded text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold uppercase text-[#000731] mb-1">
+                    Campaign Pair Heading (After Ritual)
+                  </label>
+                  <input
+                    type="text"
+                    value={config.campaignPairHeading || ''}
+                    onChange={(e) => updateField('campaignPairHeading', e.target.value)}
+                    className="w-full px-3 py-2 border border-[#D4CEC3] rounded text-sm"
+                  />
+                </div>
               </div>
               <MediaUploader
                 label="Campaign Zig-Zag Row 1 Image (Left)"
