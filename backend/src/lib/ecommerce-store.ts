@@ -117,11 +117,26 @@ const DEFAULT_BRANDING: BrandingSettings = {
   socialFacebook: 'https://facebook.com/orelliparis',
   socialLinkedin: 'https://linkedin.com/company/orelli-paris',
   blogsHeroEyebrow: "L'Atelier Journal · Skincare Science",
+  blogsHeroHeading: 'Reflections on beauty & formulation.',
+  blogsHeroSubtitle:
+    'Clinical evaluations, active ingredient dossiers, and French cellular formulation insights from our Parisian development lab.',
   blogsNewsletterEyebrow: 'Atelier Correspondence',
+  blogsNewsletterHeading: 'Receive our clinical dossiers.',
+  blogsNewsletterSubtitle:
+    'Subscribe for considered notes on French cellular beauty, ingredient breakthroughs, and private release invitations.',
   blogDetailSolutionsEyebrow: 'Targeted Solutions',
+  blogDetailSolutionsHeading: 'Recommended Formulations in this Ritual',
   blogDetailRelatedEyebrow: 'Further Reading',
+  blogDetailRelatedHeading: 'Related Formulation Dossiers',
   contactEyebrow: 'Customer care',
+  contactHeading: 'Contact Orelli Paris',
+  contactSubtitle:
+    'For help choosing a formula, finding an order, or speaking with the house about press and partnerships, write to our team.',
+  contactFormHeading: 'How can we help?',
   faqsEyebrow: 'Customer care',
+  faqsHeading: 'Questions about Orelli Paris',
+  faqsSubtitle:
+    'Guidance on choosing a formula, placing an order, and caring for your Orelli Paris skincare.',
   cmsPageEyebrow: 'Orelli Paris · Atelier',
   orderConfirmationEyebrow: 'Orelli Paris',
 };
@@ -168,8 +183,11 @@ const DEFAULT_PDP_COPY: PdpCopySettings = {
   defaultPackagingDelivery:
     'This product’s net contents ({volume}), ingredient list, and packaging details appear on its pack. Enter your delivery PIN code above to see the options available for your address. For hygiene reasons, opened, used, or partially used skincare products are not eligible for returns or refunds.',
   ritualEyebrowPrefix: 'The Orelli Ritual',
+  ritualSectionTitle: 'Its place in your ritual',
   faqEyebrow: 'Before You Choose',
+  faqSectionTitle: 'Two questions',
   reviewsEyebrow: 'Orelli Paris · Verified Feedback',
+  reviewsSectionTitle: 'Customer reviews',
   formulationStandards: [
     { icon: 'ph-flask', label: 'Dermatologically tested', isActive: true },
     { icon: 'ph-plant', label: 'Vegan & cruelty-free', isActive: true },
@@ -2149,7 +2167,7 @@ class MySqlStoreRepository {
 
   async getConcernsPageSettings(): Promise<ConcernsPageConfig> {
     await this.ensureSchemaExtensions();
-    return this.getSetting<ConcernsPageConfig>('concerns_page', {
+    const defaults: ConcernsPageConfig = {
       breadcrumbHomeLabel: 'Home',
       breadcrumbCurrentLabel: 'Shop by concern',
       heroEyebrow: 'Shop by concern',
@@ -2160,7 +2178,9 @@ class MySqlStoreRepository {
       leadFormulaLabel: 'Lead formula:',
       bottomCtaLabel: 'Explore the full collection',
       bottomCtaHref: '/shop',
-    });
+    };
+    const stored = await this.getSetting<Partial<ConcernsPageConfig>>('concerns_page', defaults);
+    return { ...defaults, ...stored };
   }
 
   async updateConcernsPageSettings(

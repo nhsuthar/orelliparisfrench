@@ -600,6 +600,21 @@ export default function AdminBrandingSettingsPage() {
 
               <div>
                 <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731] mb-1">
+                  PDP Ritual Section Heading
+                </label>
+                <input
+                  type="text"
+                  value={pdpCopy.ritualSectionTitle ?? 'Its place in your ritual'}
+                  onChange={(e) =>
+                    setPdpCopy({ ...pdpCopy, ritualSectionTitle: e.target.value })
+                  }
+                  placeholder="Its place in your ritual"
+                  className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731] mb-1">
                   PDP Two Questions Eyebrow
                 </label>
                 <input
@@ -611,7 +626,20 @@ export default function AdminBrandingSettingsPage() {
                 />
               </div>
 
-              <div className="md:col-span-2">
+              <div>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731] mb-1">
+                  PDP Two Questions Heading
+                </label>
+                <input
+                  type="text"
+                  value={pdpCopy.faqSectionTitle ?? 'Two questions'}
+                  onChange={(e) => setPdpCopy({ ...pdpCopy, faqSectionTitle: e.target.value })}
+                  placeholder="Two questions"
+                  className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded"
+                />
+              </div>
+
+              <div>
                 <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731] mb-1">
                   PDP Customer Reviews Eyebrow
                 </label>
@@ -620,6 +648,21 @@ export default function AdminBrandingSettingsPage() {
                   value={pdpCopy.reviewsEyebrow ?? 'Orelli Paris · Verified Feedback'}
                   onChange={(e) => setPdpCopy({ ...pdpCopy, reviewsEyebrow: e.target.value })}
                   placeholder="Orelli Paris · Verified Feedback"
+                  className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731] mb-1">
+                  PDP Customer Reviews Heading
+                </label>
+                <input
+                  type="text"
+                  value={pdpCopy.reviewsSectionTitle ?? 'Customer reviews'}
+                  onChange={(e) =>
+                    setPdpCopy({ ...pdpCopy, reviewsSectionTitle: e.target.value })
+                  }
+                  placeholder="Customer reviews"
                   className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded"
                 />
               </div>
@@ -711,6 +754,33 @@ export default function AdminBrandingSettingsPage() {
 
             <div>
               <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731] mb-1">
+                Blogs / Journal Hero Title
+              </label>
+              <input
+                type="text"
+                value={settings.blogsHeroHeading ?? 'Reflections on beauty & formulation.'}
+                onChange={(e) => setSettings({ ...settings, blogsHeroHeading: e.target.value })}
+                className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded"
+              />
+            </div>
+
+            <div className="md:col-span-2">
+              <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731] mb-1">
+                Blogs / Journal Hero Subtitle
+              </label>
+              <textarea
+                rows={2}
+                value={
+                  settings.blogsHeroSubtitle ??
+                  'Clinical evaluations, active ingredient dossiers, and French cellular formulation insights from our Parisian development lab.'
+                }
+                onChange={(e) => setSettings({ ...settings, blogsHeroSubtitle: e.target.value })}
+                className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731] mb-1">
                 Blogs Newsletter Eyebrow
               </label>
               <input
@@ -718,6 +788,37 @@ export default function AdminBrandingSettingsPage() {
                 value={settings.blogsNewsletterEyebrow ?? 'Atelier Correspondence'}
                 onChange={(e) =>
                   setSettings({ ...settings, blogsNewsletterEyebrow: e.target.value })
+                }
+                className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731] mb-1">
+                Blogs Newsletter Heading
+              </label>
+              <input
+                type="text"
+                value={settings.blogsNewsletterHeading ?? 'Receive our clinical dossiers.'}
+                onChange={(e) =>
+                  setSettings({ ...settings, blogsNewsletterHeading: e.target.value })
+                }
+                className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded"
+              />
+            </div>
+
+            <div className="md:col-span-2">
+              <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731] mb-1">
+                Blogs Newsletter Subtitle
+              </label>
+              <textarea
+                rows={2}
+                value={
+                  settings.blogsNewsletterSubtitle ??
+                  'Subscribe for considered notes on French cellular beauty, ingredient breakthroughs, and private release invitations.'
+                }
+                onChange={(e) =>
+                  setSettings({ ...settings, blogsNewsletterSubtitle: e.target.value })
                 }
                 className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded"
               />
@@ -739,6 +840,22 @@ export default function AdminBrandingSettingsPage() {
 
             <div>
               <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731] mb-1">
+                Blog Article Recommended Solutions Heading
+              </label>
+              <input
+                type="text"
+                value={
+                  settings.blogDetailSolutionsHeading ?? 'Recommended Formulations in this Ritual'
+                }
+                onChange={(e) =>
+                  setSettings({ ...settings, blogDetailSolutionsHeading: e.target.value })
+                }
+                className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731] mb-1">
                 Blog Article Related Reading Eyebrow
               </label>
               <input
@@ -746,6 +863,20 @@ export default function AdminBrandingSettingsPage() {
                 value={settings.blogDetailRelatedEyebrow ?? 'Further Reading'}
                 onChange={(e) =>
                   setSettings({ ...settings, blogDetailRelatedEyebrow: e.target.value })
+                }
+                className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731] mb-1">
+                Blog Article Related Reading Heading
+              </label>
+              <input
+                type="text"
+                value={settings.blogDetailRelatedHeading ?? 'Related Formulation Dossiers'}
+                onChange={(e) =>
+                  setSettings({ ...settings, blogDetailRelatedHeading: e.target.value })
                 }
                 className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded"
               />
@@ -765,12 +896,78 @@ export default function AdminBrandingSettingsPage() {
 
             <div>
               <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731] mb-1">
+                Contact Page Title
+              </label>
+              <input
+                type="text"
+                value={settings.contactHeading ?? 'Contact Orelli Paris'}
+                onChange={(e) => setSettings({ ...settings, contactHeading: e.target.value })}
+                className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731] mb-1">
+                Contact Form Heading
+              </label>
+              <input
+                type="text"
+                value={settings.contactFormHeading ?? 'How can we help?'}
+                onChange={(e) => setSettings({ ...settings, contactFormHeading: e.target.value })}
+                className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731] mb-1">
+                Contact Page Subtitle
+              </label>
+              <input
+                type="text"
+                value={
+                  settings.contactSubtitle ??
+                  'For help choosing a formula, finding an order, or speaking with the house about press and partnerships, write to our team.'
+                }
+                onChange={(e) => setSettings({ ...settings, contactSubtitle: e.target.value })}
+                className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731] mb-1">
                 FAQs Page Eyebrow
               </label>
               <input
                 type="text"
                 value={settings.faqsEyebrow ?? 'Customer care'}
                 onChange={(e) => setSettings({ ...settings, faqsEyebrow: e.target.value })}
+                className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731] mb-1">
+                FAQs Page Title
+              </label>
+              <input
+                type="text"
+                value={settings.faqsHeading ?? 'Questions about Orelli Paris'}
+                onChange={(e) => setSettings({ ...settings, faqsHeading: e.target.value })}
+                className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded"
+              />
+            </div>
+
+            <div className="md:col-span-2">
+              <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731] mb-1">
+                FAQs Page Subtitle
+              </label>
+              <input
+                type="text"
+                value={
+                  settings.faqsSubtitle ??
+                  'Guidance on choosing a formula, placing an order, and caring for your Orelli Paris skincare.'
+                }
+                onChange={(e) => setSettings({ ...settings, faqsSubtitle: e.target.value })}
                 className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded"
               />
             </div>

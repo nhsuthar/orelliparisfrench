@@ -251,11 +251,22 @@ export interface BrandingSettings {
   socialFacebook: string;
   socialLinkedin: string;
   blogsHeroEyebrow?: string;
+  blogsHeroHeading?: string;
+  blogsHeroSubtitle?: string;
   blogsNewsletterEyebrow?: string;
+  blogsNewsletterHeading?: string;
+  blogsNewsletterSubtitle?: string;
   blogDetailSolutionsEyebrow?: string;
+  blogDetailSolutionsHeading?: string;
   blogDetailRelatedEyebrow?: string;
+  blogDetailRelatedHeading?: string;
   contactEyebrow?: string;
+  contactHeading?: string;
+  contactSubtitle?: string;
+  contactFormHeading?: string;
   faqsEyebrow?: string;
+  faqsHeading?: string;
+  faqsSubtitle?: string;
   cmsPageEyebrow?: string;
   orderConfirmationEyebrow?: string;
 }
@@ -334,8 +345,11 @@ export interface PdpCopySettings {
   trustSeal3: string;
   defaultPackagingDelivery: string;
   ritualEyebrowPrefix?: string;
+  ritualSectionTitle?: string;
   faqEyebrow?: string;
+  faqSectionTitle?: string;
   reviewsEyebrow?: string;
+  reviewsSectionTitle?: string;
   formulationStandards?: Array<{ icon: string; label: string; isActive?: boolean }>;
   productVideoOptions?: VideoPlaybackSettings;
 }

@@ -778,7 +778,14 @@ export default function ProductDetailClient({
                 <span>{pdpCopy?.ritualEyebrowPrefix || 'The Orelli Ritual'} · {ritual.name}</span>
               </div>
               <h2 className="ritual-title">
-                Its place in your <em>ritual</em>
+                {pdpCopy?.ritualSectionTitle &&
+                pdpCopy.ritualSectionTitle !== 'Its place in your ritual' ? (
+                  pdpCopy.ritualSectionTitle
+                ) : (
+                  <>
+                    Its place in your <em>ritual</em>
+                  </>
+                )}
               </h2>
               <p className="ritual-desc">
                 {ritual.description}{' '}
@@ -916,7 +923,13 @@ export default function ProductDetailClient({
                   margin: 0,
                 }}
               >
-                Two <em>questions</em>
+                {pdpCopy?.faqSectionTitle && pdpCopy.faqSectionTitle !== 'Two questions' ? (
+                  pdpCopy.faqSectionTitle
+                ) : (
+                  <>
+                    Two <em>questions</em>
+                  </>
+                )}
               </h2>
             </div>
 
@@ -994,7 +1007,16 @@ export default function ProductDetailClient({
               </span>
               <span>{pdpCopy?.reviewsEyebrow || 'Orelli Paris · Verified Feedback'}</span>
             </div>
-            <h2 className="reviews-title">Customer <em>reviews</em></h2>
+            <h2 className="reviews-title">
+              {pdpCopy?.reviewsSectionTitle &&
+              pdpCopy.reviewsSectionTitle !== 'Customer reviews' ? (
+                pdpCopy.reviewsSectionTitle
+              ) : (
+                <>
+                  Customer <em>reviews</em>
+                </>
+              )}
+            </h2>
           </div>
 
           <div style={{ maxWidth: '880px', margin: '0 auto' }}>

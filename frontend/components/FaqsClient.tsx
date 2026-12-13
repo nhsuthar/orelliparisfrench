@@ -39,9 +39,10 @@ export default function FaqsClient({ faqs, branding = null }: Props) {
       <section className="faq-hero">
         <div className="hero-inner">
           <div className="eyebrow">{branding?.faqsEyebrow || 'Customer care'}</div>
-          <h1>Questions about Orelli Paris</h1>
+          <h1>{branding?.faqsHeading || 'Questions about Orelli Paris'}</h1>
           <p className="hero-sub">
-            Guidance on choosing a formula, placing an order, and caring for your Orelli Paris skincare.
+            {branding?.faqsSubtitle ||
+              'Guidance on choosing a formula, placing an order, and caring for your Orelli Paris skincare.'}
           </p>
         </div>
       </section>

@@ -71,9 +71,10 @@ export default function BlogsClient({ posts, branding = null }: Props) {
         <div className="eyebrow">
           {branding?.blogsHeroEyebrow || "L'Atelier Journal · Skincare Science"}
         </div>
-        <h1>Reflections on beauty &amp; formulation.</h1>
+        <h1>{branding?.blogsHeroHeading || 'Reflections on beauty & formulation.'}</h1>
         <p>
-          Clinical evaluations, active ingredient dossiers, and French cellular formulation insights from our Parisian development lab.
+          {branding?.blogsHeroSubtitle ||
+            'Clinical evaluations, active ingredient dossiers, and French cellular formulation insights from our Parisian development lab.'}
         </p>
       </section>
 
@@ -206,9 +207,10 @@ export default function BlogsClient({ posts, branding = null }: Props) {
       {/* Consultation & Newsletter CTA */}
       <section className="blogs-newsletter">
         <div className="eyebrow">{branding?.blogsNewsletterEyebrow || 'Atelier Correspondence'}</div>
-        <h2>Receive our clinical dossiers.</h2>
+        <h2>{branding?.blogsNewsletterHeading || 'Receive our clinical dossiers.'}</h2>
         <p>
-          Subscribe for considered notes on French cellular beauty, ingredient breakthroughs, and private release invitations.
+          {branding?.blogsNewsletterSubtitle ||
+            'Subscribe for considered notes on French cellular beauty, ingredient breakthroughs, and private release invitations.'}
         </p>
         <form className="newsletter-form" onSubmit={handleNewsletter}>
           <input

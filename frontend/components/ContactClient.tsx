@@ -51,9 +51,10 @@ export default function ContactClient({ branding }: Props) {
       <section className="contact-hero">
         <div className="hero-inner">
           <div className="eyebrow">{branding?.contactEyebrow || 'Customer care'}</div>
-          <h1>Contact {branding?.storeName || 'Orelli Paris'}</h1>
+          <h1>{branding?.contactHeading || `Contact ${branding?.storeName || 'Orelli Paris'}`}</h1>
           <p className="hero-sub">
-            For help choosing a formula, finding an order, or speaking with the house about press and partnerships, write to our team.
+            {branding?.contactSubtitle ||
+              'For help choosing a formula, finding an order, or speaking with the house about press and partnerships, write to our team.'}
           </p>
         </div>
       </section>
@@ -62,7 +63,7 @@ export default function ContactClient({ branding }: Props) {
       <div className="contact-wrap">
         {/* Left Column: Form */}
         <div className="contact-form-card">
-          <h2 className="form-heading">How can we help?</h2>
+          <h2 className="form-heading">{branding?.contactFormHeading || 'How can we help?'}</h2>
 
           {submitted ? (
             <div

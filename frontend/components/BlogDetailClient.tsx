@@ -135,7 +135,9 @@ export default function BlogDetailClient({
             <div className="eyebrow">
               {branding?.blogDetailSolutionsEyebrow || 'Targeted Solutions'}
             </div>
-            <h2>Recommended Formulations in this Ritual</h2>
+            <h2>
+              {branding?.blogDetailSolutionsHeading || 'Recommended Formulations in this Ritual'}
+            </h2>
           </div>
           <div className="recommended-grid" id="recommendedGrid">
             {recommendedProducts.map((prod) => (
@@ -222,7 +224,7 @@ export default function BlogDetailClient({
               <div className="eyebrow">
                 {branding?.blogDetailRelatedEyebrow || 'Further Reading'}
               </div>
-              <h2>Related Formulation Dossiers</h2>
+              <h2>{branding?.blogDetailRelatedHeading || 'Related Formulation Dossiers'}</h2>
             </div>
             <div className="related-grid" id="relatedGrid">
               {relatedArticles.map((rel) => (
