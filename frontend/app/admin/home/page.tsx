@@ -450,17 +450,142 @@ export default function AdminHomePage() {
                 />
               </div>
               <MediaUploader
-                label="Campaign Pair Left Shot (After Ritual)"
+                label="Campaign Zig-Zag Row 1 Image (Left)"
                 value={config.campaignPairLeftImageUrl || ''}
                 onChange={(url) => updateField('campaignPairLeftImageUrl', url)}
                 mediaType="image"
               />
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pl-3 border-l-2 border-[#E5E0D8]">
+                <div>
+                  <label className="block text-xs font-semibold uppercase text-[#000731] mb-1">
+                    Row 1 Eyebrow (Right Text)
+                  </label>
+                  <input
+                    type="text"
+                    value={config.campaignRow1Eyebrow || ''}
+                    onChange={(e) => updateField('campaignRow1Eyebrow', e.target.value)}
+                    placeholder="Nocturnal Repair"
+                    className="w-full px-3 py-2 border border-[#D4CEC3] rounded text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold uppercase text-[#000731] mb-1">
+                    Row 1 Heading (Right Text)
+                  </label>
+                  <input
+                    type="text"
+                    value={config.campaignRow1Heading || ''}
+                    onChange={(e) => updateField('campaignRow1Heading', e.target.value)}
+                    placeholder="Retinol Collagen Crème in Paris"
+                    className="w-full px-3 py-2 border border-[#D4CEC3] rounded text-sm"
+                  />
+                </div>
+                <div className="md:col-span-2">
+                  <label className="block text-xs font-semibold uppercase text-[#000731] mb-1">
+                    Row 1 Body Copy
+                  </label>
+                  <textarea
+                    rows={2}
+                    value={config.campaignRow1Body || ''}
+                    onChange={(e) => updateField('campaignRow1Body', e.target.value)}
+                    placeholder="Formulated in Paris with encapsulated retinol and plant collagen..."
+                    className="w-full px-3 py-2 border border-[#D4CEC3] rounded text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold uppercase text-[#000731] mb-1">
+                    Row 1 Button Label
+                  </label>
+                  <input
+                    type="text"
+                    value={config.campaignRow1CtaLabel || ''}
+                    onChange={(e) => updateField('campaignRow1CtaLabel', e.target.value)}
+                    placeholder="Discover Retinol Collagen"
+                    className="w-full px-3 py-2 border border-[#D4CEC3] rounded text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold uppercase text-[#000731] mb-1">
+                    Row 1 Button Link
+                  </label>
+                  <input
+                    type="text"
+                    value={config.campaignRow1CtaHref || ''}
+                    onChange={(e) => updateField('campaignRow1CtaHref', e.target.value)}
+                    placeholder="/products/retinol-collagen"
+                    className="w-full px-3 py-2 border border-[#D4CEC3] rounded text-sm"
+                  />
+                </div>
+              </div>
+
               <MediaUploader
-                label="Campaign Pair Right Shot (After Ritual)"
+                label="Campaign Zig-Zag Row 2 Image (Right)"
                 value={config.campaignPairRightImageUrl || ''}
                 onChange={(url) => updateField('campaignPairRightImageUrl', url)}
                 mediaType="image"
               />
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pl-3 border-l-2 border-[#E5E0D8]">
+                <div>
+                  <label className="block text-xs font-semibold uppercase text-[#000731] mb-1">
+                    Row 2 Eyebrow (Left Text)
+                  </label>
+                  <input
+                    type="text"
+                    value={config.campaignRow2Eyebrow || ''}
+                    onChange={(e) => updateField('campaignRow2Eyebrow', e.target.value)}
+                    placeholder="Evening Ritual"
+                    className="w-full px-3 py-2 border border-[#D4CEC3] rounded text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold uppercase text-[#000731] mb-1">
+                    Row 2 Heading (Left Text)
+                  </label>
+                  <input
+                    type="text"
+                    value={config.campaignRow2Heading || ''}
+                    onChange={(e) => updateField('campaignRow2Heading', e.target.value)}
+                    placeholder="Timeless Radiance by Candlelight"
+                    className="w-full px-3 py-2 border border-[#D4CEC3] rounded text-sm"
+                  />
+                </div>
+                <div className="md:col-span-2">
+                  <label className="block text-xs font-semibold uppercase text-[#000731] mb-1">
+                    Row 2 Body Copy
+                  </label>
+                  <textarea
+                    rows={2}
+                    value={config.campaignRow2Body || ''}
+                    onChange={(e) => updateField('campaignRow2Body', e.target.value)}
+                    placeholder="A sensorial nightly routine that envelops skin..."
+                    className="w-full px-3 py-2 border border-[#D4CEC3] rounded text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold uppercase text-[#000731] mb-1">
+                    Row 2 Button Label
+                  </label>
+                  <input
+                    type="text"
+                    value={config.campaignRow2CtaLabel || ''}
+                    onChange={(e) => updateField('campaignRow2CtaLabel', e.target.value)}
+                    placeholder="Explore the Ritual"
+                    className="w-full px-3 py-2 border border-[#D4CEC3] rounded text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold uppercase text-[#000731] mb-1">
+                    Row 2 Button Link
+                  </label>
+                  <input
+                    type="text"
+                    value={config.campaignRow2CtaHref || ''}
+                    onChange={(e) => updateField('campaignRow2CtaHref', e.target.value)}
+                    placeholder="/products/retinol-collagen"
+                    className="w-full px-3 py-2 border border-[#D4CEC3] rounded text-sm"
+                  />
+                </div>
+              </div>
               <MediaUploader
                 label="Ingredients Edit Image"
                 value={config.ingredientsImageUrl}

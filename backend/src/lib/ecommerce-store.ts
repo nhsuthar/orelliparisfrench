@@ -226,6 +226,18 @@ const DEFAULT_HOME_PAGE: HomePageConfig = {
   campaignPairHeading: 'The Art of Elegance',
   campaignPairLeftImageUrl: '',
   campaignPairRightImageUrl: '',
+  campaignRow1Eyebrow: 'Nocturnal Repair',
+  campaignRow1Heading: 'Retinol Collagen Crème in Paris',
+  campaignRow1Body:
+    'Formulated in Paris with encapsulated retinol and plant collagen to visibly smooth texture, firm contours, and restore luminosity overnight.',
+  campaignRow1CtaLabel: 'Discover Retinol Collagen',
+  campaignRow1CtaHref: '/products/retinol-collagen',
+  campaignRow2Eyebrow: 'Evening Ritual',
+  campaignRow2Heading: 'Timeless Radiance by Candlelight',
+  campaignRow2Body:
+    'A sensorial nightly routine that envelops skin in deep cellular nourishment—crafted for effortless Parisian elegance every evening.',
+  campaignRow2CtaLabel: 'Explore the Ritual',
+  campaignRow2CtaHref: '/products/retinol-collagen',
   instagramEnabled: true,
   instagramEyebrow: '@orelliparis',
   instagramHeading: 'On Instagram',

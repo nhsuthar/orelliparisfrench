@@ -460,6 +460,16 @@ export interface HomePageConfig {
   campaignPairHeading?: string;
   campaignPairLeftImageUrl?: string;
   campaignPairRightImageUrl?: string;
+  campaignRow1Eyebrow?: string;
+  campaignRow1Heading?: string;
+  campaignRow1Body?: string;
+  campaignRow1CtaLabel?: string;
+  campaignRow1CtaHref?: string;
+  campaignRow2Eyebrow?: string;
+  campaignRow2Heading?: string;
+  campaignRow2Body?: string;
+  campaignRow2CtaLabel?: string;
+  campaignRow2CtaHref?: string;
   instagramEnabled?: boolean;
   instagramEyebrow?: string;
   instagramHeading?: string;

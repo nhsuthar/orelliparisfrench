@@ -563,7 +563,7 @@ export default function HomeClient({
         </div>
       </section>
 
-      {/* SECTION: CAMPAIGN LOOKBOOK PAIR (EVENING IN PARIS) */}
+      {/* SECTION: CAMPAIGN LOOKBOOK ZIG-ZAG (EVENING IN PARIS) */}
       {(pageConfig?.campaignPairLeftImageUrl?.trim() ||
         pageConfig?.campaignPairRightImageUrl?.trim()) && (
         <section className="section editorial-pair-section" aria-label="The Art of Elegance">
@@ -571,24 +571,81 @@ export default function HomeClient({
             <div className="eyebrow">Campagne Parisienne</div>
             <h2>{pageConfig?.campaignPairHeading || 'The Art of Elegance'}</h2>
           </div>
-          <div className="editorial-pair-grid">
+          <div className="campaign-zigzag-list">
             {pageConfig?.campaignPairLeftImageUrl?.trim() && (
-              <Link href="/products/retinol-collagen" className="editorial-pair-card">
-                <img
-                  src={pageConfig.campaignPairLeftImageUrl.trim()}
-                  alt="Orelli Paris — Retinol Collagen Crème in Paris"
-                  style={{ objectPosition: 'top center' }}
-                />
-              </Link>
+              <div className="campaign-zigzag-row">
+                <div className="campaign-zigzag-media">
+                  <Link
+                    href={pageConfig?.campaignRow1CtaHref || '/products/retinol-collagen'}
+                    className="editorial-pair-card"
+                  >
+                    <img
+                      src={pageConfig.campaignPairLeftImageUrl.trim()}
+                      alt={
+                        pageConfig?.campaignRow1Heading ||
+                        'Orelli Paris — Retinol Collagen Crème in Paris'
+                      }
+                      style={{ objectPosition: 'top center' }}
+                    />
+                  </Link>
+                </div>
+                <div className="campaign-zigzag-copy">
+                  <div className="eyebrow">
+                    {pageConfig?.campaignRow1Eyebrow || 'Nocturnal Repair'}
+                  </div>
+                  <h3>
+                    {pageConfig?.campaignRow1Heading || 'Retinol Collagen Crème in Paris'}
+                  </h3>
+                  <p>
+                    {pageConfig?.campaignRow1Body ||
+                      'Formulated in Paris with encapsulated retinol and plant collagen to visibly smooth texture, firm contours, and restore luminosity overnight.'}
+                  </p>
+                  <Link
+                    className="button button-dark"
+                    href={pageConfig?.campaignRow1CtaHref || '/products/retinol-collagen'}
+                  >
+                    {pageConfig?.campaignRow1CtaLabel || 'Discover Retinol Collagen'}{' '}
+                    <span>↗</span>
+                  </Link>
+                </div>
+              </div>
             )}
             {pageConfig?.campaignPairRightImageUrl?.trim() && (
-              <Link href="/products/retinol-collagen" className="editorial-pair-card">
-                <img
-                  src={pageConfig.campaignPairRightImageUrl.trim()}
-                  alt="Orelli Paris — Evening Ritual"
-                  style={{ objectPosition: 'top center' }}
-                />
-              </Link>
+              <div className="campaign-zigzag-row reverse">
+                <div className="campaign-zigzag-media">
+                  <Link
+                    href={pageConfig?.campaignRow2CtaHref || '/products/retinol-collagen'}
+                    className="editorial-pair-card"
+                  >
+                    <img
+                      src={pageConfig.campaignPairRightImageUrl.trim()}
+                      alt={
+                        pageConfig?.campaignRow2Heading || 'Orelli Paris — Evening Ritual'
+                      }
+                      style={{ objectPosition: 'top center' }}
+                    />
+                  </Link>
+                </div>
+                <div className="campaign-zigzag-copy">
+                  <div className="eyebrow">
+                    {pageConfig?.campaignRow2Eyebrow || 'Evening Ritual'}
+                  </div>
+                  <h3>
+                    {pageConfig?.campaignRow2Heading || 'Timeless Radiance by Candlelight'}
+                  </h3>
+                  <p>
+                    {pageConfig?.campaignRow2Body ||
+                      'A sensorial nightly routine that envelops skin in deep cellular nourishment—crafted for effortless Parisian elegance every evening.'}
+                  </p>
+                  <Link
+                    className="button button-dark"
+                    href={pageConfig?.campaignRow2CtaHref || '/products/retinol-collagen'}
+                  >
+                    {pageConfig?.campaignRow2CtaLabel || 'Explore the Ritual'}{' '}
+                    <span>↗</span>
+                  </Link>
+                </div>
+              </div>
             )}
           </div>
         </section>
