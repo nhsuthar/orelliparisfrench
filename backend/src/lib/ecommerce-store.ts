@@ -91,13 +91,13 @@ const DEFAULT_NAVIGATION: NavigationSettings = {
     { id: 'fnav-2', label: 'Shop by concern', url: '/concerns', sortOrder: 2 },
     { id: 'fnav-3', label: 'Ingredients', url: '/ingredients', sortOrder: 3 },
     { id: 'fnav-4', label: 'Rituals', url: '/rituals', sortOrder: 4 },
-    { id: 'fnav-5', label: 'The Orelli Journal', url: '/blogs', sortOrder: 5 },
+    { id: 'fnav-5', label: 'The Orelli Journal', url: '/blog', sortOrder: 5 },
   ],
   footerAssistanceMenu: [
-    { id: 'fnav-6', label: 'FAQ', url: '/faqs', sortOrder: 1 },
+    { id: 'fnav-6', label: 'FAQ', url: '/faq', sortOrder: 1 },
     { id: 'fnav-8', label: 'Care guide', url: '/care-guide', sortOrder: 2 },
-    { id: 'fnav-9', label: 'Shipping & returns', url: '/shipping-returns', sortOrder: 3 },
-    { id: 'fnav-10', label: 'Track an order', url: '/account/orders', sortOrder: 4 },
+    { id: 'fnav-9', label: 'Shipping & returns', url: '/shipping-refund-policy', sortOrder: 3 },
+    { id: 'fnav-10', label: 'Track an order', url: '/my-account/orders', sortOrder: 4 },
   ],
 };
 
@@ -297,13 +297,13 @@ const DEFAULT_HOME_PAGE: HomePageConfig = {
   journalCardEyebrowPrefix: 'The Orelli Journal',
   journalReadMoreLabel: 'Read Article',
   journalCtaLabel: 'View All Journal Notes',
-  journalCtaHref: '/blogs',
+  journalCtaHref: '/blog',
   policyEyebrow: 'Client care · Return & refund policy',
   policyHeading: 'Opened products are not eligible for returns or refunds.',
   policyBody:
     'For hygiene reasons, opened, used, or partially used skincare products cannot be returned, exchanged, or refunded. If a parcel arrives damaged, leaking, incorrect, or missing an item, write to {email} within 24 hours of delivery.',
   policyCtaLabel: 'Shipping & returns policy',
-  policyCtaHref: '/shipping-returns',
+  policyCtaHref: '/shipping-refund-policy',
   newsletterEyebrow: 'A note from the house',
   newsletterHeading: 'Letters from Orelli Paris',
   newsletterSubtitle:
@@ -402,6 +402,23 @@ class MySqlStoreRepository {
             next = next.split(`/product/${oldSlug}`).join(`/product/${newSlug}`);
           }
           next = next.split('/products/').join('/product/');
+          next = next
+            .split('"/blogs/"')
+            .join('"/blog/"')
+            .split('"/blogs"')
+            .join('"/blog"')
+            .split('"/faqs"')
+            .join('"/faq"')
+            .split('"/shipping-returns"')
+            .join('"/shipping-refund-policy"')
+            .split('"/terms"')
+            .join('"/terms-conditions"')
+            .split('"/account/orders"')
+            .join('"/my-account/orders"')
+            .split('"/account"')
+            .join('"/my-account"')
+            .split('"/affiliate"')
+            .join('"/affiliate-program"');
           if (next !== raw) {
             await pool.query(
               `UPDATE store_settings SET setting_value = ? WHERE setting_key = ?`,

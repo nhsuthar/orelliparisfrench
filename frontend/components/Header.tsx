@@ -171,7 +171,7 @@ export default function Header({
             <i className="ph ph-magnifying-glass" />
           </button>
           <Link
-            href="/account"
+            href="/my-account"
             className="action-icon-btn"
             aria-label="Account & Orders"
             title="Account & Orders"

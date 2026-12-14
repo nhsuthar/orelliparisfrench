@@ -214,7 +214,7 @@ export async function sendOrderConfirmationEmail(params: SendOrderConfirmationPa
     <table border="0" cellpadding="0" cellspacing="0" style="margin: 24px 0 8px;">
       <tr>
         <td align="center" style="border-radius: 2px; background-color: #000731;">
-          <a href="${brand.siteUrl}/account" target="_blank" style="font-size: 12px; font-weight: bold; letter-spacing: 1.5px; text-transform: uppercase; color: #ffffff; text-decoration: none; padding: 13px 26px; display: inline-block;">
+          <a href="${brand.siteUrl}/my-account" target="_blank" style="font-size: 12px; font-weight: bold; letter-spacing: 1.5px; text-transform: uppercase; color: #ffffff; text-decoration: none; padding: 13px 26px; display: inline-block;">
             Track Your Order &rarr;
           </a>
         </td>
@@ -283,7 +283,7 @@ export async function sendOrderStatusEmail(params: {
     <table border="0" cellpadding="0" cellspacing="0" style="margin: 24px 0 8px;">
       <tr>
         <td align="center" style="border-radius: 2px; background-color: #000731;">
-          <a href="${brand.siteUrl}/account" target="_blank" style="font-size: 12px; font-weight: bold; letter-spacing: 1.5px; text-transform: uppercase; color: #ffffff; text-decoration: none; padding: 13px 26px; display: inline-block;">
+          <a href="${brand.siteUrl}/my-account" target="_blank" style="font-size: 12px; font-weight: bold; letter-spacing: 1.5px; text-transform: uppercase; color: #ffffff; text-decoration: none; padding: 13px 26px; display: inline-block;">
             View Order Details &rarr;
           </a>
         </td>
@@ -592,7 +592,7 @@ export async function sendAffiliateApprovedEmail(params: {
       <strong>Commission Rate:</strong> ${params.commissionRate}%
     </div>
     <p style="text-align: center; margin: 24px 0;">
-      <a href="${brand.siteUrl}/affiliate" style="display: inline-block; background-color: #000731; color: #FAF8F5; padding: 12px 24px; text-decoration: none; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase;">Open Affiliate Dashboard</a>
+      <a href="${brand.siteUrl}/affiliate-program" style="display: inline-block; background-color: #000731; color: #FAF8F5; padding: 12px 24px; text-decoration: none; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase;">Open Affiliate Dashboard</a>
     </p>
   `;
 
@@ -629,7 +629,7 @@ export async function sendAffiliateCommissionEmail(params: {
       <strong>Status:</strong> Pending Delivery (Approved automatically upon delivery)
     </div>
     <p style="font-size: 13px; color: #5A5D6B;">
-      Track all clicks, conversions, and payouts anytime in your <a href="${brand.siteUrl}/affiliate" style="color: #B8976C; font-weight: 600;">Affiliate Dashboard</a>.
+      Track all clicks, conversions, and payouts anytime in your <a href="${brand.siteUrl}/affiliate-program" style="color: #B8976C; font-weight: 600;">Affiliate Dashboard</a>.
     </p>
   `;
 
@@ -666,7 +666,7 @@ export async function sendAffiliatePayoutEmail(params: {
       <strong>Transaction Reference:</strong> ${params.referenceId}
     </div>
     <p style="font-size: 13px; color: #5A5D6B;">
-      Thank you for partnering with ${brand.storeName}. View your payout receipt in your <a href="${brand.siteUrl}/affiliate" style="color: #B8976C; font-weight: 600;">Affiliate Dashboard</a>.
+      Thank you for partnering with ${brand.storeName}. View your payout receipt in your <a href="${brand.siteUrl}/affiliate-program" style="color: #B8976C; font-weight: 600;">Affiliate Dashboard</a>.
     </p>
   `;
 

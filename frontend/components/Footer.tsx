@@ -101,7 +101,7 @@ export default function Footer({
           <div className="footer-accordion-links">
             <Link href="/about">The House of Orelli Paris</Link>
             <Link href="/heritage">Heritage &amp; Responsibility</Link>
-            <Link href="/affiliate">Affiliate Program</Link>
+            <Link href="/affiliate-program">Affiliate Program</Link>
           </div>
         </div>
 
@@ -179,7 +179,7 @@ export default function Footer({
         <div className="footer-bottom-links">
           <Link href="/privacy-policy">Privacy policy</Link>
           <span className="footer-dot-sep" aria-hidden="true">&middot;</span>
-          <Link href="/terms">Terms &amp; conditions</Link>
+          <Link href="/terms-conditions">Terms &amp; conditions</Link>
           <span className="footer-dot-sep" aria-hidden="true">&middot;</span>
           <span>India INR</span>
         </div>

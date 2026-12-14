@@ -718,7 +718,7 @@ export default function ProductDetailClient({
                         (pdpCopy?.defaultPackagingDelivery ??
                           `This product’s net contents (${product.volume}), ingredient list, and packaging details appear on its pack.`)
                       ).replaceAll('{volume}', product.volume)}{' '}
-                      <Link href="/shipping-returns" style={{ color: 'var(--color-navy)', textDecoration: 'underline' }}>
+                      <Link href="/shipping-refund-policy" style={{ color: 'var(--color-navy)', textDecoration: 'underline' }}>
                         Shipping &amp; returns
                       </Link>
                       .

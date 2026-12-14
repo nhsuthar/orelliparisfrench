@@ -279,14 +279,14 @@ function OrderConfirmationContent() {
             style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', marginTop: '1.5rem' }}
           >
             <Link
-              href={orderNumber ? `/account/orders?query=${encodeURIComponent(orderNumber)}` : '/account/orders'}
+              href={orderNumber ? `/my-account/orders?query=${encodeURIComponent(orderNumber)}` : '/my-account/orders'}
               className="btn-secondary-paris"
               style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '6px' }}
             >
               <i className="ph ph-receipt"></i> View order
             </Link>
             <Link
-              href={orderNumber ? `/account/orders?query=${encodeURIComponent(orderNumber)}` : '/account/orders'}
+              href={orderNumber ? `/my-account/orders?query=${encodeURIComponent(orderNumber)}` : '/my-account/orders'}
               className="btn-secondary-paris"
               style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '6px' }}
             >

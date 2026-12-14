@@ -217,7 +217,7 @@ export default function BlogDetailClient({
             <i className="ph ph-x-logo"></i>
           </button>
         </div>
-        <Link href="/blogs" className="back-to-blogs-btn">
+        <Link href="/blog" className="back-to-blogs-btn">
           <i className="ph ph-arrow-left"></i> Back to All Blogs
         </Link>
       </div>
@@ -240,7 +240,7 @@ export default function BlogDetailClient({
               {relatedArticles.map((rel) => (
                 <article key={rel.id} className="blog-card">
                   <Link
-                    href={`/blogs/${rel.slug}`}
+                    href={`/blog/${rel.slug}`}
                     className="blog-img-wrap"
                     aria-label={rel.title}
                   >
@@ -256,13 +256,13 @@ export default function BlogDetailClient({
                       <span className="time">{rel.readTime}</span>
                     </div>
                     <h3 className="blog-card-title">
-                      <Link href={`/blogs/${rel.slug}`}>{rel.title}</Link>
+                      <Link href={`/blog/${rel.slug}`}>{rel.title}</Link>
                     </h3>
                     <p className="blog-card-excerpt">{rel.excerpt}</p>
                     <div className="blog-card-footer">
                       <span className="blog-date">{rel.date}</span>
                       <Link
-                        href={`/blogs/${rel.slug}`}
+                        href={`/blog/${rel.slug}`}
                         className="read-more-link"
                         style={{ fontSize: '0.75rem' }}
                       >

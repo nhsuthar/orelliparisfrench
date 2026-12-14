@@ -939,7 +939,7 @@ export default function HomeClient({
         <div className="journal-grid">
           {journalPosts.slice(0, 3).map((post) => (
             <article key={post.id} className="journal-card">
-              <Link href={`/blogs/${post.slug}`} className="journal-card-img-wrap" aria-label={post.title}>
+              <Link href={`/blog/${post.slug}`} className="journal-card-img-wrap" aria-label={post.title}>
                 <img src={post.coverImageUrl} alt={post.title} />
               </Link>
               <div className="eyebrow">
@@ -948,14 +948,14 @@ export default function HomeClient({
                   : post.readTime}
               </div>
               <h3>
-                <Link href={`/blogs/${post.slug}`} style={{ color: 'inherit', textDecoration: 'none' }}>
+                <Link href={`/blog/${post.slug}`} style={{ color: 'inherit', textDecoration: 'none' }}>
                   {post.title}
                 </Link>
               </h3>
               <p>{post.excerpt}</p>
               <div style={{ marginTop: 'auto', paddingTop: '14px' }}>
                 <Link
-                  href={`/blogs/${post.slug}`}
+                  href={`/blog/${post.slug}`}
                   className="read-more-link"
                   style={{
                     fontSize: '0.78rem',
@@ -981,7 +981,7 @@ export default function HomeClient({
           <div style={{ textAlign: 'center', marginTop: '48px' }}>
             <Link
               className="button button-dark"
-              href={pageConfig?.journalCtaHref || '/blogs'}
+              href={pageConfig?.journalCtaHref || '/blog'}
               id="viewAllBlogsBottomBtn"
               style={{ padding: '16px 36px', fontSize: '0.82rem', letterSpacing: '0.16em' }}
             >
@@ -1051,7 +1051,7 @@ export default function HomeClient({
             )}
           </div>
           {(pageConfig?.policyCtaLabel ?? 'Shipping & returns policy').trim() && (
-            <Link className="button button-dark" href={pageConfig?.policyCtaHref || '/shipping-returns'}>
+            <Link className="button button-dark" href={pageConfig?.policyCtaHref || '/shipping-refund-policy'}>
               {pageConfig?.policyCtaLabel ?? 'Shipping & returns policy'} <span>↗</span>
             </Link>
           )}

@@ -179,16 +179,16 @@ function rewriteInternalLinks(html: string, importedSlugs: Set<string>): string 
       }
 
       if (cleanPath === 'shop') return `href=${quote}/shop${suffix}${quote}`;
-      if (cleanPath === 'faq') return `href=${quote}/faqs${suffix}${quote}`;
-      if (cleanPath === 'blog') return `href=${quote}/blogs${suffix}${quote}`;
+      if (cleanPath === 'faq') return `href=${quote}/faq${suffix}${quote}`;
+      if (cleanPath === 'blog') return `href=${quote}/blog${suffix}${quote}`;
       if (cleanPath === 'contact') return `href=${quote}/contact${suffix}${quote}`;
-      if (cleanPath === 'shipping-refund-policy') return `href=${quote}/shipping-returns${suffix}${quote}`;
-      if (cleanPath === 'terms-conditions') return `href=${quote}/terms${suffix}${quote}`;
+      if (cleanPath === 'shipping-refund-policy') return `href=${quote}/shipping-refund-policy${suffix}${quote}`;
+      if (cleanPath === 'terms-conditions') return `href=${quote}/terms-conditions${suffix}${quote}`;
       if (cleanPath === 'privacy-policy') return `href=${quote}/privacy-policy${suffix}${quote}`;
 
       const topSlug = cleanPath.split('/')[0];
       if (importedSlugs.has(topSlug)) {
-        return `href=${quote}/blogs/${topSlug}${suffix}${quote}`;
+        return `href=${quote}/blog/${topSlug}${suffix}${quote}`;
       }
       return `href=${quote}/${cleanPath}${suffix}${quote}`;
     }

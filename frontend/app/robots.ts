@@ -13,12 +13,12 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/admin/', '/api/', '/account/'],
+        disallow: ['/admin/', '/api/', '/my-account/'],
       },
       {
         userAgent: ['GPTBot', 'ChatGPT-User', 'Google-Extended', 'PerplexityBot', 'ClaudeBot', 'Applebot-Extended'],
-        allow: ['/', '/shop', '/rituals', '/product/', '/blogs/', '/ingredients', '/about', '/faqs', '/llms.txt'],
-        disallow: ['/admin/', '/api/', '/account/', '/checkout/'],
+        allow: ['/', '/shop', '/rituals', '/product/', '/blog/', '/ingredients', '/about', '/faq', '/llms.txt'],
+        disallow: ['/admin/', '/api/', '/my-account/', '/checkout/'],
       },
     ],
     sitemap: `${baseUrl}/sitemap.xml`,

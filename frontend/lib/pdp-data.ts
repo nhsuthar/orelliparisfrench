@@ -241,7 +241,7 @@ export const PDP_PRODUCTS: Record<string, PdpProductItem> = {
     ritualIntro:
       'Give retinol a consistent place in your routine. If you are new to the ingredient, begin with the Journal guide',
     ritualLinkText: 'Before your first retinol cream.',
-    ritualLinkHref: '/blogs/retinol-for-beginners',
+    ritualLinkHref: '/blog/retinol-for-beginners',
     twoQuestions: [
       {
         q: 'How often should I use it?',

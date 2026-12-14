@@ -372,7 +372,7 @@ export default function CheckoutPage() {
               {signedInEmail ? (
                 <span style={{ color: 'var(--color-navy)', fontWeight: 500 }}>
                   Signed in as <strong>{signedInEmail}</strong> (
-                  <Link href="/account" style={{ color: 'var(--accent-gold)', textDecoration: 'underline' }}>
+                  <Link href="/my-account" style={{ color: 'var(--accent-gold)', textDecoration: 'underline' }}>
                     Manage account
                   </Link>
                   ).
@@ -380,7 +380,7 @@ export default function CheckoutPage() {
               ) : (
                 <span>
                   Returning customer?{' '}
-                  <Link href="/account" style={{ color: 'var(--accent-gold)', textDecoration: 'underline' }}>
+                  <Link href="/my-account" style={{ color: 'var(--accent-gold)', textDecoration: 'underline' }}>
                     Sign in with Email OTP
                   </Link>{' '}
                   or continue as guest.

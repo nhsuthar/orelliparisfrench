@@ -1,7 +1,11 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
-import { fetchStorefrontCmsPage, fetchStorefrontSettings } from '@/lib/storefront-api';
+import { notFound, permanentRedirect } from 'next/navigation';
+import {
+  fetchStorefrontBlog,
+  fetchStorefrontCmsPage,
+  fetchStorefrontSettings,
+} from '@/lib/storefront-api';
 
 export const dynamic = 'force-dynamic';
 
@@ -25,12 +29,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function DynamicCmsPage({ params }: Props) {
   const { slug } = await params;
-  const [page, { branding }] = await Promise.all([
+  const [page, blogResult, { branding }] = await Promise.all([
     fetchStorefrontCmsPage(slug),
+    fetchStorefrontBlog(slug),
     fetchStorefrontSettings(),
   ]);
 
   if (!page) {
+    if (blogResult?.post) {
+      permanentRedirect(`/blog/${blogResult.post.slug}`);
+    }
     notFound();
   }
 

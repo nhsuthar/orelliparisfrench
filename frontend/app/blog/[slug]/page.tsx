@@ -46,7 +46,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       ],
     },
     alternates: {
-      canonical: toAbsoluteUrl(siteUrl, `/blogs/${article.slug}`),
+      canonical: toAbsoluteUrl(siteUrl, `/blog/${article.slug}`),
     },
   };
 }

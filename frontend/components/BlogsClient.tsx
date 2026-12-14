@@ -149,7 +149,7 @@ export default function BlogsClient({ posts, branding = null }: Props) {
                 {featuredPost.excerpt}
               </p>
               <Link
-                href={`/blogs/${featuredPost.slug}`}
+                href={`/blog/${featuredPost.slug}`}
                 className="read-more-link"
                 id="featuredLink"
               >
@@ -175,7 +175,7 @@ export default function BlogsClient({ posts, branding = null }: Props) {
             {filteredArticles.map((art) => (
               <article key={art.id} className="blog-card">
                 <Link
-                  href={`/blogs/${art.slug}`}
+                  href={`/blog/${art.slug}`}
                   className="blog-img-wrap"
                   aria-label={art.title}
                 >
@@ -191,13 +191,13 @@ export default function BlogsClient({ posts, branding = null }: Props) {
                     <span className="time">{art.readTime || '4 min read'}</span>
                   </div>
                   <h3 className="blog-card-title">
-                    <Link href={`/blogs/${art.slug}`}>{art.title}</Link>
+                    <Link href={`/blog/${art.slug}`}>{art.title}</Link>
                   </h3>
                   <p className="blog-card-excerpt">{art.excerpt}</p>
                   <div className="blog-card-footer">
                     <span className="blog-date">{art.date}</span>
                     <Link
-                      href={`/blogs/${art.slug}`}
+                      href={`/blog/${art.slug}`}
                       className="read-more-link"
                       style={{ fontSize: '0.75rem' }}
                     >

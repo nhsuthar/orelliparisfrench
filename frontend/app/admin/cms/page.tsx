@@ -495,7 +495,7 @@ export default function AdminCmsPage() {
           </div>
           <div className="flex items-center gap-3">
             <Link
-              href="/blogs"
+              href="/blog"
               target="_blank"
               className="text-xs uppercase font-semibold text-[#000731] hover:text-[#B8976C] flex items-center gap-1"
             >
@@ -537,7 +537,7 @@ export default function AdminCmsPage() {
                 <span className="text-[#8E909A]">{blog.date}</span>
                 <div className="flex items-center gap-2">
                   <Link
-                    href={`/blogs/${blog.slug}`}
+                    href={`/blog/${blog.slug}`}
                     target="_blank"
                     className="p-1 text-[#000731] hover:text-[#B8976C]"
                     title="Preview article"
@@ -574,7 +574,7 @@ export default function AdminCmsPage() {
           <div>
             <h2 className="font-serif text-xl font-bold text-[#000731] flex items-center gap-2">
               <HelpCircle className="w-4 h-4 text-[#B8976C]" />
-              <span>Customer Care FAQs (`/faqs` &amp; PDP Two Questions)</span>
+              <span>Customer Care FAQs (`/faq` &amp; PDP Two Questions)</span>
             </h2>
             <p className="text-xs text-[#5A5D6B] mt-0.5">
               {faqs.length} FAQ entries stored in MySQL (`faqs`).
@@ -582,11 +582,11 @@ export default function AdminCmsPage() {
           </div>
           <div className="flex items-center gap-3">
             <Link
-              href="/faqs"
+              href="/faq"
               target="_blank"
               className="text-xs uppercase font-semibold text-[#000731] hover:text-[#B8976C] flex items-center gap-1"
             >
-              <span>View /faqs</span>
+              <span>View /faq</span>
               <ExternalLink className="w-3.5 h-3.5" />
             </Link>
             <button
