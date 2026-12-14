@@ -1396,8 +1396,8 @@ class MySqlStoreRepository {
   async getBlogPosts(includeDrafts = false): Promise<StoreBlogPost[]> {
     const pool = requirePool();
     const sql = includeDrafts
-      ? `SELECT * FROM blog_posts ORDER BY id ASC`
-      : `SELECT * FROM blog_posts WHERE is_published = 1 ORDER BY id ASC`;
+      ? `SELECT * FROM blog_posts ORDER BY published_at DESC, id DESC`
+      : `SELECT * FROM blog_posts WHERE is_published = 1 ORDER BY published_at DESC, id DESC`;
     const [rows] = await pool.query<RowDataPacket[]>(sql);
     return rows.map((r) => ({
       id: String(r.id),

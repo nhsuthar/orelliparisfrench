@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "build": "tsc",
-    "start": "node dist/server.js"
+    "start": "node dist/server.js",
+    "import:wp-blogs": "tsx src/scripts/import-wp-blogs.ts"
   },
   "dependencies": {
     "@react-pdf/renderer": "^4.1.6",
