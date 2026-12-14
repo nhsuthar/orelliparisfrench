@@ -6478,7 +6478,7 @@ footer { background-color: var(--color-navy); color: #E2E8F0; padding: 6.5rem 7%
     /* Filter & Search Bar */
     .filter-bar-wrap {
       max-width: 1280px;
-      margin: 0 auto 40px;
+      margin: 32px auto 40px;
       padding: 0 24px;
     }
     .filter-bar {
@@ -6566,14 +6566,18 @@ footer { background-color: var(--color-navy); color: #E2E8F0; padding: 6.5rem 7%
     }
     .featured-img-wrap {
       height: 420px;
-      background: var(--bg-stone);
+      background: #FFFFFF;
       overflow: hidden;
       position: relative;
     }
     .featured-img-wrap img {
       width: 100%;
       height: 100%;
+      max-width: 100%;
+      max-height: 100%;
       object-fit: cover;
+      object-position: center;
+      display: block;
       transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .featured-card:hover .featured-img-wrap img { transform: scale(1.05); }
@@ -6670,22 +6674,92 @@ footer { background-color: var(--color-navy); color: #E2E8F0; padding: 6.5rem 7%
     }
     .blog-img-wrap {
       width: 100%;
-      height: 250px;
-      background: var(--bg-stone);
+      aspect-ratio: 16 / 10;
+      height: auto;
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border-light);
       overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: block;
       position: relative;
     }
     .blog-img-wrap img {
       width: 100%;
       height: 100%;
+      max-width: 100%;
+      max-height: 100%;
       object-fit: cover;
+      object-position: center;
+      display: block;
       transition: transform 0.5s var(--transition);
     }
     .blog-card:hover .blog-img-wrap img { transform: scale(1.06); }
-    .blog-card-
+    .blog-card-body {
+      padding: 24px 24px 26px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .blog-category-tag {
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      font-weight: 600;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .blog-category-tag span.time {
+      color: var(--text-muted);
+      font-weight: 400;
+      letter-spacing: normal;
+      white-space: nowrap;
+    }
+    .blog-card-title {
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      line-height: 1.32;
+      color: var(--color-navy);
+      margin-bottom: 12px;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+    .blog-card:hover .blog-card-title { color: var(--accent-gold-hover); }
+    .blog-card-excerpt {
+      color: var(--text-subtle);
+      font-size: 0.88rem;
+      line-height: 1.68;
+      margin-bottom: 20px;
+      font-weight: 300;
+      flex: 1;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .blog-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-top: 1px solid var(--border-light);
+      padding-top: 14px;
+      margin-top: auto;
+    }
+    .blog-date {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+    }
+
+    /* Empty state */
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 60px 20px;
+    }
     .empty-state h3 { font-family: var(--font-serif); font-size: 1.5rem; margin-bottom: 10px; }
     .empty-state p { color: var(--text-subtle); margin-bottom: 20px; }
 
@@ -12566,6 +12640,39 @@ body {
     font-size: 0.65rem !important;
     padding: 0.52rem 0.45rem !important;
     justify-content: center !important;
+  }
+
+  /* Blogs 2-column mobile card polish */
+  .blog-img-wrap {
+    aspect-ratio: 1 / 1 !important;
+    height: auto !important;
+  }
+  .blog-card-body {
+    padding: 0.75rem !important;
+  }
+  .blog-category-tag {
+    font-size: 0.58rem !important;
+    letter-spacing: 0.08em !important;
+    margin-bottom: 0.35rem !important;
+  }
+  .blog-card-title {
+    font-size: 0.9rem !important;
+    line-height: 1.25 !important;
+    margin-bottom: 0.35rem !important;
+  }
+  .blog-card-excerpt {
+    font-size: 0.72rem !important;
+    line-height: 1.42 !important;
+    -webkit-line-clamp: 2 !important;
+    margin-bottom: 0.6rem !important;
+  }
+  .blog-card-footer {
+    padding-top: 0.55rem !important;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+  .blog-date {
+    font-size: 0.66rem !important;
   }
 
   /* PDP & Checkout Mobile Polish */
