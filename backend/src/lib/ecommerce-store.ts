@@ -224,9 +224,22 @@ const DEFAULT_HOME_PAGE: HomePageConfig = {
   openingBannerCtaLabel: 'Discover the House',
   openingBannerCtaHref: '/about',
   storyImageUrl: '',
+  editorialPairEyebrow: 'Campagne Parisienne',
   editorialPairHeading: 'Parisian Glamour Unveiled',
   editorialPairLeftImageUrl: '',
   editorialPairRightImageUrl: '',
+  editorialRow1Eyebrow: 'Luminous Ritual',
+  editorialRow1Heading: 'Velvet Texture, Effortless Radiance',
+  editorialRow1Body:
+    'Rich yet weightless botanical actives melt on contact, enveloping skin in sustained hydration with a refined Parisian satin finish.',
+  editorialRow1CtaLabel: 'Discover Retinol Collagen',
+  editorialRow1CtaHref: '/products/retinol-collagen',
+  editorialRow2Eyebrow: 'Precision Application',
+  editorialRow2Heading: 'Every Drop Formulated with Purpose',
+  editorialRow2Body:
+    'Delicate serum droplets infused with concentrated French-Korean skin science to awaken clarity and luminosity from the first application.',
+  editorialRow2CtaLabel: 'Explore the Elixir',
+  editorialRow2CtaHref: '/products/gold-elixir',
   storyEyebrow: 'Maison Orelli Paris',
   storyHeading: 'The jar you reach for.',
   storyParagraph1:

@@ -415,29 +415,168 @@ export default function AdminHomePage() {
                 onChange={(url) => updateField('storyImageUrl', url)}
                 mediaType="image"
               />
-              <div>
-                <label className="block text-xs font-semibold uppercase text-[#000731] mb-1">
-                  Editorial Pair Heading
-                </label>
-                <input
-                  type="text"
-                  value={config.editorialPairHeading || ''}
-                  onChange={(e) => updateField('editorialPairHeading', e.target.value)}
-                  className="w-full px-3 py-2 border border-[#D4CEC3] rounded text-sm"
-                />
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-semibold uppercase text-[#000731] mb-1">
+                    Editorial Pair Eyebrow (After Collection)
+                  </label>
+                  <input
+                    type="text"
+                    value={config.editorialPairEyebrow ?? ''}
+                    onChange={(e) => updateField('editorialPairEyebrow', e.target.value)}
+                    placeholder="Campagne Parisienne"
+                    className="w-full px-3 py-2 border border-[#D4CEC3] rounded text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold uppercase text-[#000731] mb-1">
+                    Editorial Pair Heading (After Collection)
+                  </label>
+                  <input
+                    type="text"
+                    value={config.editorialPairHeading ?? ''}
+                    onChange={(e) => updateField('editorialPairHeading', e.target.value)}
+                    className="w-full px-3 py-2 border border-[#D4CEC3] rounded text-sm"
+                  />
+                </div>
               </div>
               <MediaUploader
-                label="Editorial Pair Left Shot (After Collection)"
+                label="Editorial Zig-Zag Row 1 Image (Left)"
                 value={config.editorialPairLeftImageUrl || ''}
                 onChange={(url) => updateField('editorialPairLeftImageUrl', url)}
                 mediaType="image"
               />
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pl-3 border-l-2 border-[#E5E0D8]">
+                <div>
+                  <label className="block text-xs font-semibold uppercase text-[#000731] mb-1">
+                    Editorial Row 1 Eyebrow (Right Text)
+                  </label>
+                  <input
+                    type="text"
+                    value={config.editorialRow1Eyebrow ?? ''}
+                    onChange={(e) => updateField('editorialRow1Eyebrow', e.target.value)}
+                    placeholder="Luminous Ritual"
+                    className="w-full px-3 py-2 border border-[#D4CEC3] rounded text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold uppercase text-[#000731] mb-1">
+                    Editorial Row 1 Heading (Right Text)
+                  </label>
+                  <input
+                    type="text"
+                    value={config.editorialRow1Heading ?? ''}
+                    onChange={(e) => updateField('editorialRow1Heading', e.target.value)}
+                    placeholder="Velvet Texture, Effortless Radiance"
+                    className="w-full px-3 py-2 border border-[#D4CEC3] rounded text-sm"
+                  />
+                </div>
+                <div className="md:col-span-2">
+                  <label className="block text-xs font-semibold uppercase text-[#000731] mb-1">
+                    Editorial Row 1 Body Copy
+                  </label>
+                  <textarea
+                    rows={2}
+                    value={config.editorialRow1Body ?? ''}
+                    onChange={(e) => updateField('editorialRow1Body', e.target.value)}
+                    placeholder="Rich yet weightless botanical actives melt on contact..."
+                    className="w-full px-3 py-2 border border-[#D4CEC3] rounded text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold uppercase text-[#000731] mb-1">
+                    Editorial Row 1 Button Label
+                  </label>
+                  <input
+                    type="text"
+                    value={config.editorialRow1CtaLabel ?? ''}
+                    onChange={(e) => updateField('editorialRow1CtaLabel', e.target.value)}
+                    placeholder="Discover Retinol Collagen"
+                    className="w-full px-3 py-2 border border-[#D4CEC3] rounded text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold uppercase text-[#000731] mb-1">
+                    Editorial Row 1 Button Link
+                  </label>
+                  <input
+                    type="text"
+                    value={config.editorialRow1CtaHref ?? ''}
+                    onChange={(e) => updateField('editorialRow1CtaHref', e.target.value)}
+                    placeholder="/products/retinol-collagen"
+                    className="w-full px-3 py-2 border border-[#D4CEC3] rounded text-sm"
+                  />
+                </div>
+              </div>
+
               <MediaUploader
-                label="Editorial Pair Right Shot (After Collection)"
+                label="Editorial Zig-Zag Row 2 Image (Right)"
                 value={config.editorialPairRightImageUrl || ''}
                 onChange={(url) => updateField('editorialPairRightImageUrl', url)}
                 mediaType="image"
               />
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pl-3 border-l-2 border-[#E5E0D8]">
+                <div>
+                  <label className="block text-xs font-semibold uppercase text-[#000731] mb-1">
+                    Editorial Row 2 Eyebrow (Left Text)
+                  </label>
+                  <input
+                    type="text"
+                    value={config.editorialRow2Eyebrow ?? ''}
+                    onChange={(e) => updateField('editorialRow2Eyebrow', e.target.value)}
+                    placeholder="Precision Application"
+                    className="w-full px-3 py-2 border border-[#D4CEC3] rounded text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold uppercase text-[#000731] mb-1">
+                    Editorial Row 2 Heading (Left Text)
+                  </label>
+                  <input
+                    type="text"
+                    value={config.editorialRow2Heading ?? ''}
+                    onChange={(e) => updateField('editorialRow2Heading', e.target.value)}
+                    placeholder="Every Drop Formulated with Purpose"
+                    className="w-full px-3 py-2 border border-[#D4CEC3] rounded text-sm"
+                  />
+                </div>
+                <div className="md:col-span-2">
+                  <label className="block text-xs font-semibold uppercase text-[#000731] mb-1">
+                    Editorial Row 2 Body Copy
+                  </label>
+                  <textarea
+                    rows={2}
+                    value={config.editorialRow2Body ?? ''}
+                    onChange={(e) => updateField('editorialRow2Body', e.target.value)}
+                    placeholder="Delicate serum droplets infused with concentrated..."
+                    className="w-full px-3 py-2 border border-[#D4CEC3] rounded text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold uppercase text-[#000731] mb-1">
+                    Editorial Row 2 Button Label
+                  </label>
+                  <input
+                    type="text"
+                    value={config.editorialRow2CtaLabel ?? ''}
+                    onChange={(e) => updateField('editorialRow2CtaLabel', e.target.value)}
+                    placeholder="Explore the Elixir"
+                    className="w-full px-3 py-2 border border-[#D4CEC3] rounded text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold uppercase text-[#000731] mb-1">
+                    Editorial Row 2 Button Link
+                  </label>
+                  <input
+                    type="text"
+                    value={config.editorialRow2CtaHref ?? ''}
+                    onChange={(e) => updateField('editorialRow2CtaHref', e.target.value)}
+                    placeholder="/products/gold-elixir"
+                    className="w-full px-3 py-2 border border-[#D4CEC3] rounded text-sm"
+                  />
+                </div>
+              </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-semibold uppercase text-[#000731] mb-1">

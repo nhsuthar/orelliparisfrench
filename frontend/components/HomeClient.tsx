@@ -391,30 +391,114 @@ export default function HomeClient({
         </div>
       </section>
 
-      {/* SECTION: EDITORIAL PAIR (AFTER THE COLLECTION) */}
+      {/* SECTION: EDITORIAL PAIR ZIG-ZAG (AFTER THE COLLECTION) */}
       {(pageConfig?.editorialPairLeftImageUrl?.trim() ||
         pageConfig?.editorialPairRightImageUrl?.trim()) && (
-        <section className="section editorial-pair-section" aria-label="New Editorial Pair">
-          {(pageConfig?.editorialPairHeading ?? 'Parisian Glamour Unveiled').trim() && (
+        <section className="section editorial-pair-section" aria-label="Parisian Glamour Unveiled">
+          {((pageConfig?.editorialPairEyebrow ?? 'Campagne Parisienne').trim() ||
+            (pageConfig?.editorialPairHeading ?? 'Parisian Glamour Unveiled').trim()) && (
             <div className="section-heading">
-              <h2>{pageConfig?.editorialPairHeading ?? 'Parisian Glamour Unveiled'}</h2>
+              {(pageConfig?.editorialPairEyebrow ?? 'Campagne Parisienne').trim() && (
+                <div className="eyebrow">{pageConfig?.editorialPairEyebrow ?? 'Campagne Parisienne'}</div>
+              )}
+              {(pageConfig?.editorialPairHeading ?? 'Parisian Glamour Unveiled').trim() && (
+                <h2>{pageConfig?.editorialPairHeading ?? 'Parisian Glamour Unveiled'}</h2>
+              )}
             </div>
           )}
-          <div className="editorial-pair-grid">
+          <div className="campaign-zigzag-list">
             {pageConfig?.editorialPairLeftImageUrl?.trim() && (
-              <div className="editorial-pair-card">
-                <img
-                  src={pageConfig.editorialPairLeftImageUrl.trim()}
-                  alt="Orelli Paris — Retinol Collagen Crème application"
-                />
+              <div className="campaign-zigzag-row">
+                <div className="campaign-zigzag-media">
+                  <Link
+                    href={pageConfig?.editorialRow1CtaHref || '/products/retinol-collagen'}
+                    className="editorial-pair-card"
+                  >
+                    <img
+                      src={pageConfig.editorialPairLeftImageUrl.trim()}
+                      alt={
+                        pageConfig?.editorialRow1Heading ??
+                        'Orelli Paris — Retinol Collagen Crème application'
+                      }
+                      style={{ objectPosition: 'top center' }}
+                    />
+                  </Link>
+                </div>
+                <div className="campaign-zigzag-copy">
+                  {(pageConfig?.editorialRow1Eyebrow ?? 'Luminous Ritual').trim() && (
+                    <div className="eyebrow">
+                      {pageConfig?.editorialRow1Eyebrow ?? 'Luminous Ritual'}
+                    </div>
+                  )}
+                  {(pageConfig?.editorialRow1Heading ?? 'Velvet Texture, Effortless Radiance').trim() && (
+                    <h3>
+                      {pageConfig?.editorialRow1Heading ?? 'Velvet Texture, Effortless Radiance'}
+                    </h3>
+                  )}
+                  {(pageConfig?.editorialRow1Body ??
+                    'Rich yet weightless botanical actives melt on contact, enveloping skin in sustained hydration with a refined Parisian satin finish.').trim() && (
+                    <p>
+                      {pageConfig?.editorialRow1Body ??
+                        'Rich yet weightless botanical actives melt on contact, enveloping skin in sustained hydration with a refined Parisian satin finish.'}
+                    </p>
+                  )}
+                  {(pageConfig?.editorialRow1CtaLabel ?? 'Discover Retinol Collagen').trim() && (
+                    <Link
+                      className="button button-dark"
+                      href={pageConfig?.editorialRow1CtaHref || '/products/retinol-collagen'}
+                    >
+                      {pageConfig?.editorialRow1CtaLabel ?? 'Discover Retinol Collagen'}{' '}
+                      <span>↗</span>
+                    </Link>
+                  )}
+                </div>
               </div>
             )}
             {pageConfig?.editorialPairRightImageUrl?.trim() && (
-              <div className="editorial-pair-card">
-                <img
-                  src={pageConfig.editorialPairRightImageUrl.trim()}
-                  alt="Orelli Paris — Serum pipette ritual on skin"
-                />
+              <div className="campaign-zigzag-row reverse">
+                <div className="campaign-zigzag-media">
+                  <Link
+                    href={pageConfig?.editorialRow2CtaHref || '/products/gold-elixir'}
+                    className="editorial-pair-card"
+                  >
+                    <img
+                      src={pageConfig.editorialPairRightImageUrl.trim()}
+                      alt={
+                        pageConfig?.editorialRow2Heading ??
+                        'Orelli Paris — Serum pipette ritual on skin'
+                      }
+                      style={{ objectPosition: 'top center' }}
+                    />
+                  </Link>
+                </div>
+                <div className="campaign-zigzag-copy">
+                  {(pageConfig?.editorialRow2Eyebrow ?? 'Precision Application').trim() && (
+                    <div className="eyebrow">
+                      {pageConfig?.editorialRow2Eyebrow ?? 'Precision Application'}
+                    </div>
+                  )}
+                  {(pageConfig?.editorialRow2Heading ?? 'Every Drop Formulated with Purpose').trim() && (
+                    <h3>
+                      {pageConfig?.editorialRow2Heading ?? 'Every Drop Formulated with Purpose'}
+                    </h3>
+                  )}
+                  {(pageConfig?.editorialRow2Body ??
+                    'Delicate serum droplets infused with concentrated French-Korean skin science to awaken clarity and luminosity from the first application.').trim() && (
+                    <p>
+                      {pageConfig?.editorialRow2Body ??
+                        'Delicate serum droplets infused with concentrated French-Korean skin science to awaken clarity and luminosity from the first application.'}
+                    </p>
+                  )}
+                  {(pageConfig?.editorialRow2CtaLabel ?? 'Explore the Elixir').trim() && (
+                    <Link
+                      className="button button-dark"
+                      href={pageConfig?.editorialRow2CtaHref || '/products/gold-elixir'}
+                    >
+                      {pageConfig?.editorialRow2CtaLabel ?? 'Explore the Elixir'}{' '}
+                      <span>↗</span>
+                    </Link>
+                  )}
+                </div>
               </div>
             )}
           </div>
