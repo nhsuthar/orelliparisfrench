@@ -178,7 +178,7 @@ export default function RitualsClient({ rituals, pageConfig = null }: Props) {
                           <span>
                             <strong>{item.quantity}×</strong>{' '}
                             <Link
-                              href={`/products/${item.slug}`}
+                              href={`/product/${item.slug}`}
                               style={{
                                 color: 'inherit',
                                 textDecoration: 'underline',
@@ -234,7 +234,7 @@ export default function RitualsClient({ rituals, pageConfig = null }: Props) {
                         {combo.items.map((f) => (
                           <Link
                             key={f.productId}
-                            href={`/products/${f.slug}`}
+                            href={`/product/${f.slug}`}
                             className="active-pill"
                             style={{
                               textDecoration: 'none',

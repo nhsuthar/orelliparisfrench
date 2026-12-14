@@ -225,7 +225,7 @@ export default function Header({
             {searchResults.map((prod) => (
               <Link
                 key={prod.id}
-                href={`/products/${prod.slug}`}
+                href={`/product/${prod.slug}`}
                 className="search-result-item"
                 onClick={() => {
                   setSearchOpen(false);

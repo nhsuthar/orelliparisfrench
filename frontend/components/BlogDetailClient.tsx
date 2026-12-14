@@ -167,7 +167,7 @@ export default function BlogDetailClient({
                       flexWrap: 'wrap',
                     }}
                   >
-                    <Link href={`/products/${prod.slug}`} className="rec-btn">
+                    <Link href={`/product/${prod.slug}`} className="rec-btn">
                       View Formula ↗
                     </Link>
                     <button

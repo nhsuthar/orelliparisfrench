@@ -17,7 +17,7 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
       },
       {
         userAgent: ['GPTBot', 'ChatGPT-User', 'Google-Extended', 'PerplexityBot', 'ClaudeBot', 'Applebot-Extended'],
-        allow: ['/', '/shop', '/rituals', '/products/', '/blogs/', '/ingredients', '/about', '/faqs', '/llms.txt'],
+        allow: ['/', '/shop', '/rituals', '/product/', '/blogs/', '/ingredients', '/about', '/faqs', '/llms.txt'],
         disallow: ['/admin/', '/api/', '/account/', '/checkout/'],
       },
     ],

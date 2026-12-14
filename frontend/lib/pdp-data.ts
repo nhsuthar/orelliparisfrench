@@ -204,7 +204,7 @@ export const PDP_PRODUCTS: Record<string, PdpProductItem> = {
         q: 'Which Orelli product gives me an occasional hydration treatment?',
         a: 'Discover the PDRN Pink-Vita Collagen Deep Mask.',
         linkText: 'PDRN Pink-Vita Collagen Deep Mask',
-        linkHref: '/products/collagen-mask',
+        linkHref: '/product/pdrn-bio-collagen-x-pink-vita-repair-mask',
       },
     ],
     inci:
@@ -294,7 +294,7 @@ export const PDP_PRODUCTS: Record<string, PdpProductItem> = {
         q: 'What should I choose for one persistent mark?',
         a: 'Discover the 377 Tone & Dark Spot Corrector for more focused care.',
         linkText: '377 Tone & Dark Spot Corrector',
-        linkHref: '/products/spot-corrector',
+        linkHref: '/product/377-tone-and-dark-spot-corrector',
       },
     ],
     inci:

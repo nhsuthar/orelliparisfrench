@@ -88,10 +88,17 @@ export default function HomeClient({
       ? products
       : products.filter((p) => p.categorySlug === activeFilter);
 
-  const spotProduct = products.find((p) => p.slug === 'spot-corrector');
-  const elixirProduct = products.find((p) => p.slug === 'gold-elixir');
+  const spotProduct = products.find(
+    (p) => p.slug === '377-tone-and-dark-spot-corrector' || p.slug === 'spot-corrector'
+  );
+  const elixirProduct = products.find(
+    (p) =>
+      p.slug === '24k-gold-radiance-elixir-15-in-1-advanced-serum' || p.slug === 'gold-elixir'
+  );
   const retinolProduct = products.find((p) => p.slug === 'retinol-collagen');
-  const jellyProduct = products.find((p) => p.slug === 'jelly-cream');
+  const jellyProduct = products.find(
+    (p) => p.slug === 'pdrn-collagen-jelly-cream' || p.slug === 'jelly-cream'
+  );
 
   const heroPosterRaw = pageConfig?.heroPosterUrl?.trim() || '';
   const heroPoster =
@@ -237,7 +244,7 @@ export default function HomeClient({
                 <span className="concern-tag">Melanin Regulation</span>
                 <h3>Dark spots &amp; uneven tone</h3>
                 <p>For the visible trace a blemish leaves behind and particular areas that appear darker than the skin around them.</p>
-                <Link className="concern-link" href={`/products/${spotProduct?.slug || 'spot-corrector'}`}>
+                <Link className="concern-link" href={`/product/${spotProduct?.slug || '377-tone-and-dark-spot-corrector'}`}>
                   Discover the 377 Corrector <span>↗</span>
                 </Link>
               </div>
@@ -267,7 +274,7 @@ export default function HomeClient({
                 <span className="concern-tag">Structural Longevity</span>
                 <h3>Fine lines &amp; texture</h3>
                 <p>For fine lines that catch the light and a skin surface that has begun to look less smooth.</p>
-                <Link className="concern-link" href={`/products/${retinolProduct?.slug || 'retinol-collagen'}`}>
+                <Link className="concern-link" href={`/product/${retinolProduct?.slug || 'retinol-collagen'}`}>
                   Discover Retinol Collagen <span>↗</span>
                 </Link>
               </div>
@@ -351,7 +358,7 @@ export default function HomeClient({
                 </span>
                 <div className="card-img-wrap">
                   <Link
-                    href={`/products/${p.slug}`}
+                    href={`/product/${p.slug}`}
                     style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '100%', height: '100%' }}
                   >
                     <img src={p.imageUrl} alt={`ORELLI PARIS ${p.name}`} />
@@ -366,7 +373,7 @@ export default function HomeClient({
                 <div className="card-content">
                   <span className="formula-num">{p.formulaNumber}</span>
                   <h3 className="card-title">
-                    <Link href={`/products/${p.slug}`} style={{ color: 'inherit', textDecoration: 'none' }}>
+                    <Link href={`/product/${p.slug}`} style={{ color: 'inherit', textDecoration: 'none' }}>
                       {p.name}
                     </Link>
                   </h3>
@@ -411,7 +418,7 @@ export default function HomeClient({
               <div className="campaign-zigzag-row">
                 <div className="campaign-zigzag-media">
                   <Link
-                    href={pageConfig?.editorialRow1CtaHref || '/products/retinol-collagen'}
+                    href={pageConfig?.editorialRow1CtaHref || '/product/retinol-collagen'}
                     className="editorial-pair-card"
                   >
                     <img
@@ -445,7 +452,7 @@ export default function HomeClient({
                   {(pageConfig?.editorialRow1CtaLabel ?? 'Discover Retinol Collagen').trim() && (
                     <Link
                       className="button button-dark"
-                      href={pageConfig?.editorialRow1CtaHref || '/products/retinol-collagen'}
+                      href={pageConfig?.editorialRow1CtaHref || '/product/retinol-collagen'}
                     >
                       {pageConfig?.editorialRow1CtaLabel ?? 'Discover Retinol Collagen'}{' '}
                       <span>↗</span>
@@ -458,7 +465,10 @@ export default function HomeClient({
               <div className="campaign-zigzag-row reverse">
                 <div className="campaign-zigzag-media">
                   <Link
-                    href={pageConfig?.editorialRow2CtaHref || '/products/gold-elixir'}
+                    href={
+                      pageConfig?.editorialRow2CtaHref ||
+                      '/product/24k-gold-radiance-elixir-15-in-1-advanced-serum'
+                    }
                     className="editorial-pair-card"
                   >
                     <img
@@ -492,7 +502,10 @@ export default function HomeClient({
                   {(pageConfig?.editorialRow2CtaLabel ?? 'Explore the Elixir').trim() && (
                     <Link
                       className="button button-dark"
-                      href={pageConfig?.editorialRow2CtaHref || '/products/gold-elixir'}
+                      href={
+                        pageConfig?.editorialRow2CtaHref ||
+                        '/product/24k-gold-radiance-elixir-15-in-1-advanced-serum'
+                      }
                     >
                       {pageConfig?.editorialRow2CtaLabel ?? 'Explore the Elixir'}{' '}
                       <span>↗</span>
@@ -728,7 +741,7 @@ export default function HomeClient({
               <div className="campaign-zigzag-row">
                 <div className="campaign-zigzag-media">
                   <Link
-                    href={pageConfig?.campaignRow1CtaHref || '/products/retinol-collagen'}
+                    href={pageConfig?.campaignRow1CtaHref || '/product/retinol-collagen'}
                     className="editorial-pair-card"
                   >
                     <img
@@ -762,7 +775,7 @@ export default function HomeClient({
                   {(pageConfig?.campaignRow1CtaLabel ?? 'Discover Retinol Collagen').trim() && (
                     <Link
                       className="button button-dark"
-                      href={pageConfig?.campaignRow1CtaHref || '/products/retinol-collagen'}
+                      href={pageConfig?.campaignRow1CtaHref || '/product/retinol-collagen'}
                     >
                       {pageConfig?.campaignRow1CtaLabel ?? 'Discover Retinol Collagen'}{' '}
                       <span>↗</span>
@@ -775,7 +788,7 @@ export default function HomeClient({
               <div className="campaign-zigzag-row reverse">
                 <div className="campaign-zigzag-media">
                   <Link
-                    href={pageConfig?.campaignRow2CtaHref || '/products/retinol-collagen'}
+                    href={pageConfig?.campaignRow2CtaHref || '/product/retinol-collagen'}
                     className="editorial-pair-card"
                   >
                     <img
@@ -808,7 +821,7 @@ export default function HomeClient({
                   {(pageConfig?.campaignRow2CtaLabel ?? 'Explore the Ritual').trim() && (
                     <Link
                       className="button button-dark"
-                      href={pageConfig?.campaignRow2CtaHref || '/products/retinol-collagen'}
+                      href={pageConfig?.campaignRow2CtaHref || '/product/retinol-collagen'}
                     >
                       {pageConfig?.campaignRow2CtaLabel ?? 'Explore the Ritual'}{' '}
                       <span>↗</span>

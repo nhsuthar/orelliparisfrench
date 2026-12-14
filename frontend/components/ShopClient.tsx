@@ -485,7 +485,7 @@ export default function ShopClient({
 
                         <div className="card-img-wrap">
                           <Link
-                            href={`/products/${prod.slug}`}
+                            href={`/product/${prod.slug}`}
                             aria-label={`View ${prod.name}`}
                           >
                             <img src={prod.imageUrl} alt={prod.name} />
@@ -511,7 +511,7 @@ export default function ShopClient({
                         <div className="card-content">
                           <span className="formula-num">{prod.formulaNumber}</span>
                           <h3 className="card-title">
-                            <Link href={`/products/${prod.slug}`}>{prod.name}</Link>
+                            <Link href={`/product/${prod.slug}`}>{prod.name}</Link>
                           </h3>
                           <p className="product-subtitle">{prod.subtitle}</p>
 
@@ -551,14 +551,14 @@ export default function ShopClient({
             )}
           </div>
           <div className="editorial-pair-grid">
-            <Link href="/products/jelly-cream" className="editorial-pair-card">
+            <Link href="/product/pdrn-collagen-jelly-cream" className="editorial-pair-card">
               <img
                 src={pageConfig?.editorialPairLeftImageUrl?.trim() || '/assets/campaign-shop-1.jpg'}
                 alt="Orelli Paris — PDRN Collagen Jelly Cream"
                 style={{ objectPosition: 'top center' }}
               />
             </Link>
-            <Link href="/products/retinol-collagen" className="editorial-pair-card">
+            <Link href="/product/retinol-collagen" className="editorial-pair-card">
               <img
                 src={pageConfig?.editorialPairRightImageUrl?.trim() || '/assets/campaign-shop-2.jpg'}
                 alt="Orelli Paris — Retinol Collagen Crème"
@@ -611,7 +611,7 @@ export default function ShopClient({
                   <i className="ph ph-handbag"></i> Add to bag
                 </button>
                 <Link
-                  href={`/products/${quickViewProduct.slug}`}
+                  href={`/product/${quickViewProduct.slug}`}
                   className="btn btn-outline"
                   id="modalDetailLink"
                   style={{ padding: '0.95rem 1.4rem' }}

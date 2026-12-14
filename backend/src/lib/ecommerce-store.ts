@@ -233,13 +233,13 @@ const DEFAULT_HOME_PAGE: HomePageConfig = {
   editorialRow1Body:
     'Rich yet weightless botanical actives melt on contact, enveloping skin in sustained hydration with a refined Parisian satin finish.',
   editorialRow1CtaLabel: 'Discover Retinol Collagen',
-  editorialRow1CtaHref: '/products/retinol-collagen',
+  editorialRow1CtaHref: '/product/retinol-collagen',
   editorialRow2Eyebrow: 'Precision Application',
   editorialRow2Heading: 'Every Drop Formulated with Purpose',
   editorialRow2Body:
     'Delicate serum droplets infused with concentrated French-Korean skin science to awaken clarity and luminosity from the first application.',
   editorialRow2CtaLabel: 'Explore the Elixir',
-  editorialRow2CtaHref: '/products/gold-elixir',
+  editorialRow2CtaHref: '/product/24k-gold-radiance-elixir-15-in-1-advanced-serum',
   storyEyebrow: 'Maison Orelli Paris',
   storyHeading: 'The jar you reach for.',
   storyParagraph1:
@@ -274,13 +274,13 @@ const DEFAULT_HOME_PAGE: HomePageConfig = {
   campaignRow1Body:
     'Formulated in Paris with encapsulated retinol and plant collagen to visibly smooth texture, firm contours, and restore luminosity overnight.',
   campaignRow1CtaLabel: 'Discover Retinol Collagen',
-  campaignRow1CtaHref: '/products/retinol-collagen',
+  campaignRow1CtaHref: '/product/retinol-collagen',
   campaignRow2Eyebrow: 'Evening Ritual',
   campaignRow2Heading: 'Timeless Radiance by Candlelight',
   campaignRow2Body:
     'A sensorial nightly routine that envelops skin in deep cellular nourishment—crafted for effortless Parisian elegance every evening.',
   campaignRow2CtaLabel: 'Explore the Ritual',
-  campaignRow2CtaHref: '/products/retinol-collagen',
+  campaignRow2CtaHref: '/product/retinol-collagen',
   instagramEnabled: true,
   instagramEyebrow: '@orelliparis',
   instagramHeading: 'On Instagram',
@@ -357,13 +357,72 @@ class MySqlStoreRepository {
         );
       }
 
+      // Migrate product slugs & storefront links to exact WordPress /product/<slug> URLs
+      const wpProductSlugMap: Array<[string, string]> = [
+        ['jelly-cream', 'pdrn-collagen-jelly-cream'],
+        ['vitc-cream', 'vitamin-c-niacinamide-cream'],
+        ['spot-corrector', '377-tone-and-dark-spot-corrector'],
+        ['gold-elixir', '24k-gold-radiance-elixir-15-in-1-advanced-serum'],
+        ['collagen-mask', 'pdrn-bio-collagen-x-pink-vita-repair-mask'],
+      ];
+      for (const [oldSlug, newSlug] of wpProductSlugMap) {
+        const [existingNew] = await pool.query<RowDataPacket[]>(
+          `SELECT id FROM products WHERE slug = ? LIMIT 1`,
+          [newSlug]
+        );
+        if (existingNew.length === 0) {
+          await pool.query(`UPDATE products SET slug = ? WHERE slug = ?`, [newSlug, oldSlug]);
+        }
+        await pool.query(
+          `UPDATE concerns
+           SET lead_product_slug = ?,
+               cta_href = REPLACE(REPLACE(cta_href, CONCAT('/products/', ?), CONCAT('/product/', ?)), CONCAT('/product/', ?), CONCAT('/product/', ?))
+           WHERE lead_product_slug = ? OR cta_href LIKE CONCAT('%/products/', ?, '%')`,
+          [newSlug, oldSlug, newSlug, oldSlug, newSlug, oldSlug, oldSlug]
+        );
+      }
+      await pool.query(
+        `UPDATE concerns
+         SET cta_href = REPLACE(cta_href, '/products/', '/product/')
+         WHERE cta_href LIKE '%/products/%'`
+      );
+      for (const settingKey of ['home_page', 'shop_page', 'navigation']) {
+        const [sRows] = await pool.query<RowDataPacket[]>(
+          `SELECT setting_value FROM store_settings WHERE setting_key = ? LIMIT 1`,
+          [settingKey]
+        );
+        if (sRows.length > 0 && sRows[0].setting_value) {
+          const raw =
+            typeof sRows[0].setting_value === 'string'
+              ? sRows[0].setting_value
+              : JSON.stringify(sRows[0].setting_value);
+          let next = raw;
+          for (const [oldSlug, newSlug] of wpProductSlugMap) {
+            next = next.split(`/products/${oldSlug}`).join(`/product/${newSlug}`);
+            next = next.split(`/product/${oldSlug}`).join(`/product/${newSlug}`);
+          }
+          next = next.split('/products/').join('/product/');
+          if (next !== raw) {
+            await pool.query(
+              `UPDATE store_settings SET setting_value = ? WHERE setting_key = ?`,
+              [next, settingKey]
+            );
+          }
+        }
+      }
+
       // Backfill initial filter tags on products when NULL so /shop filters match immediately
       const defaultTagMap: Record<string, { concerns: string[]; ingredients: string[] }> = {
+        '24k-gold-radiance-elixir-15-in-1-advanced-serum': { concerns: ['radiance', 'dullness'], ingredients: ['gold', 'vitc-niacinamide'] },
         'gold-elixir': { concerns: ['radiance', 'dullness'], ingredients: ['gold', 'vitc-niacinamide'] },
+        '377-tone-and-dark-spot-corrector': { concerns: ['dark-spots'], ingredients: ['377'] },
         'spot-corrector': { concerns: ['dark-spots'], ingredients: ['377'] },
+        'pdrn-bio-collagen-x-pink-vita-repair-mask': { concerns: ['anti-ageing', 'hydration'], ingredients: ['pdrn'] },
         'collagen-mask': { concerns: ['anti-ageing', 'hydration'], ingredients: ['pdrn'] },
+        'pdrn-collagen-jelly-cream': { concerns: ['hydration'], ingredients: ['pdrn', 'hyaluronic-panthenol'] },
         'jelly-cream': { concerns: ['hydration'], ingredients: ['pdrn', 'hyaluronic-panthenol'] },
         'retinol-collagen': { concerns: ['anti-ageing'], ingredients: ['retinol'] },
+        'vitamin-c-niacinamide-cream': { concerns: ['radiance', 'dullness'], ingredients: ['vitc-niacinamide'] },
         'vitc-cream': { concerns: ['radiance', 'dullness'], ingredients: ['vitc-niacinamide'] },
       };
       const [nullTagProducts] = await pool.query<RowDataPacket[]>(
@@ -408,18 +467,18 @@ class MySqlStoreRepository {
       );
       if (Number(reviewCntRows[0]?.cnt || 0) === 0) {
         const seedReviews: Array<[string, string, number, string, string]> = [
-          ['gold-elixir', 'Ananya Verma', 5, 'Silky luminosity without heaviness', 'Two drops right after cleansing give my skin a rested morning sheen and layer cleanly under moisturiser.'],
-          ['gold-elixir', 'Camille Laurent', 5, 'Refined texture and subtle radiance', 'The gold flakes melt smoothly on the fingertips and my skin feels supple all afternoon.'],
+          ['24k-gold-radiance-elixir-15-in-1-advanced-serum', 'Ananya Verma', 5, 'Silky luminosity without heaviness', 'Two drops right after cleansing give my skin a rested morning sheen and layer cleanly under moisturiser.'],
+          ['24k-gold-radiance-elixir-15-in-1-advanced-serum', 'Camille Laurent', 5, 'Refined texture and subtle radiance', 'The gold flakes melt smoothly on the fingertips and my skin feels supple all afternoon.'],
           ['retinol-collagen', 'Meera Nair', 5, 'Gentle evening renewal', 'Started two nights a week as directed. Zero dryness around the cheeks and my fine lines look noticeably softer.'],
           ['retinol-collagen', 'Claire Beaumont', 5, 'Cushioning cream texture', 'Rich enough for dry areas yet absorbs cleanly before sleep. Waking up with smoother skin texture.'],
-          ['jelly-cream', 'Rhea Kapoor', 5, 'Cool dewy comfort', 'Swiping this over serum feels immediately soothing. Locks in hydration all day without any sticky film.'],
-          ['jelly-cream', 'Sophie Moreau', 5, 'Bouncy hydration for sensitive days', 'My barrier felt tight after cleansing and this light jelly brought comfort back in the very first week.'],
-          ['spot-corrector', 'Nandini Rao', 5, 'Targeted care for post-blemish marks', 'Easy to dab right onto lingering cheek marks before morning SPF. Tone looks visibly calmer and more even.'],
-          ['spot-corrector', 'Elena Rossi', 5, 'Light texture that layers cleanly', 'Concentrated without feeling heavy or chalky under makeup or sunscreen.'],
-          ['vitc-cream', 'Divya Menon', 5, 'Brightening morning staple', 'Gives an understated daytime radiance and sits so smoothly beneath sunscreen and tint.'],
-          ['vitc-cream', 'juliette Moreau', 5, 'Balanced daily moisture & glow', 'Zero sting from the vitamin C derivative and leaves skin feeling soft and calm.'],
-          ['collagen-mask', 'Kavya Sharma', 5, 'Glass-skin reset before events', 'Generous 34 ml essence in every sachet. Skin feels bouncy and deeply hydrated right after lifting the sheet.'],
-          ['collagen-mask', 'Amélie Girard', 5, 'Sunday evening ritual essential', 'Love pressing the extra serum into the neck afterwards—feels cool, calming, and refreshing.'],
+          ['pdrn-collagen-jelly-cream', 'Rhea Kapoor', 5, 'Cool dewy comfort', 'Swiping this over serum feels immediately soothing. Locks in hydration all day without any sticky film.'],
+          ['pdrn-collagen-jelly-cream', 'Sophie Moreau', 5, 'Bouncy hydration for sensitive days', 'My barrier felt tight after cleansing and this light jelly brought comfort back in the very first week.'],
+          ['377-tone-and-dark-spot-corrector', 'Nandini Rao', 5, 'Targeted care for post-blemish marks', 'Easy to dab right onto lingering cheek marks before morning SPF. Tone looks visibly calmer and more even.'],
+          ['377-tone-and-dark-spot-corrector', 'Elena Rossi', 5, 'Light texture that layers cleanly', 'Concentrated without feeling heavy or chalky under makeup or sunscreen.'],
+          ['vitamin-c-niacinamide-cream', 'Divya Menon', 5, 'Brightening morning staple', 'Gives an understated daytime radiance and sits so smoothly beneath sunscreen and tint.'],
+          ['vitamin-c-niacinamide-cream', 'juliette Moreau', 5, 'Balanced daily moisture & glow', 'Zero sting from the vitamin C derivative and leaves skin feeling soft and calm.'],
+          ['pdrn-bio-collagen-x-pink-vita-repair-mask', 'Kavya Sharma', 5, 'Glass-skin reset before events', 'Generous 34 ml essence in every sachet. Skin feels bouncy and deeply hydrated right after lifting the sheet.'],
+          ['pdrn-bio-collagen-x-pink-vita-repair-mask', 'Amélie Girard', 5, 'Sunday evening ritual essential', 'Love pressing the extra serum into the neck afterwards—feels cool, calming, and refreshing.'],
         ];
         const [prodSlugRows] = await pool.query<RowDataPacket[]>(`SELECT id, slug FROM products`);
         const slugToId = new Map(prodSlugRows.map((r) => [String(r.slug), Number(r.id)]));
@@ -592,10 +651,10 @@ class MySqlStoreRepository {
             'Dark spots & uneven tone',
             'For the visible trace a blemish leaves behind and particular areas that appear darker than the skin around them.',
             '/assets/prod-spot-corrector.png',
-            'spot-corrector',
+            '377-tone-and-dark-spot-corrector',
             '377 Tone & Dark Spot Corrector',
             'Discover the 377 Corrector',
-            '/products/spot-corrector',
+            '/product/377-tone-and-dark-spot-corrector',
             1,
             1,
           ],
@@ -605,7 +664,7 @@ class MySqlStoreRepository {
             'Dullness & radiance',
             'When the whole complexion looks a little flat, choose between the silk of a serum and the familiar gesture of a daily cream.',
             '/assets/prod-gold-elixir.png',
-            'gold-elixir',
+            '24k-gold-radiance-elixir-15-in-1-advanced-serum',
             '15-in-1 24K Gold Elixir Serum',
             'Explore radiance care',
             '/shop?concern=radiance',
@@ -621,7 +680,7 @@ class MySqlStoreRepository {
             'retinol-collagen',
             'Retinol Collagen Advanced Repair Day & Night Cream',
             'Discover Retinol Collagen',
-            '/products/retinol-collagen',
+            '/product/retinol-collagen',
             1,
             3,
           ],
@@ -631,7 +690,7 @@ class MySqlStoreRepository {
             'Dryness & hydration',
             'The cool touch of a jelly cream for daily moisture. A mask for the evenings you have a little longer.',
             '/assets/prod-jelly-cream.png',
-            'jelly-cream',
+            'pdrn-collagen-jelly-cream',
             'PDRN Collagen Jelly Cream',
             'Explore hydration care',
             '/shop?concern=hydration',

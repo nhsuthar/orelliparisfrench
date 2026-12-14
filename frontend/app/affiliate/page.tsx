@@ -525,7 +525,7 @@ export default function AffiliatePortalPage() {
       : process.env.NEXT_PUBLIC_SITE_URL || '';
   const baseReferralLink = `${siteOrigin}/?ref=${affiliate.code}`;
   const productReferralLink = selectedSlug
-    ? `${siteOrigin}/products/${selectedSlug}?ref=${affiliate.code}`
+    ? `${siteOrigin}/product/${selectedSlug}?ref=${affiliate.code}`
     : baseReferralLink;
 
   return (

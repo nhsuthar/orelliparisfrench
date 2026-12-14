@@ -47,7 +47,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       ],
     },
     alternates: {
-      canonical: toAbsoluteUrl(siteUrl, `/products/${product.slug}`),
+      canonical: toAbsoluteUrl(siteUrl, `/product/${product.slug}`),
     },
   };
 }
@@ -81,7 +81,7 @@ export default async function ProductDetailPage({ params }: Props) {
     },
     offers: {
       '@type': 'Offer',
-      url: toAbsoluteUrl(siteUrl, `/products/${product.slug}`),
+      url: toAbsoluteUrl(siteUrl, `/product/${product.slug}`),
       priceCurrency: 'INR',
       price: product.basePrice,
       availability:

@@ -840,13 +840,13 @@ export default function ProductDetailClient({
                       )}
                     </div>
                     <div className="pairing-img-wrap">
-                      <Link href={`/products/${step.slug}`}>
+                      <Link href={`/product/${step.slug}`}>
                         <img src={normalizeAssetUrl(step.imageUrl)} alt={step.name} />
                       </Link>
                     </div>
                     <div className="step-role-eyebrow">{step.formulaNumber}</div>
                     <h3 className="step-card-title">
-                      <Link href={`/products/${step.slug}`}>{step.name}</Link>
+                      <Link href={`/product/${step.slug}`}>{step.name}</Link>
                     </h3>
                     <div className="step-card-price-row">
                       <span className="step-price">₹{step.basePrice.toLocaleString('en-IN')}.00</span>

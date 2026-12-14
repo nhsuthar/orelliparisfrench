@@ -503,7 +503,7 @@ export default function AdminHomePage() {
                     type="text"
                     value={config.editorialRow1CtaHref ?? ''}
                     onChange={(e) => updateField('editorialRow1CtaHref', e.target.value)}
-                    placeholder="/products/retinol-collagen"
+                    placeholder="/product/retinol-collagen"
                     className="w-full px-3 py-2 border border-[#D4CEC3] rounded text-sm"
                   />
                 </div>
@@ -572,7 +572,7 @@ export default function AdminHomePage() {
                     type="text"
                     value={config.editorialRow2CtaHref ?? ''}
                     onChange={(e) => updateField('editorialRow2CtaHref', e.target.value)}
-                    placeholder="/products/gold-elixir"
+                    placeholder="/product/24k-gold-radiance-elixir-15-in-1-advanced-serum"
                     className="w-full px-3 py-2 border border-[#D4CEC3] rounded text-sm"
                   />
                 </div>
@@ -665,7 +665,7 @@ export default function AdminHomePage() {
                     type="text"
                     value={config.campaignRow1CtaHref || ''}
                     onChange={(e) => updateField('campaignRow1CtaHref', e.target.value)}
-                    placeholder="/products/retinol-collagen"
+                    placeholder="/product/retinol-collagen"
                     className="w-full px-3 py-2 border border-[#D4CEC3] rounded text-sm"
                   />
                 </div>
@@ -734,7 +734,7 @@ export default function AdminHomePage() {
                     type="text"
                     value={config.campaignRow2CtaHref || ''}
                     onChange={(e) => updateField('campaignRow2CtaHref', e.target.value)}
-                    placeholder="/products/retinol-collagen"
+                    placeholder="/product/retinol-collagen"
                     className="w-full px-3 py-2 border border-[#D4CEC3] rounded text-sm"
                   />
                 </div>

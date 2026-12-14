@@ -52,7 +52,7 @@ export default function ProductCard({ product }: ProductCardProps) {
 
       {/* Product Image */}
       <Link
-        href={`/products/${product.slug}`}
+        href={`/product/${product.slug}`}
         className="relative block aspect-square bg-[#FAF8F5] p-6 overflow-hidden flex items-center justify-center cursor-pointer"
       >
         <Image
@@ -71,7 +71,7 @@ export default function ProductCard({ product }: ProductCardProps) {
             {product.formulaNumber}
           </p>
           <Link
-            href={`/products/${product.slug}`}
+            href={`/product/${product.slug}`}
             className="block font-serif text-base lg:text-lg font-medium text-[#000731] hover:text-[#B8976C] transition-colors leading-snug line-clamp-2"
           >
             {product.name}

@@ -673,7 +673,7 @@ export default function AdminProductsPage() {
                       <td className="py-3.5 px-4 text-right">
                         <div className="flex items-center justify-end gap-1.5">
                           <a
-                            href={`/products/${p.slug}`}
+                            href={`/product/${p.slug}`}
                             target="_blank"
                             rel="noopener noreferrer"
                             title="Preview on live boutique"
@@ -1065,7 +1065,7 @@ export default function AdminProductsPage() {
                         required
                         value={editingProduct.slug || ''}
                         onChange={(e) => setEditingProduct({ ...editingProduct, slug: e.target.value })}
-                        placeholder="e.g. gold-elixir"
+                        placeholder="e.g. 24k-gold-radiance-elixir-15-in-1-advanced-serum"
                         className="w-full px-3 py-2 text-xs font-mono border border-[#000731]/15 rounded-sm focus:outline-none focus:border-[#B8976C]"
                       />
                     </div>

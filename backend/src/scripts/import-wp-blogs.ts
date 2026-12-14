@@ -8,15 +8,6 @@ const WP_API_BASE = (process.env.WP_API_BASE || 'https://orelliparis.com').repla
 const UPLOADS_SUBDIR = 'wp-blogs';
 const UPLOAD_ROOT = path.resolve(process.cwd(), 'uploads', UPLOADS_SUBDIR);
 
-const PRODUCT_SLUG_MAP: Record<string, string> = {
-  'pdrn-collagen-jelly-cream': 'jelly-cream',
-  'vitamin-c-niacinamide-cream': 'vitc-cream',
-  'retinol-collagen': 'retinol-collagen',
-  '377-tone-and-dark-spot-corrector': 'spot-corrector',
-  '24k-gold-radiance-elixir-15-in-1-advanced-serum': 'gold-elixir',
-  'pdrn-bio-collagen-x-pink-vita-repair-mask': 'collagen-mask',
-};
-
 interface WpPost {
   id: number;
   date: string;
@@ -184,8 +175,7 @@ function rewriteInternalLinks(html: string, importedSlugs: Set<string>): string 
         if (oldProdSlug.includes('ritual')) {
           return `href=${quote}/rituals${suffix}${quote}`;
         }
-        const mappedProd = PRODUCT_SLUG_MAP[oldProdSlug] || oldProdSlug;
-        return `href=${quote}/products/${mappedProd}${suffix}${quote}`;
+        return `href=${quote}/product/${oldProdSlug}${suffix}${quote}`;
       }
 
       if (cleanPath === 'shop') return `href=${quote}/shop${suffix}${quote}`;
