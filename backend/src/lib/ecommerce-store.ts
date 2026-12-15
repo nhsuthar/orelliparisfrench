@@ -455,6 +455,96 @@ class MySqlStoreRepository {
         }
       }
 
+      const [catV2Rows] = await pool.query<RowDataPacket[]>(
+        `SELECT setting_value FROM store_settings WHERE setting_key = 'product_type_categories_v2_migrated' LIMIT 1`
+      );
+      if (catV2Rows.length === 0) {
+        await pool.query(`DELETE FROM categories WHERE type = 'PRODUCT_TYPE'`);
+
+        const productTypeCategories: Array<{
+          name: string;
+          slug: string;
+          description: string;
+          sortOrder: number;
+        }> = [
+          {
+            name: 'Serum',
+            slug: 'serum',
+            description: 'Concentrated active serums and elixirs formulated in France.',
+            sortOrder: 1,
+          },
+          {
+            name: 'Dark spot corrector',
+            slug: 'dark-spot-corrector',
+            description: 'Targeted brightening and dark spot correcting treatments.',
+            sortOrder: 2,
+          },
+          {
+            name: 'Hydration mask',
+            slug: 'hydration-mask',
+            description: 'Bio-cellulose hydration and intensive repair sheet masks.',
+            sortOrder: 3,
+          },
+          {
+            name: 'Daily moisturiser',
+            slug: 'daily-moisturiser',
+            description: 'Lightweight daily hydrating jelly and barrier moisturisers.',
+            sortOrder: 4,
+          },
+          {
+            name: 'Retinol cream',
+            slug: 'retinol-cream',
+            description: 'Encapsulated retinol and collagen firming night and day creams.',
+            sortOrder: 5,
+          },
+          {
+            name: 'Radiance cream',
+            slug: 'radiance-cream',
+            description: 'Vitamin C and niacinamide illuminating daily creams.',
+            sortOrder: 6,
+          },
+        ];
+
+        for (const cat of productTypeCategories) {
+          await pool.query(
+            `INSERT INTO categories (name, slug, type, description, banner_image, sort_order, is_active)
+             VALUES (?, ?, 'PRODUCT_TYPE', ?, '', ?, 1)
+             ON DUPLICATE KEY UPDATE
+               name = VALUES(name),
+               type = 'PRODUCT_TYPE',
+               description = VALUES(description),
+               sort_order = VALUES(sort_order),
+               is_active = 1`,
+            [cat.name, cat.slug, cat.description, cat.sortOrder]
+          );
+        }
+
+        const productCategoryAssignMap: Array<[string, string, string]> = [
+          ['24k-gold-radiance-elixir-15-in-1-advanced-serum', 'serum', 'Serum'],
+          ['gold-elixir', 'serum', 'Serum'],
+          ['377-tone-and-dark-spot-corrector', 'dark-spot-corrector', 'Dark spot corrector'],
+          ['spot-corrector', 'dark-spot-corrector', 'Dark spot corrector'],
+          ['pdrn-bio-collagen-x-pink-vita-repair-mask', 'hydration-mask', 'Hydration mask'],
+          ['collagen-mask', 'hydration-mask', 'Hydration mask'],
+          ['pdrn-collagen-jelly-cream', 'daily-moisturiser', 'Daily moisturiser'],
+          ['jelly-cream', 'daily-moisturiser', 'Daily moisturiser'],
+          ['retinol-collagen', 'retinol-cream', 'Retinol cream'],
+          ['vitamin-c-niacinamide-cream', 'radiance-cream', 'Radiance cream'],
+          ['vitc-cream', 'radiance-cream', 'Radiance cream'],
+        ];
+
+        for (const [productSlug, categorySlug, categoryName] of productCategoryAssignMap) {
+          await pool.query(
+            `UPDATE products SET category_slug = ?, category_name = ? WHERE slug = ?`,
+            [categorySlug, categoryName, productSlug]
+          );
+        }
+
+        await pool.query(
+          `INSERT IGNORE INTO store_settings (setting_key, setting_value) VALUES ('product_type_categories_v2_migrated', 'true')`
+        );
+      }
+
       // Backfill initial filter tags on products when NULL so /shop filters match immediately
       const defaultTagMap: Record<string, { concerns: string[]; ingredients: string[] }> = {
         '24k-gold-radiance-elixir-15-in-1-advanced-serum': { concerns: ['radiance', 'dullness'], ingredients: ['gold', 'vitc-niacinamide'] },

@@ -56,6 +56,33 @@ function normalizeFilterSlug(raw: string, validSlugs: string[]): string {
   return lower;
 }
 
+function slugifyText(value: string): string {
+  return value
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)/g, '');
+}
+
+function matchesCategoryKey(p: StoreProduct, key: string, categoryLabel?: string): boolean {
+  const lower = key.toLowerCase().trim();
+  const prodSlug = (p.categorySlug || '').toLowerCase().trim();
+  const prodNameSlug = slugifyText(p.categoryName || '');
+  if (prodSlug === lower || prodNameSlug === lower) {
+    return true;
+  }
+  if (categoryLabel && p.categoryName) {
+    if (p.categoryName.toLowerCase().trim() === categoryLabel.toLowerCase().trim()) {
+      return true;
+    }
+  }
+  // Handle common singular/plural slug differences (e.g. serum vs serums)
+  if (prodSlug && (prodSlug === `${lower}s` || `${prodSlug}s` === lower)) {
+    return true;
+  }
+  return false;
+}
+
 function matchesConcernKey(p: StoreProduct, key: string): boolean {
   const lower = key.toLowerCase();
   const aliases = CONCERN_ALIAS_GROUPS[lower] || [lower, lower.replace(/-/g, ' ')];
@@ -144,7 +171,15 @@ export default function ShopClient({
       const nextOpen: Partial<typeof openFilterGroups> = {};
       const catParam = params.get('category');
       if (catParam && catParam !== 'all') {
-        setSelectedCategories([catParam]);
+        const normalizedCat = catParam.toLowerCase().trim();
+        const matchedOpt = categoryOptions.find(
+          (o) =>
+            o.value.toLowerCase() === normalizedCat ||
+            o.value.toLowerCase() === `${normalizedCat}s` ||
+            `${o.value.toLowerCase()}s` === normalizedCat ||
+            slugifyText(o.label) === slugifyText(catParam)
+        );
+        setSelectedCategories([matchedOpt ? matchedOpt.value : normalizedCat]);
         nextOpen.category = true;
       }
       const concernParam = params.get('concern');
@@ -171,7 +206,7 @@ export default function ShopClient({
         setOpenFilterGroups((prev) => ({ ...prev, ...nextOpen }));
       }
     }
-  }, [concernOptions, ingredientOptions]);
+  }, [categoryOptions, concernOptions, ingredientOptions]);
 
   const toggleCategory = (val: string) => {
     setSelectedCategories((prev) =>
@@ -202,7 +237,10 @@ export default function ShopClient({
     const result = products.filter((prod) => {
       if (
         selectedCategories.length > 0 &&
-        !selectedCategories.includes(prod.categorySlug)
+        !selectedCategories.some((cat) => {
+          const opt = categoryOptions.find((o) => o.value === cat);
+          return matchesCategoryKey(prod, cat, opt?.label);
+        })
       ) {
         return false;
       }
@@ -230,7 +268,7 @@ export default function ShopClient({
     }
 
     return result;
-  }, [products, selectedConcerns, selectedIngredients, sortBy]);
+  }, [products, selectedCategories, selectedConcerns, selectedIngredients, categoryOptions, sortBy]);
 
   const handleAddToCart = (product: StoreProduct) => {
     addItem({
@@ -306,8 +344,10 @@ export default function ShopClient({
                         options: categoryOptions,
                         selectedValues: selectedCategories,
                         onToggle: toggleCategory,
-                        getCount: (val: string) =>
-                          products.filter((p) => p.categorySlug === val).length,
+                        getCount: (val: string) => {
+                          const opt = categoryOptions.find((o) => o.value === val);
+                          return products.filter((p) => matchesCategoryKey(p, val, opt?.label)).length;
+                        },
                       },
                     ]
                   : []),
