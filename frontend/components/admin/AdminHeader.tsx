@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, usePathname } from 'next/navigation';
-import { ExternalLink, LogOut, UserCheck } from 'lucide-react';
+import { ExternalLink, KeyRound, LogOut, UserCheck } from 'lucide-react';
 import AdminConfirmModal, { ConfirmDialogConfig } from './AdminConfirmModal';
 
 export default function AdminHeader() {
@@ -73,10 +73,15 @@ export default function AdminHeader() {
       </div>
 
       <div className="flex items-center gap-2 sm:gap-4 text-xs">
-        <div className="hidden md:flex items-center gap-1.5 text-[#CBD5E1] bg-white/5 px-2.5 py-1 rounded border border-white/10">
+        <Link
+          href="/admin/settings/security"
+          title="Manage admin password & security"
+          className="hidden md:flex items-center gap-1.5 text-[#CBD5E1] hover:text-[#B8976C] bg-white/5 hover:bg-white/10 px-2.5 py-1 rounded border border-white/10 transition-colors"
+        >
           <UserCheck className="w-3.5 h-3.5 text-[#B8976C]" />
           <span>{adminEmail}</span>
-        </div>
+          <KeyRound className="w-3 h-3 opacity-75" />
+        </Link>
 
         <Link
           href="/"

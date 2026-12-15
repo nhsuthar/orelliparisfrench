@@ -14,7 +14,6 @@ import {
   Phone,
   MapPin,
   Megaphone,
-  BarChart3,
 } from 'lucide-react';
 import { BrandingSettings, PdpCopySettings } from '@/lib/types';
 import MediaUploader from '@/components/admin/MediaUploader';
@@ -1126,85 +1125,6 @@ export default function AdminBrandingSettingsPage() {
                 }
                 className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded"
               />
-            </div>
-          </div>
-        </div>
-
-        {/* Section 8: Analytics, Pixels & Search Console */}
-        <div className="bg-white border border-[#000731]/10 rounded-sm shadow-sm p-6 space-y-4">
-          <h2 className="font-serif text-lg font-bold text-[#000731] border-b border-[#000731]/10 pb-2 flex items-center gap-2">
-            <BarChart3 className="w-4 h-4 text-[#B8976C]" />
-            <span>Analytics, Pixels &amp; Search Console</span>
-          </h2>
-          <p className="text-xs text-[#5A5D6B]">
-            Enter tracking IDs only (never paste raw &lt;script&gt; tags). Scripts automatically skip Admin pages and emit storefront e-commerce events (product views, add to bag, checkout start, and confirmed INR purchases).
-          </p>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
-            <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731] mb-1">
-                Google Analytics 4 (GA4) Measurement ID
-              </label>
-              <input
-                type="text"
-                value={settings.gaMeasurementId ?? ''}
-                onChange={(e) => setSettings({ ...settings, gaMeasurementId: e.target.value })}
-                placeholder="G-XXXXXXXXXX"
-                className="w-full px-3 py-2 text-xs font-mono border border-[#000731]/15 rounded focus:outline-none focus:border-[#B8976C]"
-              />
-              <p className="text-[11px] text-[#8E909A] mt-1">
-                Found in GA4 Admin → Data Streams → Web stream details.
-              </p>
-            </div>
-
-            <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731] mb-1">
-                Google Tag Manager (GTM) Container ID
-              </label>
-              <input
-                type="text"
-                value={settings.gtmContainerId ?? ''}
-                onChange={(e) => setSettings({ ...settings, gtmContainerId: e.target.value })}
-                placeholder="GTM-XXXXXXX"
-                className="w-full px-3 py-2 text-xs font-mono border border-[#000731]/15 rounded focus:outline-none focus:border-[#B8976C]"
-              />
-              <p className="text-[11px] text-[#8E909A] mt-1">
-                Optional: use if managing Google Ads, Clarity, or extra tags via GTM.
-              </p>
-            </div>
-
-            <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731] mb-1">
-                Meta (Facebook / Instagram) Pixel ID
-              </label>
-              <input
-                type="text"
-                value={settings.metaPixelId ?? ''}
-                onChange={(e) => setSettings({ ...settings, metaPixelId: e.target.value })}
-                placeholder="123456789012345"
-                className="w-full px-3 py-2 text-xs font-mono border border-[#000731]/15 rounded focus:outline-none focus:border-[#B8976C]"
-              />
-              <p className="text-[11px] text-[#8E909A] mt-1">
-                Optional numeric Pixel ID from Meta Events Manager.
-              </p>
-            </div>
-
-            <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731] mb-1">
-                Google Search Console Verification Code
-              </label>
-              <input
-                type="text"
-                value={settings.googleSiteVerification ?? ''}
-                onChange={(e) =>
-                  setSettings({ ...settings, googleSiteVerification: e.target.value })
-                }
-                placeholder="Paste verification token or full <meta> tag"
-                className="w-full px-3 py-2 text-xs font-mono border border-[#000731]/15 rounded focus:outline-none focus:border-[#B8976C]"
-              />
-              <p className="text-[11px] text-[#8E909A] mt-1">
-                Outputs &lt;meta name=&quot;google-site-verification&quot;&gt; in the storefront head.
-              </p>
             </div>
           </div>
         </div>

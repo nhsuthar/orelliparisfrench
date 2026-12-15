@@ -3189,24 +3189,268 @@ class MySqlStoreRepository {
   }
 
   // ---------------- AUTH ----------------
-  async verifyAdminCredentials(email: string, pass: string): Promise<boolean> {
-    const normalizedInput = email.toLowerCase().trim();
-    const envEmail = process.env.ADMIN_EMAIL?.toLowerCase().trim();
-    const envPass = process.env.ADMIN_PASSWORD;
+  private inMemoryAdminCreds: AdminCredentials | null = null;
+  private inMemoryAdminReset: {
+    email: string;
+    otpHash: string;
+    createdAt: number;
+    expiresAt: number;
+    attempts: number;
+  } | null = null;
 
-    if (envEmail && envPass) {
-      return normalizedInput === envEmail && pass === envPass;
+  private hashAdminPassword(password: string): string {
+    const salt = crypto.randomBytes(16).toString('hex');
+    const derived = crypto.scryptSync(password, salt, 64).toString('hex');
+    return `scrypt:${salt}:${derived}`;
+  }
+
+  private verifyAdminPasswordSecret(pass: string, storedValue: string): boolean {
+    if (!storedValue) return false;
+    if (storedValue.startsWith('scrypt:')) {
+      const parts = storedValue.split(':');
+      if (parts.length !== 3) return false;
+      const [, salt, hexHash] = parts;
+      if (!salt || !hexHash) return false;
+      try {
+        const expected = Buffer.from(hexHash, 'hex');
+        const actual = crypto.scryptSync(pass, salt, expected.length);
+        return expected.length === actual.length && crypto.timingSafeEqual(expected, actual);
+      } catch {
+        return false;
+      }
+    }
+    const passBuf = Buffer.from(pass);
+    const storedBuf = Buffer.from(storedValue);
+    return passBuf.length === storedBuf.length && crypto.timingSafeEqual(passBuf, storedBuf);
+  }
+
+  private async getExplicitStoredAdminCreds(): Promise<AdminCredentials | null> {
+    if (getPool()) {
+      const pool = requirePool();
+      const [rows] = await pool.query<RowDataPacket[]>(
+        `SELECT setting_value FROM store_settings WHERE setting_key = ? LIMIT 1`,
+        ['admin_credentials']
+      );
+      if (rows.length > 0) {
+        const parsed = parseJson<AdminCredentials | null>(rows[0].setting_value, null);
+        if (parsed?.email && parsed?.passwordHashOrPlain) {
+          return parsed;
+        }
+      }
+    }
+    return this.inMemoryAdminCreds;
+  }
+
+  async getEffectiveAdminInfo(): Promise<{
+    email: string;
+    source: 'database' | 'env' | 'default';
+    hasCustomPassword: boolean;
+  }> {
+    const creds = await this.getEffectiveAdminCredentials();
+    return {
+      email: creds.email,
+      source: creds.source,
+      hasCustomPassword: creds.source === 'database',
+    };
+  }
+
+  private async getEffectiveAdminCredentials(): Promise<
+    AdminCredentials & { source: 'database' | 'env' | 'default' }
+  > {
+    const stored = await this.getExplicitStoredAdminCreds();
+    if (stored) {
+      return { ...stored, source: 'database' };
     }
 
-    const defaultCreds: AdminCredentials = {
+    const envEmail = process.env.ADMIN_EMAIL?.toLowerCase().trim();
+    const envPass = process.env.ADMIN_PASSWORD;
+    if (envEmail && envPass) {
+      return {
+        email: envEmail,
+        passwordHashOrPlain: envPass,
+        source: 'env',
+      };
+    }
+
+    return {
       email: 'contact@orelliparis.com',
       passwordHashOrPlain: 'Admin@#1357',
+      source: 'default',
+    };
+  }
+
+  private async saveAdminCredentials(creds: AdminCredentials): Promise<void> {
+    this.inMemoryAdminCreds = creds;
+    if (getPool()) {
+      await this.upsertSetting('admin_credentials', creds);
+    }
+  }
+
+  async verifyAdminCredentials(email: string, pass: string): Promise<boolean> {
+    const normalizedInput = String(email || '').toLowerCase().trim();
+    if (!normalizedInput || !pass) return false;
+    const effective = await this.getEffectiveAdminCredentials();
+    return (
+      normalizedInput === effective.email.toLowerCase().trim() &&
+      this.verifyAdminPasswordSecret(pass, effective.passwordHashOrPlain)
+    );
+  }
+
+  async changeAdminPassword(params: {
+    currentPassword: string;
+    newPassword: string;
+  }): Promise<{ email: string }> {
+    const currentPassword = String(params.currentPassword || '');
+    const newPassword = String(params.newPassword || '');
+    if (!currentPassword || !newPassword) {
+      throw new Error('Current password and new password are required.');
+    }
+    if (newPassword.length < 8) {
+      throw new Error('New password must be at least 8 characters long.');
+    }
+
+    const effective = await this.getEffectiveAdminCredentials();
+    if (!this.verifyAdminPasswordSecret(currentPassword, effective.passwordHashOrPlain)) {
+      throw new Error('Current password is incorrect.');
+    }
+
+    await this.saveAdminCredentials({
+      email: effective.email.toLowerCase().trim(),
+      passwordHashOrPlain: this.hashAdminPassword(newPassword),
+    });
+    return { email: effective.email.toLowerCase().trim() };
+  }
+
+  async requestAdminPasswordReset(email: string): Promise<{
+    matched: boolean;
+    email?: string;
+    otpCode?: string;
+    expiresInMinutes: number;
+    cooldownSecondsRemaining?: number;
+  }> {
+    const normalizedInput = String(email || '').toLowerCase().trim();
+    const effective = await this.getEffectiveAdminCredentials();
+    const adminEmail = effective.email.toLowerCase().trim();
+
+    if (!normalizedInput || normalizedInput !== adminEmail) {
+      return { matched: false, expiresInMinutes: 10 };
+    }
+
+    const now = Date.now();
+    const existingReset = getPool()
+      ? await this.getSetting<{
+          email: string;
+          otpHash: string;
+          createdAt: number;
+          expiresAt: number;
+          attempts: number;
+        } | null>('admin_password_reset', null)
+      : this.inMemoryAdminReset;
+
+    if (existingReset && now - Number(existingReset.createdAt || 0) < 30_000) {
+      const waitSec = Math.ceil((30_000 - (now - Number(existingReset.createdAt || 0))) / 1000);
+      return {
+        matched: true,
+        email: adminEmail,
+        expiresInMinutes: 10,
+        cooldownSecondsRemaining: waitSec,
+      };
+    }
+
+    const otpCode = String(crypto.randomInt(100000, 1000000));
+    const otpHash = crypto.createHash('sha256').update(`${adminEmail}:${otpCode}`).digest('hex');
+    const resetRecord = {
+      email: adminEmail,
+      otpHash,
+      createdAt: now,
+      expiresAt: now + 10 * 60 * 1000,
+      attempts: 0,
     };
 
-    const stored = getPool()
-      ? await this.getSetting<AdminCredentials>('admin_credentials', defaultCreds)
-      : defaultCreds;
-    return normalizedInput === stored.email.toLowerCase().trim() && pass === stored.passwordHashOrPlain;
+    this.inMemoryAdminReset = resetRecord;
+    if (getPool()) {
+      await this.upsertSetting('admin_password_reset', resetRecord);
+    }
+
+    return {
+      matched: true,
+      email: adminEmail,
+      otpCode,
+      expiresInMinutes: 10,
+    };
+  }
+
+  async resetAdminPasswordWithOtp(params: {
+    email: string;
+    code: string;
+    newPassword: string;
+  }): Promise<{ email: string }> {
+    const normalizedInput = String(params.email || '').toLowerCase().trim();
+    const code = String(params.code || '').trim();
+    const newPassword = String(params.newPassword || '');
+
+    if (!normalizedInput || !code || !newPassword) {
+      throw new Error('Admin email, 6-digit verification code, and new password are required.');
+    }
+    if (newPassword.length < 8) {
+      throw new Error('New password must be at least 8 characters long.');
+    }
+
+    const resetRecord = getPool()
+      ? await this.getSetting<{
+          email: string;
+          otpHash: string;
+          createdAt: number;
+          expiresAt: number;
+          attempts: number;
+        } | null>('admin_password_reset', null)
+      : this.inMemoryAdminReset;
+
+    if (
+      !resetRecord ||
+      resetRecord.email.toLowerCase().trim() !== normalizedInput ||
+      Date.now() > Number(resetRecord.expiresAt || 0)
+    ) {
+      throw new Error('Reset code is invalid or has expired. Request a new code.');
+    }
+
+    if (Number(resetRecord.attempts || 0) >= 5) {
+      throw new Error('Too many failed verification attempts. Request a new reset code.');
+    }
+
+    const candidateHash = crypto
+      .createHash('sha256')
+      .update(`${normalizedInput}:${code}`)
+      .digest('hex');
+    const expectedBuf = Buffer.from(resetRecord.otpHash, 'hex');
+    const actualBuf = Buffer.from(candidateHash, 'hex');
+    const isMatch =
+      expectedBuf.length === actualBuf.length && crypto.timingSafeEqual(expectedBuf, actualBuf);
+
+    if (!isMatch) {
+      const updated = { ...resetRecord, attempts: Number(resetRecord.attempts || 0) + 1 };
+      this.inMemoryAdminReset = updated;
+      if (getPool()) {
+        await this.upsertSetting('admin_password_reset', updated);
+      }
+      throw new Error('Invalid verification code. Please check your email and try again.');
+    }
+
+    const effective = await this.getEffectiveAdminCredentials();
+    const adminEmail = effective.email.toLowerCase().trim();
+
+    await this.saveAdminCredentials({
+      email: adminEmail,
+      passwordHashOrPlain: this.hashAdminPassword(newPassword),
+    });
+
+    this.inMemoryAdminReset = null;
+    if (getPool()) {
+      const pool = requirePool();
+      await pool.query(`DELETE FROM store_settings WHERE setting_key = ?`, ['admin_password_reset']);
+    }
+
+    return { email: adminEmail };
   }
 }
 

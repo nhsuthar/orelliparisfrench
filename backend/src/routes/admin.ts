@@ -8,6 +8,8 @@ import {
   sendOrderStatusEmail,
   sendAffiliateApprovedEmail,
   sendAffiliatePayoutEmail,
+  sendAdminResetOtpEmail,
+  sendAdminPasswordChangedEmail,
 } from '../lib/email.js';
 import {
   COOKIE_NAME,
@@ -117,6 +119,124 @@ router.get('/auth/me', (req, res) => {
     });
   }
   return res.json({ authenticated: false, authRequired });
+});
+
+router.get('/auth/security', requireAdminIfEnabled, async (_req, res) => {
+  try {
+    const info = await ecommerceStore.getEffectiveAdminInfo();
+    return res.json({
+      success: true,
+      dbConnected: ecommerceStore.isDatabaseConfigured(),
+      ...info,
+    });
+  } catch (error: any) {
+    return res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+router.post('/auth/change-password', requireAdminIfEnabled, async (req, res) => {
+  try {
+    const { currentPassword, newPassword } = req.body || {};
+    const updated = await ecommerceStore.changeAdminPassword({
+      currentPassword: String(currentPassword || ''),
+      newPassword: String(newPassword || ''),
+    });
+
+    sendAdminPasswordChangedEmail(updated.email).catch((err) => {
+      console.warn('Admin password change notification failed:', err?.message || err);
+    });
+
+    const token = createAdminToken(updated.email);
+    const isHttps = req.secure || req.header('x-forwarded-proto') === 'https';
+    res.cookie(COOKIE_NAME, token, {
+      path: '/',
+      httpOnly: true,
+      secure: isHttps,
+      sameSite: process.env.CROSS_SITE_COOKIES === 'true' ? 'none' : 'lax',
+      maxAge: 60 * 60 * 24 * 7 * 1000,
+    });
+
+    return res.json({
+      success: true,
+      message: 'Admin password updated successfully.',
+      email: updated.email,
+    });
+  } catch (error: any) {
+    const msg = error?.message || 'Unable to change admin password.';
+    const status = msg.includes('incorrect') || msg.includes('least 8') || msg.includes('required') ? 400 : 500;
+    return res.status(status).json({ success: false, error: msg });
+  }
+});
+
+router.post('/auth/request-reset', async (req, res) => {
+  try {
+    const email = String(req.body?.email || '').toLowerCase().trim();
+    if (!email || !email.includes('@')) {
+      return res.status(400).json({ success: false, error: 'Valid admin email is required.' });
+    }
+
+    const result = await ecommerceStore.requestAdminPasswordReset(email);
+    if (result.cooldownSecondsRemaining) {
+      return res.status(429).json({
+        success: false,
+        error: `Please wait ${result.cooldownSecondsRemaining} seconds before requesting another reset code.`,
+      });
+    }
+
+    let simulated = false;
+    if (result.matched && result.email && result.otpCode) {
+      const dispatchResult = await sendAdminResetOtpEmail(result.email, result.otpCode);
+      simulated = Boolean((dispatchResult as any)?.simulated);
+      if (dispatchResult && (dispatchResult as any).success === false) {
+        return res.status(502).json({
+          success: false,
+          error: (dispatchResult as any).error || 'Failed to send reset verification email.',
+        });
+      }
+    }
+
+    return res.json({
+      success: true,
+      simulated,
+      message:
+        'If this email matches the registered Maison Admin account, a 6-digit reset code has been sent (valid for 10 minutes).',
+    });
+  } catch (error: any) {
+    return res.status(500).json({ success: false, error: error.message || 'Unable to process reset request.' });
+  }
+});
+
+router.post('/auth/reset-password', async (req, res) => {
+  try {
+    const { email, code, newPassword } = req.body || {};
+    const updated = await ecommerceStore.resetAdminPasswordWithOtp({
+      email: String(email || ''),
+      code: String(code || ''),
+      newPassword: String(newPassword || ''),
+    });
+
+    sendAdminPasswordChangedEmail(updated.email).catch((err) => {
+      console.warn('Admin password reset notification failed:', err?.message || err);
+    });
+
+    return res.json({
+      success: true,
+      message: 'Admin password has been reset. You can now sign in with your new password.',
+      email: updated.email,
+    });
+  } catch (error: any) {
+    const msg = error?.message || 'Unable to reset admin password.';
+    const status =
+      msg.includes('invalid') ||
+      msg.includes('Invalid') ||
+      msg.includes('expired') ||
+      msg.includes('attempts') ||
+      msg.includes('least 8') ||
+      msg.includes('required')
+        ? 400
+        : 500;
+    return res.status(status).json({ success: false, error: msg });
+  }
 });
 
 // ---------------- PRODUCTS ----------------

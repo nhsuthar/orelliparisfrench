@@ -683,3 +683,70 @@ export async function sendAffiliatePayoutEmail(params: {
     logLabel: 'AffiliatePayout',
   });
 }
+
+export async function sendAdminResetOtpEmail(toEmail: string, code: string) {
+  const brand = await getEmailBranding();
+  const bodyHtml = `
+    <div style="text-align: center;">
+      <h2 style="font-family: Georgia, serif; font-size: 20px; color: #000731; margin-top: 0;">Atelier Admin Password Reset</h2>
+      <p style="font-size: 14px; line-height: 1.6; color: #5A5D6B;">
+        Use the 6-digit verification code below to reset your ${brand.storeName} Maison Admin password. This code expires in 10 minutes.
+      </p>
+      <div style="background-color: #FAF8F5; border: 1px solid #B8976C; border-radius: 4px; padding: 18px 24px; margin: 22px auto; display: inline-block;">
+        <span style="font-family: 'Courier New', monospace; font-size: 30px; font-weight: 700; letter-spacing: 8px; color: #000731;">${code}</span>
+      </div>
+      <p style="font-size: 12px; color: #8E909A; line-height: 1.5; margin-bottom: 0;">
+        If you did not request an admin password reset, ignore this email and review your security settings.
+      </p>
+    </div>
+  `;
+
+  const html = renderEmailShell({
+    title: `${brand.storeName} - Admin Password Reset Code`,
+    bodyHtml,
+    ...brand,
+  });
+
+  if (!resend) {
+    console.log(`[SIMULATED ADMIN RESET OTP] Code for ${toEmail}: ${code}`);
+    return { success: true, simulated: true };
+  }
+
+  return dispatchEmail({
+    to: toEmail,
+    subject: `${code} is your ${brand.storeName} Admin password reset code`,
+    html,
+    logLabel: 'AdminResetOTP',
+  });
+}
+
+export async function sendAdminPasswordChangedEmail(toEmail: string) {
+  const brand = await getEmailBranding();
+  const bodyHtml = `
+    <h2 style="font-family: Georgia, serif; font-size: 20px; color: #000731; margin-top: 0;">Admin Security Key Updated</h2>
+    <p style="font-size: 14px; line-height: 1.6; color: #5A5D6B;">
+      The Maison Admin password for <strong>${toEmail}</strong> was just changed.
+    </p>
+    <p style="font-size: 13px; line-height: 1.6; color: #5A5D6B;">
+      If this was you, no further action is required. If you do not recognize this change, reset the password immediately from <a href="${brand.siteUrl}/admin/login" style="color: #B8976C; font-weight: 600;">${brand.siteUrl}/admin/login</a>.
+    </p>
+  `;
+
+  const html = renderEmailShell({
+    title: `${brand.storeName} - Admin Password Changed`,
+    bodyHtml,
+    ...brand,
+  });
+
+  if (!resend) {
+    console.log(`[SIMULATED EMAIL] (AdminPasswordChanged) -> ${toEmail}`);
+    return { success: true, simulated: true };
+  }
+
+  return dispatchEmail({
+    to: toEmail,
+    subject: `${brand.storeName} Maison Admin Password Updated`,
+    html,
+    logLabel: 'AdminPasswordChanged',
+  });
+}

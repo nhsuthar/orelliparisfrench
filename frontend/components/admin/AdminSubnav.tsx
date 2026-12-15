@@ -19,6 +19,8 @@ import {
   Target,
   Home,
   Share2,
+  KeyRound,
+  Activity,
 } from 'lucide-react';
 
 const navItems = [
@@ -38,6 +40,8 @@ const navItems = [
   { href: '/admin/settings/shiprocket', label: 'Shiprocket Logistics', icon: Truck },
   { href: '/admin/settings/menus', label: 'Navigation Menus', icon: Menu },
   { href: '/admin/settings/branding', label: 'Branding & PDP Copy', icon: Palette },
+  { href: '/admin/settings/analytics', label: 'Analytics', icon: Activity },
+  { href: '/admin/settings/security', label: 'Admin Security', icon: KeyRound },
 ];
 
 export default function AdminSubnav() {
