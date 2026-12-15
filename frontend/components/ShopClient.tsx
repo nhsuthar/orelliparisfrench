@@ -453,14 +453,16 @@ export default function ShopClient({
               })}
 
               {/* Close Mobile Filter Drawer button */}
-              <button
-                type="button"
-                className="btn btn-primary mobile-filter-apply-btn"
-                id="applyMobileFilterBtn"
-                onClick={() => setMobileFilterOpen(false)}
-              >
-                Apply Filters
-              </button>
+              {mobileFilterOpen && (
+                <button
+                  type="button"
+                  className="btn btn-primary mobile-filter-apply-btn"
+                  id="applyMobileFilterBtn"
+                  onClick={() => setMobileFilterOpen(false)}
+                >
+                  Apply Filters
+                </button>
+              )}
             </aside>
 
             {/* PRODUCTS CONTENT AREA */}

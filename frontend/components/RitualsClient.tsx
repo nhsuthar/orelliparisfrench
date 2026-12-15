@@ -164,6 +164,12 @@ export default function RitualsClient({ rituals, pageConfig = null }: Props) {
                   <h2 className="combo-title">{combo.name}</h2>
                   <p className="combo-desc">{combo.description}</p>
 
+                  <div className="combo-pricing-row">
+                    <span className="combo-sale-price">
+                      ₹{combo.bundlePrice.toLocaleString('en-IN')}.00
+                    </span>
+                  </div>
+
                   <div className="bundle-includes">
                     {(pageConfig?.insideTitleLabel ?? 'Inside the ritual').trim() && (
                       <div className="bundle-includes-title">
@@ -192,12 +198,6 @@ export default function RitualsClient({ rituals, pageConfig = null }: Props) {
                         </li>
                       ))}
                     </ul>
-                  </div>
-
-                  <div className="combo-pricing-row">
-                    <span className="combo-sale-price">
-                      ₹{combo.bundlePrice.toLocaleString('en-IN')}.00
-                    </span>
                   </div>
 
                   <div style={{ marginBottom: '1.15rem' }}>
