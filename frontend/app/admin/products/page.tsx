@@ -828,7 +828,7 @@ export default function AdminProductsPage() {
                   }
                   className="accent-[#000731]"
                 />
-                <span>Show Formula Type Filter</span>
+                <span>Show Category (Product Type) Filter</span>
               </label>
               <input
                 type="text"
@@ -836,7 +836,7 @@ export default function AdminProductsPage() {
                 onChange={(e) =>
                   setShopConfig({ ...shopConfig, categoryFilterTitle: e.target.value })
                 }
-                placeholder="Formula Type heading"
+                placeholder="Category heading (e.g. Category)"
                 className="w-full px-2.5 py-1.5 text-xs border border-[#000731]/15 rounded-sm bg-white"
               />
             </div>

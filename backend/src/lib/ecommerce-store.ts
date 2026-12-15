@@ -778,8 +778,8 @@ class MySqlStoreRepository {
           'A gold-flecked elixir. A cool PDRN jelly. A cream for the dark mark that lingers. Formulated in France and shaped by Korean skin science, the first Orelli collection brings six distinct expressions of care to the dressing table.',
         sidebarTitle: 'Find your formula',
         clearFiltersLabel: 'Clear filters',
-        showCategoryFilter: false,
-        categoryFilterTitle: 'Formula Type',
+        showCategoryFilter: true,
+        categoryFilterTitle: 'Category',
         showConcernFilter: true,
         concernFilterTitle: 'Skin Concern',
         showIngredientFilter: true,
@@ -792,6 +792,36 @@ class MySqlStoreRepository {
         `INSERT IGNORE INTO store_settings (setting_key, setting_value) VALUES ('shop_page', ?)`,
         [JSON.stringify(defaultShopPage)]
       );
+
+      const [catFilterMigratedRows] = await pool.query<RowDataPacket[]>(
+        `SELECT setting_value FROM store_settings WHERE setting_key = 'shop_category_filter_defaulted_v1' LIMIT 1`
+      );
+      if (catFilterMigratedRows.length === 0) {
+        const [shopRows] = await pool.query<RowDataPacket[]>(
+          `SELECT setting_value FROM store_settings WHERE setting_key = 'shop_page' LIMIT 1`
+        );
+        if (shopRows.length > 0) {
+          const parsedShop = parseJson<Partial<ShopPageConfig>>(shopRows[0].setting_value, {});
+          if (
+            parsedShop.showCategoryFilter === false &&
+            (!parsedShop.categoryFilterTitle || parsedShop.categoryFilterTitle === 'Formula Type')
+          ) {
+            await pool.query(
+              `UPDATE store_settings SET setting_value = ? WHERE setting_key = 'shop_page'`,
+              [
+                JSON.stringify({
+                  ...parsedShop,
+                  showCategoryFilter: true,
+                  categoryFilterTitle: 'Category',
+                }),
+              ]
+            );
+          }
+        }
+        await pool.query(
+          `INSERT IGNORE INTO store_settings (setting_key, setting_value) VALUES ('shop_category_filter_defaulted_v1', 'true')`
+        );
+      }
 
       await pool.query(
         `INSERT IGNORE INTO store_settings (setting_key, setting_value) VALUES ('home_page', ?)`,
@@ -859,6 +889,12 @@ class MySqlStoreRepository {
         : '');
 
     if (numericId) {
+      const [prevRows] = await pool.query<RowDataPacket[]>(
+        `SELECT slug, name, type FROM categories WHERE id = ? LIMIT 1`,
+        [numericId]
+      );
+      const prevCat = prevRows[0];
+
       await pool.query(
         `UPDATE categories
          SET name = COALESCE(?, name),
@@ -884,6 +920,14 @@ class MySqlStoreRepository {
         numericId,
       ]);
       const r = rows[0];
+      if (prevCat && r.type === 'PRODUCT_TYPE' && (prevCat.slug !== r.slug || prevCat.name !== r.name)) {
+        await pool.query(
+          `UPDATE products
+           SET category_slug = ?, category_name = ?
+           WHERE category_slug = ?`,
+          [r.slug, r.name, prevCat.slug]
+        );
+      }
       return {
         id: String(r.id),
         name: r.name,
@@ -2327,8 +2371,8 @@ class MySqlStoreRepository {
         'A gold-flecked elixir. A cool PDRN jelly. A cream for the dark mark that lingers. Formulated in France and shaped by Korean skin science, the first Orelli collection brings six distinct expressions of care to the dressing table.',
       sidebarTitle: 'Find your formula',
       clearFiltersLabel: 'Clear filters',
-      showCategoryFilter: false,
-      categoryFilterTitle: 'Formula Type',
+      showCategoryFilter: true,
+      categoryFilterTitle: 'Category',
       showConcernFilter: true,
       concernFilterTitle: 'Skin Concern',
       showIngredientFilter: true,

@@ -297,12 +297,12 @@ export default function ShopClient({
               </div>
 
               {[
-                ...(pageConfig?.showCategoryFilter && categoryOptions.length > 0
+                ...((pageConfig?.showCategoryFilter ?? true) && categoryOptions.length > 0
                   ? [
                       {
                         key: 'category' as const,
                         inputName: 'category',
-                        title: pageConfig?.categoryFilterTitle ?? 'Formula Type',
+                        title: pageConfig?.categoryFilterTitle ?? 'Category',
                         options: categoryOptions,
                         selectedValues: selectedCategories,
                         onToggle: toggleCategory,
@@ -447,9 +447,10 @@ export default function ShopClient({
                 <div className="active-tags-row" id="activeTagsContainer">
                   {selectedCategories.map((cat) => {
                     const label = categoryOptions.find((o) => o.value === cat)?.label || cat;
+                    const pillPrefix = pageConfig?.categoryFilterTitle?.trim() || 'Category';
                     return (
                       <span key={cat} className="active-tag-pill">
-                        Type: {label} <i className="ph ph-x" onClick={() => toggleCategory(cat)}></i>
+                        {pillPrefix}: {label} <i className="ph ph-x" onClick={() => toggleCategory(cat)}></i>
                       </span>
                     );
                   })}
