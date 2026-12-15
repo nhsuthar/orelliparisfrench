@@ -12640,7 +12640,8 @@ body {
     backface-visibility: hidden;
   }
   .shop-grid .card-content {
-    padding: 0.65rem !important;
+    padding: 0 !important;
+    margin-top: 0.55rem !important;
   }
   .shop-grid .formula-num {
     font-size: 0.58rem !important;
@@ -12676,7 +12677,7 @@ body {
     opacity: 1 !important;
     visibility: visible !important;
     display: flex !important;
-    padding: 0 0.65rem 0.65rem !important;
+    padding: 0 !important;
     background: transparent !important;
   }
   .shop-grid .card-action-btn:first-child {
