@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { useRouter, usePathname } from 'next/navigation';
+import { X } from 'lucide-react';
 import { useCartStore } from '@/lib/cart-store';
 
 export default function CartDrawer() {
@@ -59,7 +60,7 @@ export default function CartDrawer() {
         <div className="drawer-header">
           <h3>Your bag (<span id="bagCounterTitle">{items.length}</span>)</h3>
           <button className="drawer-close-btn" id="closeBagBtn" aria-label="Close your bag" onClick={closeCart}>
-            <i className="ph ph-x" />
+            <X className="w-4 h-4" strokeWidth={2.2} />
           </button>
         </div>
 

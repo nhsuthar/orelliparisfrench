@@ -378,6 +378,11 @@ export default function HomeClient({
                     </Link>
                   </h3>
                   <p className="product-subtitle">{p.subtitle}</p>
+                  <div className="card-bottom">
+                    <div className="card-price-group">
+                      <span className="card-price">₹{p.basePrice.toLocaleString('en-IN')}.00</span>
+                    </div>
+                  </div>
                   <div className="key-actives-row">
                     {activePills.map((pill) => (
                       <span key={pill} className="active-pill">
@@ -386,11 +391,6 @@ export default function HomeClient({
                     ))}
                   </div>
                   <p className="product-card-desc">{p.description}</p>
-                  <div className="card-bottom">
-                    <div className="card-price-group">
-                      <span className="card-price">₹{p.basePrice.toLocaleString('en-IN')}.00</span>
-                    </div>
-                  </div>
                 </div>
               </article>
             );

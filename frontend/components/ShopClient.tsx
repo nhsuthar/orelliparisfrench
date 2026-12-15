@@ -2,6 +2,7 @@
 
 import { useState, useMemo, useEffect } from 'react';
 import Link from 'next/link';
+import { X } from 'lucide-react';
 import { useCartStore } from '@/lib/cart-store';
 import type {
   ShopPageConfig,
@@ -318,6 +319,13 @@ export default function ShopClient({
       <main className="shop-main-section">
         <div className="container">
           <div className="shop-layout">
+            {mobileFilterOpen && (
+              <div
+                className="mobile-filter-backdrop"
+                aria-hidden="true"
+                onClick={() => setMobileFilterOpen(false)}
+              />
+            )}
             {/* SIDEBAR FILTERS (DESKTOP & MOBILE DRAWER) */}
             <aside className={`filter-sidebar ${mobileFilterOpen ? 'active' : ''}`} id="filterSidebar">
               <div className="filter-sidebar-header">
@@ -327,11 +335,21 @@ export default function ShopClient({
                     {pageConfig?.sidebarTitle ?? 'Find your formula'}
                   </h2>
                 )}
-                {(pageConfig?.clearFiltersLabel ?? 'Clear filters').trim() && (
-                  <button className="clear-filters-btn" id="clearAllFiltersBtn" onClick={clearAllFilters}>
-                    {pageConfig?.clearFiltersLabel ?? 'Clear filters'}
+                <div className="filter-sidebar-actions">
+                  {(pageConfig?.clearFiltersLabel ?? 'Clear filters').trim() && (
+                    <button className="clear-filters-btn" id="clearAllFiltersBtn" onClick={clearAllFilters}>
+                      {pageConfig?.clearFiltersLabel ?? 'Clear filters'}
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    className="mobile-filter-close-btn"
+                    aria-label="Close filters"
+                    onClick={() => setMobileFilterOpen(false)}
+                  >
+                    <X className="w-4 h-4" strokeWidth={2.2} />
                   </button>
-                )}
+                </div>
               </div>
 
               {[
@@ -436,12 +454,12 @@ export default function ShopClient({
 
               {/* Close Mobile Filter Drawer button */}
               <button
-                className="btn btn-primary"
+                type="button"
+                className="btn btn-primary mobile-filter-apply-btn"
                 id="applyMobileFilterBtn"
-                style={{ width: '100%', display: mobileFilterOpen ? 'block' : 'none', marginTop: '1.5rem' }}
                 onClick={() => setMobileFilterOpen(false)}
               >
-                Apply Filters
+                Apply &amp; Close Filters
               </button>
             </aside>
 
@@ -577,17 +595,16 @@ export default function ShopClient({
                             <Link href={`/product/${prod.slug}`}>{prod.name}</Link>
                           </h3>
                           <p className="product-subtitle">{prod.subtitle}</p>
+                          <div className="card-bottom">
+                            <div className="card-price-group">
+                              <span className="card-price">₹{prod.basePrice.toLocaleString('en-IN')}.00</span>
+                            </div>
+                          </div>
 
                           <div className="key-actives-row">
                             {activePills.map((pill) => (
                               <span key={pill} className="active-pill">{pill}</span>
                             ))}
-                          </div>
-
-                          <div className="card-bottom">
-                            <div className="card-price-group">
-                              <span className="card-price">₹{prod.basePrice.toLocaleString('en-IN')}.00</span>
-                            </div>
                           </div>
                         </div>
                       </article>

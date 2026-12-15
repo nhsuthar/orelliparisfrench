@@ -446,6 +446,20 @@ export default function ProductDetailClient({
                 {product.subtitle}
               </p>
 
+              {/* Pricing Block */}
+              <div className="pdp-price-box">
+                <div>
+                  <div className="price-digits-row">
+                    <span className="pdp-current-price" id="pdpPrice">
+                      ₹{product.basePrice.toLocaleString('en-IN')}.00
+                    </span>
+                  </div>
+                  <p className="tax-note">
+                    Inclusive of all taxes · Net contents: {product.volume}
+                  </p>
+                </div>
+              </div>
+
               {/* Rating & Reviews Summary Link */}
               <a
                 href="#reviewsSection"
@@ -460,20 +474,6 @@ export default function ProductDetailClient({
                   <span>{reviews.length} Customer {reviews.length === 1 ? 'Review' : 'Reviews'}</span>
                 </span>
               </a>
-
-              {/* Pricing Block */}
-              <div className="pdp-price-box">
-                <div>
-                  <div className="price-digits-row">
-                    <span className="pdp-current-price" id="pdpPrice">
-                      ₹{product.basePrice.toLocaleString('en-IN')}.00
-                    </span>
-                  </div>
-                  <p className="tax-note">
-                    Inclusive of all taxes · Net contents: {product.volume}
-                  </p>
-                </div>
-              </div>
 
               {/* Customer-Service Lines */}
               <div className="perks-box">
