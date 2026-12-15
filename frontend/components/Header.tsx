@@ -97,7 +97,9 @@ export default function Header({
         <nav className={`nav ${mobileMenuOpen ? 'open' : ''}`} id="mainNav" aria-label="Main navigation">
           {menuItems.map((item) => {
             const isAbout =
-              item.label.toLowerCase().includes('about') || item.url === '/about';
+              item.label.toLowerCase().includes('about') ||
+              item.url === '/about' ||
+              item.url === '/the-house-of-orelli-paris';
 
             if (isAbout) {
               return (
@@ -109,7 +111,12 @@ export default function Header({
                 >
                   <button
                     type="button"
-                    className={`nav-dropdown-trigger ${pathname === '/about' ? 'active' : ''}`}
+                    className={`nav-dropdown-trigger ${
+                      pathname === '/the-house-of-orelli-paris' ||
+                      pathname === '/heritage-and-responsibility'
+                        ? 'active'
+                        : ''
+                    }`}
                     aria-expanded={aboutDropdownOpen}
                     onClick={() => setAboutDropdownOpen((prev) => !prev)}
                   >
@@ -118,7 +125,7 @@ export default function Header({
                   </button>
                   <div className="nav-dropdown-menu" role="menu">
                     <Link
-                      href="/about"
+                      href="/the-house-of-orelli-paris"
                       className="nav-dropdown-item"
                       role="menuitem"
                       onClick={() => {
@@ -129,7 +136,7 @@ export default function Header({
                       The House of Orelli Paris
                     </Link>
                     <Link
-                      href="/heritage"
+                      href="/heritage-and-responsibility"
                       className="nav-dropdown-item"
                       role="menuitem"
                       onClick={() => {

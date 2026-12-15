@@ -99,8 +99,8 @@ export default function Footer({
             </span>
           </button>
           <div className="footer-accordion-links">
-            <Link href="/about">The House of Orelli Paris</Link>
-            <Link href="/heritage">Heritage &amp; Responsibility</Link>
+            <Link href="/the-house-of-orelli-paris">The House of Orelli Paris</Link>
+            <Link href="/heritage-and-responsibility">Heritage &amp; Responsibility</Link>
             <Link href="/affiliate-program">Affiliate Program</Link>
           </div>
         </div>

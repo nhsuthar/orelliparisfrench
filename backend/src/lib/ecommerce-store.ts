@@ -84,7 +84,7 @@ const DEFAULT_NAVIGATION: NavigationSettings = {
     { id: 'nav-2', label: 'Concerns', url: '/concerns', sortOrder: 2 },
     { id: 'nav-3', label: 'Ingredients', url: '/ingredients', sortOrder: 3 },
     { id: 'nav-4', label: 'Rituals', url: '/rituals', sortOrder: 4 },
-    { id: 'nav-6', label: 'About us', url: '/about', sortOrder: 5 },
+    { id: 'nav-6', label: 'About us', url: '/the-house-of-orelli-paris', sortOrder: 5 },
   ],
   footerDiscoverMenu: [
     { id: 'fnav-1', label: 'The collection', url: '/shop', sortOrder: 1 },
@@ -222,7 +222,7 @@ const DEFAULT_HOME_PAGE: HomePageConfig = {
   openingBannerHeading: 'The light catches a cheekbone. A moment later, the day begins.',
   openingBannerBody: 'Glow, the French Way.',
   openingBannerCtaLabel: 'Discover the House',
-  openingBannerCtaHref: '/about',
+  openingBannerCtaHref: '/the-house-of-orelli-paris',
   storyImageUrl: '',
   editorialPairEyebrow: 'Campagne Parisienne',
   editorialPairHeading: 'Parisian Glamour Unveiled',
@@ -247,7 +247,7 @@ const DEFAULT_HOME_PAGE: HomePageConfig = {
   storyParagraph2:
     'Orelli Paris was formulated in France with that place on the dressing table in mind. Our formulas draw on Korean skin science and a French appreciation for the pleasure of daily care.',
   storyCtaLabel: 'Discover the house',
-  storyCtaHref: '/about',
+  storyCtaHref: '/the-house-of-orelli-paris',
   ingredientsImageUrl: '',
   ingredientsEyebrow: 'The Ingredients Edit',
   ingredientsHeading: 'Inside the formula.',
@@ -418,7 +418,11 @@ class MySqlStoreRepository {
             .split('"/account"')
             .join('"/my-account"')
             .split('"/affiliate"')
-            .join('"/affiliate-program"');
+            .join('"/affiliate-program"')
+            .split('"/about"')
+            .join('"/the-house-of-orelli-paris"')
+            .split('"/heritage"')
+            .join('"/heritage-and-responsibility"');
           if (next !== raw) {
             await pool.query(
               `UPDATE store_settings SET setting_value = ? WHERE setting_key = ?`,

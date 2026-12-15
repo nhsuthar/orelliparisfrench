@@ -65,7 +65,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     },
     {
-      url: `${baseUrl}/about`,
+      url: `${baseUrl}/the-house-of-orelli-paris`,
+      lastModified: currentDate,
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    },
+    {
+      url: `${baseUrl}/heritage-and-responsibility`,
       lastModified: currentDate,
       changeFrequency: 'monthly',
       priority: 0.7,
@@ -123,12 +129,25 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }));
 
-  const cmsRoutes: MetadataRoute.Sitemap = cmsPages.map((page) => ({
-    url: `${baseUrl}/${page.slug}`,
-    lastModified: page.updatedAt ? new Date(page.updatedAt) : currentDate,
-    changeFrequency: 'monthly',
-    priority: 0.6,
-  }));
+  const staticManagedSlugs = new Set([
+    'about',
+    'heritage',
+    'privacy-policy',
+    'terms',
+    'shipping-returns',
+    'the-house-of-orelli-paris',
+    'heritage-and-responsibility',
+    'terms-conditions',
+    'shipping-refund-policy',
+  ]);
+  const cmsRoutes: MetadataRoute.Sitemap = cmsPages
+    .filter((page) => !staticManagedSlugs.has(page.slug))
+    .map((page) => ({
+      url: `${baseUrl}/${page.slug}`,
+      lastModified: page.updatedAt ? new Date(page.updatedAt) : currentDate,
+      changeFrequency: 'monthly',
+      priority: 0.6,
+    }));
 
   return [
     ...staticRoutes,

@@ -183,7 +183,7 @@ export default function HomeClient({
                 <p>{pageConfig?.openingBannerBody ?? 'Glow, the French Way.'}</p>
               )}
               {(pageConfig?.openingBannerCtaLabel ?? 'Discover the House').trim() && (
-                <Link className="button button-dark" href={pageConfig?.openingBannerCtaHref || '/about'}>
+                <Link className="button button-dark" href={pageConfig?.openingBannerCtaHref || '/the-house-of-orelli-paris'}>
                   {pageConfig?.openingBannerCtaLabel ?? 'Discover the House'} <span>↗</span>
                 </Link>
               )}
@@ -551,7 +551,7 @@ export default function HomeClient({
               </p>
             )}
             {(pageConfig?.storyCtaLabel ?? 'Discover the house').trim() && (
-              <Link className="button button-dark" href={pageConfig?.storyCtaHref || '/about'}>
+              <Link className="button button-dark" href={pageConfig?.storyCtaHref || '/the-house-of-orelli-paris'}>
                 {pageConfig?.storyCtaLabel ?? 'Discover the house'} <span>↗</span>
               </Link>
             )}

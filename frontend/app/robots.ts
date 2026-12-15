@@ -17,7 +17,7 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
       },
       {
         userAgent: ['GPTBot', 'ChatGPT-User', 'Google-Extended', 'PerplexityBot', 'ClaudeBot', 'Applebot-Extended'],
-        allow: ['/', '/shop', '/rituals', '/product/', '/blog/', '/ingredients', '/about', '/faq', '/llms.txt'],
+        allow: ['/', '/shop', '/rituals', '/product/', '/blog/', '/ingredients', '/the-house-of-orelli-paris', '/heritage-and-responsibility', '/faq', '/llms.txt'],
         disallow: ['/admin/', '/api/', '/my-account/', '/checkout/'],
       },
     ],
