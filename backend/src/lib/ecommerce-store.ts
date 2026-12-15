@@ -152,6 +152,10 @@ const DEFAULT_BRANDING: BrandingSettings = {
   affiliateSeoTitle: 'Affiliate Partner Program',
   affiliateSeoDescription:
     'Join the Orelli Paris Affiliate Partner Program and share French-Korean active skincare with your community.',
+  gaMeasurementId: '',
+  gtmContainerId: '',
+  metaPixelId: '',
+  googleSiteVerification: '',
 };
 
 const DEFAULT_PAYMENT_SETTINGS: PaymentGatewaySettings = {
@@ -3118,8 +3122,48 @@ class MySqlStoreRepository {
   async updateBrandingSettings(
     updates: Partial<BrandingSettings>
   ): Promise<BrandingSettings> {
+    const sanitized: Partial<BrandingSettings> = { ...updates };
+
+    if (updates.gaMeasurementId !== undefined) {
+      const ga = String(updates.gaMeasurementId || '').trim().toUpperCase();
+      if (ga && !/^(G|AW|DC|UA)-[A-Z0-9-]+$/.test(ga)) {
+        throw new Error('Invalid Google Analytics ID format. Expected e.g. G-XXXXXXXXXX.');
+      }
+      sanitized.gaMeasurementId = ga;
+    }
+
+    if (updates.gtmContainerId !== undefined) {
+      const gtm = String(updates.gtmContainerId || '').trim().toUpperCase();
+      if (gtm && !/^GTM-[A-Z0-9]+$/.test(gtm)) {
+        throw new Error('Invalid Google Tag Manager ID format. Expected e.g. GTM-XXXXXXX.');
+      }
+      sanitized.gtmContainerId = gtm;
+    }
+
+    if (updates.metaPixelId !== undefined) {
+      const pixel = String(updates.metaPixelId || '').trim();
+      if (pixel && !/^\d{5,25}$/.test(pixel)) {
+        throw new Error('Invalid Meta Pixel ID format. Expected numeric ID only.');
+      }
+      sanitized.metaPixelId = pixel;
+    }
+
+    if (updates.googleSiteVerification !== undefined) {
+      let token = String(updates.googleSiteVerification || '').trim();
+      const metaMatch = token.match(/content\s*=\s*["']([^"']+)["']/i);
+      if (metaMatch?.[1]) {
+        token = metaMatch[1].trim();
+      }
+      if (token && !/^[A-Za-z0-9_-]{8,128}$/.test(token)) {
+        throw new Error(
+          'Invalid Google Search Console verification code. Paste either the content token or full <meta> tag.'
+        );
+      }
+      sanitized.googleSiteVerification = token;
+    }
+
     const current = await this.getBrandingSettings();
-    return this.upsertSetting('branding', { ...current, ...updates });
+    return this.upsertSetting('branding', { ...current, ...sanitized });
   }
 
   async getPdpCopySettings(): Promise<PdpCopySettings> {

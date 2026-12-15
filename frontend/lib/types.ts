@@ -234,6 +234,10 @@ export interface BrandingSettings {
   contactSeoDescription?: string;
   affiliateSeoTitle?: string;
   affiliateSeoDescription?: string;
+  gaMeasurementId?: string;
+  gtmContainerId?: string;
+  metaPixelId?: string;
+  googleSiteVerification?: string;
 }
 
 export interface AdminCredentials {

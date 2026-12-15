@@ -5,6 +5,7 @@ import AnnouncementBar from '@/components/AnnouncementBar';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import AffiliateTracker from '@/components/AffiliateTracker';
+import AnalyticsScripts from '@/components/AnalyticsScripts';
 import CartDrawer from '@/components/CartDrawer';
 import {
   fetchStorefrontProducts,
@@ -93,6 +94,9 @@ export async function generateMetadata(): Promise<Metadata> {
         'Skincare formulated in France, shaped by Korean skin science. Discover the first skincare collection from Orelli Paris.',
       images: [toAbsoluteUrl(siteUrl, branding?.defaultOgImageUrl || '/assets/og-share.png')],
     },
+    ...(branding?.googleSiteVerification?.trim()
+      ? { verification: { google: branding.googleSiteVerification.trim() } }
+      : {}),
   };
 }
 
@@ -146,6 +150,11 @@ export default async function RootLayout({
       <body>
         <AnnouncementBar initialBranding={branding} />
         <AffiliateTracker />
+        <AnalyticsScripts
+          gaMeasurementId={branding?.gaMeasurementId}
+          gtmContainerId={branding?.gtmContainerId}
+          metaPixelId={branding?.metaPixelId}
+        />
         <Header
           initialBranding={branding}
           initialNavigation={navigation}

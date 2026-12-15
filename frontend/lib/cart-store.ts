@@ -2,6 +2,7 @@
 
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import { trackAddToCart } from '@/lib/analytics';
 
 export interface CartItem {
   id: string | number;
@@ -41,9 +42,16 @@ export const useCartStore = create<CartStore>()(
       closeCart: () => set({ isOpen: false }),
       toggleCart: () => set((state) => ({ isOpen: !state.isOpen })),
       addItem: (item) => {
+        const qty = item.quantity || 1;
+        trackAddToCart({
+          id: String(item.slug || item.id),
+          name: item.name,
+          price: item.price,
+          quantity: qty,
+          category: item.isCombo ? 'Ritual Bundles' : 'Skincare',
+        });
         set((state) => {
           const existing = state.items.find((i) => i.id === item.id);
-          const qty = item.quantity || 1;
           if (existing) {
             return {
               items: state.items.map((i) =>

@@ -3,6 +3,7 @@
 import { Suspense, useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
+import { trackPurchase } from '@/lib/analytics';
 import type { OrderRecord } from '@/lib/types';
 
 function OrderConfirmationContent() {
@@ -76,6 +77,21 @@ function OrderConfirmationContent() {
     order?.subtotal ?? items.reduce((acc, i) => acc + i.price * i.quantity, 0);
   const shippingFee = order?.shippingFee ?? 0;
   const totalAmount = order?.grandTotal ?? subtotalAmount + shippingFee;
+
+  useEffect(() => {
+    if (!isAccepted || !order?.orderNumber) return;
+    trackPurchase({
+      orderNumber: order.orderNumber,
+      value: Number(order.grandTotal ?? totalAmount),
+      shipping: Number(order.shippingFee ?? shippingFee),
+      items: (order.items || []).map((i: any) => ({
+        id: String(i.slug || i.id || i.name || 'item'),
+        name: i.name || i.title || 'Orelli Paris Formula',
+        price: Number(i.unitPrice || i.price || 0),
+        quantity: Number(i.quantity || 1),
+      })),
+    });
+  }, [isAccepted, order, shippingFee, totalAmount]);
 
   const fulfillment = order?.fulfillmentStatus || 'UNFULFILLED';
   const stepIndex =

@@ -1,11 +1,12 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import Script from 'next/script';
 import { useCartStore } from '@/lib/cart-store';
 import { getStoredAffiliateRef } from '@/components/AffiliateTracker';
+import { trackBeginCheckout } from '@/lib/analytics';
 
 declare global {
   interface Window {
@@ -125,6 +126,22 @@ export default function CheckoutPage() {
   const discountAmount = Math.round(subtotal * (appliedDiscount / 100));
   const shippingFee = subtotal === 0 || subtotal >= freeShippingThreshold ? 0 : standardShippingFee;
   const finalTotal = Math.max(0, subtotal - discountAmount + shippingFee);
+
+  const checkoutTrackedRef = useRef(false);
+  useEffect(() => {
+    if (!mounted || checkoutTrackedRef.current || items.length === 0) return;
+    checkoutTrackedRef.current = true;
+    trackBeginCheckout(
+      items.map((item) => ({
+        id: String(item.slug || item.id),
+        name: item.name,
+        price: item.price,
+        quantity: item.quantity,
+        category: item.isCombo ? 'Ritual Bundles' : 'Skincare',
+      })),
+      finalTotal
+    );
+  }, [mounted, items, finalTotal]);
 
   const applyCoupon = async () => {
     const code = couponCode.trim().toUpperCase();

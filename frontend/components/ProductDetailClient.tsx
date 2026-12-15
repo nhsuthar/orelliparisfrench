@@ -1,9 +1,10 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useCartStore } from '@/lib/cart-store';
+import { trackViewItem } from '@/lib/analytics';
 import { isVideoMediaUrl } from '@/lib/media';
 import StorefrontVideoPlayer from '@/components/StorefrontVideoPlayer';
 import type {
@@ -62,6 +63,15 @@ export default function ProductDetailClient({
 
   const addItem = useCartStore((state) => state.addItem);
   const openCart = useCartStore((state) => state.openCart);
+
+  useEffect(() => {
+    trackViewItem({
+      id: product.slug || product.id,
+      name: product.name,
+      price: product.basePrice,
+      category: product.categoryName || 'Skincare',
+    });
+  }, [product.id, product.slug, product.name, product.basePrice, product.categoryName]);
 
   const mainHeroImg = normalizeAssetUrl(product.imageUrl);
   const rawGallery = [
