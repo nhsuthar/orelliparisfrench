@@ -459,7 +459,7 @@ export default function ShopClient({
                 id="applyMobileFilterBtn"
                 onClick={() => setMobileFilterOpen(false)}
               >
-                Apply &amp; Close Filters
+                Apply Filters
               </button>
             </aside>
 
