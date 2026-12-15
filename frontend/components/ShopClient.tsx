@@ -95,6 +95,19 @@ export default function ShopClient({
   const [quickViewProduct, setQuickViewProduct] = useState<StoreProduct | null>(null);
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [openFilterGroups, setOpenFilterGroups] = useState<{
+    category: boolean;
+    concern: boolean;
+    ingredient: boolean;
+  }>({
+    category: false,
+    concern: false,
+    ingredient: false,
+  });
+
+  const toggleFilterGroup = (key: 'category' | 'concern' | 'ingredient') => {
+    setOpenFilterGroups((prev) => ({ ...prev, [key]: !prev[key] }));
+  };
 
   const addItem = useCartStore((state) => state.addItem);
   const openCart = useCartStore((state) => state.openCart);
@@ -128,9 +141,11 @@ export default function ShopClient({
   useEffect(() => {
     if (typeof window !== 'undefined') {
       const params = new URLSearchParams(window.location.search);
+      const nextOpen: Partial<typeof openFilterGroups> = {};
       const catParam = params.get('category');
       if (catParam && catParam !== 'all') {
         setSelectedCategories([catParam]);
+        nextOpen.category = true;
       }
       const concernParam = params.get('concern');
       if (concernParam && concernParam !== 'all') {
@@ -140,6 +155,7 @@ export default function ShopClient({
             concernOptions.map((o) => o.value)
           ),
         ]);
+        nextOpen.concern = true;
       }
       const ingredientParam = params.get('ingredient');
       if (ingredientParam && ingredientParam !== 'all') {
@@ -149,6 +165,10 @@ export default function ShopClient({
             ingredientOptions.map((o) => o.value)
           ),
         ]);
+        nextOpen.ingredient = true;
+      }
+      if (Object.keys(nextOpen).length > 0) {
+        setOpenFilterGroups((prev) => ({ ...prev, ...nextOpen }));
       }
     }
   }, [concernOptions, ingredientOptions]);
@@ -276,101 +296,103 @@ export default function ShopClient({
                 )}
               </div>
 
-              {/* Formula Type / Category Filter (Optional, toggleable in Admin) */}
-              {pageConfig?.showCategoryFilter && categoryOptions.length > 0 && (
-                <div className="filter-group">
-                  <h3 className="filter-group-title">
-                    {pageConfig?.categoryFilterTitle ?? 'Formula Type'}
-                  </h3>
-                  <ul className="filter-options-list">
-                    {categoryOptions.map((opt) => {
-                      const count = products.filter((p) => p.categorySlug === opt.value).length;
-                      return (
-                        <li key={opt.value}>
-                          <label className="filter-option-label">
-                            <div className="filter-checkbox-wrap">
-                              <input
-                                type="checkbox"
-                                name="category"
-                                value={opt.value}
-                                checked={selectedCategories.includes(opt.value)}
-                                onChange={() => toggleCategory(opt.value)}
-                              />
-                              <span className="custom-checkbox"></span>
-                              <span>{opt.label}</span>
-                            </div>
-                            <span className="filter-count">{count}</span>
-                          </label>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </div>
-              )}
+              {[
+                ...(pageConfig?.showCategoryFilter && categoryOptions.length > 0
+                  ? [
+                      {
+                        key: 'category' as const,
+                        inputName: 'category',
+                        title: pageConfig?.categoryFilterTitle ?? 'Formula Type',
+                        options: categoryOptions,
+                        selectedValues: selectedCategories,
+                        onToggle: toggleCategory,
+                        getCount: (val: string) =>
+                          products.filter((p) => p.categorySlug === val).length,
+                      },
+                    ]
+                  : []),
+                ...((pageConfig?.showConcernFilter ?? true) && concernOptions.length > 0
+                  ? [
+                      {
+                        key: 'concern' as const,
+                        inputName: 'concern',
+                        title: pageConfig?.concernFilterTitle ?? 'Skin Concern',
+                        options: concernOptions,
+                        selectedValues: selectedConcerns,
+                        onToggle: toggleConcern,
+                        getCount: (val: string) =>
+                          products.filter((p) => matchesConcernKey(p, val)).length,
+                      },
+                    ]
+                  : []),
+                ...((pageConfig?.showIngredientFilter ?? true) && ingredientOptions.length > 0
+                  ? [
+                      {
+                        key: 'ingredient' as const,
+                        inputName: 'ingredient',
+                        title: pageConfig?.ingredientFilterTitle ?? 'Featured ingredients',
+                        options: ingredientOptions,
+                        selectedValues: selectedIngredients,
+                        onToggle: toggleIngredient,
+                        getCount: (val: string) =>
+                          products.filter((p) => matchesIngredientKey(p, val)).length,
+                      },
+                    ]
+                  : []),
+              ].map((group) => {
+                const isOpen = openFilterGroups[group.key];
+                const selectedCount = group.selectedValues.length;
+                return (
+                  <div className="filter-group" key={group.key}>
+                    <button
+                      type="button"
+                      className="filter-accordion-trigger"
+                      aria-expanded={isOpen}
+                      onClick={() => toggleFilterGroup(group.key)}
+                    >
+                      <h3 className="filter-group-title">{group.title}</h3>
+                      <span className="filter-accordion-meta">
+                        {selectedCount > 0 && (
+                          <span className="filter-active-badge">{selectedCount}</span>
+                        )}
+                        <i
+                          className={`ph ph-caret-down filter-accordion-chevron ${
+                            isOpen ? 'open' : ''
+                          }`}
+                        ></i>
+                      </span>
+                    </button>
 
-              {/* Skin Concern Filter */}
-              {(pageConfig?.showConcernFilter ?? true) && concernOptions.length > 0 && (
-                <div className="filter-group">
-                  <h3 className="filter-group-title">
-                    {pageConfig?.concernFilterTitle ?? 'Skin Concern'}
-                  </h3>
-                  <ul className="filter-options-list">
-                    {concernOptions.map((opt) => {
-                      const count = products.filter((p) => matchesConcernKey(p, opt.value)).length;
-                      return (
-                        <li key={opt.value}>
-                          <label className="filter-option-label">
-                            <div className="filter-checkbox-wrap">
-                              <input
-                                type="checkbox"
-                                name="concern"
-                                value={opt.value}
-                                checked={selectedConcerns.includes(opt.value)}
-                                onChange={() => toggleConcern(opt.value)}
-                              />
-                              <span className="custom-checkbox"></span>
-                              <span>{opt.label}</span>
-                            </div>
-                            <span className="filter-count">{count}</span>
-                          </label>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </div>
-              )}
-
-              {/* Featured Ingredients Filter */}
-              {(pageConfig?.showIngredientFilter ?? true) && ingredientOptions.length > 0 && (
-                <div className="filter-group">
-                  <h3 className="filter-group-title">
-                    {pageConfig?.ingredientFilterTitle ?? 'Featured ingredients'}
-                  </h3>
-                  <ul className="filter-options-list">
-                    {ingredientOptions.map((opt) => {
-                      const count = products.filter((p) => matchesIngredientKey(p, opt.value)).length;
-                      return (
-                        <li key={opt.value}>
-                          <label className="filter-option-label">
-                            <div className="filter-checkbox-wrap">
-                              <input
-                                type="checkbox"
-                                name="ingredient"
-                                value={opt.value}
-                                checked={selectedIngredients.includes(opt.value)}
-                                onChange={() => toggleIngredient(opt.value)}
-                              />
-                              <span className="custom-checkbox"></span>
-                              <span>{opt.label}</span>
-                            </div>
-                            <span className="filter-count">{count}</span>
-                          </label>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </div>
-              )}
+                    {isOpen && (
+                      <div className="filter-accordion-body">
+                        <ul className="filter-options-list">
+                          {group.options.map((opt) => {
+                            const count = group.getCount(opt.value);
+                            return (
+                              <li key={opt.value}>
+                                <label className="filter-option-label">
+                                  <div className="filter-checkbox-wrap">
+                                    <input
+                                      type="checkbox"
+                                      name={group.inputName}
+                                      value={opt.value}
+                                      checked={group.selectedValues.includes(opt.value)}
+                                      onChange={() => group.onToggle(opt.value)}
+                                    />
+                                    <span className="custom-checkbox"></span>
+                                    <span>{opt.label}</span>
+                                  </div>
+                                  <span className="filter-count">{count}</span>
+                                </label>
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
 
               {/* Close Mobile Filter Drawer button */}
               <button
