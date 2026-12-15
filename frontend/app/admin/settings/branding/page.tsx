@@ -1000,6 +1000,135 @@ export default function AdminBrandingSettingsPage() {
           </div>
         </div>
 
+        {/* Section 7: Site-Wide & Page SEO Settings */}
+        <div className="bg-white border border-[#000731]/10 rounded-sm shadow-sm p-6 space-y-4">
+          <h2 className="font-serif text-lg font-bold text-[#000731] border-b border-[#000731]/10 pb-2 flex items-center gap-2">
+            <Sparkles className="w-4 h-4 text-[#B8976C]" />
+            <span>Page &amp; Site-Wide SEO Metadata</span>
+          </h2>
+          <p className="text-xs text-[#5A5D6B]">
+            Customize default social share imagery and SEO meta titles &amp; descriptions for Blog, FAQ, Contact, and Affiliate pages.
+          </p>
+
+          <MediaUploader
+            label="Default Social Share Image (OpenGraph / Twitter 1200x630)"
+            value={settings.defaultOgImageUrl ?? '/assets/og-share.png'}
+            onChange={(url) => setSettings({ ...settings, defaultOgImageUrl: url })}
+            mediaType="image"
+            placeholder="/assets/og-share.png"
+          />
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731] mb-1">
+                Blog Page (/blog) SEO Title
+              </label>
+              <input
+                type="text"
+                value={settings.blogSeoTitle ?? 'Blog & Formulation Dossiers'}
+                onChange={(e) => setSettings({ ...settings, blogSeoTitle: e.target.value })}
+                className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731] mb-1">
+                Blog Page SEO Description
+              </label>
+              <input
+                type="text"
+                value={
+                  settings.blogSeoDescription ??
+                  'Clinical evaluations, active ingredient dossiers, and French cellular formulation insights from our Parisian development lab.'
+                }
+                onChange={(e) => setSettings({ ...settings, blogSeoDescription: e.target.value })}
+                className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731] mb-1">
+                FAQ Page (/faq) SEO Title
+              </label>
+              <input
+                type="text"
+                value={settings.faqSeoTitle ?? 'Questions About Orelli Paris — FAQs'}
+                onChange={(e) => setSettings({ ...settings, faqSeoTitle: e.target.value })}
+                className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731] mb-1">
+                FAQ Page SEO Description
+              </label>
+              <input
+                type="text"
+                value={
+                  settings.faqSeoDescription ??
+                  'Guidance on choosing an Orelli Paris formula, placing an order, delivery timelines, and caring for your skincare.'
+                }
+                onChange={(e) => setSettings({ ...settings, faqSeoDescription: e.target.value })}
+                className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731] mb-1">
+                Contact Page (/contact) SEO Title
+              </label>
+              <input
+                type="text"
+                value={settings.contactSeoTitle ?? 'Contact Orelli Paris — Customer Care'}
+                onChange={(e) => setSettings({ ...settings, contactSeoTitle: e.target.value })}
+                className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731] mb-1">
+                Contact Page SEO Description
+              </label>
+              <input
+                type="text"
+                value={
+                  settings.contactSeoDescription ??
+                  'Write to Orelli Paris for help choosing a formula, tracking an order, or speaking with the house about press and partnerships.'
+                }
+                onChange={(e) =>
+                  setSettings({ ...settings, contactSeoDescription: e.target.value })
+                }
+                className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731] mb-1">
+                Affiliate Page (/affiliate-program) SEO Title
+              </label>
+              <input
+                type="text"
+                value={settings.affiliateSeoTitle ?? 'Affiliate Partner Program'}
+                onChange={(e) => setSettings({ ...settings, affiliateSeoTitle: e.target.value })}
+                className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731] mb-1">
+                Affiliate Page SEO Description
+              </label>
+              <input
+                type="text"
+                value={
+                  settings.affiliateSeoDescription ??
+                  'Join the Orelli Paris Affiliate Partner Program and share French-Korean active skincare with your community.'
+                }
+                onChange={(e) =>
+                  setSettings({ ...settings, affiliateSeoDescription: e.target.value })
+                }
+                className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded"
+              />
+            </div>
+          </div>
+        </div>
+
         {/* Save Button */}
         <div className="flex justify-end">
           <button

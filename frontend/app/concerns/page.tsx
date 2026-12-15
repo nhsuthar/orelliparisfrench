@@ -1,13 +1,25 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
-import { fetchStorefrontConcernsPage } from '@/lib/storefront-api';
+import { fetchStorefrontConcernsPage, fetchStorefrontSettings } from '@/lib/storefront-api';
+import { buildPageMetadata } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
-export const metadata = {
-  title: 'Find your formula — Shop by Concern | ORELLI PARIS',
-  description:
-    'Begin with what you see in the mirror or feel on your skin. A single observation can guide you to the right place in the Orelli Paris collection.',
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const [{ pageConfig }, { branding }] = await Promise.all([
+    fetchStorefrontConcernsPage(),
+    fetchStorefrontSettings(),
+  ]);
+  return buildPageMetadata({
+    path: '/concerns',
+    title: pageConfig?.metaTitle?.trim() || 'Find Your Formula — Shop by Skin Concern',
+    description:
+      pageConfig?.metaDescription?.trim() ||
+      'Begin with what you see in the mirror or feel on your skin. A single observation can guide you to the right place in the Orelli Paris collection.',
+    imageUrl: pageConfig?.heroImageUrl,
+    branding,
+  });
+}
 
 function normalizeAssetUrl(url?: string): string {
   if (!url) return '/assets/prod-gold-elixir.png';

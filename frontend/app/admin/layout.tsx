@@ -8,6 +8,7 @@ export const metadata: Metadata = {
     template: '%s | ORELLI PARIS Maison Admin',
   },
   description: 'ORELLI PARIS Maison Operations, Inventory, Order Consignments & E-Commerce Management Suite',
+  robots: { index: false, follow: false },
 };
 
 export default function AdminLayout({

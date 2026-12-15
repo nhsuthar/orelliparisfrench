@@ -269,6 +269,15 @@ export interface BrandingSettings {
   faqsSubtitle?: string;
   cmsPageEyebrow?: string;
   orderConfirmationEyebrow?: string;
+  defaultOgImageUrl?: string;
+  blogSeoTitle?: string;
+  blogSeoDescription?: string;
+  faqSeoTitle?: string;
+  faqSeoDescription?: string;
+  contactSeoTitle?: string;
+  contactSeoDescription?: string;
+  affiliateSeoTitle?: string;
+  affiliateSeoDescription?: string;
 }
 
 export interface AdminCredentials {
@@ -409,6 +418,8 @@ export interface IngredientsPageConfig {
   closingBody: string;
   closingCtaLabel: string;
   closingCtaHref: string;
+  metaTitle?: string;
+  metaDescription?: string;
 }
 
 export interface RitualsPageConfig {
@@ -427,6 +438,8 @@ export interface RitualsPageConfig {
   guidanceBody: string;
   guidanceCtaLabel: string;
   guidanceCtaHref: string;
+  metaTitle?: string;
+  metaDescription?: string;
 }
 
 export interface StoreConcern {
@@ -455,6 +468,8 @@ export interface ConcernsPageConfig {
   leadFormulaLabel: string;
   bottomCtaLabel: string;
   bottomCtaHref: string;
+  metaTitle?: string;
+  metaDescription?: string;
 }
 
 export interface ShopPageConfig {
@@ -478,6 +493,8 @@ export interface ShopPageConfig {
   editorialPairHeading?: string;
   editorialPairLeftImageUrl?: string;
   editorialPairRightImageUrl?: string;
+  metaTitle?: string;
+  metaDescription?: string;
 }
 
 export interface HomePageConfig {
@@ -578,6 +595,10 @@ export interface HomePageConfig {
   newsletterPlaceholder: string;
   newsletterButtonLabel: string;
   newsletterSuccessMessage: string;
+  metaTitle?: string;
+  metaDescription?: string;
+  metaKeywords?: string;
+  ogImageUrl?: string;
 }
 
 export interface NewsletterSubscriber {

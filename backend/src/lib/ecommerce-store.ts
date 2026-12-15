@@ -139,6 +139,19 @@ const DEFAULT_BRANDING: BrandingSettings = {
     'Guidance on choosing a formula, placing an order, and caring for your Orelli Paris skincare.',
   cmsPageEyebrow: 'Orelli Paris · Atelier',
   orderConfirmationEyebrow: 'Orelli Paris',
+  defaultOgImageUrl: '/assets/og-share.png',
+  blogSeoTitle: 'Blog & Formulation Dossiers',
+  blogSeoDescription:
+    'Clinical evaluations, active ingredient dossiers, and French cellular formulation insights from our Parisian development lab.',
+  faqSeoTitle: 'Questions About Orelli Paris — FAQs',
+  faqSeoDescription:
+    'Guidance on choosing an Orelli Paris formula, placing an order, delivery timelines, and caring for your skincare.',
+  contactSeoTitle: 'Contact Orelli Paris — Customer Care',
+  contactSeoDescription:
+    'Write to Orelli Paris for help choosing a formula, tracking an order, or speaking with the house about press and partnerships.',
+  affiliateSeoTitle: 'Affiliate Partner Program',
+  affiliateSeoDescription:
+    'Join the Orelli Paris Affiliate Partner Program and share French-Korean active skincare with your community.',
 };
 
 const DEFAULT_PAYMENT_SETTINGS: PaymentGatewaySettings = {
@@ -312,6 +325,12 @@ const DEFAULT_HOME_PAGE: HomePageConfig = {
   newsletterButtonLabel: 'Subscribe',
   newsletterSuccessMessage:
     'Bienvenue. Thank you for subscribing to Letters from Orelli Paris.',
+  metaTitle: 'ORELLI PARIS — Glow, the French Way.',
+  metaDescription:
+    'Skincare formulated in France, shaped by Korean skin science. Discover the first skincare collection from Orelli Paris.',
+  metaKeywords:
+    'French skincare, Orelli Paris, Korean skin science, 24K Gold Elixir Serum, 377 Tone & Dark Spot Corrector, PDRN Collagen Jelly Cream, Retinol Collagen, Vitamin C Radiance Cream',
+  ogImageUrl: '/assets/og-share.png',
 };
 
 class MySqlStoreRepository {
@@ -2081,6 +2100,9 @@ class MySqlStoreRepository {
         'Featured ingredients introduce the product. The full ingredient list describes the formula you will use.',
       closingCtaLabel: 'Explore the collection',
       closingCtaHref: '/shop',
+      metaTitle: 'Featured Ingredients — Inside the Formula',
+      metaDescription:
+        'Explore key actives across the Orelli Paris collection: 24K Colloidal Gold, SymWhite 377, Salmon PDRN, Retinol, Vitamin C, and Niacinamide.',
     };
     const stored = await this.getSetting<Partial<IngredientsPageConfig>>('ingredients_page', defaults);
     return {
@@ -2126,6 +2148,9 @@ class MySqlStoreRepository {
         'Start with the concern you notice most. Each product can be explored individually, so you can see what it brings to the set and decide which steps belong in your routine.',
       guidanceCtaLabel: 'Shop by concern',
       guidanceCtaHref: '/concerns',
+      metaTitle: 'Skincare Rituals & Curated Routine Sets',
+      metaDescription:
+        'Discover curated morning hydration, tone refinement, and evening texture renewal skincare rituals from Orelli Paris.',
     };
     const stored = await this.getSetting<Partial<RitualsPageConfig>>('rituals_page', defaults);
     return {
@@ -2271,6 +2296,9 @@ class MySqlStoreRepository {
       leadFormulaLabel: 'Lead formula:',
       bottomCtaLabel: 'Explore the full collection',
       bottomCtaHref: '/shop',
+      metaTitle: 'Find Your Formula — Shop by Skin Concern',
+      metaDescription:
+        'Begin with what you see in the mirror or feel on your skin. Find the right Orelli Paris formula for dark spots, dullness, fine lines, or hydration.',
     };
     const stored = await this.getSetting<Partial<ConcernsPageConfig>>('concerns_page', defaults);
     return { ...defaults, ...stored };
@@ -2308,6 +2336,9 @@ class MySqlStoreRepository {
       editorialPairHeading: 'Nightly Glow Ritual',
       editorialPairLeftImageUrl: '/assets/campaign-shop-1.jpg',
       editorialPairRightImageUrl: '/assets/campaign-shop-2.jpg',
+      metaTitle: 'Shop The Paris Collection — Skincare & Serums',
+      metaDescription:
+        'Explore Orelli Paris serums, dark spot correctors, PDRN jelly cream, retinol collagen, and collagen sheet masks formulated in France.',
     };
     const stored = await this.getSetting<Partial<ShopPageConfig>>('shop_page', defaults);
     return { ...defaults, ...stored };

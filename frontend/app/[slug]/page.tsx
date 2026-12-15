@@ -6,6 +6,7 @@ import {
   fetchStorefrontCmsPage,
   fetchStorefrontSettings,
 } from '@/lib/storefront-api';
+import { buildPageMetadata } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
@@ -15,16 +16,21 @@ interface Props {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const page = await fetchStorefrontCmsPage(slug);
+  const [page, { branding }] = await Promise.all([
+    fetchStorefrontCmsPage(slug),
+    fetchStorefrontSettings(),
+  ]);
   if (!page) {
     return {
       title: 'Page Not Found | ORELLI PARIS',
     };
   }
-  return {
-    title: page.metaTitle || `${page.title} | ORELLI PARIS`,
-    description: page.metaDescription || undefined,
-  };
+  return buildPageMetadata({
+    path: `/${page.slug}`,
+    title: page.metaTitle || page.title,
+    description: page.metaDescription,
+    branding,
+  });
 }
 
 export default async function DynamicCmsPage({ params }: Props) {

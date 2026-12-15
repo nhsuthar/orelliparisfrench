@@ -1164,6 +1164,59 @@ export default function AdminHomePage() {
               </div>
             </div>
 
+            <div className="pt-4 border-t border-[#000731]/10 space-y-3">
+              <h3 className="font-serif text-base font-bold text-[#000731]">
+                Homepage SEO &amp; Social Share Metadata
+              </h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-semibold uppercase text-[#000731] mb-1">
+                    Homepage SEO Meta Title
+                  </label>
+                  <input
+                    type="text"
+                    value={config.metaTitle ?? ''}
+                    onChange={(e) => updateField('metaTitle', e.target.value)}
+                    placeholder="ORELLI PARIS — Glow, the French Way."
+                    className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold uppercase text-[#000731] mb-1">
+                    SEO Keywords (comma-separated)
+                  </label>
+                  <input
+                    type="text"
+                    value={config.metaKeywords ?? ''}
+                    onChange={(e) => updateField('metaKeywords', e.target.value)}
+                    placeholder="French skincare, Orelli Paris, Korean skin science..."
+                    className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded-sm"
+                  />
+                </div>
+                <div className="md:col-span-2">
+                  <label className="block text-xs font-semibold uppercase text-[#000731] mb-1">
+                    Homepage SEO Meta Description
+                  </label>
+                  <textarea
+                    rows={2}
+                    value={config.metaDescription ?? ''}
+                    onChange={(e) => updateField('metaDescription', e.target.value)}
+                    placeholder="Skincare formulated in France, shaped by Korean skin science..."
+                    className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded-sm"
+                  />
+                </div>
+                <div className="md:col-span-2">
+                  <MediaUploader
+                    label="Homepage Social Share Image (OpenGraph / Twitter 1200x630)"
+                    value={config.ogImageUrl ?? '/assets/og-share.png'}
+                    onChange={(url) => updateField('ogImageUrl', url)}
+                    mediaType="image"
+                    placeholder="/assets/og-share.png"
+                  />
+                </div>
+              </div>
+            </div>
+
             <div className="flex justify-end pt-2">
               <button
                 type="submit"

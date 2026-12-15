@@ -16,6 +16,21 @@ const nextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      { source: '/product/advanced-repair-ritual', destination: '/rituals', permanent: true },
+      { source: '/product/tone-refinement-ritual', destination: '/rituals', permanent: true },
+      { source: '/product/glass-skin-hydration-ritual', destination: '/rituals', permanent: true },
+      { source: '/product/complete-day-night-ritual', destination: '/rituals', permanent: true },
+      { source: '/category/:slug*', destination: '/blog', permanent: true },
+      { source: '/product-category/:slug*', destination: '/concerns', permanent: true },
+      { source: '/sitemap_index.xml', destination: '/sitemap.xml', permanent: true },
+      { source: '/post-sitemap.xml', destination: '/sitemap.xml', permanent: true },
+      { source: '/product-sitemap.xml', destination: '/sitemap.xml', permanent: true },
+      { source: '/page-sitemap.xml', destination: '/sitemap.xml', permanent: true },
+      { source: '/category-sitemap.xml', destination: '/sitemap.xml', permanent: true },
+    ];
+  },
   async rewrites() {
     return [
       {

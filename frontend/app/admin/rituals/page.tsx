@@ -467,6 +467,35 @@ export default function AdminRitualsPage() {
             </div>
           </div>
 
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-3 border-t border-[#000731]/10">
+            <div>
+              <label className="block text-xs font-semibold uppercase text-[#000731] mb-1">
+                Rituals Page SEO Meta Title
+              </label>
+              <input
+                type="text"
+                value={pageConfig.metaTitle ?? ''}
+                onChange={(e) => setPageConfig({ ...pageConfig, metaTitle: e.target.value })}
+                placeholder="Skincare Rituals & Curated Routine Sets"
+                className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded-sm"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold uppercase text-[#000731] mb-1">
+                Rituals Page SEO Meta Description
+              </label>
+              <input
+                type="text"
+                value={pageConfig.metaDescription ?? ''}
+                onChange={(e) =>
+                  setPageConfig({ ...pageConfig, metaDescription: e.target.value })
+                }
+                placeholder="Discover curated skincare rituals from Orelli Paris."
+                className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded-sm"
+              />
+            </div>
+          </div>
+
           {/* Managed Filter Tabs Section */}
           <div className="pt-3 border-t border-[#000731]/10 space-y-2.5">
             <div className="flex items-center justify-between">

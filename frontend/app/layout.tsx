@@ -77,7 +77,7 @@ export async function generateMetadata(): Promise<Metadata> {
       siteName: storeName,
       images: [
         {
-          url: toAbsoluteUrl(siteUrl, '/assets/og-share.png'),
+          url: toAbsoluteUrl(siteUrl, branding?.defaultOgImageUrl || '/assets/og-share.png'),
           width: 1200,
           height: 630,
           alt: `${storeName} — Glow, the French Way.`,
@@ -91,10 +91,7 @@ export async function generateMetadata(): Promise<Metadata> {
       title: `${storeName} — Glow, the French Way.`,
       description:
         'Skincare formulated in France, shaped by Korean skin science. Discover the first skincare collection from Orelli Paris.',
-      images: [toAbsoluteUrl(siteUrl, '/assets/og-share.png')],
-    },
-    alternates: {
-      canonical: siteUrl,
+      images: [toAbsoluteUrl(siteUrl, branding?.defaultOgImageUrl || '/assets/og-share.png')],
     },
   };
 }

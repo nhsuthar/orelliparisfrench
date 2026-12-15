@@ -980,6 +980,34 @@ export default function AdminProductsPage() {
                 placeholder="/assets/campaign-shop-2.jpg"
               />
             </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-3 border-t border-[#000731]/10">
+              <div>
+                <label className="block text-xs font-semibold uppercase text-[#000731] mb-1">
+                  Shop Page SEO Meta Title
+                </label>
+                <input
+                  type="text"
+                  value={shopConfig.metaTitle ?? ''}
+                  onChange={(e) => setShopConfig({ ...shopConfig, metaTitle: e.target.value })}
+                  placeholder="Shop The Paris Collection — Skincare & Serums"
+                  className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded-sm"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold uppercase text-[#000731] mb-1">
+                  Shop Page SEO Meta Description
+                </label>
+                <input
+                  type="text"
+                  value={shopConfig.metaDescription ?? ''}
+                  onChange={(e) =>
+                    setShopConfig({ ...shopConfig, metaDescription: e.target.value })
+                  }
+                  placeholder="Explore Orelli Paris serums, dark spot correctors, PDRN jelly cream..."
+                  className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded-sm"
+                />
+              </div>
+            </div>
           </div>
         </form>
       )}
@@ -1400,6 +1428,44 @@ export default function AdminProductsPage() {
                       placeholder="Net contents, packaging materials, dispatch timing, and return eligibility details..."
                       className="w-full px-3 py-2 text-xs border border-[#000731]/15 rounded-sm focus:outline-none focus:border-[#B8976C]"
                     />
+                  </div>
+
+                  {/* Product SEO Metadata */}
+                  <div className="bg-[#FAF8F5] p-3.5 rounded-sm border border-[#000731]/10 space-y-2.5">
+                    <span className="block text-xs font-semibold uppercase tracking-wider text-[#000731]">
+                      Search Engine Optimization (SEO)
+                    </span>
+                    <div>
+                      <label className="block text-[0.7rem] font-semibold uppercase tracking-wider text-[#000731] mb-1">
+                        SEO Meta Title
+                      </label>
+                      <input
+                        type="text"
+                        value={editingProduct.metaTitle || ''}
+                        onChange={(e) =>
+                          setEditingProduct({ ...editingProduct, metaTitle: e.target.value })
+                        }
+                        placeholder={`${editingProduct.name || 'Product'} | ORELLI PARIS`}
+                        className="w-full px-3 py-2 text-xs bg-white border border-[#000731]/15 rounded-sm focus:outline-none focus:border-[#B8976C]"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[0.7rem] font-semibold uppercase tracking-wider text-[#000731] mb-1">
+                        SEO Meta Description
+                      </label>
+                      <textarea
+                        rows={2}
+                        value={editingProduct.metaDescription || ''}
+                        onChange={(e) =>
+                          setEditingProduct({
+                            ...editingProduct,
+                            metaDescription: e.target.value,
+                          })
+                        }
+                        placeholder="Concise 140–160 character description for Google search snippets..."
+                        className="w-full px-3 py-2 text-xs bg-white border border-[#000731]/15 rounded-sm focus:outline-none focus:border-[#B8976C]"
+                      />
+                    </div>
                   </div>
 
                   {/* Key Actives Editor (Profile Box + Accordion 1 + Ingredients Page) */}
