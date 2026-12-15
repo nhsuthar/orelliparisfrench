@@ -12546,7 +12546,7 @@ body {
   .card-title,
   .journal-card-title,
   .ritual-step-card h3 {
-    font-size: 0.92rem !important;
+    font-size: 1.23rem !important;
     line-height: 1.25 !important;
     margin-bottom: 0.25rem !important;
   }
@@ -12565,7 +12565,7 @@ body {
     margin-bottom: 0.5rem !important;
   }
   .card-price {
-    font-size: 0.88rem !important;
+    font-size: 1.45rem !important;
   }
   .card-original-price {
     font-size: 0.74rem !important;
@@ -13211,9 +13211,11 @@ body {
   .filter-tabs {
     display: flex !important;
     flex-wrap: nowrap !important;
+    justify-content: flex-start !important;
     overflow-x: auto !important;
     gap: 8px !important;
     width: 100% !important;
+    margin-bottom: 0.5rem !important;
     padding-bottom: 4px !important;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
@@ -13350,7 +13352,7 @@ body {
     font-size: 0.58rem !important;
   }
   .home-concerns-grid .concern-card h3 {
-    font-size: 0.94rem !important;
+    font-size: 1.23rem !important;
     line-height: 1.25 !important;
   }
   .home-concerns-grid .concern-card p {
@@ -13512,7 +13514,7 @@ body {
     font-size: 0.56rem !important;
   }
   .concerns-section .concern-card h3 {
-    font-size: 0.86rem !important;
+    font-size: 1.23rem !important;
     line-height: 1.25 !important;
   }
   .concerns-section .concern-card p {
