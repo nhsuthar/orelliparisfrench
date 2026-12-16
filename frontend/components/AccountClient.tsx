@@ -19,6 +19,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import type { StoreCustomer, StoreOrder } from '@/lib/types';
+import { formatEur, formatFrDate } from '@/lib/currency';
 
 interface AccountAddress {
   id: string;
@@ -249,7 +250,7 @@ export default function AccountClient({ initialQuery = '' }: Props) {
           </span>
           <span className="font-serif text-lg font-bold text-[#000731]">#{ord.orderNumber}</span>
           <span className="text-xs text-[#8E909A] ml-2">
-            · {new Date(ord.createdAt).toLocaleDateString('en-IN')}
+            · {formatFrDate(ord.createdAt)}
           </span>
         </div>
 
@@ -258,7 +259,7 @@ export default function AccountClient({ initialQuery = '' }: Props) {
             {ord.orderStatus}
           </span>
           <span className="text-sm font-bold text-[#000731]">
-            ₹{Number(ord.grandTotal).toLocaleString('en-IN')}.00
+            {formatEur(ord.grandTotal)}
           </span>
           <a
             href={`/api/orders/${ord.orderNumber}/invoice`}
@@ -298,8 +299,7 @@ export default function AccountClient({ initialQuery = '' }: Props) {
         <ul className="space-y-1">
           {ord.items.map((item, idx) => (
             <li key={idx} className="text-xs text-[#000731] font-medium">
-              &bull; {item.quantity}× {item.name} — ₹
-              {Number(item.total || item.unitPrice * item.quantity).toLocaleString('en-IN')}.00
+              &bull; {item.quantity}× {item.name} — {formatEur(item.total || item.unitPrice * item.quantity)}
             </li>
           ))}
         </ul>

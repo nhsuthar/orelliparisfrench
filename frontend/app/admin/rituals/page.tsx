@@ -14,6 +14,7 @@ import {
   X,
 } from 'lucide-react';
 import { RitualsPageConfig, StoreProduct, StoreRitual } from '@/lib/types';
+import { formatEur } from '@/lib/currency';
 import MediaUploader from '@/components/admin/MediaUploader';
 import AdminConfirmModal, { ConfirmDialogConfig } from '@/components/admin/AdminConfirmModal';
 
@@ -307,7 +308,7 @@ export default function AdminRitualsPage() {
                   <h3 className="font-serif text-lg font-bold text-[#000731] mt-0.5">{r.name}</h3>
                   <p className="text-xs text-[#5A5D6B] mt-1 line-clamp-2">{r.description}</p>
                   <div className="mt-2 text-xs font-bold text-[#000731]">
-                    ₹{r.bundlePrice.toLocaleString('en-IN')}.00{' '}
+                    {formatEur(r.bundlePrice)}{' '}
                     <span className="font-normal text-[#8E909A]">
                       ({r.items.length} formulas)
                     </span>
@@ -770,7 +771,7 @@ export default function AdminRitualsPage() {
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
                   <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731] mb-1">
-                    Bundle Price (INR) *
+                    Bundle Price (EUR) *
                   </label>
                   <input
                     type="number"
@@ -787,7 +788,7 @@ export default function AdminRitualsPage() {
                 </div>
                 <div>
                   <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731] mb-1">
-                    Compare Total (INR)
+                    Compare Total (EUR)
                   </label>
                   <input
                     type="number"
@@ -803,7 +804,7 @@ export default function AdminRitualsPage() {
                 </div>
                 <div>
                   <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731] mb-1">
-                    Savings Amount (INR)
+                    Savings Amount (EUR)
                   </label>
                   <input
                     type="number"

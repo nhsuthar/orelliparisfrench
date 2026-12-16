@@ -7,6 +7,8 @@ import Script from 'next/script';
 import { useCartStore } from '@/lib/cart-store';
 import { getStoredAffiliateRef } from '@/components/AffiliateTracker';
 import { trackBeginCheckout } from '@/lib/analytics';
+import { isCommerceEnabled } from '@/lib/commerce';
+import { formatEur, STORE_CURRENCY } from '@/lib/currency';
 
 declare global {
   interface Window {
@@ -258,7 +260,7 @@ export default function CheckoutPage() {
       const options = {
         key: initData.keyId || razorpayKeyId || process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || '',
         amount: initData.amount,
-        currency: initData.currency || 'INR',
+        currency: initData.currency || STORE_CURRENCY,
         name: storeName,
         description: `${storeName} Order`,
         image: storeLogo,
@@ -320,6 +322,64 @@ export default function CheckoutPage() {
       setIsProcessing(false);
     }
   };
+
+  if (!isCommerceEnabled) {
+    return (
+      <main
+        style={{
+          minHeight: '70vh',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          padding: '48px 20px',
+          background: 'var(--bg-alabaster)',
+        }}
+      >
+        <div
+          style={{
+            maxWidth: '520px',
+            textAlign: 'center',
+            background: '#FFFFFF',
+            border: '1px solid var(--border-light)',
+            padding: '40px 32px',
+          }}
+        >
+          <p className="eyebrow" style={{ marginBottom: '10px' }}>
+            Orelli Paris
+          </p>
+          <h1
+            style={{
+              fontFamily: 'var(--font-serif)',
+              fontSize: '2rem',
+              fontWeight: 400,
+              color: 'var(--color-navy)',
+              marginBottom: '12px',
+            }}
+          >
+            Online checkout is unavailable
+          </h1>
+          <p
+            style={{
+              fontSize: '0.92rem',
+              lineHeight: 1.65,
+              color: 'var(--text-subtle)',
+              marginBottom: '24px',
+            }}
+          >
+            Our formulations are presented as a catalog showcase on this site. Please reach out to our concierge for personalised guidance or availability.
+          </p>
+          <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
+            <Link href="/contact" className="btn btn-primary" style={{ textDecoration: 'none' }}>
+              Contact Concierge
+            </Link>
+            <Link href="/shop" className="btn btn-outline" style={{ textDecoration: 'none' }}>
+              Explore Collection
+            </Link>
+          </div>
+        </div>
+      </main>
+    );
+  }
 
   if (!mounted) {
     return <div style={{ minHeight: '100vh', background: 'var(--bg-alabaster)' }}></div>;
@@ -697,7 +757,7 @@ export default function CheckoutPage() {
                 ? 'Processing...'
                 : paymentMethod === 'COD'
                   ? 'Place order'
-                  : `Pay ₹${finalTotal.toLocaleString('en-IN')}.00`}
+                  : `Pay ${formatEur(finalTotal)}`}
             </button>
           </section>
         </div>
@@ -727,7 +787,7 @@ export default function CheckoutPage() {
                     <span>{item.volume || 'Orelli Paris Formula'}</span>
                   </div>
                   <div className="order-item-price">
-                    ₹{(item.price * item.quantity).toLocaleString('en-IN')}.00
+                    {formatEur(item.price * item.quantity)}
                   </div>
                 </div>
               ))
@@ -763,12 +823,12 @@ export default function CheckoutPage() {
 
           <div className="cost-row">
             <span>Subtotal</span>
-            <span id="subtotalPrice">₹{subtotal.toLocaleString('en-IN')}.00</span>
+            <span id="subtotalPrice">{formatEur(subtotal)}</span>
           </div>
           {appliedDiscount > 0 && (
             <div className="cost-row discount-row" id="discountRow" style={{ display: 'flex' }}>
               <span>Discount</span>
-              <span id="discountPrice">-₹{discountAmount.toLocaleString('en-IN')}.00</span>
+              <span id="discountPrice">-{formatEur(discountAmount)}</span>
             </div>
           )}
           <div className="cost-row">
@@ -776,7 +836,7 @@ export default function CheckoutPage() {
             <span>
               {shippingFee === 0
                 ? 'Complimentary'
-                : `₹${shippingFee.toLocaleString('en-IN')}.00`}
+                : formatEur(shippingFee)}
             </span>
           </div>
           <div className="cost-row">
@@ -787,7 +847,7 @@ export default function CheckoutPage() {
           <div className="total-row">
             <span className="total-label">Total</span>
             <span className="total-price" id="totalPrice">
-              ₹{finalTotal.toLocaleString('en-IN')}.00
+              {formatEur(finalTotal)}
             </span>
           </div>
           <div className="tax-note">All applicable taxes included.</div>

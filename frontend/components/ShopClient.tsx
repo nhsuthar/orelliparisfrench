@@ -4,6 +4,8 @@ import { useState, useMemo, useEffect } from 'react';
 import Link from 'next/link';
 import { X } from 'lucide-react';
 import { useCartStore } from '@/lib/cart-store';
+import { buildConciergeHref, isCommerceEnabled } from '@/lib/commerce';
+import { formatEur } from '@/lib/currency';
 import type {
   ShopPageConfig,
   StoreCategory,
@@ -581,13 +583,22 @@ export default function ShopClient({
                             >
                               <i className="ph ph-eye"></i> At a glance
                             </button>
-                            <button
-                              type="button"
-                              className="card-action-btn"
-                              onClick={() => handleAddToCart(prod)}
-                            >
-                              <i className="ph ph-handbag"></i> Add to bag
-                            </button>
+                            {isCommerceEnabled ? (
+                              <button
+                                type="button"
+                                className="card-action-btn"
+                                onClick={() => handleAddToCart(prod)}
+                              >
+                                <i className="ph ph-handbag"></i> Add to bag
+                              </button>
+                            ) : (
+                              <Link
+                                href={buildConciergeHref(prod.name)}
+                                className="card-action-btn"
+                              >
+                                <i className="ph ph-envelope-simple"></i> Contact Concierge
+                              </Link>
+                            )}
                           </div>
                         </div>
 
@@ -599,7 +610,7 @@ export default function ShopClient({
                           <p className="product-subtitle">{prod.subtitle}</p>
                           <div className="card-bottom">
                             <div className="card-price-group">
-                              <span className="card-price">₹{prod.basePrice.toLocaleString('en-IN')}.00</span>
+                              <span className="card-price">{formatEur(prod.basePrice)}</span>
                             </div>
                           </div>
 
@@ -674,24 +685,36 @@ export default function ShopClient({
               <span className="modal-formula" id="modalFormula">{quickViewProduct.formulaNumber}</span>
               <h3 className="modal-title" id="modalTitle">{quickViewProduct.name}</h3>
               <div className="modal-price-row">
-                <span className="modal-price" id="modalPrice">₹{quickViewProduct.basePrice.toLocaleString('en-IN')}.00</span>
+                <span className="modal-price" id="modalPrice">{formatEur(quickViewProduct.basePrice)}</span>
               </div>
               <p className="modal-desc" id="modalDesc">
                 {quickViewProduct.description}
               </p>
               <div className="modal-actions-row">
-                <button
-                  type="button"
-                  className="btn btn-primary"
-                  id="modalAddBtn"
-                  style={{ flex: 1 }}
-                  onClick={() => {
-                    handleAddToCart(quickViewProduct);
-                    setQuickViewProduct(null);
-                  }}
-                >
-                  <i className="ph ph-handbag"></i> Add to bag
-                </button>
+                {isCommerceEnabled ? (
+                  <button
+                    type="button"
+                    className="btn btn-primary"
+                    id="modalAddBtn"
+                    style={{ flex: 1 }}
+                    onClick={() => {
+                      handleAddToCart(quickViewProduct);
+                      setQuickViewProduct(null);
+                    }}
+                  >
+                    <i className="ph ph-handbag"></i> Add to bag
+                  </button>
+                ) : (
+                  <Link
+                    href={buildConciergeHref(quickViewProduct.name)}
+                    className="btn btn-primary"
+                    id="modalAddBtn"
+                    style={{ flex: 1 }}
+                    onClick={() => setQuickViewProduct(null)}
+                  >
+                    <i className="ph ph-envelope-simple"></i> Contact Concierge
+                  </Link>
+                )}
                 <Link
                   href={`/product/${quickViewProduct.slug}`}
                   className="btn btn-outline"

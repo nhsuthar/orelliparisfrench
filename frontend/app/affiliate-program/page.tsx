@@ -9,11 +9,12 @@ import {
   TrendingUp,
   MousePointerClick,
   ShoppingBag,
-  IndianRupee,
+  Euro,
   Clock,
   LogOut,
   ExternalLink,
 } from 'lucide-react';
+import { formatEur, formatFrDate } from '@/lib/currency';
 
 interface AffiliateProfile {
   id: number;
@@ -611,7 +612,7 @@ export default function AffiliatePortalPage() {
                 </div>
                 <p className="text-2xl font-serif font-bold mt-2">{stats.totalOrders}</p>
                 <p className="text-[11px] text-[#5A5D6B] mt-1">
-                  Sales: ₹{stats.totalSales.toLocaleString('en-IN')}
+                  Sales: {formatEur(stats.totalSales)}
                 </p>
               </div>
               <div className="bg-white p-5 border border-[#000731]/10">
@@ -620,7 +621,7 @@ export default function AffiliatePortalPage() {
                   <Clock className="w-4 h-4 text-amber-600" />
                 </div>
                 <p className="text-2xl font-serif font-bold mt-2">
-                  ₹{stats.pendingCommission.toLocaleString('en-IN')}
+                  {formatEur(stats.pendingCommission)}
                 </p>
                 <p className="text-[11px] text-[#5A5D6B] mt-1">Awaiting delivery</p>
               </div>
@@ -630,17 +631,17 @@ export default function AffiliatePortalPage() {
                   <TrendingUp className="w-4 h-4 text-emerald-600" />
                 </div>
                 <p className="text-2xl font-serif font-bold mt-2 text-emerald-700">
-                  ₹{stats.approvedCommission.toLocaleString('en-IN')}
+                  {formatEur(stats.approvedCommission)}
                 </p>
                 <p className="text-[11px] text-[#5A5D6B] mt-1">Ready for payout</p>
               </div>
               <div className="bg-white p-5 border border-[#000731]/10 col-span-2 lg:col-span-1">
                 <div className="flex items-center justify-between text-[#8E909A] text-xs uppercase tracking-wider">
                   <span>Paid Out</span>
-                  <IndianRupee className="w-4 h-4 text-[#000731]" />
+                  <Euro className="w-4 h-4 text-[#000731]" />
                 </div>
                 <p className="text-2xl font-serif font-bold mt-2">
-                  ₹{stats.paidCommission.toLocaleString('en-IN')}
+                  {formatEur(stats.paidCommission)}
                 </p>
                 <p className="text-[11px] text-[#5A5D6B] mt-1">Settled to date</p>
               </div>
@@ -733,11 +734,11 @@ export default function AffiliatePortalPage() {
                           <tr key={c.id} className="border-b border-[#000731]/5">
                             <td className="py-2.5 pr-3 font-semibold">#{c.orderNumber}</td>
                             <td className="py-2.5 pr-3 text-[#5A5D6B]">
-                              {new Date(c.createdAt).toLocaleDateString('en-IN')}
+                              {formatFrDate(c.createdAt)}
                             </td>
-                            <td className="py-2.5 pr-3">₹{c.orderAmount.toLocaleString('en-IN')}</td>
+                            <td className="py-2.5 pr-3">{formatEur(c.orderAmount)}</td>
                             <td className="py-2.5 pr-3 font-semibold text-[#000731]">
-                              ₹{c.commissionAmount.toLocaleString('en-IN')} ({c.commissionRate}%)
+                              {formatEur(c.commissionAmount)} ({c.commissionRate}%)
                             </td>
                             <td className="py-2.5">
                               <span
@@ -825,12 +826,12 @@ export default function AffiliatePortalPage() {
                           className="p-3 bg-[#FAF8F5] border border-[#000731]/10 text-xs space-y-1"
                         >
                           <div className="flex justify-between font-semibold">
-                            <span>₹{p.amount.toLocaleString('en-IN')}</span>
+                            <span>{formatEur(p.amount)}</span>
                             <span className="text-[#5A5D6B]">{p.paymentMethod}</span>
                           </div>
                           <div className="text-[#5A5D6B]">Ref: {p.referenceId}</div>
                           <div className="text-[11px] text-[#8E909A]">
-                            {new Date(p.paidAt).toLocaleDateString('en-IN')}
+                            {formatFrDate(p.paidAt)}
                           </div>
                         </div>
                       ))}

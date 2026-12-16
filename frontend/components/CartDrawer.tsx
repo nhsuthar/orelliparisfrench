@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter, usePathname } from 'next/navigation';
 import { X } from 'lucide-react';
 import { useCartStore } from '@/lib/cart-store';
+import { formatEur } from '@/lib/currency';
 
 export default function CartDrawer() {
   const [mounted, setMounted] = useState(false);
@@ -107,7 +108,7 @@ export default function CartDrawer() {
                   {item.formula && <p className="drawer-item-formula">{item.formula}</p>}
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: '6px' }}>
                     <div className="drawer-item-price">
-                      ₹{item.price.toLocaleString('en-IN')}.00
+                      {formatEur(item.price)}
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px', border: '1px solid var(--border-light)', padding: '2px 8px', borderRadius: '2px' }}>
                       <button
@@ -148,7 +149,7 @@ export default function CartDrawer() {
           <div className="subtotal-row">
             <span>Subtotal</span>
             <span className="subtotal-amount" id="subtotalVal">
-              ₹{subtotal.toLocaleString('en-IN')}.00
+              {formatEur(subtotal)}
             </span>
           </div>
           <p className="drawer-note" style={{ marginBottom: '12px', textAlign: 'left' }}>

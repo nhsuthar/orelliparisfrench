@@ -5,6 +5,8 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useCartStore } from '@/lib/cart-store';
 import { trackViewItem } from '@/lib/analytics';
+import { buildConciergeHref, isCommerceEnabled } from '@/lib/commerce';
+import { formatEur } from '@/lib/currency';
 import { isVideoMediaUrl } from '@/lib/media';
 import StorefrontVideoPlayer from '@/components/StorefrontVideoPlayer';
 import type {
@@ -451,7 +453,7 @@ export default function ProductDetailClient({
                 <div>
                   <div className="price-digits-row">
                     <span className="pdp-current-price" id="pdpPrice">
-                      ₹{product.basePrice.toLocaleString('en-IN')}.00
+                      {formatEur(product.basePrice)}
                     </span>
                   </div>
                   <p className="tax-note">
@@ -477,18 +479,20 @@ export default function ProductDetailClient({
 
               {/* Customer-Service Lines */}
               <div className="perks-box">
-                <div>
-                  <i className="ph ph-map-pin body-icon"></i>
-                  <span>
-                    {(pdpCopy?.deliveryPerkTitle ?? 'Delivery to your address').trim() && (
-                      <strong>{pdpCopy?.deliveryPerkTitle ?? 'Delivery to your address'}</strong>
-                    )}
-                    {(pdpCopy?.deliveryPerkTitle ?? 'Delivery to your address').trim() &&
-                      (pdpCopy?.deliveryPerkText ?? 'Enter your PIN code to view delivery options.').trim() &&
-                      ' — '}
-                    {pdpCopy?.deliveryPerkText ?? 'Enter your PIN code to view delivery options.'}
-                  </span>
-                </div>
+                {isCommerceEnabled && (
+                  <div>
+                    <i className="ph ph-map-pin body-icon"></i>
+                    <span>
+                      {(pdpCopy?.deliveryPerkTitle ?? 'Delivery to your address').trim() && (
+                        <strong>{pdpCopy?.deliveryPerkTitle ?? 'Delivery to your address'}</strong>
+                      )}
+                      {(pdpCopy?.deliveryPerkTitle ?? 'Delivery to your address').trim() &&
+                        (pdpCopy?.deliveryPerkText ?? 'Enter your PIN code to view delivery options.').trim() &&
+                        ' — '}
+                      {pdpCopy?.deliveryPerkText ?? 'Enter your PIN code to view delivery options.'}
+                    </span>
+                  </div>
+                )}
                 <div>
                   <i className="ph ph-chat-circle-text body-icon"></i>
                   <span>
@@ -534,93 +538,110 @@ export default function ProductDetailClient({
               )}
 
               {/* Pincode Serviceability */}
-              <div className="pincode-card" style={{ background: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '4px', padding: '1.25rem', marginTop: '1.5rem', marginBottom: '1.5rem' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.75rem' }}>
-                  <i className="ph ph-map-pin" style={{ color: 'var(--accent-gold)', fontSize: '1.2rem' }}></i>
-                  <span style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--color-navy)', letterSpacing: '0.04em', textTransform: 'uppercase' }}>
-                    Check Delivery Availability
-                  </span>
+              {isCommerceEnabled && (
+                <div className="pincode-card" style={{ background: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '4px', padding: '1.25rem', marginTop: '1.5rem', marginBottom: '1.5rem' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.75rem' }}>
+                    <i className="ph ph-map-pin" style={{ color: 'var(--accent-gold)', fontSize: '1.2rem' }}></i>
+                    <span style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--color-navy)', letterSpacing: '0.04em', textTransform: 'uppercase' }}>
+                      Check Delivery Availability
+                    </span>
+                  </div>
+                  <div style={{ display: 'flex', gap: '0.5rem' }}>
+                    <input
+                      type="text"
+                      maxLength={6}
+                      placeholder="Enter 6-digit PIN code"
+                      value={pincode}
+                      onChange={(e) => setPincode(e.target.value.replace(/\D/g, ''))}
+                      style={{
+                        flex: 1,
+                        border: '1px solid #CBD5E1',
+                        borderRadius: '2px',
+                        padding: '0.65rem 0.85rem',
+                        fontSize: '0.82rem',
+                        outline: 'none',
+                        color: 'var(--color-navy)',
+                      }}
+                    />
+                    <button
+                      type="button"
+                      onClick={checkPincode}
+                      disabled={pincodeLoading}
+                      className="btn btn-primary"
+                      style={{ padding: '0.65rem 1.25rem', fontSize: '0.78rem' }}
+                    >
+                      {pincodeLoading ? 'Checking...' : 'Check'}
+                    </button>
+                  </div>
+                  {pincodeResult && (
+                    <p
+                      style={{
+                        fontSize: '0.78rem',
+                        marginTop: '0.65rem',
+                        color: pincodeResult.serviceable ? '#166534' : '#991B1B',
+                        lineHeight: 1.4,
+                      }}
+                    >
+                      {pincodeResult.message}
+                    </p>
+                  )}
                 </div>
-                <div style={{ display: 'flex', gap: '0.5rem' }}>
-                  <input
-                    type="text"
-                    maxLength={6}
-                    placeholder="Enter 6-digit PIN code"
-                    value={pincode}
-                    onChange={(e) => setPincode(e.target.value.replace(/\D/g, ''))}
-                    style={{
-                      flex: 1,
-                      border: '1px solid #CBD5E1',
-                      borderRadius: '2px',
-                      padding: '0.65rem 0.85rem',
-                      fontSize: '0.82rem',
-                      outline: 'none',
-                      color: 'var(--color-navy)',
-                    }}
-                  />
-                  <button
-                    type="button"
-                    onClick={checkPincode}
-                    disabled={pincodeLoading}
-                    className="btn btn-primary"
-                    style={{ padding: '0.65rem 1.25rem', fontSize: '0.78rem' }}
-                  >
-                    {pincodeLoading ? 'Checking...' : 'Check'}
-                  </button>
-                </div>
-                {pincodeResult && (
-                  <p
-                    style={{
-                      fontSize: '0.78rem',
-                      marginTop: '0.65rem',
-                      color: pincodeResult.serviceable ? '#166534' : '#991B1B',
-                      lineHeight: 1.4,
-                    }}
-                  >
-                    {pincodeResult.message}
-                  </p>
-                )}
-              </div>
+              )}
 
               {/* Quantity & Purchase Buttons */}
-              <div className="purchase-controls-row" id="mainPdpControls">
-                <div className="quantity-picker">
-                  <button
-                    type="button"
-                    className="qty-btn"
-                    onClick={() => setQty((q) => Math.max(1, q - 1))}
-                    aria-label="Decrease quantity"
-                  >
-                    −
-                  </button>
-                  <span className="qty-display" id="qtyVal">{qty}</span>
-                  <button
-                    type="button"
-                    className="qty-btn"
-                    onClick={() => setQty((q) => q + 1)}
-                    aria-label="Increase quantity"
-                  >
-                    +
-                  </button>
-                </div>
-                <button
-                  type="button"
-                  className="btn btn-primary add-to-bag-btn"
-                  id="pdpAddToCartBtn"
-                  onClick={handleAddToCart}
-                >
-                  <i className="ph ph-handbag"></i> Add to bag
-                </button>
-              </div>
+              {isCommerceEnabled ? (
+                <>
+                  <div className="purchase-controls-row" id="mainPdpControls">
+                    <div className="quantity-picker">
+                      <button
+                        type="button"
+                        className="qty-btn"
+                        onClick={() => setQty((q) => Math.max(1, q - 1))}
+                        aria-label="Decrease quantity"
+                      >
+                        −
+                      </button>
+                      <span className="qty-display" id="qtyVal">{qty}</span>
+                      <button
+                        type="button"
+                        className="qty-btn"
+                        onClick={() => setQty((q) => q + 1)}
+                        aria-label="Increase quantity"
+                      >
+                        +
+                      </button>
+                    </div>
+                    <button
+                      type="button"
+                      className="btn btn-primary add-to-bag-btn"
+                      id="pdpAddToCartBtn"
+                      onClick={handleAddToCart}
+                    >
+                      <i className="ph ph-handbag"></i> Add to bag
+                    </button>
+                  </div>
 
-              <button
-                type="button"
-                className="btn btn-outline buy-now-btn"
-                onClick={handleBuyNow}
-                style={{ width: '100%', marginTop: '0.75rem' }}
-              >
-                <i className="ph ph-lightning"></i> Buy now
-              </button>
+                  <button
+                    type="button"
+                    className="btn btn-outline buy-now-btn"
+                    onClick={handleBuyNow}
+                    style={{ width: '100%', marginTop: '0.75rem' }}
+                  >
+                    <i className="ph ph-lightning"></i> Buy now
+                  </button>
+                </>
+              ) : (
+                <div className="purchase-controls-row" id="mainPdpControls">
+                  <Link
+                    href={buildConciergeHref(product.name)}
+                    className="btn btn-primary add-to-bag-btn"
+                    id="pdpAddToCartBtn"
+                    style={{ width: '100%', textDecoration: 'none' }}
+                  >
+                    <i className="ph ph-envelope-simple"></i> Contact Concierge
+                  </Link>
+                </div>
+              )}
 
               <div className="trust-seals-row">
                 {(pdpCopy?.trustSeal1 ?? '256-Bit SSL Encrypted').trim() && (
@@ -859,20 +880,30 @@ export default function ProductDetailClient({
                       <Link href={`/product/${step.slug}`}>{step.name}</Link>
                     </h3>
                     <div className="step-card-price-row">
-                      <span className="step-price">₹{step.basePrice.toLocaleString('en-IN')}.00</span>
+                      <span className="step-price">{formatEur(step.basePrice)}</span>
                     </div>
                     <div className="step-selection-bar">
                       <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
                         {step.volume}
                       </span>
-                      <button
-                        type="button"
-                        className="btn btn-outline"
-                        style={{ padding: '0.5rem 1rem', fontSize: '0.72rem', minHeight: 'unset' }}
-                        onClick={() => handleAddRitualStep(step)}
-                      >
-                        <i className="ph ph-plus"></i> Add to bag
-                      </button>
+                      {isCommerceEnabled ? (
+                        <button
+                          type="button"
+                          className="btn btn-outline"
+                          style={{ padding: '0.5rem 1rem', fontSize: '0.72rem', minHeight: 'unset' }}
+                          onClick={() => handleAddRitualStep(step)}
+                        >
+                          <i className="ph ph-plus"></i> Add to bag
+                        </button>
+                      ) : (
+                        <Link
+                          href={buildConciergeHref(step.name)}
+                          className="btn btn-outline"
+                          style={{ padding: '0.5rem 1rem', fontSize: '0.72rem', minHeight: 'unset', textDecoration: 'none' }}
+                        >
+                          <i className="ph ph-envelope-simple"></i> Contact Concierge
+                        </Link>
+                      )}
                     </div>
                   </article>
                 );
@@ -918,17 +949,28 @@ export default function ProductDetailClient({
               <div className="bundle-action-panel">
                 <div className="bundle-pricing-breakdown">
                   <span className="bundle-master-price" id="bundleSaleTotal">
-                    ₹{ritualTotalPrice.toLocaleString('en-IN')}.00
+                    {formatEur(ritualTotalPrice)}
                   </span>
                 </div>
-                <button
-                  type="button"
-                  className="btn btn-primary bundle-cta-btn"
-                  id="bundleAddBtn"
-                  onClick={handleAddCompleteRitual}
-                >
-                  <i className="ph ph-handbag"></i> Add all {ritualSteps.length} to bag
-                </button>
+                {isCommerceEnabled ? (
+                  <button
+                    type="button"
+                    className="btn btn-primary bundle-cta-btn"
+                    id="bundleAddBtn"
+                    onClick={handleAddCompleteRitual}
+                  >
+                    <i className="ph ph-handbag"></i> Add all {ritualSteps.length} to bag
+                  </button>
+                ) : (
+                  <Link
+                    href={buildConciergeHref(ritual.name)}
+                    className="btn btn-primary bundle-cta-btn"
+                    id="bundleAddBtn"
+                    style={{ textDecoration: 'none' }}
+                  >
+                    <i className="ph ph-envelope-simple"></i> Contact Concierge
+                  </Link>
+                )}
               </div>
             </div>
           </div>

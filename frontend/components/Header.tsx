@@ -4,6 +4,8 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useCartStore } from '@/lib/cart-store';
+import { isCommerceEnabled } from '@/lib/commerce';
+import { formatEur } from '@/lib/currency';
 import type {
   BrandingSettings,
   MenuItem,
@@ -177,25 +179,29 @@ export default function Header({
           >
             <i className="ph ph-magnifying-glass" />
           </button>
-          <Link
-            href="/my-account"
-            className="action-icon-btn"
-            aria-label="Account & Orders"
-            title="Account & Orders"
-          >
-            <i className="ph ph-user" />
-          </Link>
-          <button
-            className="action-icon-btn"
-            id="openBagBtn"
-            aria-label="View Shopping Bag"
-            onClick={openCart}
-          >
-            <i className="ph ph-handbag" />
-            <span className="cart-badge" id="bagBadgeCount">
-              {totalItems}
-            </span>
-          </button>
+          {isCommerceEnabled && (
+            <>
+              <Link
+                href="/my-account"
+                className="action-icon-btn"
+                aria-label="Account & Orders"
+                title="Account & Orders"
+              >
+                <i className="ph ph-user" />
+              </Link>
+              <button
+                className="action-icon-btn"
+                id="openBagBtn"
+                aria-label="View Shopping Bag"
+                onClick={openCart}
+              >
+                <i className="ph ph-handbag" />
+                <span className="cart-badge" id="bagBadgeCount">
+                  {totalItems}
+                </span>
+              </button>
+            </>
+          )}
         </div>
       </div>
 
@@ -242,7 +248,7 @@ export default function Header({
                 <img src={prod.imageUrl} alt={prod.name} className="search-result-img" />
                 <div className="search-result-info">
                   <h4>{prod.name}</h4>
-                  <span>₹{prod.basePrice.toLocaleString('en-IN')}.00 &bull; {prod.formulaNumber}</span>
+                  <span>{formatEur(prod.basePrice)} &bull; {prod.formulaNumber}</span>
                 </div>
               </Link>
             ))}

@@ -64,7 +64,7 @@ export function trackViewItem(item: AnalyticsLineItem) {
   emitEvent(
     'view_item',
     {
-      currency: 'INR',
+      currency: 'EUR',
       value: price,
       items: [
         {
@@ -81,7 +81,7 @@ export function trackViewItem(item: AnalyticsLineItem) {
       content_ids: [item.id],
       content_name: item.name,
       content_type: 'product',
-      currency: 'INR',
+      currency: 'EUR',
       value: price,
     }
   );
@@ -94,7 +94,7 @@ export function trackAddToCart(item: AnalyticsLineItem) {
   emitEvent(
     'add_to_cart',
     {
-      currency: 'INR',
+      currency: 'EUR',
       value,
       items: [
         {
@@ -111,7 +111,7 @@ export function trackAddToCart(item: AnalyticsLineItem) {
       content_ids: [item.id],
       content_name: item.name,
       content_type: 'product',
-      currency: 'INR',
+      currency: 'EUR',
       value,
     }
   );
@@ -130,7 +130,7 @@ export function trackBeginCheckout(items: AnalyticsLineItem[], value: number) {
   emitEvent(
     'begin_checkout',
     {
-      currency: 'INR',
+      currency: 'EUR',
       value: Number(value || 0),
       items: normalized,
     },
@@ -138,7 +138,7 @@ export function trackBeginCheckout(items: AnalyticsLineItem[], value: number) {
     {
       content_ids: normalized.map((i) => i.item_id),
       num_items: normalized.reduce((sum, i) => sum + i.quantity, 0),
-      currency: 'INR',
+      currency: 'EUR',
       value: Number(value || 0),
     }
   );
@@ -175,7 +175,7 @@ export function trackPurchase(params: {
     'purchase',
     {
       transaction_id: params.orderNumber,
-      currency: 'INR',
+      currency: 'EUR',
       value: Number(params.value || 0),
       shipping: Number(params.shipping || 0),
       items: normalized,
@@ -185,7 +185,7 @@ export function trackPurchase(params: {
       content_ids: normalized.map((i) => i.item_id),
       content_type: 'product',
       num_items: normalized.reduce((sum, i) => sum + i.quantity, 0),
-      currency: 'INR',
+      currency: 'EUR',
       value: Number(params.value || 0),
     }
   );

@@ -7,6 +7,7 @@ import {
   StyleSheet,
   pdf,
 } from '@react-pdf/renderer';
+import { formatEur } from './currency.js';
 
 const styles = StyleSheet.create({
   page: {
@@ -185,9 +186,8 @@ export interface InvoiceData {
 }
 
 export function InvoiceDocument({ data }: { data: InvoiceData }) {
-  const taxableAmount = Math.round(data.subtotal / 1.18);
-  const cgst = Math.round((data.taxAmount || data.subtotal - taxableAmount) / 2);
-  const sgst = cgst;
+  const includedTax = Number(data.taxAmount || Math.round(data.subtotal - data.subtotal / 1.2));
+  const taxableAmount = Math.max(0, Number(data.subtotal || 0) - includedTax);
 
   return (
     <Document>
@@ -199,8 +199,7 @@ export function InvoiceDocument({ data }: { data: InvoiceData }) {
             <Text style={styles.brandSub}>Haute Skincare &amp; Laboratoires</Text>
             <Text style={styles.brandAddress}>
               Rue de la Paix, 75002 Paris, France{'\n'}
-              Indian Distribution: ORELLI Luxury Private Limited{'\n'}
-              GSTIN: 07AAFCO1234F1Z8 | HSN: 330499 (Cosmetics)
+              ORELLI PARIS Laboratoires | Currency: EUR
             </Text>
           </View>
           <View style={styles.invoiceMetaRight}>
@@ -220,7 +219,7 @@ export function InvoiceDocument({ data }: { data: InvoiceData }) {
             <Text style={styles.personDetails}>
               Email: {data.customerEmail}{'\n'}
               Phone: {data.customerPhone}{'\n'}
-              State of Supply: {data.shippingAddress.state} (Code 07)
+              Region: {data.shippingAddress.state}
             </Text>
           </View>
 
@@ -231,7 +230,7 @@ export function InvoiceDocument({ data }: { data: InvoiceData }) {
               {data.shippingAddress.line1}{'\n'}
               {data.shippingAddress.line2 ? `${data.shippingAddress.line2}\n` : ''}
               {data.shippingAddress.city}, {data.shippingAddress.state} - {data.shippingAddress.pincode}{'\n'}
-              Fulfillment: Shiprocket Express Air Priority
+              Fulfillment: Express Air Priority
             </Text>
           </View>
         </View>
@@ -240,10 +239,10 @@ export function InvoiceDocument({ data }: { data: InvoiceData }) {
         <View style={styles.table}>
           <View style={styles.tableHeader}>
             <Text style={styles.colDesc}>Formulation &amp; Description</Text>
-            <Text style={styles.colHsn}>HSN Code</Text>
+            <Text style={styles.colHsn}>HS Code</Text>
             <Text style={styles.colQty}>Qty</Text>
-            <Text style={styles.colPrice}>Rate (₹)</Text>
-            <Text style={styles.colTotal}>Total (₹)</Text>
+            <Text style={styles.colPrice}>Rate (€)</Text>
+            <Text style={styles.colTotal}>Total (€)</Text>
           </View>
 
           {data.items.map((item, idx) => (
@@ -251,8 +250,8 @@ export function InvoiceDocument({ data }: { data: InvoiceData }) {
               <Text style={styles.colDesc}>{item.name}</Text>
               <Text style={styles.colHsn}>{item.hsnCode || '330499'}</Text>
               <Text style={styles.colQty}>{item.quantity}</Text>
-              <Text style={styles.colPrice}>₹{item.unitPrice.toLocaleString('en-IN')}</Text>
-              <Text style={styles.colTotal}>₹{item.total.toLocaleString('en-IN')}</Text>
+              <Text style={styles.colPrice}>{formatEur(item.unitPrice)}</Text>
+              <Text style={styles.colTotal}>{formatEur(item.total)}</Text>
             </View>
           ))}
         </View>
@@ -261,24 +260,20 @@ export function InvoiceDocument({ data }: { data: InvoiceData }) {
         <View style={styles.summaryContainer}>
           <View style={styles.summaryBox}>
             <View style={styles.summaryRow}>
-              <Text>Taxable Value:</Text>
-              <Text>₹{taxableAmount.toLocaleString('en-IN')}.00</Text>
+              <Text>Net Value:</Text>
+              <Text>{formatEur(taxableAmount)}</Text>
             </View>
             <View style={styles.summaryRow}>
-              <Text>CGST (9%):</Text>
-              <Text>₹{cgst.toLocaleString('en-IN')}.00</Text>
-            </View>
-            <View style={styles.summaryRow}>
-              <Text>SGST (9%):</Text>
-              <Text>₹{sgst.toLocaleString('en-IN')}.00</Text>
+              <Text>Included Tax (VAT):</Text>
+              <Text>{formatEur(includedTax)}</Text>
             </View>
             <View style={styles.summaryRow}>
               <Text>Shipping &amp; Insurance:</Text>
-              <Text>{data.shippingFee === 0 ? 'COMPLIMENTARY' : `₹${data.shippingFee}`}</Text>
+              <Text>{data.shippingFee === 0 ? 'COMPLIMENTARY' : formatEur(data.shippingFee)}</Text>
             </View>
             <View style={styles.totalRow}>
-              <Text>Grand Total (INR):</Text>
-              <Text>₹{data.grandTotal.toLocaleString('en-IN')}.00</Text>
+              <Text>Grand Total (EUR):</Text>
+              <Text>{formatEur(data.grandTotal)}</Text>
             </View>
           </View>
         </View>
@@ -286,7 +281,7 @@ export function InvoiceDocument({ data }: { data: InvoiceData }) {
         {/* Footer */}
         <View style={styles.footer}>
           <Text>
-            This is a computer-generated GST tax invoice. No physical signature required.{'\n'}
+            This is a computer-generated tax invoice. No physical signature required.{'\n'}
             Formulated in Paris, France &middot; Customer Concierge: contact@orelliparis.com
           </Text>
           <Text style={styles.sealNotice}>

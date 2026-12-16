@@ -13,6 +13,24 @@ interface BuildPageMetadataOptions {
   noIndex?: boolean;
 }
 
+export function buildAlternates(siteUrl: string, path: string): NonNullable<Metadata['alternates']> {
+  const canonicalUrl = toAbsoluteUrl(siteUrl, path);
+  const frBase =
+    process.env.NEXT_PUBLIC_FRANCE_SITE_URL?.trim() ||
+    (siteUrl.includes('orelliparis.com') ? 'https://orelliparis.fr' : siteUrl);
+  const globalBase =
+    process.env.NEXT_PUBLIC_GLOBAL_SITE_URL?.trim() || 'https://orelliparis.com';
+
+  return {
+    canonical: canonicalUrl,
+    languages: {
+      'en-FR': toAbsoluteUrl(frBase, path),
+      'en-IN': toAbsoluteUrl(globalBase, path),
+      'x-default': toAbsoluteUrl(globalBase, path),
+    },
+  };
+}
+
 export async function buildPageMetadata({
   path,
   title,
@@ -66,7 +84,7 @@ export async function buildPageMetadata({
           alt: cleanTitle,
         },
       ],
-      locale: 'en_IN',
+      locale: 'en_FR',
       type: 'website',
     },
     twitter: {
@@ -75,9 +93,7 @@ export async function buildPageMetadata({
       description: cleanDescription,
       images: [ogImg],
     },
-    alternates: {
-      canonical: canonicalUrl,
-    },
+    alternates: buildAlternates(siteUrl, path),
     ...(noIndex
       ? {
           robots: {

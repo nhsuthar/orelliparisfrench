@@ -4,7 +4,9 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { StoreProduct as Product } from '@/lib/types';
 import { useCartStore } from '@/lib/cart-store';
-import { ShoppingBag, Star, Check } from 'lucide-react';
+import { buildConciergeHref, isCommerceEnabled } from '@/lib/commerce';
+import { formatEur } from '@/lib/currency';
+import { ShoppingBag, Star, Check, Mail } from 'lucide-react';
 import { useState } from 'react';
 
 interface ProductCardProps {
@@ -95,31 +97,41 @@ export default function ProductCard({ product }: ProductCardProps) {
         <div className="pt-4 mt-4 border-t border-[#000731]/5 flex items-center justify-between gap-2">
           <div>
             <div className="text-base font-bold text-[#000731]">
-              ₹{product.basePrice.toLocaleString('en-IN')}.00
+              {formatEur(product.basePrice)}
             </div>
           </div>
 
-          <button
-            onClick={handleAddToCart}
-            className={`flex items-center gap-1.5 px-3.5 py-2 text-xs uppercase tracking-wider font-semibold transition-all rounded-sm ${
-              added
-                ? 'bg-emerald-700 text-white'
-                : 'bg-[#000731] text-white hover:bg-[#B8976C] hover:text-[#000731]'
-            }`}
-            aria-label={`Add ${product.name} to bag`}
-          >
-            {added ? (
-              <>
-                <Check className="w-3.5 h-3.5" />
-                <span>Added</span>
-              </>
-            ) : (
-              <>
-                <ShoppingBag className="w-3.5 h-3.5" />
-                <span>Add</span>
-              </>
-            )}
-          </button>
+          {isCommerceEnabled ? (
+            <button
+              onClick={handleAddToCart}
+              className={`flex items-center gap-1.5 px-3.5 py-2 text-xs uppercase tracking-wider font-semibold transition-all rounded-sm ${
+                added
+                  ? 'bg-emerald-700 text-white'
+                  : 'bg-[#000731] text-white hover:bg-[#B8976C] hover:text-[#000731]'
+              }`}
+              aria-label={`Add ${product.name} to bag`}
+            >
+              {added ? (
+                <>
+                  <Check className="w-3.5 h-3.5" />
+                  <span>Added</span>
+                </>
+              ) : (
+                <>
+                  <ShoppingBag className="w-3.5 h-3.5" />
+                  <span>Add</span>
+                </>
+              )}
+            </button>
+          ) : (
+            <Link
+              href={buildConciergeHref(product.name)}
+              className="flex items-center gap-1.5 px-3.5 py-2 text-xs uppercase tracking-wider font-semibold transition-all rounded-sm bg-[#000731] text-white hover:bg-[#B8976C] hover:text-[#000731]"
+            >
+              <Mail className="w-3.5 h-3.5" />
+              <span>Contact Concierge</span>
+            </Link>
+          )}
         </div>
       </div>
     </div>

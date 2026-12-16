@@ -8,6 +8,14 @@ const nextConfig = {
     remotePatterns: [
       {
         protocol: 'https',
+        hostname: 'orelliparis.fr',
+      },
+      {
+        protocol: 'https',
+        hostname: 'www.orelliparis.fr',
+      },
+      {
+        protocol: 'https',
         hostname: 'orelliparis.com',
       },
       {

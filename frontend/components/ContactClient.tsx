@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { BrandingSettings } from '@/lib/types';
 
 interface Props {
@@ -18,6 +18,23 @@ export default function ContactClient({ branding }: Props) {
     subject: 'Choosing a formula',
     message: '',
   });
+
+  useEffect(() => {
+    try {
+      const product = new URLSearchParams(window.location.search).get('product');
+      if (product && product.trim()) {
+        setFormData((prev) => ({
+          ...prev,
+          subject: 'Choosing a formula',
+          message:
+            prev.message ||
+            `Hello, I would like to enquire about ${product.trim()}.`,
+        }));
+      }
+    } catch {
+      // ignore
+    }
+  }, []);
 
   const supportEmail = branding?.supportEmail || 'contact@orelliparis.com';
   const supportPhone = branding?.supportPhone || '';

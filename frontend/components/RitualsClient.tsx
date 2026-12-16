@@ -4,6 +4,8 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useCartStore } from '@/lib/cart-store';
+import { buildConciergeHref, isCommerceEnabled } from '@/lib/commerce';
+import { formatEur } from '@/lib/currency';
 import type { RitualsPageConfig, StoreRitual } from '@/lib/types';
 
 interface Props {
@@ -166,7 +168,7 @@ export default function RitualsClient({ rituals, pageConfig = null }: Props) {
 
                   <div className="combo-pricing-row">
                     <span className="combo-sale-price">
-                      ₹{combo.bundlePrice.toLocaleString('en-IN')}.00
+                      {formatEur(combo.bundlePrice)}
                     </span>
                   </div>
 
@@ -249,25 +251,37 @@ export default function RitualsClient({ rituals, pageConfig = null }: Props) {
                   </div>
 
                   <div className="combo-actions">
-                    <button
-                      type="button"
-                      className="btn-add-combo"
-                      onClick={() => handleAddComboToBag(combo)}
-                    >
-                      <i className="ph ph-handbag"></i>{' '}
-                      {pageConfig?.addToBagLabel !== undefined
-                        ? pageConfig.addToBagLabel.trim()
-                          ? pageConfig.addToBagLabel
-                          : 'Add to bag'
-                        : 'Add to bag'}
-                    </button>
-                    <button
-                      type="button"
-                      className="btn-buynow-combo"
-                      onClick={() => handleBuyComboNow(combo)}
-                    >
-                      <i className="ph ph-lightning"></i> {pageConfig?.buyNowLabel ?? 'Buy now'}
-                    </button>
+                    {isCommerceEnabled ? (
+                      <>
+                        <button
+                          type="button"
+                          className="btn-add-combo"
+                          onClick={() => handleAddComboToBag(combo)}
+                        >
+                          <i className="ph ph-handbag"></i>{' '}
+                          {pageConfig?.addToBagLabel !== undefined
+                            ? pageConfig.addToBagLabel.trim()
+                              ? pageConfig.addToBagLabel
+                              : 'Add to bag'
+                            : 'Add to bag'}
+                        </button>
+                        <button
+                          type="button"
+                          className="btn-buynow-combo"
+                          onClick={() => handleBuyComboNow(combo)}
+                        >
+                          <i className="ph ph-lightning"></i> {pageConfig?.buyNowLabel ?? 'Buy now'}
+                        </button>
+                      </>
+                    ) : (
+                      <Link
+                        href={buildConciergeHref(combo.name)}
+                        className="btn-add-combo"
+                        style={{ flex: 1, textDecoration: 'none' }}
+                      >
+                        <i className="ph ph-envelope-simple"></i> Contact Concierge
+                      </Link>
+                    )}
                   </div>
                 </div>
               </article>

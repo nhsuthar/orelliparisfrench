@@ -4,9 +4,73 @@ import { Suspense, useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { trackPurchase } from '@/lib/analytics';
+import { isCommerceEnabled } from '@/lib/commerce';
+import { formatEur } from '@/lib/currency';
 import type { OrderRecord } from '@/lib/types';
 
 function OrderConfirmationContent() {
+  if (!isCommerceEnabled) {
+    return (
+      <main
+        style={{
+          minHeight: '70vh',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          padding: '48px 20px',
+          background: 'var(--bg-alabaster)',
+        }}
+      >
+        <div
+          style={{
+            maxWidth: '520px',
+            textAlign: 'center',
+            background: '#FFFFFF',
+            border: '1px solid var(--border-light)',
+            padding: '40px 32px',
+          }}
+        >
+          <p className="eyebrow" style={{ marginBottom: '10px' }}>
+            Orelli Paris
+          </p>
+          <h1
+            style={{
+              fontFamily: 'var(--font-serif)',
+              fontSize: '2rem',
+              fontWeight: 400,
+              color: 'var(--color-navy)',
+              marginBottom: '12px',
+            }}
+          >
+            Online ordering is unavailable
+          </h1>
+          <p
+            style={{
+              fontSize: '0.92rem',
+              lineHeight: 1.65,
+              color: 'var(--text-subtle)',
+              marginBottom: '24px',
+            }}
+          >
+            Please contact our concierge for formulation assistance or boutique enquiries.
+          </p>
+          <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
+            <Link href="/contact" className="btn btn-primary" style={{ textDecoration: 'none' }}>
+              Contact Concierge
+            </Link>
+            <Link href="/shop" className="btn btn-outline" style={{ textDecoration: 'none' }}>
+              Explore Collection
+            </Link>
+          </div>
+        </div>
+      </main>
+    );
+  }
+
+  return <OrderConfirmationInner />;
+}
+
+function OrderConfirmationInner() {
   const searchParams = useSearchParams();
   const orderNumber = searchParams.get('orderNumber') || '';
   const queryEmail = searchParams.get('email') || '';
@@ -256,7 +320,7 @@ function OrderConfirmationContent() {
                     </p>
                   </div>
                   <div className="receipt-price">
-                    ₹{(item.price * item.quantity).toLocaleString('en-IN')}.00
+                    {formatEur(item.price * item.quantity)}
                   </div>
                 </div>
               ))
@@ -266,11 +330,11 @@ function OrderConfirmationContent() {
           <div className="receipt-breakdown">
             <div className="breakdown-row">
               <span>Subtotal</span>
-              <span id="receiptSubtotal">₹{subtotalAmount.toLocaleString('en-IN')}.00</span>
+              <span id="receiptSubtotal">{formatEur(subtotalAmount)}</span>
             </div>
             <div className="breakdown-row">
               <span>Delivery</span>
-              <span>{shippingFee > 0 ? `₹${shippingFee.toLocaleString('en-IN')}.00` : 'Complimentary'}</span>
+              <span>{shippingFee > 0 ? formatEur(shippingFee) : 'Complimentary'}</span>
             </div>
             <div className="breakdown-row">
               <span>Taxes</span>
@@ -285,7 +349,7 @@ function OrderConfirmationContent() {
                     : 'Order total'}
               </span>
               <span className="amount" id="receiptTotal">
-                ₹{totalAmount.toLocaleString('en-IN')}.00
+                {formatEur(totalAmount)}
               </span>
             </div>
           </div>

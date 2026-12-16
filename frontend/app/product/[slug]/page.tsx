@@ -7,6 +7,8 @@ import {
   fetchStorefrontSettings,
 } from '@/lib/storefront-api';
 import { resolveSiteUrl, toAbsoluteUrl } from '@/lib/site-url';
+import { buildAlternates } from '@/lib/seo';
+import { isCommerceEnabled } from '@/lib/commerce';
 
 export const dynamic = 'force-dynamic';
 
@@ -37,6 +39,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       title: `${product.name} | ORELLI PARIS`,
       description: product.description,
+      url: toAbsoluteUrl(siteUrl, `/product/${product.slug}`),
+      locale: 'en_FR',
+      type: 'website',
       images: [
         {
           url: imgUrl,
@@ -46,9 +51,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         },
       ],
     },
-    alternates: {
-      canonical: toAbsoluteUrl(siteUrl, `/product/${product.slug}`),
-    },
+    alternates: buildAlternates(siteUrl, `/product/${product.slug}`),
   };
 }
 
@@ -79,16 +82,20 @@ export default async function ProductDetailPage({ params }: Props) {
       '@type': 'Brand',
       name: 'ORELLI PARIS',
     },
-    offers: {
-      '@type': 'Offer',
-      url: toAbsoluteUrl(siteUrl, `/product/${product.slug}`),
-      priceCurrency: 'INR',
-      price: product.basePrice,
-      availability:
-        product.stockQuantity > 0
-          ? 'https://schema.org/InStock'
-          : 'https://schema.org/OutOfStock',
-    },
+    ...(isCommerceEnabled
+      ? {
+          offers: {
+            '@type': 'Offer',
+            url: toAbsoluteUrl(siteUrl, `/product/${product.slug}`),
+            priceCurrency: 'EUR',
+            price: product.basePrice,
+            availability:
+              product.stockQuantity > 0
+                ? 'https://schema.org/InStock'
+                : 'https://schema.org/OutOfStock',
+          },
+        }
+      : {}),
   };
 
   return (

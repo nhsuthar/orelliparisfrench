@@ -109,7 +109,7 @@ const DEFAULT_BRANDING: BrandingSettings = {
   logoUrl: '/assets/orelli-paris-logo.png',
   faviconUrl: '/favicon.ico',
   announcementText:
-    'Complimentary shipping on orders above ₹2,500 · Discover the first skincare collection from Orelli Paris',
+    'Complimentary shipping on eligible orders · Discover the first skincare collection from Orelli Paris',
   announcementActive: true,
   supportEmail: 'contact@orelliparis.com',
   supportPhone: '',
@@ -164,7 +164,7 @@ const DEFAULT_PAYMENT_SETTINGS: PaymentGatewaySettings = {
   razorpayKeyId: process.env.RAZORPAY_KEY_ID || '',
   razorpayKeySecret: process.env.RAZORPAY_KEY_SECRET || '',
   razorpayWebhookSecret: process.env.RAZORPAY_WEBHOOK_SECRET || '',
-  currency: 'INR',
+  currency: 'EUR',
   isTestMode: true,
   codEnabled: true,
 };

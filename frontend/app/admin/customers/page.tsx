@@ -20,6 +20,7 @@ import {
   UserCheck,
 } from 'lucide-react';
 import { StoreCustomer, StoreOrder } from '@/lib/types';
+import { formatEur } from '@/lib/currency';
 import AdminConfirmModal, { ConfirmDialogConfig } from '@/components/admin/AdminConfirmModal';
 
 export default function AdminCustomersPage() {
@@ -225,14 +226,14 @@ export default function AdminCustomersPage() {
             Total Patronage (LTV)
           </span>
           <div className="text-2xl font-serif font-bold text-[#000731]">
-            ₹{totalLTV.toLocaleString('en-IN')}.00
+            {formatEur(totalLTV)}
           </div>
           <span className="text-[0.7rem] text-emerald-600 mt-1 block">Cumulative gross purchases</span>
         </div>
 
         <div className="bg-white p-4 sm:p-5 rounded-sm border border-[#000731]/10 shadow-sm">
           <span className="text-[0.68rem] uppercase tracking-wider text-[#8E909A] font-semibold block mb-1">
-            Maison VIPs (&ge; ₹4,000)
+            Maison VIPs (&ge; €4,000)
           </span>
           <div className="text-2xl font-serif font-bold text-[#B8976C]">{vipClients}</div>
           <span className="text-[0.7rem] text-[#5A5D6B] mt-1 block">High-affinity patrons</span>
@@ -333,7 +334,7 @@ export default function AdminCustomersPage() {
                         {c.totalOrders || 0} order{(c.totalOrders || 0) !== 1 ? 's' : ''}
                       </td>
                       <td className="py-3.5 px-4 font-bold text-[#000731]">
-                        ₹{(c.totalSpent || 0).toLocaleString('en-IN')}.00
+                        {formatEur(c.totalSpent || 0)}
                       </td>
                       <td className="py-3.5 px-4 text-right">
                         <div className="flex items-center justify-end gap-1.5">
@@ -401,7 +402,7 @@ export default function AdminCustomersPage() {
                   Lifetime Value
                 </span>
                 <span className="font-bold text-[#B8976C]">
-                  ₹{(selectedCustomer.totalSpent || 0).toLocaleString('en-IN')}.00
+                  {formatEur(selectedCustomer.totalSpent || 0)}
                 </span>
               </div>
               <div>
@@ -452,7 +453,7 @@ export default function AdminCustomersPage() {
                       </div>
                       <div className="text-right">
                         <div className="font-bold text-[#000731]">
-                          ₹{ord.grandTotal?.toLocaleString('en-IN')}.00
+                          {formatEur(ord.grandTotal)}
                         </div>
                         <span className="text-[0.65rem] font-bold uppercase text-emerald-700">
                           {ord.orderStatus}

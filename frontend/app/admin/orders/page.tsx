@@ -23,6 +23,7 @@ import {
   User,
 } from 'lucide-react';
 import { StoreOrder } from '@/lib/types';
+import { formatEur } from '@/lib/currency';
 import AdminConfirmModal, { ConfirmDialogConfig } from '@/components/admin/AdminConfirmModal';
 
 export default function AdminOrdersPage() {
@@ -247,7 +248,7 @@ export default function AdminOrdersPage() {
             Reconciled Gross Volume
           </span>
           <div className="text-2xl font-serif font-bold text-[#000731]">
-            ₹{totalRevenue.toLocaleString('en-IN')}.00
+            {formatEur(totalRevenue)}
           </div>
           <span className="text-[0.7rem] text-emerald-600 mt-1 block">Live settlement tally</span>
         </div>
@@ -359,7 +360,7 @@ export default function AdminOrdersPage() {
                       {ord.items?.length || 0} formulation{(ord.items?.length || 0) > 1 ? 's' : ''}
                     </td>
                     <td className="py-3.5 px-4 font-bold text-[#000731]">
-                      ₹{ord.grandTotal?.toLocaleString('en-IN')}.00
+                      {formatEur(ord.grandTotal)}
                     </td>
                     <td className="py-3.5 px-4">
                       <span
@@ -424,7 +425,7 @@ export default function AdminOrdersPage() {
                           href={`/api/invoice/${ord.orderNumber}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          title="Download GST Tax Invoice PDF"
+                          title="Download Tax Invoice PDF"
                           className="p-1.5 text-[#000731] hover:text-[#B8976C] hover:bg-gray-100 rounded"
                         >
                           <Download className="w-3.5 h-3.5" />
@@ -515,14 +516,14 @@ export default function AdminOrdersPage() {
                       <span className="text-[#8E909A] ml-2">&times; {it.quantity}</span>
                     </div>
                     <span className="font-bold text-[#000731]">
-                      ₹{(it.unitPrice * it.quantity).toLocaleString('en-IN')}.00
+                      {formatEur(it.unitPrice * it.quantity)}
                     </span>
                   </div>
                 ))}
                 <div className="p-3 bg-[#FAF8F5] flex justify-between items-center text-xs font-bold text-[#000731]">
-                  <span>Grand Total (Incl. GST &amp; Shipping)</span>
+                  <span>Grand Total (Incl. Tax &amp; Shipping)</span>
                   <span className="text-sm text-[#B8976C]">
-                    ₹{selectedOrder.grandTotal?.toLocaleString('en-IN')}.00
+                    {formatEur(selectedOrder.grandTotal)}
                   </span>
                 </div>
               </div>

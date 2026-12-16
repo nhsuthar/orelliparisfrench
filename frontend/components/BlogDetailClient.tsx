@@ -4,6 +4,8 @@ import { useState } from 'react';
 import Link from 'next/link';
 import type { BrandingSettings, StoreBlogPost, StoreProduct } from '@/lib/types';
 import { useCartStore } from '@/lib/cart-store';
+import { buildConciergeHref, isCommerceEnabled } from '@/lib/commerce';
+import { formatEur } from '@/lib/currency';
 
 interface Props {
   article: StoreBlogPost;
@@ -157,7 +159,7 @@ export default function BlogDetailClient({
                   </div>
                   <h4 className="rec-title">{prod.name}</h4>
                   <div className="rec-price">
-                    ₹{prod.basePrice.toLocaleString('en-IN')}.00
+                    {formatEur(prod.basePrice)}
                   </div>
                   <div
                     style={{
@@ -170,13 +172,19 @@ export default function BlogDetailClient({
                     <Link href={`/product/${prod.slug}`} className="rec-btn">
                       View Formula ↗
                     </Link>
-                    <button
-                      type="button"
-                      className="rec-btn"
-                      onClick={() => handleAddRecommendedToBag(prod)}
-                    >
-                      <i className="ph ph-handbag"></i> Add to Bag
-                    </button>
+                    {isCommerceEnabled ? (
+                      <button
+                        type="button"
+                        className="rec-btn"
+                        onClick={() => handleAddRecommendedToBag(prod)}
+                      >
+                        <i className="ph ph-handbag"></i> Add to Bag
+                      </button>
+                    ) : (
+                      <Link href={buildConciergeHref(prod.name)} className="rec-btn">
+                        <i className="ph ph-envelope-simple"></i> Contact Concierge
+                      </Link>
+                    )}
                   </div>
                 </div>
               </div>

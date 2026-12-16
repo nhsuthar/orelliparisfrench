@@ -1,4 +1,5 @@
 import { Resend } from 'resend';
+import { formatEur } from './currency.js';
 import { ecommerceStore } from './ecommerce-store.js';
 
 const resendApiKey = process.env.RESEND_API_KEY;
@@ -8,7 +9,7 @@ function getEnvSiteUrl(): string {
   return (
     process.env.SITE_URL ||
     process.env.NEXT_PUBLIC_SITE_URL ||
-    'https://orelliparis.com'
+    'https://orelliparis.fr'
   ).replace(/\/$/, '');
 }
 
@@ -180,9 +181,9 @@ export async function sendOrderConfirmationEmail(params: SendOrderConfirmationPa
               (it) => `<tr style="border-bottom: 1px solid #00073110;">
                 <td style="padding: 8px 0; color: #000731;">${it.name}</td>
                 <td align="center" style="padding: 8px 0; color: #5A5D6B;">${it.quantity}</td>
-                <td align="right" style="padding: 8px 0; color: #000731; font-weight: 600;">₹${Number(
+                <td align="right" style="padding: 8px 0; color: #000731; font-weight: 600;">${formatEur(
                   it.total ?? it.unitPrice * it.quantity
-                ).toLocaleString('en-IN')}.00</td>
+                )}</td>
               </tr>`
             )
             .join('')}
@@ -202,14 +203,14 @@ export async function sendOrderConfirmationEmail(params: SendOrderConfirmationPa
       Thank you for choosing ${brand.storeName}. Your order <strong>#${orderNumber}</strong> has been received and is being prepared for dispatch.
     </p>
     <div style="background-color: #FAF8F5; border-left: 3px solid #B8976C; padding: 14px 18px; margin: 20px 0; font-size: 13px; color: #000731; line-height: 1.6;">
-      <strong>Total Amount:</strong> ₹${Number(grandTotal).toLocaleString('en-IN')}.00<br>
+      <strong>Total Amount:</strong> ${formatEur(grandTotal)}<br>
       <strong>Payment Method:</strong> ${paymentMethod}<br>
       ${addrLine ? `<strong>Delivery Address:</strong> ${addrLine}<br>` : ''}
       <strong>Invoice Number:</strong> ${invoiceNumber}
     </div>
     ${itemsHtml}
     <p style="font-size: 13px; line-height: 1.6; color: #5A5D6B;">
-      Your GST tax invoice (<strong>${invoiceNumber}</strong>) is attached to this email as a PDF.
+      Your tax invoice (<strong>${invoiceNumber}</strong>) is attached to this email as a PDF.
     </p>
     <table border="0" cellpadding="0" cellspacing="0" style="margin: 24px 0 8px;">
       <tr>
@@ -331,9 +332,9 @@ export async function sendAdminNewOrderEmail(params: {
   const itemsList = params.items
     .map(
       (i) =>
-        `<li>${i.quantity}&times; <strong>${i.name}</strong> — ₹${Number(
+        `<li>${i.quantity}&times; <strong>${i.name}</strong> — ${formatEur(
           i.total ?? i.unitPrice * i.quantity
-        ).toLocaleString('en-IN')}.00</li>`
+        )}</li>`
     )
     .join('');
 
@@ -342,7 +343,7 @@ export async function sendAdminNewOrderEmail(params: {
     <div style="background-color: #FAF8F5; border-left: 3px solid #B8976C; padding: 14px 18px; margin: 18px 0; font-size: 13px; color: #000731; line-height: 1.65;">
       <strong>Order Number:</strong> #${params.orderNumber}<br>
       <strong>Invoice:</strong> ${params.invoiceNumber}<br>
-      <strong>Total Amount:</strong> ₹${Number(params.grandTotal).toLocaleString('en-IN')}.00<br>
+      <strong>Total Amount:</strong> ${formatEur(params.grandTotal)}<br>
       <strong>Payment Method:</strong> ${params.paymentMethod}<br>
       <strong>Customer:</strong> ${params.customerName} (${params.customerEmail} · ${params.customerPhone})<br>
       <strong>Shipping Address:</strong> ${addr}
@@ -371,7 +372,7 @@ export async function sendAdminNewOrderEmail(params: {
 
   return dispatchEmail({
     to: brand.adminNotifyEmail,
-    subject: `[New Order #${params.orderNumber}] ₹${Number(params.grandTotal).toLocaleString('en-IN')} (${params.paymentMethod})`,
+    subject: `[New Order #${params.orderNumber}] ${formatEur(params.grandTotal)} (${params.paymentMethod})`,
     html,
     attachments: params.pdfBuffer
       ? [{ filename: `Invoice_${params.invoiceNumber}.pdf`, content: params.pdfBuffer }]
@@ -625,7 +626,7 @@ export async function sendAffiliateCommissionEmail(params: {
     </p>
     <div style="background-color: #FAF8F5; border-left: 3px solid #B8976C; padding: 14px 16px; margin: 18px 0; font-size: 13px; color: #000731;">
       <strong>Order Reference:</strong> #${params.orderNumber}<br/>
-      <strong>Commission (${params.commissionRate}%):</strong> ₹${params.commissionAmount.toLocaleString('en-IN')}<br/>
+      <strong>Commission (${params.commissionRate}%):</strong> ${formatEur(params.commissionAmount)}<br/>
       <strong>Status:</strong> Pending Delivery (Approved automatically upon delivery)
     </div>
     <p style="font-size: 13px; color: #5A5D6B;">
@@ -641,7 +642,7 @@ export async function sendAffiliateCommissionEmail(params: {
 
   return dispatchEmail({
     to: params.toEmail,
-    subject: `New Referral Sale (#${params.orderNumber}) — ₹${params.commissionAmount.toLocaleString('en-IN')} Commission`,
+    subject: `New Referral Sale (#${params.orderNumber}) — ${formatEur(params.commissionAmount)} Commission`,
     html,
     logLabel: 'AffiliateCommission',
   });
@@ -661,7 +662,7 @@ export async function sendAffiliatePayoutEmail(params: {
       Bonjour ${params.name}, your approved affiliate commissions have been settled.
     </p>
     <div style="background-color: #FAF8F5; border-left: 3px solid #B8976C; padding: 14px 16px; margin: 18px 0; font-size: 13px; color: #000731;">
-      <strong>Payout Amount:</strong> ₹${params.amount.toLocaleString('en-IN')}<br/>
+      <strong>Payout Amount:</strong> ${formatEur(params.amount)}<br/>
       <strong>Payment Method:</strong> ${params.paymentMethod}<br/>
       <strong>Transaction Reference:</strong> ${params.referenceId}
     </div>
@@ -678,7 +679,7 @@ export async function sendAffiliatePayoutEmail(params: {
 
   return dispatchEmail({
     to: params.toEmail,
-    subject: `Affiliate Payout Sent — ₹${params.amount.toLocaleString('en-IN')} (${params.referenceId})`,
+    subject: `Affiliate Payout Sent — ${formatEur(params.amount)} (${params.referenceId})`,
     html,
     logLabel: 'AffiliatePayout',
   });

@@ -6,11 +6,12 @@ import {
   Plus,
   CheckCircle2,
   Ban,
-  IndianRupee,
+  Euro,
   Edit3,
   X,
   Eye,
 } from 'lucide-react';
+import { formatEur } from '@/lib/currency';
 
 interface AdminAffiliate {
   id: number;
@@ -201,7 +202,7 @@ export default function AdminAffiliatesPage() {
       setPayoutRef('');
       setPayoutNotes('');
       setNotice({
-        text: `Payout of ₹${Number(data.payout.amount).toLocaleString('en-IN')} recorded (${data.settledCount} commissions settled).`,
+        text: `Payout of ${formatEur(data.payout.amount)} recorded (${data.settledCount} commissions settled).`,
       });
       await loadAffiliates();
     } catch (err: any) {
@@ -273,19 +274,19 @@ export default function AdminAffiliatesPage() {
         <div className="bg-white p-4 border border-[#000731]/10 rounded-sm">
           <div className="text-[11px] uppercase tracking-wider text-[#8E909A]">Affiliate Sales</div>
           <div className="text-2xl font-serif font-bold mt-1">
-            ₹{totalSales.toLocaleString('en-IN')}
+            {formatEur(totalSales)}
           </div>
         </div>
         <div className="bg-white p-4 border border-[#000731]/10 rounded-sm">
           <div className="text-[11px] uppercase tracking-wider text-[#8E909A]">Payable Now</div>
           <div className="text-2xl font-serif font-bold mt-1 text-emerald-700">
-            ₹{totalApprovedUnpaid.toLocaleString('en-IN')}
+            {formatEur(totalApprovedUnpaid)}
           </div>
         </div>
         <div className="bg-white p-4 border border-[#000731]/10 rounded-sm">
           <div className="text-[11px] uppercase tracking-wider text-[#8E909A]">Total Paid Out</div>
           <div className="text-2xl font-serif font-bold mt-1">
-            ₹{totalPaid.toLocaleString('en-IN')}
+            {formatEur(totalPaid)}
           </div>
         </div>
       </div>
@@ -352,14 +353,14 @@ export default function AdminAffiliatesPage() {
                     {a.stats.totalClicks} clicks / {a.stats.totalOrders} orders
                   </td>
                   <td className="py-3 px-3 font-semibold">
-                    ₹{a.stats.totalSales.toLocaleString('en-IN')}
+                    {formatEur(a.stats.totalSales)}
                   </td>
                   <td className="py-3 px-3">
                     <div className="text-amber-700">
-                      Pending: ₹{a.stats.pendingCommission.toLocaleString('en-IN')}
+                      Pending: {formatEur(a.stats.pendingCommission)}
                     </div>
                     <div className="text-emerald-700 font-semibold">
-                      Payable: ₹{a.stats.approvedCommission.toLocaleString('en-IN')}
+                      Payable: {formatEur(a.stats.approvedCommission)}
                     </div>
                   </td>
                   <td className="py-3 px-4 text-right space-x-1.5 whitespace-nowrap">
@@ -410,7 +411,7 @@ export default function AdminAffiliatesPage() {
                         title="Record Payout"
                         className="inline-flex items-center gap-1 px-2 py-1 bg-[#000731] text-white text-[10px] uppercase tracking-wider font-semibold rounded-sm"
                       >
-                        <IndianRupee className="w-3 h-3" /> Pay
+                        <Euro className="w-3 h-3" /> Pay
                       </button>
                     )}
                   </td>
@@ -569,8 +570,7 @@ export default function AdminAffiliatesPage() {
                 <strong>Partner:</strong> {payingFor.name} ({payingFor.code})
               </div>
               <div>
-                <strong>Payable Amount:</strong> ₹
-                {payingFor.stats.approvedCommission.toLocaleString('en-IN')}
+                <strong>Payable Amount:</strong> {formatEur(payingFor.stats.approvedCommission)}
               </div>
               {payingFor.upiId && (
                 <div>
@@ -665,9 +665,9 @@ export default function AdminAffiliatesPage() {
                     {detail.commissions.map((c) => (
                       <tr key={c.id} className="border-b border-[#000731]/5">
                         <td className="p-2 font-semibold">#{c.orderNumber}</td>
-                        <td className="p-2">₹{c.orderAmount.toLocaleString('en-IN')}</td>
+                        <td className="p-2">{formatEur(c.orderAmount)}</td>
                         <td className="p-2">
-                          ₹{c.commissionAmount.toLocaleString('en-IN')} ({c.commissionRate}%)
+                          {formatEur(c.commissionAmount)} ({c.commissionRate}%)
                         </td>
                         <td className="p-2">{c.status}</td>
                       </tr>

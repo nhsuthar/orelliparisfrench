@@ -7,6 +7,7 @@ import {
   fetchStorefrontSettings,
 } from '@/lib/storefront-api';
 import { resolveSiteUrl, toAbsoluteUrl } from '@/lib/site-url';
+import { buildAlternates } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
@@ -36,6 +37,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       title: `${article.title} — ORELLI PARIS`,
       description: article.excerpt,
+      url: toAbsoluteUrl(siteUrl, `/blog/${article.slug}`),
+      locale: 'en_FR',
+      type: 'article',
       images: [
         {
           url: toAbsoluteUrl(siteUrl, article.coverImageUrl || '/assets/blog-retinol-vs-antiageing.png'),
@@ -45,9 +49,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         },
       ],
     },
-    alternates: {
-      canonical: toAbsoluteUrl(siteUrl, `/blog/${article.slug}`),
-    },
+    alternates: buildAlternates(siteUrl, `/blog/${article.slug}`),
   };
 }
 

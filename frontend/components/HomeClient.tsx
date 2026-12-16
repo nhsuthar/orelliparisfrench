@@ -3,6 +3,8 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useCartStore } from '@/lib/cart-store';
+import { buildConciergeHref, isCommerceEnabled } from '@/lib/commerce';
+import { formatEur } from '@/lib/currency';
 import StorefrontVideoPlayer from '@/components/StorefrontVideoPlayer';
 import type {
   BrandingSettings,
@@ -363,12 +365,21 @@ export default function HomeClient({
                   >
                     <img src={p.imageUrl} alt={`ORELLI PARIS ${p.name}`} />
                   </Link>
-                  <button
-                    className="quick-bag-btn"
-                    onClick={() => handleQuickAdd(p)}
-                  >
-                    <i className="ph ph-handbag" /> {pageConfig?.collectionAddToBagLabel ?? 'Add to bag'}
-                  </button>
+                  {isCommerceEnabled ? (
+                    <button
+                      className="quick-bag-btn"
+                      onClick={() => handleQuickAdd(p)}
+                    >
+                      <i className="ph ph-handbag" /> {pageConfig?.collectionAddToBagLabel ?? 'Add to bag'}
+                    </button>
+                  ) : (
+                    <Link
+                      href={buildConciergeHref(p.name)}
+                      className="quick-bag-btn"
+                    >
+                      <i className="ph ph-envelope-simple" /> Contact Concierge
+                    </Link>
+                  )}
                 </div>
                 <div className="card-content">
                   <span className="formula-num">{p.formulaNumber}</span>
@@ -380,7 +391,7 @@ export default function HomeClient({
                   <p className="product-subtitle">{p.subtitle}</p>
                   <div className="card-bottom">
                     <div className="card-price-group">
-                      <span className="card-price">₹{p.basePrice.toLocaleString('en-IN')}.00</span>
+                      <span className="card-price">{formatEur(p.basePrice)}</span>
                     </div>
                   </div>
                   <div className="key-actives-row">

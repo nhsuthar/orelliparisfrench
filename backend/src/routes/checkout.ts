@@ -9,6 +9,16 @@ import { createShiprocketOrder } from '../lib/shiprocket.js';
 
 const router = Router();
 
+router.use((_req, res, next) => {
+  if (process.env.ENABLE_CHECKOUT !== 'true') {
+    return res.status(503).json({
+      success: false,
+      error: 'Online checkout is currently disabled. Please contact our concierge.',
+    });
+  }
+  return next();
+});
+
 router.post('/razorpay', async (req, res) => {
   try {
     const priced = await normalizeAndPriceCheckout(req.body);
@@ -36,7 +46,7 @@ router.post('/razorpay', async (req, res) => {
         const client = new Razorpay({ key_id: keyId, key_secret: keySecret });
         const rzpOrder = await client.orders.create({
           amount: Math.round(priced.grandTotal * 100),
-          currency: paymentSettings.currency || 'INR',
+          currency: paymentSettings.currency || 'EUR',
           receipt: orderNumber,
           notes: {
             receipt: orderNumber,
@@ -81,7 +91,7 @@ router.post('/razorpay', async (req, res) => {
       invoiceNumber,
       razorpayOrderId,
       amount: Math.round(priced.grandTotal * 100),
-      currency: paymentSettings.currency || 'INR',
+      currency: paymentSettings.currency || 'EUR',
       keyId: keyId || process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || '',
     });
   } catch (error: any) {

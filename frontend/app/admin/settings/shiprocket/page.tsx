@@ -85,7 +85,7 @@ export default function AdminShiprocketSettingsPage() {
     if (!settings) return;
     setConfirmConfig({
       title: 'Save Shiprocket Configuration',
-      message: `Confirm updating Shiprocket settings (Free Shipping ≥ ₹${settings.freeShippingThreshold}, Standard Fee: ₹${settings.standardShippingFee})?`,
+      message: `Confirm updating Shiprocket settings (Free Shipping ≥ €${settings.freeShippingThreshold}, Standard Fee: €${settings.standardShippingFee})?`,
       confirmLabel: 'Save Configuration',
       onConfirm: performSave,
     });
@@ -241,7 +241,7 @@ export default function AdminShiprocketSettingsPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731] mb-1">
-                Complimentary Shipping Threshold (₹)
+                Complimentary Shipping Threshold (€)
               </label>
               <input
                 type="number"
@@ -258,7 +258,7 @@ export default function AdminShiprocketSettingsPage() {
 
             <div>
               <label className="block text-xs font-semibold uppercase tracking-wider text-[#000731] mb-1">
-                Standard Shipping Fee Below Threshold (₹)
+                Standard Shipping Fee Below Threshold (€)
               </label>
               <input
                 type="number"

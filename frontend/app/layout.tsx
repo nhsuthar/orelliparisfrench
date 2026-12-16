@@ -7,6 +7,7 @@ import Footer from '@/components/Footer';
 import AffiliateTracker from '@/components/AffiliateTracker';
 import AnalyticsScripts from '@/components/AnalyticsScripts';
 import CartDrawer from '@/components/CartDrawer';
+import { isCommerceEnabled } from '@/lib/commerce';
 import {
   fetchStorefrontProducts,
   fetchStorefrontSettings,
@@ -84,7 +85,7 @@ export async function generateMetadata(): Promise<Metadata> {
           alt: `${storeName} — Glow, the French Way.`,
         },
       ],
-      locale: 'en_IN',
+      locale: 'en_FR',
       type: 'website',
     },
     twitter: {
@@ -160,7 +161,7 @@ export default async function RootLayout({
           initialNavigation={navigation}
           initialProducts={products}
         />
-        <CartDrawer />
+        {isCommerceEnabled && <CartDrawer />}
         <main>{children}</main>
         <Footer initialBranding={branding} initialNavigation={navigation} />
       </body>

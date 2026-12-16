@@ -32,6 +32,7 @@ import {
 import MediaUploader from '@/components/admin/MediaUploader';
 import AdminConfirmModal, { ConfirmDialogConfig } from '@/components/admin/AdminConfirmModal';
 import VideoOptionsFields from '@/components/admin/VideoOptionsFields';
+import { formatEur } from '@/lib/currency';
 import { Film, Video } from 'lucide-react';
 
 const IMAGE_PRESETS = [
@@ -598,16 +599,16 @@ export default function AdminProductsPage() {
                         <span className="text-[0.68rem] text-[#5A5D6B]">{p.concern}</span>
                       </td>
                       <td className="py-3.5 px-4 font-bold text-[#000731]">
-                        ₹{p.basePrice?.toLocaleString('en-IN')}.00
+                        {formatEur(p.basePrice)}
                       </td>
                       <td className="py-3.5 px-4">
                         {p.comparePrice ? (
                           <div>
                             <span className="line-through text-[#8E909A]">
-                              ₹{p.comparePrice?.toLocaleString('en-IN')}.00
+                              {formatEur(p.comparePrice)}
                             </span>
                             <span className="text-[0.65rem] font-bold text-emerald-700 block">
-                              Save ₹{(p.comparePrice - p.basePrice).toLocaleString('en-IN')}
+                              Save {formatEur(p.comparePrice - p.basePrice)}
                             </span>
                           </div>
                         ) : (
@@ -1255,7 +1256,7 @@ export default function AdminProductsPage() {
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                       <div>
                         <label className="block text-[0.68rem] font-semibold uppercase text-[#000731] mb-1">
-                          Selling Price (INR) *
+                          Selling Price (EUR) *
                         </label>
                         <input
                           type="number"

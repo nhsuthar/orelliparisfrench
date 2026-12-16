@@ -181,7 +181,7 @@ export default function Footer({
           <span className="footer-dot-sep" aria-hidden="true">&middot;</span>
           <Link href="/terms-conditions">Terms &amp; conditions</Link>
           <span className="footer-dot-sep" aria-hidden="true">&middot;</span>
-          <span>India INR</span>
+          <span>France EUR</span>
         </div>
       </div>
     </footer>

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { cookies } from 'next/headers';
+import { formatEur } from '@/lib/currency';
 import type {
   StoreOrder,
   StoreProduct,
@@ -8,7 +9,7 @@ import type {
 } from '@/lib/types';
 import {
   ArrowUpRight,
-  DollarSign,
+  Euro,
   Package,
   ShoppingCart,
   Users,
@@ -123,11 +124,11 @@ export default async function AdminDashboardPage() {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
         <div className="bg-white border border-[#000731]/10 p-5 rounded-sm shadow-sm">
           <div className="flex items-center justify-between text-[#8E909A] text-xs font-semibold uppercase tracking-wider mb-2">
-            <span>Gross Revenue (INR)</span>
-            <DollarSign className="w-4 h-4 text-[#B8976C]" />
+            <span>Gross Revenue (EUR)</span>
+            <Euro className="w-4 h-4 text-[#B8976C]" />
           </div>
           <div className="text-2xl font-serif font-bold text-[#000731]">
-            ₹{totalRevenue.toLocaleString('en-IN')}.00
+            {formatEur(totalRevenue)}
           </div>
           <div className="flex items-center gap-1 text-xs text-emerald-700 mt-2 font-medium">
             <ArrowUpRight className="w-3.5 h-3.5" />
@@ -272,7 +273,7 @@ export default async function AdminDashboardPage() {
                   <td className="py-3 px-3 text-[#000731] font-medium">{ord.customerName}</td>
                   <td className="py-3 px-3 text-[#5A5D6B]">{ord.items?.length || 0} formulation(s)</td>
                   <td className="py-3 px-3 font-bold text-[#000731]">
-                    ₹{ord.grandTotal?.toLocaleString('en-IN')}.00
+                    {formatEur(ord.grandTotal)}
                   </td>
                   <td className="py-3 px-3">
                     <span

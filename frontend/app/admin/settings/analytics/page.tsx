@@ -309,7 +309,7 @@ export default function AdminAnalyticsSettingsPage() {
             </li>
             <li>
               <code className="text-[#000731] font-semibold">purchase</code> /{' '}
-              <code>Purchase</code> — Confirmed INR orders (deduplicated per order)
+              <code>Purchase</code> — Confirmed EUR orders (deduplicated per order)
             </li>
           </ul>
         </div>
