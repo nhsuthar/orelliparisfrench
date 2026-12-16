@@ -98,6 +98,7 @@ const DEFAULT_NAVIGATION: NavigationSettings = {
     { id: 'fnav-8', label: 'Care guide', url: '/care-guide', sortOrder: 2 },
     { id: 'fnav-9', label: 'Shipping & returns', url: '/shipping-refund-policy', sortOrder: 3 },
     { id: 'fnav-10', label: 'Track an order', url: '/my-account/orders', sortOrder: 4 },
+    { id: 'fnav-11', label: 'Contact us', url: '/contact', sortOrder: 5 },
   ],
 };
 
@@ -882,6 +883,37 @@ class MySqlStoreRepository {
         `INSERT IGNORE INTO store_settings (setting_key, setting_value) VALUES ('shop_page', ?)`,
         [JSON.stringify(defaultShopPage)]
       );
+
+      const [footerContactMigratedRows] = await pool.query<RowDataPacket[]>(
+        `SELECT setting_value FROM store_settings WHERE setting_key = 'footer_contact_link_v1' LIMIT 1`
+      );
+      if (footerContactMigratedRows.length === 0) {
+        const [navRows] = await pool.query<RowDataPacket[]>(
+          `SELECT setting_value FROM store_settings WHERE setting_key = 'navigation' LIMIT 1`
+        );
+        if (navRows.length > 0) {
+          const parsedNav = parseJson<Partial<NavigationSettings>>(navRows[0].setting_value, {});
+          const assistance = Array.isArray(parsedNav.footerAssistanceMenu)
+            ? [...parsedNav.footerAssistanceMenu]
+            : [...DEFAULT_NAVIGATION.footerAssistanceMenu];
+          if (!assistance.some((item) => String(item.url || '').trim() === '/contact')) {
+            const maxSort = assistance.reduce((m, item) => Math.max(m, Number(item.sortOrder || 0)), 0);
+            assistance.push({
+              id: 'fnav-11',
+              label: 'Contact us',
+              url: '/contact',
+              sortOrder: maxSort + 1,
+            });
+            await pool.query(
+              `UPDATE store_settings SET setting_value = ? WHERE setting_key = 'navigation'`,
+              [JSON.stringify({ ...parsedNav, footerAssistanceMenu: assistance })]
+            );
+          }
+        }
+        await pool.query(
+          `INSERT IGNORE INTO store_settings (setting_key, setting_value) VALUES ('footer_contact_link_v1', 'true')`
+        );
+      }
 
       const [catFilterMigratedRows] = await pool.query<RowDataPacket[]>(
         `SELECT setting_value FROM store_settings WHERE setting_key = 'shop_category_filter_defaulted_v1' LIMIT 1`
