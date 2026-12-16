@@ -227,7 +227,7 @@ export default function ProductDetailClient({
           serviceable: true,
           courier: courierName,
           days: eta,
-          message: `Delivery available via ${courierName} (${eta}). Cash on Delivery available.`,
+          message: 'Delivery available.',
         });
       } else {
         setPincodeResult({
