@@ -5,6 +5,10 @@ import fs from 'fs';
 import { ecommerceStore } from '../lib/ecommerce-store.js';
 import { affiliateRepository } from '../lib/affiliate-repository.js';
 import {
+  clearInstagramFeedCache,
+  fetchLiveInstagramPostsWithDiagnostics,
+} from '../lib/instagram-feed.js';
+import {
   sendOrderStatusEmail,
   sendAffiliateApprovedEmail,
   sendAffiliatePayoutEmail,
@@ -977,9 +981,47 @@ router.put('/settings', requireAdminIfEnabled, async (req, res) => {
       return res.json({ success: true, settings: await ecommerceStore.updateShopPageSettings(updates) });
     }
     if (type === 'home_page') {
-      return res.json({ success: true, settings: await ecommerceStore.updateHomePageSettings(updates) });
+      const updated = await ecommerceStore.updateHomePageSettings(updates);
+      clearInstagramFeedCache();
+      return res.json({ success: true, settings: updated });
     }
     return res.status(400).json({ success: false, error: 'Valid settings type required.' });
+  } catch (error: any) {
+    return res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+router.post('/instagram/test', requireAdminIfEnabled, async (req, res) => {
+  try {
+    const saved = await ecommerceStore.getHomePageSettings();
+    const feedJsonUrl =
+      req.body?.instagramFeedJsonUrl !== undefined
+        ? String(req.body.instagramFeedJsonUrl || '')
+        : saved.instagramFeedJsonUrl;
+    const accountId =
+      req.body?.instagramAccountId !== undefined
+        ? String(req.body.instagramAccountId || '')
+        : saved.instagramAccountId;
+    const accessToken =
+      req.body?.instagramAccessToken !== undefined
+        ? String(req.body.instagramAccessToken || '')
+        : saved.instagramAccessToken;
+
+    const result = await fetchLiveInstagramPostsWithDiagnostics(
+      feedJsonUrl,
+      accessToken,
+      accountId,
+      { bypassCache: true }
+    );
+
+    return res.json({
+      success: result.posts.length > 0,
+      count: result.posts.length,
+      source: result.source,
+      status: result.status,
+      error: result.error,
+      posts: result.posts.slice(0, 4),
+    });
   } catch (error: any) {
     return res.status(500).json({ success: false, error: error.message });
   }

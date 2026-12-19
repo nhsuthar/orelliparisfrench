@@ -26,6 +26,11 @@ export default function AdminHomePage() {
   );
   const [confirmConfig, setConfirmConfig] = useState<ConfirmDialogConfig | null>(null);
   const [confirmBusy, setConfirmBusy] = useState(false);
+  const [testingIg, setTestingIg] = useState(false);
+  const [igTestResult, setIgTestResult] = useState<{
+    success: boolean;
+    message: string;
+  } | null>(null);
 
   useEffect(() => {
     document.title = 'Homepage Sections & Newsletter | ORELLI PARIS Maison Admin';
@@ -57,6 +62,42 @@ export default function AdminHomePage() {
 
   const updateField = <K extends keyof HomePageConfig>(key: K, value: HomePageConfig[K]) => {
     setConfig((prev) => (prev ? { ...prev, [key]: value } : prev));
+  };
+
+  const handleTestInstagram = async () => {
+    if (!config) return;
+    setTestingIg(true);
+    setIgTestResult(null);
+    try {
+      const res = await fetch('/api/admin/instagram/test', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          instagramFeedJsonUrl: config.instagramFeedJsonUrl || '',
+          instagramAccountId: config.instagramAccountId || '',
+          instagramAccessToken: config.instagramAccessToken || '',
+        }),
+      });
+      const data = await res.json();
+      if (res.ok && data.success) {
+        setIgTestResult({
+          success: true,
+          message: `Connected (${data.source}): fetched ${data.count} live post(s).`,
+        });
+      } else {
+        setIgTestResult({
+          success: false,
+          message: data.error || `Instagram feed check failed (HTTP ${res.status}).`,
+        });
+      }
+    } catch (err: any) {
+      setIgTestResult({
+        success: false,
+        message: err?.message || 'Unable to test Instagram feed connection.',
+      });
+    } finally {
+      setTestingIg(false);
+    }
   };
 
   const handleSave = (e: React.FormEvent) => {
@@ -964,6 +1005,25 @@ export default function AdminHomePage() {
                     className="w-full px-3 py-2 text-xs font-mono border border-[#000731]/15 rounded-sm"
                   />
                 </div>
+              </div>
+              <div className="flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={handleTestInstagram}
+                  disabled={testingIg}
+                  className="px-3 py-1.5 text-xs font-semibold uppercase tracking-wider border border-[#000731]/25 text-[#000731] rounded-sm hover:bg-[#FAF8F5] disabled:opacity-50"
+                >
+                  {testingIg ? 'Testing Feed...' : 'Test Instagram Connection'}
+                </button>
+                {igTestResult && (
+                  <span
+                    className={`text-xs ${
+                      igTestResult.success ? 'text-emerald-700' : 'text-rose-700'
+                    }`}
+                  >
+                    {igTestResult.message}
+                  </span>
+                )}
               </div>
               <div>
                 <label className="block text-xs font-semibold uppercase text-[#000731] mb-1">
