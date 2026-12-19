@@ -157,10 +157,15 @@ router.get('/home', async (_req, res) => {
       pageConfig.instagramEnabled !== false
         ? await fetchLiveInstagramPosts(
             pageConfig.instagramFeedJsonUrl,
-            pageConfig.instagramAccessToken
+            pageConfig.instagramAccessToken,
+            pageConfig.instagramAccountId
           )
         : [];
-    const { instagramAccessToken: _hiddenToken, ...safePageConfig } = pageConfig;
+    const {
+      instagramAccessToken: _hiddenToken,
+      instagramAccountId: _hiddenAccountId,
+      ...safePageConfig
+    } = pageConfig;
     const finalPageConfig =
       liveIgPosts.length > 0
         ? { ...safePageConfig, instagramPosts: liveIgPosts }

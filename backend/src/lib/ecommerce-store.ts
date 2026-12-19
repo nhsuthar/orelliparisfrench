@@ -306,6 +306,7 @@ const DEFAULT_HOME_PAGE: HomePageConfig = {
     'Daily Parisian rituals, textures, and behind-the-scenes moments from the house.',
   instagramCtaLabel: 'Follow @orelliparis',
   instagramFeedJsonUrl: '',
+  instagramAccountId: '',
   instagramAccessToken: '',
   instagramPosts: [],
   journalEyebrow: 'Notes on beauty',

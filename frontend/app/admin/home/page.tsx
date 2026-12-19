@@ -939,17 +939,31 @@ export default function AdminHomePage() {
                   className="w-full px-3 py-2 text-xs font-mono border border-[#000731]/15 rounded-sm"
                 />
               </div>
-              <div>
-                <label className="block text-xs font-semibold uppercase text-[#000731] mb-1">
-                  Instagram Graph API Access Token (Optional)
-                </label>
-                <input
-                  type="password"
-                  placeholder="IGQ... (or set INSTAGRAM_ACCESS_TOKEN in backend .env)"
-                  value={config.instagramAccessToken || ''}
-                  onChange={(e) => updateField('instagramAccessToken', e.target.value)}
-                  className="w-full px-3 py-2 text-xs font-mono border border-[#000731]/15 rounded-sm"
-                />
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-semibold uppercase text-[#000731] mb-1">
+                    Instagram Account ID (For EAA... Token)
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="17841477395667503"
+                    value={config.instagramAccountId || ''}
+                    onChange={(e) => updateField('instagramAccountId', e.target.value)}
+                    className="w-full px-3 py-2 text-xs font-mono border border-[#000731]/15 rounded-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold uppercase text-[#000731] mb-1">
+                    Instagram Graph API Access Token (Optional)
+                  </label>
+                  <input
+                    type="password"
+                    placeholder="EAA... or IGQ... (or set INSTAGRAM_ACCESS_TOKEN in backend .env)"
+                    value={config.instagramAccessToken || ''}
+                    onChange={(e) => updateField('instagramAccessToken', e.target.value)}
+                    className="w-full px-3 py-2 text-xs font-mono border border-[#000731]/15 rounded-sm"
+                  />
+                </div>
               </div>
               <div>
                 <label className="block text-xs font-semibold uppercase text-[#000731] mb-1">

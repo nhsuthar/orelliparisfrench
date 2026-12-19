@@ -579,6 +579,7 @@ export interface HomePageConfig {
   instagramSubtitle?: string;
   instagramCtaLabel?: string;
   instagramFeedJsonUrl?: string;
+  instagramAccountId?: string;
   instagramAccessToken?: string;
   instagramPosts?: Array<{ imageUrl: string; caption?: string; permalink?: string }>;
   journalEyebrow: string;

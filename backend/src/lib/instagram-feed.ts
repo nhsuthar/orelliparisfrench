@@ -19,13 +19,15 @@ async function fetchWithTimeout(url: string, timeoutMs = 4000): Promise<Response
 
 export async function fetchLiveInstagramPosts(
   feedJsonUrl?: string,
-  accessToken?: string
+  accessToken?: string,
+  accountId?: string
 ): Promise<LiveInstagramPost[]> {
   const jsonUrl = (feedJsonUrl || process.env.INSTAGRAM_FEED_JSON_URL || '').trim();
   const token = (accessToken || process.env.INSTAGRAM_ACCESS_TOKEN || '').trim();
+  const igAccountId = (accountId || process.env.INSTAGRAM_ACCOUNT_ID || '').trim();
   if (!jsonUrl && !token) return [];
 
-  const cacheKey = `${jsonUrl}|${token.slice(0, 12)}`;
+  const cacheKey = `${jsonUrl}|${igAccountId}|${token.slice(0, 12)}`;
   if (cache && cache.key === cacheKey && Date.now() < cache.expiresAt) {
     return cache.posts;
   }
@@ -58,7 +60,9 @@ export async function fetchLiveInstagramPosts(
           .slice(0, 8);
       }
     } else if (token) {
-      const apiUrl = `https://graph.instagram.com/me/media?fields=id,caption,media_type,media_url,thumbnail_url,permalink&limit=8&access_token=${encodeURIComponent(token)}`;
+      const apiUrl = igAccountId
+        ? `https://graph.facebook.com/v21.0/${encodeURIComponent(igAccountId)}/media?fields=id,caption,media_type,media_url,thumbnail_url,permalink&limit=8&access_token=${encodeURIComponent(token)}`
+        : `https://graph.instagram.com/me/media?fields=id,caption,media_type,media_url,thumbnail_url,permalink&limit=8&access_token=${encodeURIComponent(token)}`;
       const res = await fetchWithTimeout(apiUrl);
       if (res.ok) {
         const data: any = await res.json();
